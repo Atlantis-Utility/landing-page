@@ -104,12 +104,12 @@ export default function AiSupportAgentPage() {
               className="relative min-h-[18rem] overflow-hidden rounded-[1.5rem] md:col-span-2 lg:row-span-2"
             >
               <Image
-                src="/images/support-agent-headset-call.jpg"
-                alt="Support team member on a headset call at her computer"
+                src="/images/ai-support-team-on-headset-calls.jpg"
+                alt="Support team members on headset calls at their computers"
                 fill
                 unoptimized
                 sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
+                className="object-cover object-[68%_35%]"
               />
               <p className="absolute inset-x-4 bottom-4 rounded-[1rem] bg-night/80 px-5 py-4 text-body-sm text-on-dark backdrop-blur-sm">
                 You tell us what customers ask and how you answer. We set the agent up with it and test it with you.
@@ -177,7 +177,7 @@ export default function AiSupportAgentPage() {
         ctaLabel="Ask About the AI Support Agent"
       />
 
-      <ClosingCta />
+      <ClosingCta image="/images/ai-support-robot-on-desk-wide.jpg" imagePosition="object-[50%_30%]" />
     </PageShell>
   );
 }

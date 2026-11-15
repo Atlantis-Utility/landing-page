@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/PageShell";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { ContactCard } from "@/components/sections/ContactCard";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { FaqTopicNav, type TopicCategory } from "@/components/sections/faq/FaqTopicNav";
@@ -130,6 +131,7 @@ export default function FaqPage() {
           </aside>
         </div>
       </div>
+      <ClosingCta image="/images/faq-light-bulb-on-orange-wide.jpg" imagePosition="object-[50%_40%]" />
     </PageShell>
   );
 }

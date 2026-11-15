@@ -38,8 +38,8 @@ export default function PricingPage() {
       <Faq />
       <ClosingCta
         eyebrow="Simple Setup. Plug and Play."
-        image="/images/placeholder-photo.svg"
-        imagePosition="object-[center_20%]"
+        image="/images/pricing-two-colleagues-reviewing-plan-wide.jpg"
+        imagePosition="object-[40%_0%]"
         title={
           <>
             Let’s get your business connected <span className="font-bold">with Atlantis.</span>

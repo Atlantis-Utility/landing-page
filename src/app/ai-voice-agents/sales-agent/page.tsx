@@ -126,7 +126,7 @@ export default function AiSalesAgentPage() {
         ctaLabel="Ask About the AI Sales Agent"
       />
 
-      <ClosingCta />
+      <ClosingCta image="/images/ai-sales-agent-robot-over-hand-wide.jpg" imagePosition="object-[85%_40%]" />
     </PageShell>
   );
 }

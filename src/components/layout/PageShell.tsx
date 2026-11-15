@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Cursor } from "@/components/animation/Cursor";
 import { MotionDirector } from "@/components/animation/MotionDirector";
 import { SmoothScroll } from "@/components/animation/SmoothScroll";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -27,7 +26,6 @@ export function PageShell({
       {schema && <JsonLd data={{ "@context": "https://schema.org", "@graph": schema }} />}
       <SmoothScroll />
       <MotionDirector />
-      <Cursor />
     </>
   );
 }

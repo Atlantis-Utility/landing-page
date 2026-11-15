@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Cursor } from "@/components/animation/Cursor";
 import { MotionDirector } from "@/components/animation/MotionDirector";
 import { SmoothScroll } from "@/components/animation/SmoothScroll";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -136,7 +135,6 @@ export default function BusinessPhoneSystemsPage() {
       {/* Last in the tree: their effects run once every section above has hydrated. */}
       <SmoothScroll />
       <MotionDirector />
-      <Cursor />
     </>
   );
 }

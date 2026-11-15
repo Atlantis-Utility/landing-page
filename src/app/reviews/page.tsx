@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PageShell } from "@/components/layout/PageShell";
-import { ClosingCta } from "@/components/sections/ClosingCta";
 import { PageHero } from "@/components/sections/PageHero";
 import { ReviewCard } from "@/components/sections/ReviewCard";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -55,15 +55,25 @@ export default function ReviewsPage() {
         </div>
       </section>
 
-      <section aria-labelledby="leave-review-title" className="bg-sand py-20 lg:py-24">
+      <section aria-labelledby="leave-review-title" className="relative isolate overflow-hidden bg-night py-24 text-on-dark lg:py-36">
+        <Image
+          src="/images/reviews-five-star-rating-on-phone-wide.jpg"
+          alt=""
+          fill
+          unoptimized
+          sizes="100vw"
+          className="-z-10 object-cover object-[75%_40%]"
+        />
+        {/* Darkest behind the text on the left; the stars stay bright on the right. */}
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-night/90 via-night/60 to-night/10" />
         <div className="container-page flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 id="leave-review-title" data-reveal="lines" className="text-h2 text-ink">
+            <h2 id="leave-review-title" data-reveal="lines" className="text-h2">
               Worked with Atlantis?{" "}
               <br className="max-sm:hidden" />
               <span className="font-bold">Tell others how it went.</span>
             </h2>
-            <p data-reveal="fade" className="mt-4 max-w-[35rem] text-body">
+            <p data-reveal="fade" className="mt-4 max-w-[35rem] text-body text-on-dark/85">
               Your review helps other businesses choose a phone system with
               confidence, and tells our team what to keep doing.
             </p>
@@ -73,8 +83,6 @@ export default function ReviewsPage() {
           </ButtonLink>
         </div>
       </section>
-
-      <ClosingCta />
     </PageShell>
   );
 }

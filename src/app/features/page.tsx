@@ -34,7 +34,8 @@ export default function FeaturesPage() {
       <FeatureDirectory />
       <ClosingCta
         eyebrow="Talk to Our Team"
-        image="/images/placeholder-photo.svg"
+        image="/images/features-team-laughing-at-laptop-wide.jpg"
+        imagePosition="object-[35%_30%]"
         title={
           <>
             Let’s find the right phone system <span className="font-bold">for your business.</span>

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHero } from "@/components/sections/PageHero";
 import { PostCard } from "@/components/sections/PostCard";
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import { allPosts, formatPostDate, postPath, readingTime } from "@/content/posts";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
@@ -107,29 +106,6 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <section aria-labelledby="ask-title" className="bg-sand py-20 lg:py-24">
-        <div className="container-page flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <h2 id="ask-title" data-reveal="lines" className="text-h2 text-ink">
-              Have a question we{" "}
-              <br className="max-sm:hidden" />
-              <span className="font-bold">haven’t covered yet?</span>
-            </h2>
-            <p data-reveal="fade" className="mt-4 max-w-[35rem] text-body">
-              Browse our answers to common questions, or ask an Atlantis specialist
-              about your business directly.
-            </p>
-          </div>
-          <div data-reveal="fade" className="flex w-full flex-wrap gap-4 sm:w-auto sm:gap-5">
-            <ButtonLink href="/contact-us" className="w-full sm:w-auto sm:px-9">
-              Ask a Specialist
-            </ButtonLink>
-            <ButtonLink href="/faq" variant="outline-brand" className="w-full sm:w-auto sm:px-9">
-              Read the FAQ
-            </ButtonLink>
-          </div>
-        </div>
-      </section>
     </PageShell>
   );
 }

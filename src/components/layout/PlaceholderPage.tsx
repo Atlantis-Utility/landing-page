@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Cursor } from "@/components/animation/Cursor";
 import { MotionDirector } from "@/components/animation/MotionDirector";
 import { SmoothScroll } from "@/components/animation/SmoothScroll";
 import { getPage, type PagePath } from "@/lib/pages";
@@ -39,7 +38,6 @@ export function PlaceholderPage({ path }: { path: PagePath }) {
       <SiteFooter />
       <SmoothScroll />
       <MotionDirector />
-      <Cursor />
     </>
   );
 }

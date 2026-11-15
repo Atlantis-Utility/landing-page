@@ -156,7 +156,7 @@ export default function AiSchedulingAgentPage() {
         ctaLabel="Ask About the AI Scheduling Agent"
       />
 
-      <ClosingCta />
+      <ClosingCta image="/images/ai-scheduling-calendar-over-laptop-wide.jpg" imagePosition="object-[65%_40%]" />
     </PageShell>
   );
 }

@@ -85,8 +85,8 @@ export default function PotsLineReplacementPage() {
         primary={{ label: "Get My Lines Reviewed", href: "/contact-us" }}
         secondary={{ label: "Read the Copper Retirement Guide", href: "/blog/copper-line-retirement" }}
         image={{
-          src: "/images/placeholder-photo.svg",
-          alt: "Atlantis team planning a business’s move off copper phone lines",
+          src: "/images/pots-business-owner-smiling-in-office.jpg",
+          alt: "Smiling business owner leaning on her desk in a bright office",
         }}
         imageSide="right"
       />
@@ -161,7 +161,7 @@ export default function PotsLineReplacementPage() {
         ctaLabel="Ask About My Copper Lines"
       />
 
-      <ClosingCta />
+      <ClosingCta image="/images/pots-shop-owner-smiling-wide.jpg" imagePosition="object-[30%_30%]" />
     </PageShell>
   );
 }

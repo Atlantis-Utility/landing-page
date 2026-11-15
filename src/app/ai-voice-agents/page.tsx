@@ -208,7 +208,7 @@ export default function AiVoiceAgentsPage() {
         ctaLabel="Ask About AI Agents"
       />
 
-      <ClosingCta />
+      <ClosingCta image="/images/ai-agents-chatbot-on-phone-wide.jpg" imagePosition="object-[80%_50%]" />
     </PageShell>
   );
 }
