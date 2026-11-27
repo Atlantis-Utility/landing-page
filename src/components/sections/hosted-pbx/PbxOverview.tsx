@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { pbxFacts } from "@/content/hosted-pbx";
+import { PbxDiagram } from "./PbxDiagram";
 
 // The definition as one large statement, for anyone who searched the term, then
-// a wide photo with the four facts a buyer asks next set into its lower edge.
+// a diagram of how it works and the four facts a buyer asks next.
 export function PbxOverview() {
   return (
     <section aria-labelledby="pbx-overview-title" className="py-20 lg:py-28">
@@ -38,21 +38,11 @@ export function PbxOverview() {
           </div>
         </div>
 
-        <div
-          data-reveal="wipe"
-          className="relative mt-10 aspect-[4/3] overflow-hidden rounded-[0.625rem] sm:aspect-[21/9] lg:mt-14 lg:aspect-[21/8]"
-        >
-          <Image
-            src="/images/hosted-pbx-woman-on-headset-call-laptop.jpg"
-            alt="Smiling professional on a headset call at her laptop"
-            fill
-            unoptimized
-            sizes="(min-width: 1280px) 1200px, 100vw"
-            className="object-cover object-[60%_30%]"
-          />
+        <div className="mt-10 lg:mt-14">
+          <PbxDiagram />
         </div>
 
-        <dl className="relative mx-3 -mt-10 grid gap-x-8 rounded-[0.625rem] border border-line bg-card px-6 py-2 sm:grid-cols-2 lg:mx-8 lg:-mt-14 lg:grid-cols-4 lg:py-3">
+        <dl className="mt-6 grid gap-x-8 rounded-[0.625rem] border border-line bg-card px-6 py-2 sm:grid-cols-2 lg:grid-cols-4 lg:py-3">
           {pbxFacts.map((fact) => (
             <div key={fact.label} className="py-4">
               <dt className="text-small">{fact.label}</dt>

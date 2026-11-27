@@ -51,22 +51,23 @@ export function ComparePlans({ allOpen = false }: { allOpen?: boolean }) {
           From essentials to full-scale solutions, find your fit.
         </p>
 
+        {/* Expand / collapse sit first, over the Feature column; the key moves right. */}
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <ul className="flex flex-wrap gap-x-7 gap-y-2 text-small">
-          <li className="flex items-center gap-2">
-            <Included />
-            Included
-          </li>
-          <li className="flex items-center gap-2">
-            <AddOn />
-            Available to add
-          </li>
-          <li className="flex items-center gap-2">
-            <NotAvailable />
-            Not available
-          </li>
-        </ul>
-        <CompareExpandAll />
+          <CompareExpandAll />
+          <ul className="flex flex-wrap gap-x-7 gap-y-2 text-small">
+            <li className="flex items-center gap-2">
+              <Included />
+              Included
+            </li>
+            <li className="flex items-center gap-2">
+              <AddOn />
+              Available to add
+            </li>
+            <li className="flex items-center gap-2">
+              <NotAvailable />
+              Not available
+            </li>
+          </ul>
         </div>
 
         <div

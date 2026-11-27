@@ -115,8 +115,12 @@ export function DesktopNav() {
             );
           const isOpen = open === i;
           const panelId = `${baseId}-${i}`;
-          const [overview, ...rest] = group.links;
-          const links = rest.filter((l) => !menuQuickLinks.some((q) => q.path === l.path));
+          // The group's overview page is always the first link in the list, and
+          // the card opens on its preview, even when the page is also a quick link.
+          const [overview] = group.links;
+          const links = group.links.filter(
+            (l) => l === overview || !menuQuickLinks.some((q) => q.path === l.path),
+          );
           const count = group.columns ?? 1;
           const perColumn = Math.ceil(links.length / count);
           const linkColumns = Array.from({ length: count }, (_, c) =>
@@ -136,10 +140,10 @@ export function DesktopNav() {
               }
             : {
                 href: overview.path,
-                title: group.label,
-                body: group.description,
-                cta: overview.path === "/about-us" ? "About Atlantis" : `View ${navLabel(overview)}`,
-                image: group.image.src,
+                title: navLabel(overview),
+                body: menuPreviews[overview.path]?.description ?? group.description,
+                cta: `View ${navLabel(overview)}`,
+                image: imageOf(overview),
               };
           const shown = card.image;
           return (

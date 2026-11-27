@@ -8,7 +8,7 @@ import { ProductVisual } from "./ProductVisual";
 // "Learn More" all open the phone's page. The photo link is skipped by
 // keyboard and screen readers, since the title link right after it goes to
 // the same page.
-export function ProductGrid({ products, headingLevel = "h3" }: { products: Product[]; headingLevel?: "h2" | "h3" }) {
+export function ProductGrid({ products, headingLevel = "h3" }: { products: Product[]; headingLevel?: "h2" | "h3" | "h4" }) {
   const Heading = headingLevel;
   return (
     <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[1.875rem]">

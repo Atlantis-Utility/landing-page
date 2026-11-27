@@ -20,13 +20,14 @@ export const media = {
     contain: true,
   },
   cordless: {
-    src: "/images/placeholder-photo.svg",
+    src: "/images/hw-yealink-w73p-system.png",
     alt: "Yealink cordless handset in its charger beside the wireless base station",
     // Product cut-out on a transparent background: show it whole, not cropped.
     contain: true,
   },
-  voip: {
-    src: "/images/hw-employee-headset-call.jpg",
-    alt: "Employee on a headset call working from a laptop and tablet",
+  grandstream: {
+    src: "/images/products/grandstream-gxp2170-front.webp",
+    alt: "Grandstream GXP-2170 IP desk phone with a color screen and line keys",
+    contain: true,
   },
 } as const satisfies Record<string, { src: string; alt: string; contain?: boolean }>;

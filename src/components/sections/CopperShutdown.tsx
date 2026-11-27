@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { PlayCircleIcon } from "@/components/ui/PlayCircleIcon";
 
 export function CopperShutdown() {
   return (
@@ -22,11 +21,8 @@ export function CopperShutdown() {
             <ButtonLink href="/pots-line-replacement" className="w-full sm:w-auto sm:px-9">
               Plan Your Transition
             </ButtonLink>
-            <ButtonLink href="/voip-overview" variant="outline-brand" className="w-full sm:w-auto sm:px-8">
-              <span className="inline-flex items-center gap-2">
-                <PlayCircleIcon size={26} />
-                VoIP Overview
-              </span>
+            <ButtonLink href="/business-voip#how-voip-works" variant="outline-brand" className="w-full sm:w-auto sm:px-8">
+              VoIP Overview
             </ButtonLink>
           </div>
         </div>

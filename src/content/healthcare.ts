@@ -119,7 +119,7 @@ export const healthcareFaqs: Faq[] = [
   {
     question: "Can staff answer calls away from the office?",
     answer:
-      "Yes. Every plan includes mobile apps for iPhone and Android and a web phone, and calls made from the mobile app show your business number.",
+      "Yes. Every plan includes the mobile app for iPhone and Android, and Pro and up add a web phone. Calls made from the mobile app show your business number.",
   },
   {
     question: "Do we need new phones?",

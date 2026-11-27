@@ -99,7 +99,7 @@ export const pbxComparison: { topic: string; onSite: string; hosted: string }[] 
   {
     topic: "Working away from the office",
     onSite: "Often limited or an added cost",
-    hosted: "Mobile app and web phone on every plan",
+    hosted: "Mobile app on every plan, web phone on Pro and up",
   },
   {
     topic: "If your internet goes down",
@@ -136,7 +136,7 @@ export const pbxReasons: { title: string; body: string }[] = [
   },
   {
     title: "Answer from anywhere",
-    body: "Every plan includes mobile apps and a web phone, and calls still show your business number.",
+    body: "Every plan includes the mobile app. The desktop app starts at Pro.",
   },
   {
     title: "Make changes yourself",
@@ -153,6 +153,35 @@ export const pbxReasons: { title: string; body: string }[] = [
   {
     title: "Calls keep moving",
     body: "If your office internet goes down, calls can forward to another number, such as a cell phone.",
+  },
+];
+
+// Who a hosted PBX suits. Each claim matches a plan fact or another page.
+export const pbxAudiences: { title: string; body: string; link?: { href: string; label: string } }[] = [
+  {
+    title: "Offices replacing an aging PBX",
+    body: "When your on-site system is hard to repair or nearing the end of its support, move your extensions, menus and call routing to the cloud instead of buying new equipment.",
+  },
+  {
+    title: "Businesses adding a second location",
+    body: "Open a new office on the same system. Staff dial each other by extension and transfer calls between sites, and Enterprise adds multi-site management.",
+  },
+  {
+    title: "Teams in the office and at home",
+    body: "Staff answer on a desk phone at the office and the mobile app anywhere else, and customers still see your business number.",
+  },
+  {
+    title: "Businesses moving off copper lines",
+    body: "If your carrier is retiring its copper phone lines, a hosted PBX moves your calls onto your internet connection.",
+    link: { href: "/pots-line-replacement", label: "Plan your copper line replacement" },
+  },
+  {
+    title: "Growing teams",
+    body: "Add a user and a phone when you hire. You pay per user each month instead of buying a bigger system up front.",
+  },
+  {
+    title: "Busy front desks",
+    body: "An auto attendant, ring groups and, on Premium and up, call queues keep callers moving to someone who can help.",
   },
 ];
 
@@ -206,7 +235,7 @@ export const pbxFaqs: Faq[] = [
   {
     question: "What equipment do I need for a hosted PBX?",
     answer:
-      "IP phones and a stable internet connection. Your current phones may also work, and we’ll check that for you. Your team can also use the mobile app or web phone without a desk phone.",
+      "We ship IP phones configured for your setup. Your team can also use the mobile app, or the desktop app on Pro and up.",
   },
   {
     question: "How much does a hosted VoIP PBX cost?",
@@ -216,7 +245,7 @@ export const pbxFaqs: Faq[] = [
   {
     question: "Can my team use it away from the office?",
     answer:
-      "Yes. Every plan includes mobile apps for iPhone and Android and a web phone for Google Chrome. Calls made from the mobile app show your business number.",
+      "Yes. Every plan includes the mobile app for iPhone and Android, and Pro and up add the desktop app and a web phone for Google Chrome. Calls made from the mobile app show your business number.",
   },
   {
     question: "Can a hosted PBX connect more than one location?",

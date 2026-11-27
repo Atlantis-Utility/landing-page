@@ -3,6 +3,7 @@ import { PageShell } from "@/components/layout/PageShell";
 import { MediaSplit } from "@/components/sections/business-phone-systems/MediaSplit";
 import { VoipBenefits } from "@/components/sections/business-voip/VoipBenefits";
 import { VoipComparison } from "@/components/sections/business-voip/VoipComparison";
+import { VoipDiagram } from "@/components/sections/business-voip/VoipDiagram";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FaqSplit } from "@/components/sections/FaqSplit";
 import { PageHero } from "@/components/sections/PageHero";
@@ -55,10 +56,12 @@ export default function BusinessVoipPage() {
             <span className="font-bold">That Goes Where Your Team Goes</span>
           </>
         }
-        body={`Make and take business calls over the internet from a desk phone, cell phone or laptop. Plans start at ${startingPrice} per user per month, with unlimited calling to the US, Canada, Mexico and Puerto Rico.`}
+        body={`Make and take business calls over the internet from a desk phone, cell phone or laptop. Plans start at ${startingPrice} per user per month, with unlimited calling to the US and Canada.`}
         primary={{ label: "See Plans and Pricing", href: "/pricing" }}
         secondary={{ label: "Contact Atlantis", href: "/contact-us" }}
       />
+
+      <VoipDiagram />
 
       <MediaSplit
         id="voip-basics-title"
@@ -73,7 +76,7 @@ export default function BusinessVoipPage() {
         points={[
           "Calls travel as data over your internet connection",
           "Your business number isn’t tied to one desk or building",
-          "Settings live online, so you can change them yourself",
+          "Settings live online, that can be changed when needed.",
         ]}
         primary={{ label: "See All Features", href: "/features" }}
         secondary={{ label: "Compare Plans", href: "/pricing#compare" }}

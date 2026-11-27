@@ -86,7 +86,7 @@ const keepNumbers: Faq = {
   more: [
     {
       type: "p",
-      text: "This can include your main line, direct numbers, and fax numbers. We recommend keeping your current service active until the transfer is complete, and we’ll coordinate the transfer date with you.",
+      text: "This can include your main line, toll-free and fax numbers. We recommend keeping your current service active until the transfer is complete, and we’ll coordinate the transfer date with you.",
     },
   ],
   link: { href: "/number-porting", label: "Learn about number transfers" },

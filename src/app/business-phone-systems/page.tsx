@@ -11,6 +11,7 @@ import { media } from "@/components/sections/business-phone-systems/media";
 import { Outcomes } from "@/components/sections/business-phone-systems/Outcomes";
 import { Plans } from "@/components/sections/business-phone-systems/Plans";
 import { ClosingCta } from "@/components/sections/ClosingCta";
+import { GrowingTeams } from "@/components/sections/GrowingTeams";
 import { Faq } from "@/components/sections/Faq";
 import { PageHero } from "@/components/sections/PageHero";
 import { Reviews } from "@/components/sections/Reviews";
@@ -89,7 +90,7 @@ export default function BusinessPhoneSystemsPage() {
               <span className="font-bold">ability to manage.</span>
             </>
           }
-          intro="Connect your preconfigured desk phones to your network to get started. From the online portal, administrators can manage company-wide settings, and employees can update their own preferences. The Atlantis team is available when you need help."
+          intro="Connect your preconfigured desk phones to your network to get started. From the online portal, administrators can manage company-wide settings. The Atlantis team is available when you need help."
           points={[
             <>
               <strong>Automatic phone setup:</strong> supported desk phones
@@ -113,6 +114,7 @@ export default function BusinessPhoneSystemsPage() {
           image={media.reliability}
           imageSide="right"
         />
+        <GrowingTeams />
         <Hardware />
         <Implementation />
         <Reviews />

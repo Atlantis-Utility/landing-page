@@ -1,5 +1,6 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { pbxComparison } from "@/content/hosted-pbx";
+import { PbxClosetVsCloud } from "./PbxClosetVsCloud";
 
 // Includes the outage row, where an on-site system can hold up better.
 export function PbxComparison() {
@@ -11,6 +12,8 @@ export function PbxComparison() {
           <br className="max-sm:hidden" />
           <span className="font-bold">without the equipment closet.</span>
         </SectionHeading>
+
+        <PbxClosetVsCloud />
 
         <div
           role="region"

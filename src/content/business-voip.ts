@@ -36,12 +36,12 @@ export const comparison: { topic: string; landline: string; voip: string }[] = [
   {
     topic: "Texting from your business number",
     landline: "Not usually available",
-    voip: "Included, starting at 100 texts per user per month",
+    voip: "Available on Pro and up.",
   },
   {
     topic: "Calls across North America",
     landline: "Long distance is often billed by the minute",
-    voip: "Unlimited to the US, Canada, Mexico and Puerto Rico",
+    voip: "Unlimited to the US and Canada.",
   },
   {
     topic: "If your internet goes down",
@@ -112,7 +112,12 @@ export const voipFaqs: Faq[] = [
   {
     question: "Do I need new phones?",
     answer:
-      "Not always. We’ll check whether your current phones work with our system. You can also take calls on the mobile app or web phone without a desk phone.",
+      "We ship preconfigured phones, or you can use the mobile, or web app.",
+  },
+  {
+    question: "Is VoIP call quality as good as a landline?",
+    answer:
+      "Call quality depends mostly on your internet connection. Our phones support HD voice, and we’ll take a look at your setup if calls sound off.",
   },
   {
     question: "Does 911 work on a VoIP phone?",
@@ -130,7 +135,7 @@ export const voipFaqs: Faq[] = [
 // The five shown on the page; the FAQ page lists them all.
 export const voipPageFaqs = pickFaqs(voipFaqs, [
   "Is VoIP a good fit for a small business?",
-  "How much does business VoIP cost?",
+  "Is VoIP call quality as good as a landline?",
   "How much internet speed do I need for VoIP?",
   "What happens if my internet goes down?",
   "Can I keep my current business phone number?",

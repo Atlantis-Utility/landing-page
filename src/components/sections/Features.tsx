@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 
 const features = [
   {
@@ -46,7 +47,7 @@ export function Features() {
               working from home.
             </p>
             <Link
-              href="/services"
+              href="/features"
               className="mt-1 inline-block text-body font-bold text-brand-strong underline underline-offset-2 hover:no-underline"
             >
               Explore All Features
@@ -79,6 +80,12 @@ export function Features() {
               </li>
             ))}
           </ul>
+        </div>
+
+        <div data-reveal="fade" className="mt-12 flex justify-center lg:mt-16">
+          <ButtonLink href="/business-phone-systems" className="w-full sm:w-auto sm:px-9">
+            See Business Phone Systems
+          </ButtonLink>
         </div>
       </div>
     </section>

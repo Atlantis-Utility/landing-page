@@ -17,7 +17,7 @@ export const site = {
 export const mainNav: (NavGroup | NavPlainLink)[] = [
   {
     label: "Phone Systems",
-    heading: "Business Phone Systems",
+    heading: "Phone Systems",
     description: "Cloud and on-site phone systems, planned around how your business takes calls.",
     image: { src: "/images/bps-employee-answering-business-call.jpg", alt: "" },
     links: [
@@ -127,7 +127,7 @@ export const menuPreviews: Partial<Record<PagePath, { description: string; image
   "/ai-voice-agents/support-agent": { description: "Answers common questions and writes up support tickets from calls.", image: "/images/ai-support-robot-on-desk.jpg" },
   "/ai-voice-agents/sales-agent": { description: "Picks up new-customer calls and passes ready buyers to your sales team.", image: "/images/ai-sales-agent-robot-over-hand.jpg" },
   "/ai-voice-agents/scheduling-agent": { description: "Books, moves and cancels appointments by phone.", image: "/images/ai-scheduling-calendar-over-laptop.jpg" },
-  "/about-us": { description: "A business telecom team since 1984, based in Ventura, California.", image: "/images/placeholder-photo.svg" },
+  "/about-us": { description: "A business phone team since 1984, now in VoIP and the cloud.", image: "/images/about-team-smiling-in-office-meeting.jpg" },
   "/reviews": { description: "What businesses say about working with Atlantis.", image: "/images/reviews-five-star-rating-on-phone.jpg" },
   "/faq": { description: "Straight answers about pricing, switching, equipment and support.", image: "/images/faq-light-bulb-on-orange.jpg" },
   "/blog": { description: "Guides on phone systems, copper retirement and missed calls.", image: "/images/blog-desk-notebook-coffee-on-orange.jpg" },

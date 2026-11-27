@@ -7,7 +7,7 @@ import { ProductGrid } from "@/components/sections/products/ProductGrid";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { catalogFaqs } from "@/content/catalog";
 import { faqText } from "@/content/faq";
-import { productName, productPath, products } from "@/content/products";
+import { type Product, productName, productPath, products } from "@/content/products";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
 
 const path = "/products";
@@ -22,6 +22,29 @@ export const metadata: Metadata = {
   openGraph: { url: path, title, description },
   twitter: { title, description },
 };
+
+const isCordless = (p: Product) => p.series.startsWith("DECT");
+
+const groups = [
+  {
+    id: "grandstream",
+    title: "Grandstream desk phones",
+    body: "Grandstream GRP and GXP series IP desk phones, from basic models to phones for the front desk.",
+    items: products.filter((p) => p.brand === "Grandstream"),
+  },
+  {
+    id: "yealink",
+    title: "Yealink desk phones",
+    body: "Yealink T5 series IP desk phones with color screens and HD audio.",
+    items: products.filter((p) => p.brand === "Yealink" && !isCordless(p)),
+  },
+  {
+    id: "cordless",
+    title: "Yealink cordless phones",
+    body: "DECT cordless handsets, base stations and multi-cell systems for moving around the office.",
+    items: products.filter(isCordless),
+  },
+];
 
 export default function ProductsPage() {
   return (
@@ -70,9 +93,32 @@ export default function ProductsPage() {
               {products.length} phones
             </p>
           </div>
-          <div className="mt-10 lg:mt-12">
-            <ProductGrid products={products} headingLevel="h3" />
-          </div>
+          {/* One group per brand and type; other pages link straight to each one. */}
+          <nav aria-label="Phone types" className="mt-8">
+            <ul className="flex flex-wrap gap-3">
+              {groups.map((g) => (
+                <li key={g.id}>
+                  <a
+                    href={`#${g.id}`}
+                    className="inline-flex min-h-11 items-center rounded-full border border-line px-5 text-small font-bold transition-colors hover:border-brand-strong hover:text-brand-strong focus-visible:border-brand-strong focus-visible:text-brand-strong"
+                  >
+                    {g.title} <span className="ml-2 font-normal text-ink/70">{g.items.length}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          {groups.map((g) => (
+            <div key={g.id} id={g.id} className="mt-14 scroll-mt-28 lg:mt-20">
+              <h3 id={`${g.id}-title`} className="font-display text-title-lg font-bold">
+                {g.title}
+              </h3>
+              <p className="mt-2 max-w-[40rem] text-body-sm text-ink/80">{g.body}</p>
+              <div className="mt-6 lg:mt-8">
+                <ProductGrid products={g.items} headingLevel="h4" />
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 

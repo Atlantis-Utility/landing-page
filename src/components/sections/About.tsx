@@ -29,9 +29,14 @@ export function About() {
             preconfigured phones, straightforward setup and ongoing support.
           </p>
 
-          <ButtonLink href="/contact-us" className="mt-10 w-full sm:w-[12.4375rem]">
-            Get a Free Quote
-          </ButtonLink>
+          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+            <ButtonLink href="/contact-us" className="w-full sm:w-[12.4375rem]">
+              Get a Free Quote
+            </ButtonLink>
+            <ButtonLink href="/business-phone-systems" variant="outline-brand" className="w-full sm:w-auto sm:px-8">
+              Business Phone Systems
+            </ButtonLink>
+          </div>
         </div>
       </div>
     </section>

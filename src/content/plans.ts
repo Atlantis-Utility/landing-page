@@ -180,7 +180,7 @@ export const compareGroups: CompareGroup[] = [
       { name: "Shared lines", description: "Share a single line across multiple phones, suited for front desks and team environments.", values: ["none", "included", "included", "included"] },
       { name: "Key system emulation", description: "Line buttons that work like a traditional key system.", values: ["none", "none", "none", "included"] },
       { name: "Call intercept", description: "Play a message on numbers that are no longer in use.", values: ["none", "none", "none", "included"] },
-      { name: "Fax to email", description: "Send and receive faxes by email. Can also be set up for your fax machine.", values: ["addon", "addon", "addon", "addon"] },
+      { name: "Fax to email", description: "Send and receive faxes by email.", values: ["addon", "addon", "addon", "addon"] },
     ],
   },
   {

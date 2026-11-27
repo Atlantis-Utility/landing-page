@@ -50,7 +50,7 @@ export function PbxHero() {
             See Plans and Pricing
           </ButtonLink>
           <ButtonLink href="/contact-us" data-intro variant="outline-light" className="w-full sm:w-auto sm:px-9">
-            Contact Atlantis
+            Ask About Hosted PBX
           </ButtonLink>
         </div>
       </div>

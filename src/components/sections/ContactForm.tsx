@@ -95,7 +95,7 @@ export function ContactForm() {
   return (
     <form noValidate onSubmit={onSubmit} className="grid gap-6 sm:grid-cols-2">
       {inputs.map((input) => (
-        <div key={input.name}>
+        <div key={input.name} className={input.name === "city" ? "sm:col-span-2" : undefined}>
           <label htmlFor={fieldId(input.name)} className={label}>
             {input.label}
           </label>
@@ -119,7 +119,7 @@ export function ContactForm() {
         </div>
       ))}
 
-      <div>
+      <div className="sm:col-span-2">
         <label htmlFor={fieldId("topic")} className={label}>
           What do you need help with?
         </label>
@@ -144,8 +144,8 @@ export function ContactForm() {
         />
       </div>
 
-      <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:gap-6">
-        <button type="submit" className={`${buttonClass()} w-full sm:w-auto sm:px-9`}>
+      <div className="flex flex-col gap-4 text-center sm:col-span-2">
+        <button type="submit" className={`${buttonClass()} w-full`}>
           Send message
         </button>
         <p className="text-body-sm">
@@ -157,7 +157,7 @@ export function ContactForm() {
         </p>
       </div>
 
-      <p className="text-small sm:col-span-2">
+      <p className="text-center text-small sm:col-span-2">
         By sending this, you agree {business.legalName} may contact you about your inquiry. Opt out
         any time. See our{" "}
         <Link href="/privacy-policy" className={inlineLink}>
