@@ -45,7 +45,7 @@ export const schedulingFaqs: Faq[] = [
   },
   {
     question: "Which plans include the AI scheduling agent?",
-    answer: "AI booking and scheduling is included on Premium and Enterprise, and available as an add-on on Basic and Pro.",
+    answer: "AI booking and scheduling is available as an add-on on every plan: Basic, Pro, Premium and Enterprise.",
     link: { href: "/pricing#compare", label: "Compare plans" },
   },
 ];

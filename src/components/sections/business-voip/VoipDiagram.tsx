@@ -1,5 +1,4 @@
 import {
-  ArrowsLeftRight,
   Cloud,
   Globe,
   Network,
@@ -11,6 +10,7 @@ import {
   Waveform,
 } from "@phosphor-icons/react/ssr";
 import type { Icon } from "@phosphor-icons/react";
+import { FlowLine } from "@/components/ui/FlowLine";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 type Node = { icon: Icon; title: string; body: string };
@@ -49,34 +49,40 @@ const adds: { icon: Icon; title: string; body: string }[] = [
   },
 ];
 
-function Chain({ nodes, highlight }: { nodes: Node[]; highlight?: boolean }) {
+function Chain({ nodes, dark = false }: { nodes: Node[]; dark?: boolean }) {
   return (
-    <ol className="flex flex-col gap-2 lg:flex-row lg:items-stretch lg:gap-0">
+    <ol className="flex flex-col lg:flex-row lg:items-stretch">
       {nodes.map((n, i) => {
         const NIcon = n.icon;
+        const hub = dark && n.icon === Cloud;
         return (
           <li key={n.title} className="flex flex-col lg:flex-1 lg:flex-row lg:items-center">
             <div
-              className={`flex flex-1 items-start gap-3 rounded-[0.75rem] border bg-card p-4 lg:h-full lg:flex-col lg:gap-3 ${
-                highlight && n.icon === Cloud ? "border-brand" : "border-line"
+              className={`flex flex-1 items-start gap-3 rounded-[0.75rem] border p-4 lg:h-full lg:flex-col lg:gap-3 ${
+                hub
+                  ? "border-brand bg-on-dark/10"
+                  : dark
+                    ? "border-on-dark/15 bg-on-dark/5"
+                    : "border-line bg-card"
               }`}
             >
-              <span
-                className={`flex size-11 shrink-0 items-center justify-center rounded-full ${
-                  highlight && n.icon === Cloud ? "bg-brand-gradient text-on-dark" : "bg-brand/10 text-brand-strong"
-                }`}
-              >
-                <NIcon size={22} aria-hidden="true" />
+              <span className="relative flex size-11 shrink-0 items-center justify-center">
+                {hub && <span aria-hidden="true" className="flow-pulse absolute inset-0 rounded-full bg-brand" />}
+                <span
+                  className={`relative flex size-11 items-center justify-center rounded-full ${
+                    hub ? "bg-brand-gradient text-on-dark" : dark ? "bg-on-dark/10 text-amber" : "bg-ink/5 text-ink/70"
+                  }`}
+                >
+                  <NIcon size={22} aria-hidden="true" />
+                </span>
               </span>
               <span>
                 <span className="block font-display text-body-sm font-bold">{n.title}</span>
-                <span className="mt-0.5 block text-small text-ink/80">{n.body}</span>
+                <span className={`mt-0.5 block text-small ${dark ? "text-on-dark/75" : "text-ink/75"}`}>{n.body}</span>
               </span>
             </div>
             {i < nodes.length - 1 && (
-              <span aria-hidden="true" className="flex justify-center py-1 text-brand-strong lg:px-1.5 lg:py-0">
-                <ArrowsLeftRight size={18} weight="bold" className="max-lg:rotate-90" />
-              </span>
+              <FlowLine still={!dark} className={`lg:w-8 lg:shrink-0 ${dark ? "text-amber" : "text-ink/30"}`} />
             )}
           </li>
         );
@@ -100,18 +106,22 @@ export function VoipDiagram() {
 
         <figure className="mt-10 lg:mt-12">
           <div className="grid gap-4">
-            <div className="rounded-[1rem] border border-brand/30 bg-brand/5 p-5 lg:p-7">
-              <h3 className="font-display text-title font-bold">VoIP</h3>
-              <p className="mt-1 text-small text-ink/80">Calls travel over the internet.</p>
-              <div className="mt-5">
-                <Chain nodes={voipChain} highlight />
+            <div className="rounded-[1.25rem] bg-night p-5 text-on-dark lg:p-8">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h3 className="font-display text-route-title font-bold">VoIP</h3>
+                <p className="text-small text-on-dark/80">Calls travel over the internet.</p>
+              </div>
+              <div className="mt-6">
+                <Chain nodes={voipChain} dark />
               </div>
             </div>
 
-            <div className="rounded-[1rem] border border-line bg-sand p-5 lg:p-7">
-              <h3 className="font-display text-title font-bold">Traditional analog</h3>
-              <p className="mt-1 text-small text-ink/80">Calls travel over a copper phone line.</p>
-              <div className="mt-5 lg:max-w-[60%]">
+            <div className="rounded-[1.25rem] border border-line bg-sand p-5 lg:p-8">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h3 className="font-display text-route-title font-bold">Traditional analog</h3>
+                <p className="text-small text-ink/80">Calls travel over a copper phone line.</p>
+              </div>
+              <div className="mt-6 lg:max-w-[60%]">
                 <Chain nodes={analogChain} />
               </div>
             </div>
@@ -122,8 +132,10 @@ export function VoipDiagram() {
             {adds.map((a) => {
               const AIcon = a.icon;
               return (
-                <li key={a.title} className="rounded-[0.75rem] border border-line bg-card p-5">
-                  <AIcon size={24} aria-hidden="true" className="text-brand" />
+                <li key={a.title} className="rounded-[0.75rem] border border-line bg-soft-glow p-5">
+                  <span className="flex size-11 items-center justify-center rounded-full bg-brand-gradient text-on-dark">
+                    <AIcon size={22} aria-hidden="true" />
+                  </span>
                   <h4 className="mt-3 font-display text-body-sm font-bold">{a.title}</h4>
                   <p className="mt-1 text-small text-ink/80">{a.body}</p>
                 </li>

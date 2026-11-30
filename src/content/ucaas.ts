@@ -1,12 +1,7 @@
 import type { Faq } from "./faq";
 import { pickFaqs } from "./faq-pick";
-import { plans } from "./plans";
 
-// Copy for the UCaaS page, supplied by Atlantis. Prices come from
-// src/content/plans.ts.
-
-const price = (name: string) => plans.find((p) => p.name === name)!.price;
-export const basicPrice = price("Basic");
+// Copy for the UCaaS page, supplied by Atlantis.
 
 export const comparison: { topic: string; before: string; after: string }[] = [
   {
@@ -29,6 +24,12 @@ export const comparison: { topic: string; before: string; after: string }[] = [
     topic: "Business texting",
     before: "Often not available",
     after: "Send and receive texts from your business number",
+  },
+  {
+    topic: "Shared SMS inbox",
+    before: "Separate app and login",
+    after:
+      "Give your team one inbox for customer texts. Authorized team members can view the same conversation history and reply from your shared business number.",
   },
   { topic: "Managing users", before: "Added in each tool", after: "Added once in the admin portal" },
 ];
@@ -75,16 +76,9 @@ export const useCases: { title: string; body: string }[] = [
   },
   {
     title: "Busy teams",
-    body: "AI agents on Premium can answer calls, help callers book appointments and create support tickets.",
+    body: "AI agents, an add-on on every plan, can answer calls, help callers book appointments and create support tickets.",
   },
 ];
-
-// What each plan means for UCaaS, shown in place of the general plan line.
-export const planNotes: Record<string, string> = {
-  Pro: "Video meetings, team chat, presence, call recording and hot desking.",
-  Premium: "Everything in Pro, plus call queues, CRM integrations, screen pops and AI agents.",
-  Enterprise: "Everything in Premium, plus multi-site management, custom dial plans and SIP trunking.",
-};
 
 export const ucaasFaqs: Faq[] = [
   {

@@ -92,7 +92,7 @@ export default function NumberPortingPage() {
 
       <PortingTimeline />
 
-      {/* Before you start: a checklist visitors can tick off against their bill. */}
+      {/* Before you start: the details to find on a current bill. */}
       <section aria-labelledby="porting-ready-title" className="py-20 lg:py-28">
         <div className="container-page grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div>
@@ -100,8 +100,8 @@ export default function NumberPortingPage() {
               Five things to find <span className="font-bold">on your current bill.</span>
             </SectionHeading>
             <p data-reveal="fade" className="mt-4 max-w-[30rem] text-body">
-              Having these ready keeps your transfer on schedule. Tick them off as you go, or just send us the bill
-              and we’ll find them with you.
+              Having these ready keeps your transfer on schedule. Or just send us the bill and we’ll find them
+              with you.
             </p>
             <ButtonLink href="/pots-line-replacement" variant="outline-brand" data-reveal="fade" className="mt-8 w-full max-sm:h-auto max-sm:min-h-15 max-sm:py-3 sm:w-auto sm:px-9">
               Replacing Copper Lines Too?

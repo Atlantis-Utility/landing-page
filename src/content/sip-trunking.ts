@@ -39,8 +39,8 @@ const ata = (model: string, label: string, points: string[]): Device => {
     label,
     name: `Grandstream ${model} V2`,
     points,
-    href: "/contact-us",
-    linkLabel: `Ask About the ${model}`,
+    href: `/products/${key}`,
+    linkLabel: "Learn More",
     image: { src: `/images/products/${key}.webp`, alt: `Grandstream ${model} V2 analog telephone adapter`, width, height },
   };
 };
@@ -148,6 +148,11 @@ export const sipFaqs: Faq[] = [
       "That depends on how your service is set up and your internet connection. We’ll size it around the number of calls your team takes at the same time.",
   },
   {
+    question: "How many SIP trunks do we need?",
+    answer:
+      "Count the calls your team handles at the same time in your busiest hour. We size the service from that number.",
+  },
+  {
     question: "Can I keep my current business phone numbers?",
     answer: "In most cases, yes. We’ll look into it for you before you switch.",
     link: { href: "/number-porting", label: "Learn about number porting" },
@@ -170,5 +175,5 @@ export const sipPageFaqs = pickFaqs(sipFaqs, [
   "Will my current PBX work with SIP trunking?",
   "Can SIP trunking replace our copper phone lines?",
   "Can I keep using my analog phones?",
-  "Can I keep my current business phone numbers?",
+  "How many SIP trunks do we need?",
 ]);

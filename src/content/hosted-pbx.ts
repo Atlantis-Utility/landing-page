@@ -181,7 +181,7 @@ export const pbxAudiences: { title: string; body: string; link?: { href: string;
   },
   {
     title: "Busy front desks",
-    body: "An auto attendant, ring groups and, on Premium and up, call queues keep callers moving to someone who can help.",
+    body: "An auto attendant, ring groups and call queues keep callers moving to someone who can help.",
   },
 ];
 

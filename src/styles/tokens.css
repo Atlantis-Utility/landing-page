@@ -33,6 +33,11 @@
   --color-brand-from: #df3400; /* gradient start (left) */
   --color-brand-to: #f3a600; /* gradient end (right) */
 
+  /* Presence status (UCaaS presence card); always shown with a text label */
+  --color-status-free: #1f8a4c;
+  --color-status-busy: #d23a1e;
+  --color-status-call: #d58a00;
+
   /* Lines & borders */
   --color-line: #d8d0cc; /* table rules, dividers, review cards */
   --color-line-light: #e5e1df; /* offer and guide card borders */

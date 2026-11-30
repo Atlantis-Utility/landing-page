@@ -47,7 +47,7 @@ export const salesFaqs: Faq[] = [
   {
     question: "Which plans include the AI sales agent?",
     answer:
-      "The sales agent is set up as a custom AI agent. Custom AI agents are included on Premium and Enterprise, and available as an add-on on Basic and Pro.",
+      "The sales agent is set up as a custom AI agent. Custom AI agents are available as an add-on on every plan.",
     link: { href: "/pricing#compare", label: "Compare plans" },
   },
 ];

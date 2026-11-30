@@ -160,8 +160,8 @@ export default async function ProductDetailPage({ params }: Props) {
               {product.model} <span className="font-bold">at a glance.</span>
             </SectionHeading>
             <p data-reveal="fade" className="mt-3 text-body">
-              We configure every phone to your specifications and test it before it ships, so it’s ready
-              when you plug it in. Not sure this is the right phone? Tell us how your team works and
+              We configure every device to your specifications and test it before it ships, so it’s ready
+              when you plug it in. Not sure this is the right one? Tell us how your team works and
               we’ll help you choose.
             </p>
           </div>
@@ -194,7 +194,7 @@ export default async function ProductDetailPage({ params }: Props) {
               Other similar <span className="font-bold">products.</span>
             </SectionHeading>
             <ButtonLink href="/products" variant="outline-brand" size="sm" data-reveal="fade">
-              See All Phones
+              See All Products
             </ButtonLink>
           </div>
           <div className="mt-10 lg:mt-12">

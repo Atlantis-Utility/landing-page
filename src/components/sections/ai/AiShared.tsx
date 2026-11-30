@@ -35,7 +35,7 @@ export function AiPlans({ id }: { id: string }) {
       <div className="container-page grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div>
           <SectionHeading id={id} eyebrow="AI Agents by Plan">
-            Included on Premium. <span className="font-bold">Add it to any plan.</span>
+            Available on every plan. <span className="font-bold">Add it when you need it.</span>
           </SectionHeading>
           <ButtonLink href="/pricing#compare" variant="outline-brand" data-reveal="fade" className="mt-8 w-full sm:w-auto sm:px-9">
             Compare All Plans

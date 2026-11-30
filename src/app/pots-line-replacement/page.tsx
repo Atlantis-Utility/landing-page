@@ -60,7 +60,7 @@ export default function PotsLineReplacementPage() {
             <span className="font-bold">Keep Every Device Working</span>
           </>
         }
-        body="Carriers are retiring copper POTS lines. We find every line in your building, choose the right replacement for each one, and ship the equipment ready to plug in, so your phones, alarms and entry systems keep working."
+        body="Carriers are retiring copper POTS lines. We will help you find every line in your building, choose the right replacement for each one, and ship the equipment ready to plug in, so your phones, alarms and entry systems keep working."
         primary={{ label: "Plan My Copper Line Switch", href: "/contact-us" }}
         secondary={{ label: "See How It Works", href: "#how-it-works" }}
       />
@@ -78,7 +78,7 @@ export default function PotsLineReplacementPage() {
         }
         intro="POTS (plain old telephone service) lines run over copper wiring that carriers are phasing out. Repairs take longer, prices keep rising, and once a retirement notice arrives, the deadline is set for you. Planning now means you choose the timing and test every line before anything changes."
         points={[
-          "Carriers are raising prices and slowing repairs on copper",
+          "Carriers are phasing out copper in stages",
           "A retirement notice sets a deadline you didn’t choose",
           "Many buildings have lines nobody has checked in years",
         ]}
@@ -144,8 +144,8 @@ export default function PotsLineReplacementPage() {
         primary={{ label: "Plan a Multi-Site Rollout", href: "/contact-us" }}
         secondary={{ label: "Explore SIP Trunking", href: "/sip-trunking" }}
         image={{
-          src: "/images/placeholder-photo.svg",
-          alt: "Office team reviewing their locations together on a tablet",
+          src: "/images/pots-managers-planning-multi-site-rollout-on-tablet.jpg",
+          alt: "Manager with a tablet planning a rollout with a colleague at her desk",
         }}
         imageSide="left"
       />

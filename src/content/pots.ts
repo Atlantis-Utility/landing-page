@@ -64,7 +64,7 @@ export const steps: { title: string; body: string }[] = [
   },
   {
     title: "Configured and shipped",
-    body: "Phones and adapters are set up to your specifications and tested before they ship to you, ready to plug in.",
+    body: "Adapters are set up to your specifications and tested before they ship to you, ready to plug in.",
   },
   {
     title: "Test, then cancel copper",
@@ -91,7 +91,7 @@ export const benefits: { title: string; body: string }[] = [
   },
   {
     title: "Managed remotely",
-    body: "Adapters are set up before they ship and managed through a cloud platform, so many changes don’t need a visit.",
+    body: "Adapters are set up before they ship and managed through a cloud platform, so changes are made remotely.",
   },
   {
     title: "A plan for outages",
@@ -133,7 +133,7 @@ export const potsFaqs: Faq[] = [
   {
     question: "Do we need new equipment?",
     answer:
-      "Analog devices usually connect through a small adapter that we set up and ship to you. Office phones move to IP desk phones or the mobile app.",
+      "Alarms, call boxes and analog phones usually connect through a small adapter that we set up and ship to you. Faxes move to fax to email. Office phones move to IP desk phones or the mobile app.",
     link: { href: "/products", label: "See our phones" },
   },
   {

@@ -244,7 +244,10 @@ export function DesktopNav() {
                     <p id={`${panelId}-quick`} className={headingClass}>
                       {menuQuickHeading}
                     </p>
-                    <ul aria-labelledby={`${panelId}-quick`}>{menuQuickLinks.map(renderLink)}</ul>
+                    <ul aria-labelledby={`${panelId}-quick`}>
+                      {/* The menu's own overview is already first in its list. */}
+                      {menuQuickLinks.filter((q) => q.path !== overview.path).map(renderLink)}
+                    </ul>
                   </div>
                 </div>
               </div>

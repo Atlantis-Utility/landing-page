@@ -7,10 +7,11 @@ import { ClosingCta } from "@/components/sections/ClosingCta";
 import { ComparisonTable } from "@/components/sections/ComparisonTable";
 import { FaqSplit } from "@/components/sections/FaqSplit";
 import { PageHero } from "@/components/sections/PageHero";
-import { PlanRows } from "@/components/sections/PlanRows";
+import { PresenceCard } from "@/components/sections/ucaas/PresenceCard";
+import { UcaasDiagram } from "@/components/sections/ucaas/UcaasDiagram";
 import { UcaasUseCases } from "@/components/sections/ucaas/UcaasUseCases";
 import { faqText } from "@/content/faq";
-import { basicPrice, benefits, comparison, planNotes, ucaasPageFaqs } from "@/content/ucaas";
+import { benefits, comparison, ucaasPageFaqs } from "@/content/ucaas";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
@@ -82,11 +83,7 @@ export default function UcaasPage() {
         ]}
         primary={{ label: "Explore All Features", href: "/features" }}
         secondary={{ label: "Compare Plans", href: "/pricing#compare" }}
-        image={{
-          src: "/images/ucaas-man-on-video-call-at-laptop.jpg",
-          alt: "Businessman with a coffee talking to a colleague on a video call from his laptop",
-        }}
-        aspect={1500 / 1000}
+        media={<UcaasDiagram />}
         imageSide="right"
       />
 
@@ -117,8 +114,28 @@ export default function UcaasPage() {
         }
         action={{ label: "See What’s Included for My Team", href: "/pricing#compare" }}
         items={benefits.map((b, i) => ({ ...b, icon: benefitIcons[i] }))}
+        feature={<PresenceCard />}
       />
       <UcaasUseCases />
+
+      <MediaSplit
+        id="ucaas-ms-teams-title"
+        className="pt-20 lg:pt-28"
+        eyebrow="Microsoft Teams"
+        title={
+          <>
+            Works with <span className="font-bold">Microsoft Teams.</span>
+          </>
+        }
+        intro="Make and take business calls inside Teams, with Teams Direct Routing on Enterprise."
+        primary={{ label: "Ask About Teams Calling", href: "/contact-us" }}
+        image={{
+          src: "/images/ucaas-microsoft-teams-business-call-on-laptop.jpg",
+          alt: "Laptop showing a business phone call in the Microsoft Teams app, beside a desk phone",
+        }}
+        aspect={1500 / 1000}
+        imageSide="right"
+      />
 
       <MediaSplit
         id="ucaas-ready-title"
@@ -158,22 +175,6 @@ export default function UcaasPage() {
         }}
         aspect={1}
         imageSide="left"
-      />
-
-      <PlanRows
-        id="ucaas-plans-title"
-        eyebrow="Pricing"
-        title={
-          <>
-            UCaaS <span className="font-bold">plans and pricing.</span>
-          </>
-        }
-        only={["Pro", "Premium", "Enterprise"]}
-        notes={planNotes}
-        footnote={`Need calling only? Our Basic plan starts at ${basicPrice} per user per month. Taxes and fees not included.`}
-        cta={{ label: "Compare all plans", href: "/pricing#compare" }}
-        popularLabel="Most popular"
-        planButtons
       />
 
       <FaqSplit

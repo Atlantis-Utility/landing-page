@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/PageShell";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FaqSplit } from "@/components/sections/FaqSplit";
-import { GrowingTeams } from "@/components/sections/GrowingTeams";
 import { PbxAudience } from "@/components/sections/hosted-pbx/PbxAudience";
 import { PbxComparison } from "@/components/sections/hosted-pbx/PbxComparison";
 import { PbxHero } from "@/components/sections/hosted-pbx/PbxHero";
@@ -57,7 +56,6 @@ export default function HostedPbxPage() {
       <PbxReasons />
       <PbxAudience />
       <PbxComparison />
-      <GrowingTeams id="pbx-growing-teams-title" />
       <PbxSwitch />
       <PlanRows
         id="pbx-plans-title"

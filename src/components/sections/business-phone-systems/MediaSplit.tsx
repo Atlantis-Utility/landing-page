@@ -11,10 +11,12 @@ type Props = {
   eyebrow: string;
   title: ReactNode;
   intro: ReactNode;
-  points: ReactNode[];
+  points?: ReactNode[];
   primary: Action;
   secondary?: Action;
-  image: { src: string; alt: string };
+  /** A photo, or `media` for a drawn visual such as a diagram. */
+  image?: { src: string; alt: string };
+  media?: ReactNode;
   imageSide: "left" | "right";
   /** Sizes the frame to the photo's own shape (width / height) so nothing is cropped. */
   aspect?: number;
@@ -34,6 +36,7 @@ export function MediaSplit({
   primary,
   secondary,
   image,
+  media,
   imageSide,
   play = false,
   aspect,
@@ -56,6 +59,7 @@ export function MediaSplit({
           <p data-reveal="fade" className="mt-3 max-w-[33.4375rem] text-body">
             {intro}
           </p>
+          {points && points.length > 0 && (
           <ul data-reveal="steps" className="mt-5 space-y-2">
             {points.map((point, i) => (
               <li key={i} data-step className="flex items-start gap-4 text-body">
@@ -70,6 +74,7 @@ export function MediaSplit({
               </li>
             ))}
           </ul>
+          )}
           <div data-reveal="fade" className="mt-7 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
             <ButtonLink href={primary.href} className="w-full max-sm:h-auto max-sm:min-h-15 max-sm:py-3 max-sm:text-center max-sm:whitespace-normal sm:w-auto sm:px-9">
               {primary.label}
@@ -82,6 +87,11 @@ export function MediaSplit({
           </div>
         </div>
 
+        {media ? (
+          <div data-reveal="fade" className={imageLeft ? "lg:order-1" : ""}>
+            {media}
+          </div>
+        ) : image && (
         <div
           data-reveal="wipe"
           {...(imageLeft ? {} : { "data-wipe-from": "right" })}
@@ -100,6 +110,7 @@ export function MediaSplit({
             </span>
           )}
         </div>
+        )}
       </div>
     </section>
   );

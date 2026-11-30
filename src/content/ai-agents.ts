@@ -128,7 +128,7 @@ export const aiFaqs: Faq[] = [
   },
   {
     question: "Which plans include AI agents?",
-    answer: "AI agents are included on Premium and Enterprise, and available as an add-on on Basic and Pro.",
+    answer: "AI agents are available as an add-on on every plan: Basic, Pro, Premium and Enterprise.",
     link: { href: "/pricing#compare", label: "Compare plans" },
   },
   {

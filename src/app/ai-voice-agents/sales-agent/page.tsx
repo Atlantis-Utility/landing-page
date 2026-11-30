@@ -106,7 +106,7 @@ export default function AiSalesAgentPage() {
             <LeadCard />
           </div>
           <p className="mt-10 text-small text-ink/75">
-            Set up as a custom AI agent: included on Premium and Enterprise, or add it to Basic or Pro.{" "}
+            Set up as a custom AI agent, available as an add-on on every plan.{" "}
             <Link href="/pricing#compare" className="font-bold text-brand-strong underline underline-offset-4 hover:no-underline">
               Compare plans
             </Link>

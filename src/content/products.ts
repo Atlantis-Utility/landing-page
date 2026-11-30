@@ -34,6 +34,7 @@ export const productName = (p: Product) => `${p.brand} ${p.model}`;
 
 const gs = "https://www.grandstream.com/products/ip-voice-telephony-gxp-series-ip-phones";
 const yl = "https://www.yealink.com/en/product-detail";
+const ataSource = "https://www.grandstream.com/products/gateways-and-atas/analog-telephone-adaptors";
 
 // Shared by the GXP1610 and GXP1615, which differ only in power over Ethernet.
 const gxp1610 = (poe: boolean) => ({
@@ -760,6 +761,118 @@ const list: Omit<Product, "images">[] = [
     mobileWebAccess: false,
     source: `${yl}/dect-phone-w90`,
   },
+  {
+    slug: "grandstream-ht801-v2",
+    brand: "Grandstream",
+    model: "HT801 V2",
+    series: "HT800 V2",
+    kind: "Analog Telephone Adapter",
+    tagline: "Connects one analog phone to your phone system over the internet.",
+    description:
+      "The Grandstream HT801 V2 analog telephone adapter connects one analog phone to VoIP and SIP. Configured by Atlantis and shipped ready to plug in.",
+    overview:
+      "An analog telephone adapter (ATA) converts the signal from a standard analog device into SIP, so it can make and take calls over your internet connection. The HT801 V2 has 1 port, for phones, fax machines and other analog equipment.",
+    features: [
+      "1 analog phone (FXS) port",
+      "1 Ethernet port (10/100 Mbps)",
+      "Works with standard analog phones and fax machines",
+      "Set up by Atlantis before it ships, ready to plug in",
+      "Managed remotely through Grandstream’s Device Management System (GDMS)",
+      "TLS and SRTP encryption to protect calls and accounts",
+    ],
+    specs: [
+      { label: "Analog phone ports", value: "1 FXS" },
+      { label: "Ethernet", value: "1 port, 10/100 Mbps" },
+      { label: "Management", value: "Grandstream Device Management System (GDMS)" },
+      { label: "Security", value: "TLS and SRTP encryption" },
+    ],
+    mobileWebAccess: false,
+    source: ataSource,
+  },
+  {
+    slug: "grandstream-ht802-v2",
+    brand: "Grandstream",
+    model: "HT802 V2",
+    series: "HT800 V2",
+    kind: "Analog Telephone Adapter",
+    tagline: "Connects two analog phones to your phone system over the internet.",
+    description:
+      "The Grandstream HT802 V2 analog telephone adapter connects two analog phones to VoIP and SIP. Configured by Atlantis and shipped ready to plug in.",
+    overview:
+      "An analog telephone adapter (ATA) converts the signal from a standard analog device into SIP, so it can make and take calls over your internet connection. The HT802 V2 has 2 ports, for phones, fax machines and other analog equipment.",
+    features: [
+      "2 analog phone (FXS) ports",
+      "1 Ethernet port (10/100 Mbps)",
+      "Works with standard analog phones and fax machines",
+      "Set up by Atlantis before it ships, ready to plug in",
+      "Managed remotely through Grandstream’s Device Management System (GDMS)",
+      "TLS and SRTP encryption to protect calls and accounts",
+    ],
+    specs: [
+      { label: "Analog phone ports", value: "2 FXS" },
+      { label: "Ethernet", value: "1 port, 10/100 Mbps" },
+      { label: "Management", value: "Grandstream Device Management System (GDMS)" },
+      { label: "Security", value: "TLS and SRTP encryption" },
+    ],
+    mobileWebAccess: false,
+    source: ataSource,
+  },
+  {
+    slug: "grandstream-ht814-v2",
+    brand: "Grandstream",
+    model: "HT814 V2",
+    series: "HT800 V2",
+    kind: "Analog Telephone Adapter",
+    tagline: "Connects a small group of analog phones to your phone system over the internet.",
+    description:
+      "The Grandstream HT814 V2 analog telephone adapter connects a small group of analog phones to VoIP and SIP. Configured by Atlantis and shipped ready to plug in.",
+    overview:
+      "An analog telephone adapter (ATA) converts the signal from a standard analog device into SIP, so it can make and take calls over your internet connection. The HT814 V2 has 4 ports, for phones, fax machines and other analog equipment.",
+    features: [
+      "4 analog phone (FXS) ports",
+      "2 Gigabit Ethernet ports",
+      "Works with standard analog phones and fax machines",
+      "Set up by Atlantis before it ships, ready to plug in",
+      "Managed remotely through Grandstream’s Device Management System (GDMS)",
+      "TLS and SRTP encryption to protect calls and accounts",
+    ],
+    specs: [
+      { label: "Analog phone ports", value: "4 FXS" },
+      { label: "Ethernet", value: "2 Gigabit ports" },
+      { label: "Management", value: "Grandstream Device Management System (GDMS)" },
+      { label: "Security", value: "TLS and SRTP encryption" },
+    ],
+    mobileWebAccess: false,
+    source: ataSource,
+  },
+  {
+    slug: "grandstream-ht818-v2",
+    brand: "Grandstream",
+    model: "HT818 V2",
+    series: "HT800 V2",
+    kind: "Analog Telephone Adapter",
+    tagline: "Connects larger analog setups to your phone system over the internet.",
+    description:
+      "The Grandstream HT818 V2 analog telephone adapter connects larger analog setups to VoIP and SIP. Configured by Atlantis and shipped ready to plug in.",
+    overview:
+      "An analog telephone adapter (ATA) converts the signal from a standard analog device into SIP, so it can make and take calls over your internet connection. The HT818 V2 has 8 ports, for phones, fax machines and other analog equipment.",
+    features: [
+      "8 analog phone (FXS) ports",
+      "2 Gigabit Ethernet ports",
+      "Works with standard analog phones and fax machines",
+      "Set up by Atlantis before it ships, ready to plug in",
+      "Managed remotely through Grandstream’s Device Management System (GDMS)",
+      "TLS and SRTP encryption to protect calls and accounts",
+    ],
+    specs: [
+      { label: "Analog phone ports", value: "8 FXS" },
+      { label: "Ethernet", value: "2 Gigabit ports" },
+      { label: "Management", value: "Grandstream Device Management System (GDMS)" },
+      { label: "Security", value: "TLS and SRTP encryption" },
+    ],
+    mobileWebAccess: false,
+    source: ataSource,
+  },
 ];
 
 const viewAlt = {
@@ -838,6 +951,10 @@ const gallery: Record<string, ProductImage[]> = {
     photo("yealink-w80-compatible-devices", "Yealink cordless handsets, conference phone and desk phone that work with the W80"),
   ],
   "yealink-w90dm": [photo("yealink-w90-base", "Yealink W90 DECT unit with external antennas")],
+  "grandstream-ht801-v2": [photo("grandstream-ht801-v2", "Grandstream HT801 V2 analog telephone adapter")],
+  "grandstream-ht802-v2": [photo("grandstream-ht802-v2", "Grandstream HT802 V2 analog telephone adapter")],
+  "grandstream-ht814-v2": [photo("grandstream-ht814-v2", "Grandstream HT814 V2 analog telephone adapter")],
+  "grandstream-ht818-v2": [photo("grandstream-ht818-v2", "Grandstream HT818 V2 analog telephone adapter")],
 };
 
 export const products: Product[] = list.map((p) => ({ ...p, images: gallery[p.slug] ?? [] }));

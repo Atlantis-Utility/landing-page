@@ -18,7 +18,7 @@ import { site } from "@/lib/site";
 const path = "/ai-voice-agents/ai-receptionist";
 const title = "AI Receptionist for Business Calls | Atlantis";
 const description =
-  "An AI receptionist that answers your business calls, greets every caller and sends them to the right person or team. Included on Premium, or add it to any plan.";
+  "An AI receptionist that answers your business calls, greets every caller and sends them to the right person or team. Available as an add-on on every plan.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -140,7 +140,7 @@ export default function AiReceptionistPage() {
             })}
           </div>
           <p className="mt-8 text-center text-small text-ink/75">
-            Included on Premium and Enterprise. Add it to Basic or Pro.{" "}
+            Available as an add-on on every plan.{" "}
             <Link href="/pricing#compare" className="font-bold text-brand-strong underline underline-offset-4 hover:no-underline">
               Compare plans
             </Link>

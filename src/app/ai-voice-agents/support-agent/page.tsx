@@ -17,7 +17,7 @@ import { site } from "@/lib/site";
 const path = "/ai-voice-agents/support-agent";
 const title = "AI Support Agent for Customer Calls | Atlantis";
 const description =
-  "An AI support agent that answers common customer questions from your business information and creates support tickets from calls. Included on Premium.";
+  "An AI support agent that answers common customer questions from your business information and creates support tickets from calls. An add-on on every plan.";
 
 const knowledgeIcons = [MapPin, Package, Scroll, CurrencyDollar];
 
@@ -153,7 +153,7 @@ export default function AiSupportAgentPage() {
               ))}
             </ol>
             <p className="mt-10 text-small text-ink/75">
-              Included on Premium and Enterprise. Add it to Basic or Pro.{" "}
+              Available as an add-on on every plan.{" "}
               <Link href="/pricing#compare" className="font-bold text-brand-strong underline underline-offset-4 hover:no-underline">
                 Compare plans
               </Link>

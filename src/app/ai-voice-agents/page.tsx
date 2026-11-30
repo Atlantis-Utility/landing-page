@@ -27,7 +27,7 @@ import { site } from "@/lib/site";
 const path = "/ai-voice-agents";
 const title = "AI Voice Agents for Business Calls | Atlantis";
 const description =
-  "AI voice agents that answer your business calls, route callers, answer questions, book appointments and create tickets. Included on Premium, or add them to any plan.";
+  "AI voice agents that answer your business calls, route callers, answer questions, book appointments and create tickets. Available as an add-on on every plan.";
 
 const agentIcons = { receptionist: Headset, support: Lifebuoy, sales: ChartLineUp, scheduling: CalendarCheck };
 

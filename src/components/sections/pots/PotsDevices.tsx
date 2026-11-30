@@ -27,8 +27,8 @@ export function PotsDevices() {
           <span className="font-bold">you still depend on.</span>
         </SectionHeading>
         <p data-reveal="fade" className="mt-3 max-w-[44rem] text-body">
-          Copper lines often run more than desk phones. Before any line is cancelled, we find out exactly what’s
-          connected to it.
+          Copper lines frequently support equipment beyond desk phones. Before any line is cancelled, we help
+          identify what’s connected to it so you can transition safely.
         </p>
 
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-5 lg:gap-5">

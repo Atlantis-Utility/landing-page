@@ -134,8 +134,8 @@ export const voipFaqs: Faq[] = [
 
 // The five shown on the page; the FAQ page lists them all.
 export const voipPageFaqs = pickFaqs(voipFaqs, [
-  "Is VoIP a good fit for a small business?",
   "Is VoIP call quality as good as a landline?",
+  "Do I need new phones?",
   "How much internet speed do I need for VoIP?",
   "What happens if my internet goes down?",
   "Can I keep my current business phone number?",

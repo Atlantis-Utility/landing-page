@@ -15,7 +15,7 @@ import { site } from "@/lib/site";
 const path = "/ai-voice-agents/scheduling-agent";
 const title = "AI Scheduling Agent: Book Appointments by Phone | Atlantis";
 const description =
-  "An AI scheduling agent that helps callers book, move or cancel appointments by phone, so your front desk isn’t stuck on scheduling calls. Included on Premium.";
+  "An AI scheduling agent that helps callers book, move or cancel appointments by phone, so your front desk isn’t stuck on scheduling calls. An add-on on every plan.";
 
 const actionIcons = [CalendarPlus, ArrowsClockwise, CalendarX];
 
@@ -137,7 +137,7 @@ export default function AiSchedulingAgentPage() {
             ))}
           </ul>
           <p className="mt-12 text-body text-on-dark/85">
-            AI booking and scheduling is included on Premium and Enterprise, or add it to Basic or Pro.{" "}
+            AI booking and scheduling is available as an add-on on every plan.{" "}
             <Link href="/pricing#compare" className="font-bold text-amber underline underline-offset-4 hover:no-underline">
               Compare plans
             </Link>

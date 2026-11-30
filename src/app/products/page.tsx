@@ -24,13 +24,14 @@ export const metadata: Metadata = {
 };
 
 const isCordless = (p: Product) => p.series.startsWith("DECT");
+const isAdapter = (p: Product) => p.kind === "Analog Telephone Adapter";
 
 const groups = [
   {
     id: "grandstream",
     title: "Grandstream desk phones",
     body: "Grandstream GRP and GXP series IP desk phones, from basic models to phones for the front desk.",
-    items: products.filter((p) => p.brand === "Grandstream"),
+    items: products.filter((p) => p.brand === "Grandstream" && !isAdapter(p)),
   },
   {
     id: "yealink",
@@ -43,6 +44,12 @@ const groups = [
     title: "Yealink cordless phones",
     body: "DECT cordless handsets, base stations and multi-cell systems for moving around the office.",
     items: products.filter(isCordless),
+  },
+  {
+    id: "adapters",
+    title: "Grandstream analog adapters",
+    body: "Analog telephone adapters that keep analog phones, fax machines and other equipment working over the internet.",
+    items: products.filter(isAdapter),
   },
 ];
 
@@ -90,7 +97,7 @@ export default function ProductsPage() {
               Find the right phone <span className="font-bold">for your team.</span>
             </SectionHeading>
             <p data-reveal="fade" className="text-body-sm text-ink/80">
-              {products.length} phones
+              {products.length} products
             </p>
           </div>
           {/* One group per brand and type; other pages link straight to each one. */}

@@ -9,6 +9,7 @@ import { DeviceCards } from "@/components/sections/DeviceCards";
 import { FaqSplit } from "@/components/sections/FaqSplit";
 import { PageHero } from "@/components/sections/PageHero";
 import { SipAdapters } from "@/components/sections/sip-trunking/SipAdapters";
+import { SipDiagram } from "@/components/sections/sip-trunking/SipDiagram";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { faqText } from "@/content/faq";
@@ -84,10 +85,7 @@ export default function SipTrunkingPage() {
         ]}
         primary={{ label: "See if Your PBX Can Connect", href: "/contact-us" }}
         secondary={{ label: "Learn About Hosted PBX", href: "/hosted-voip-pbx" }}
-        image={{
-          src: "/images/sip-trunking-man-on-call-at-desk.jpg",
-          alt: "Business owner taking a call while writing notes at his desk",
-        }}
+        media={<SipDiagram />}
         imageSide="right"
       />
 

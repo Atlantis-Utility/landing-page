@@ -9,7 +9,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 // photos below. Switch back to "slider" here to restore the photo slider.
 const BACKGROUND: "video" | "slider" = "video";
 
-const VIDEO = "/videos/hero-background.mp4";
+const VIDEO = "/videos/hero-background-v2.mp4";
 // The clip's first frame: shown until the video plays, so the hand-off is seamless.
 const POSTER = "/images/hero-background-first-frame.jpg";
 // The people fill the frame, so the crop stays centred on every screen.

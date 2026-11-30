@@ -47,7 +47,7 @@ export const supportFaqs: Faq[] = [
   },
   {
     question: "Which plans include the AI support agent?",
-    answer: "It’s included on Premium and Enterprise, and available as an add-on on Basic and Pro.",
+    answer: "It’s available as an add-on on every plan: Basic, Pro, Premium and Enterprise.",
     link: { href: "/pricing#compare", label: "Compare plans" },
   },
 ];

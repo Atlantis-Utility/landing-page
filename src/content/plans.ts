@@ -75,11 +75,11 @@ export const plans: Plan[] = [
       "Hot desking",
       "Call queues",
       "Skill-based routing",
-      "AI agents (receptionist, support, scheduling, tickets)",
       "Call center reporting",
       "Screen pops",
     ],
     addOns: [
+      "AI Agents",
       "Extra Toll-Free Numbers",
       "Fax to Email",
     ],
@@ -104,6 +104,7 @@ export const plans: Plan[] = [
       "Bulk user import",
     ],
     addOns: [
+      "AI Agents",
       "Extra Toll-Free Numbers",
       "Fax to Email",
     ],
@@ -240,11 +241,11 @@ export const compareGroups: CompareGroup[] = [
   {
     title: "AI Agents",
     rows: [
-      { name: "AI receptionist", description: "Answers calls, greets callers, and sends them to the right person or team.", values: ["addon", "addon", "included", "included"] },
-      { name: "AI support agent", description: "Answers common customer questions using your business info.", values: ["addon", "addon", "included", "included"] },
-      { name: "AI booking and scheduling", description: "Helps callers book, change, or cancel appointments.", values: ["addon", "addon", "included", "included"] },
-      { name: "AI ticket creation", description: "Creates support tickets from calls.", values: ["addon", "addon", "included", "included"] },
-      { name: "Custom AI agents", description: "Set up for other tasks based on the info you give it.", values: ["addon", "addon", "included", "included"] },
+      { name: "AI receptionist", description: "Answers calls, greets callers, and sends them to the right person or team.", values: ["addon", "addon", "addon", "addon"] },
+      { name: "AI support agent", description: "Answers common customer questions using your business info.", values: ["addon", "addon", "addon", "addon"] },
+      { name: "AI booking and scheduling", description: "Helps callers book, change, or cancel appointments.", values: ["addon", "addon", "addon", "addon"] },
+      { name: "AI ticket creation", description: "Creates support tickets from calls.", values: ["addon", "addon", "addon", "addon"] },
+      { name: "Custom AI agents", description: "Set up for other tasks based on the info you give it.", values: ["addon", "addon", "addon", "addon"] },
     ],
   },
   {
