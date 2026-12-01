@@ -1,7 +1,8 @@
 "use client";
 
+import { CheckCircle } from "@phosphor-icons/react";
 import Link from "next/link";
-import { useId, useState, useTransition, type FormEvent, type HTMLInputAutoCompleteAttribute } from "react";
+import { useEffect, useId, useRef, useState, useTransition, type FormEvent, type HTMLInputAutoCompleteAttribute } from "react";
 import { sendContact } from "@/app/contact-us/actions";
 import { buttonClass } from "@/components/ui/ButtonLink";
 import { readContact, topics, validate, type Errors, type Field } from "@/lib/contact";
@@ -29,6 +30,13 @@ export function ContactForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<{ kind: "sent" | "error"; text: string } | null>(null);
   const [pending, startTransition] = useTransition();
+  const sentHeading = useRef<HTMLHeadingElement>(null);
+  const sent = status?.kind === "sent";
+
+  // Move focus to the confirmation so keyboard and screen reader users land on it.
+  useEffect(() => {
+    if (sent) sentHeading.current?.focus();
+  }, [sent]);
 
   const fieldId = (name: string) => `${id}-${name}`;
   const errorId = (name: Field) => `${id}-${name}-error`;
@@ -59,10 +67,7 @@ export function ContactForm() {
       if (result?.ok) {
         const name = readContact(data).name.split(" ")[0];
         form.reset();
-        setStatus({
-          kind: "sent",
-          text: `Thanks${name ? `, ${name}` : ""}. Your message is on its way to our team, and we’ll get back to you soon.`,
-        });
+        setStatus({ kind: "sent", text: name });
         return;
       }
       if (result?.errors) {
@@ -83,6 +88,36 @@ export function ContactForm() {
     "mt-2 block w-full rounded-lg border border-line bg-canvas px-4 text-body-sm text-ink transition-colors placeholder:text-ink/60 hover:border-line-strong focus-visible:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand aria-[invalid=true]:border-brand-strong";
   const errorText = "mt-2 text-small text-brand-strong";
   const inlineLink = "font-medium text-brand-strong underline underline-offset-4 hover:no-underline";
+
+  if (sent) {
+    return (
+      <div className="flex flex-col items-center px-2 py-6 text-center motion-safe:animate-[sms-in_0.5s_cubic-bezier(0.22,1,0.36,1)]">
+        <span className="flex size-16 items-center justify-center rounded-full bg-brand-gradient text-on-dark">
+          <CheckCircle size={34} weight="bold" aria-hidden="true" />
+        </span>
+        <h3 ref={sentHeading} tabIndex={-1} className="mt-6 font-display text-title-lg font-bold outline-none">
+          Thank you{status.text ? `, ${status.text}` : ""}. Your message has been sent.
+        </h3>
+        <p className="mt-3 max-w-[26rem] text-body text-ink/80">
+          Someone from the Atlantis team will get back to you shortly.
+        </p>
+        <p className="mt-6 text-body-sm">
+          Need us sooner? Call{" "}
+          <a href={`tel:${business.phone.tel}`} className={inlineLink}>
+            {business.phone.display}
+          </a>
+          .
+        </p>
+        <button
+          type="button"
+          onClick={() => setStatus(null)}
+          className={`${buttonClass("outline-brand")} mt-8 px-8`}
+        >
+          Send another message
+        </button>
+      </div>
+    );
+  }
 
   return (
     <form noValidate onSubmit={onSubmit} aria-busy={pending} className="grid gap-6 sm:grid-cols-2">
