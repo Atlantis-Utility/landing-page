@@ -14,6 +14,7 @@ import { faqText } from "@/content/faq";
 import { pbxPageFaqs, startingPrice } from "@/content/hosted-pbx";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
+import { ogImage } from "@/lib/seo";
 
 const path = "/hosted-voip-pbx";
 const title = "Hosted VoIP PBX for Business Phones | Atlantis Utility";
@@ -23,8 +24,8 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { url: path, title, description },
-  twitter: { title, description },
+  openGraph: { url: path, title, description, images: [ogImage] },
+  twitter: { title, description, images: [ogImage.url] },
 };
 
 export default function HostedPbxPage() {

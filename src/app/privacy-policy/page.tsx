@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/layout/LegalPage";
+import { ogImage } from "@/lib/seo";
 
 // Text supplied by Atlantis — keep it word for word.
 
@@ -12,8 +13,8 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { url: path, title, description },
-  twitter: { title, description },
+  openGraph: { url: path, title, description, images: [ogImage] },
+  twitter: { title, description, images: [ogImage.url] },
 };
 
 export default function PrivacyPolicyPage() {

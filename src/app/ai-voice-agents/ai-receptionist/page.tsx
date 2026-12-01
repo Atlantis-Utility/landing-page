@@ -14,6 +14,7 @@ import { dayNight, receptionistPageFaqs } from "@/content/ai-receptionist";
 import { faqText } from "@/content/faq";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
+import { ogImage } from "@/lib/seo";
 
 const path = "/ai-voice-agents/ai-receptionist";
 const title = "AI Receptionist for Business Calls | Atlantis";
@@ -24,8 +25,8 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { url: path, title, description },
-  twitter: { title, description },
+  openGraph: { url: path, title, description, images: [ogImage] },
+  twitter: { title, description, images: [ogImage.url] },
 };
 
 // Concept: a switchboard. Hear the greeting, see a call routed, see the rules

@@ -6,6 +6,8 @@ export type Page = {
   title: string;
   label?: string;
   parent?: string;
+  /** Not built yet: kept out of search (noindex), the sitemap and llms.txt. */
+  draft?: boolean;
 };
 
 export const pages = [
@@ -38,32 +40,32 @@ export const pages = [
   // Industries
   { path: "/industries", title: "Industries Overview", label: "All Industries" },
   { path: "/industries/healthcare", title: "Healthcare", parent: "/industries" },
-  { path: "/industries/professional-services", title: "Professional Services", parent: "/industries" },
-  { path: "/industries/real-estate", title: "Real Estate", parent: "/industries" },
-  { path: "/industries/construction", title: "Construction", parent: "/industries" },
-  { path: "/industries/manufacturing-warehousing", title: "Manufacturing & Warehousing", parent: "/industries" },
-  { path: "/industries/hospitality", title: "Hospitality", parent: "/industries" },
-  { path: "/industries/retail", title: "Retail", parent: "/industries" },
-  { path: "/industries/government", title: "Government", parent: "/industries" },
-  { path: "/industries/education", title: "Education", parent: "/industries" },
-  { path: "/industries/call-centers", title: "Call Centers", parent: "/industries" },
-  { path: "/industries/restaurants", title: "Restaurants", parent: "/industries" },
-  { path: "/industries/non-profit", title: "Non Profit", parent: "/industries" },
-  { path: "/industries/ad-agencies", title: "Ad Agencies", parent: "/industries" },
-  { path: "/industries/franchises", title: "Franchises", parent: "/industries" },
-  { path: "/industries/auto-shops", title: "Auto Shops", parent: "/industries" },
-  { path: "/industries/tech-companies", title: "Tech Companies", parent: "/industries" },
-  { path: "/industries/startups", title: "Startups", parent: "/industries" },
-  { path: "/industries/financial-services", title: "Financial Services", parent: "/industries" },
-  { path: "/industries/churches", title: "Churches", parent: "/industries" },
+  { path: "/industries/professional-services", title: "Professional Services", parent: "/industries", draft: true },
+  { path: "/industries/real-estate", title: "Real Estate", parent: "/industries", draft: true },
+  { path: "/industries/construction", title: "Construction", parent: "/industries", draft: true },
+  { path: "/industries/manufacturing-warehousing", title: "Manufacturing & Warehousing", parent: "/industries", draft: true },
+  { path: "/industries/hospitality", title: "Hospitality", parent: "/industries", draft: true },
+  { path: "/industries/retail", title: "Retail", parent: "/industries", draft: true },
+  { path: "/industries/government", title: "Government", parent: "/industries", draft: true },
+  { path: "/industries/education", title: "Education", parent: "/industries", draft: true },
+  { path: "/industries/call-centers", title: "Call Centers", parent: "/industries", draft: true },
+  { path: "/industries/restaurants", title: "Restaurants", parent: "/industries", draft: true },
+  { path: "/industries/non-profit", title: "Non Profit", parent: "/industries", draft: true },
+  { path: "/industries/ad-agencies", title: "Ad Agencies", parent: "/industries", draft: true },
+  { path: "/industries/franchises", title: "Franchises", parent: "/industries", draft: true },
+  { path: "/industries/auto-shops", title: "Auto Shops", parent: "/industries", draft: true },
+  { path: "/industries/tech-companies", title: "Tech Companies", parent: "/industries", draft: true },
+  { path: "/industries/startups", title: "Startups", parent: "/industries", draft: true },
+  { path: "/industries/financial-services", title: "Financial Services", parent: "/industries", draft: true },
+  { path: "/industries/churches", title: "Churches", parent: "/industries", draft: true },
 
   // IT services
-  { path: "/it-services", title: "IT Services Overview" },
-  { path: "/it-services/managed-it-services", title: "Managed IT Services", parent: "/it-services" },
-  { path: "/it-services/network-security", title: "Network Security", parent: "/it-services" },
-  { path: "/network-cabling", title: "Network Cabling", parent: "/it-services" },
-  { path: "/security-systems", title: "Security Camera Systems", parent: "/it-services" },
-  { path: "/it-services/custom-software-development", title: "Custom Software & AI Development", parent: "/it-services" },
+  { path: "/it-services", title: "IT Services Overview", draft: true },
+  { path: "/it-services/managed-it-services", title: "Managed IT Services", parent: "/it-services", draft: true },
+  { path: "/it-services/network-security", title: "Network Security", parent: "/it-services", draft: true },
+  { path: "/network-cabling", title: "Network Cabling", parent: "/it-services", draft: true },
+  { path: "/security-systems", title: "Security Camera Systems", parent: "/it-services", draft: true },
+  { path: "/it-services/custom-software-development", title: "Custom Software & AI Development", parent: "/it-services", draft: true },
 
   // Company
   { path: "/about-us", title: "About Us" },
@@ -82,6 +84,19 @@ export type PagePath = (typeof pages)[number]["path"];
 const byPath = new Map<string, Page>(pages.map((p) => [p.path, p]));
 
 export const getPage = (path: string) => byPath.get(path);
+
+// Pages that are built and indexable.
+export const livePages = (pages as readonly Page[]).filter((p) => !p.draft);
+
+// Home, then each parent up the sitemap, then the page itself.
+export function pageTrail(path: string): Page[] {
+  const trail: Page[] = [];
+  for (let page = getPage(path); page; page = page.parent ? getPage(page.parent) : undefined) {
+    trail.unshift(page);
+  }
+  if (path !== "/") trail.unshift(getPage("/")!);
+  return trail;
+}
 
 // A menu entry: a page path plus an optional label that overrides the page's own.
 // `image` replaces the mega menu photo while the link is hovered or focused.

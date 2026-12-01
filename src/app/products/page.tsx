@@ -9,6 +9,7 @@ import { catalogFaqs } from "@/content/catalog";
 import { faqText } from "@/content/faq";
 import { type Product, productName, productPath, products } from "@/content/products";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
+import { ogImage } from "@/lib/seo";
 
 const path = "/products";
 const title = "Business Phones: Grandstream and Yealink | Atlantis";
@@ -19,8 +20,8 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { url: path, title, description },
-  twitter: { title, description },
+  openGraph: { url: path, title, description, images: [ogImage] },
+  twitter: { title, description, images: [ogImage.url] },
 };
 
 const isCordless = (p: Product) => p.series.startsWith("DECT");

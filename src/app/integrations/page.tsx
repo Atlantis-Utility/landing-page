@@ -11,6 +11,7 @@ import { faqText } from "@/content/faq";
 import { askSteps, integrationPageFaqs } from "@/content/integrations";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
+import { ogImage } from "@/lib/seo";
 
 const path = "/integrations";
 const title = "Phone System Integrations: CRM, Teams & Email | Atlantis";
@@ -21,8 +22,8 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { url: path, title, description },
-  twitter: { title, description },
+  openGraph: { url: path, title, description, images: [ogImage] },
+  twitter: { title, description, images: [ogImage.url] },
 };
 
 export default function IntegrationsPage() {

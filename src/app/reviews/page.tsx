@@ -7,6 +7,7 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { reviews } from "@/content/reviews";
 import { webPageSchema } from "@/lib/schema";
 import { business } from "@/lib/site";
+import { ogImage } from "@/lib/seo";
 
 const path = "/reviews";
 const title = "Customer Reviews | Atlantis Business Phone Systems";
@@ -17,8 +18,8 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { url: path, title, description },
-  twitter: { title, description },
+  openGraph: { url: path, title, description, images: [ogImage] },
+  twitter: { title, description, images: [ogImage.url] },
   // Index the page once each review's star rating is confirmed.
   robots: { index: false, follow: true },
 };

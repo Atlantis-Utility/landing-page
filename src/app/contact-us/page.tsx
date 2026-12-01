@@ -4,6 +4,7 @@ import { ReviewRotator } from "@/components/sections/contact/ReviewRotator";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { reviews } from "@/content/reviews";
 import { webPageSchema } from "@/lib/schema";
+import { ogImage } from "@/lib/seo";
 
 const path = "/contact-us";
 const title = "Contact Atlantis | Business Phone Systems";
@@ -14,8 +15,8 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { url: path, title, description },
-  twitter: { title, description },
+  openGraph: { url: path, title, description, images: [ogImage] },
+  twitter: { title, description, images: [ogImage.url] },
 };
 
 // Reviews shown beside the form, picked by their opening words so the text

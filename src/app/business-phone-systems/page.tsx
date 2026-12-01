@@ -16,7 +16,9 @@ import { Faq } from "@/components/sections/Faq";
 import { PageHero } from "@/components/sections/PageHero";
 import { Reviews } from "@/components/sections/Reviews";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { breadcrumbSchema, planCatalogSchema, webPageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
+import { ogImage } from "@/lib/seo";
 
 const path = "/business-phone-systems";
 const title = "Business Phone Systems, Configured and Shipped | Atlantis Utility";
@@ -27,8 +29,8 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { url: path, title, description },
-  twitter: { title, description },
+  openGraph: { url: path, title, description, images: [ogImage] },
+  twitter: { title, description, images: [ogImage.url] },
 };
 
 export default function BusinessPhoneSystemsPage() {
@@ -125,13 +127,20 @@ export default function BusinessPhoneSystemsPage() {
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "Service",
-          name: "Business Phone Systems",
-          serviceType: "Business phone system configuration and support",
-          description,
-          url: `${site.url}${path}`,
-          provider: { "@id": `${site.url}/#organization` },
-          areaServed: { "@type": "Country", name: "United States" },
+          "@graph": [
+            webPageSchema("WebPage", path, title, description),
+            breadcrumbSchema(path),
+            {
+              "@type": "Service",
+              name: "Business Phone Systems",
+              serviceType: "Business phone system configuration and support",
+              description,
+              url: `${site.url}${path}`,
+              provider: { "@id": `${site.url}/#organization` },
+              areaServed: { "@type": "Country", name: "United States" },
+            },
+            planCatalogSchema(path),
+          ],
         }}
       />
       {/* Last in the tree: their effects run once every section above has hydrated. */}

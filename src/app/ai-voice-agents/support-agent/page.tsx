@@ -13,6 +13,7 @@ import { knowledge, supportPageFaqs } from "@/content/ai-support";
 import { faqText } from "@/content/faq";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
+import { ogImage } from "@/lib/seo";
 
 const path = "/ai-voice-agents/support-agent";
 const title = "AI Support Agent for Customer Calls | Atlantis";
@@ -33,8 +34,8 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { url: path, title, description },
-  twitter: { title, description },
+  openGraph: { url: path, title, description, images: [ogImage] },
+  twitter: { title, description, images: [ogImage.url] },
 };
 
 // Concept: a knowledge desk. Ask it something, see what it knows, then follow a

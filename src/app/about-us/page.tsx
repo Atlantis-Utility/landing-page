@@ -7,18 +7,19 @@ import { ClosingCta } from "@/components/sections/ClosingCta";
 import { PageHero } from "@/components/sections/PageHero";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
+import { ogImage } from "@/lib/seo";
 
 const path = "/about-us";
 const title = "About Atlantis | Business Phone Team Since 1984";
 const description =
-  "Meet Atlantis Utility: a business phone team with roots going back to 1984, led by CEO Baljinder Singh, covering VoIP, cloud phone systems and the network behind them.";
+  "Meet Atlantis Utility, a business phone team with roots going back to 1984, led by CEO Baljinder Singh: VoIP, cloud phone systems and the network behind them.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { url: path, title, description },
-  twitter: { title, description },
+  openGraph: { url: path, title, description, images: [ogImage] },
+  twitter: { title, description, images: [ogImage.url] },
 };
 
 const schema = [

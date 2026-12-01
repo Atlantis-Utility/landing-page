@@ -17,6 +17,7 @@ import {
   similarProducts,
 } from "@/content/products";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
+import { ogImage } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,7 +25,11 @@ export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
-const pageTitle = (p: Product) => `${productName(p)} ${p.kind}: Features and Specs | Atlantis`;
+// Drops "Features and Specs" when the full title would be cut off in results.
+const pageTitle = (p: Product) => {
+  const full = `${productName(p)} ${p.kind}: Features and Specs | Atlantis`;
+  return full.length <= 65 ? full : `${productName(p)} ${p.kind} | Atlantis`;
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = getProduct((await params).slug);
@@ -37,8 +42,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: title },
     description,
     alternates: { canonical: path },
-    openGraph: { url: path, title, description },
-    twitter: { title, description },
+    openGraph: { url: path, title, description, images: [ogImage] },
+    twitter: { title, description, images: [ogImage.url] },
   };
 }
 

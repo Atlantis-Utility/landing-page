@@ -7,6 +7,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { industries, industryAnchor, industryPlaceholderImage } from "@/content/industries";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
+import { ogImage } from "@/lib/seo";
 
 const path = "/industries";
 const title = "Business Phone Systems by Industry | Atlantis";
@@ -17,8 +18,8 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { url: path, title, description },
-  twitter: { title, description },
+  openGraph: { url: path, title, description, images: [ogImage] },
+  twitter: { title, description, images: [ogImage.url] },
 };
 
 export default function IndustriesPage() {

@@ -11,7 +11,8 @@ import {
   readingTime,
   type Block,
 } from "@/content/posts";
-import { absoluteUrl } from "@/lib/schema";
+import { absoluteUrl, breadcrumbSchema } from "@/lib/schema";
+import { ogImage } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { PageShell } from "./PageShell";
 
@@ -21,19 +22,22 @@ import { PageShell } from "./PageShell";
 export function postMetadata(slug: string): Metadata {
   const post = getPost(slug)!;
   const path = postPath(post);
+  const description = post.metaDescription ?? post.summary;
+  // An SVG can't be a share image, so fall back to the site's.
+  const share = post.image.endsWith(".svg") ? ogImage : { url: post.image, alt: post.alt };
   return {
-    title: post.title,
-    description: post.summary,
+    title: post.seoTitle ?? post.title,
+    description,
     alternates: { canonical: path },
     openGraph: {
       type: "article",
       url: path,
       title: post.title,
-      description: post.summary,
+      description,
       publishedTime: post.date,
-      images: [{ url: post.image, alt: post.alt }],
+      images: [share],
     },
-    twitter: { title: post.title, description: post.summary, images: [post.image] },
+    twitter: { title: post.title, description, images: [share.url] },
   };
 }
 
@@ -79,8 +83,8 @@ export function PostPage({ slug }: { slug: string }) {
           "@type": "BlogPosting",
           "@id": `${absoluteUrl(path)}#article`,
           headline: post.title,
-          description: post.summary,
-          image: absoluteUrl(post.image),
+          description: post.metaDescription ?? post.summary,
+          image: absoluteUrl(post.image.endsWith(".svg") ? ogImage.url : post.image),
           datePublished: post.date,
           dateModified: post.date,
           articleSection: post.category,
@@ -88,6 +92,7 @@ export function PostPage({ slug }: { slug: string }) {
           author: { "@id": `${site.url}/#organization` },
           publisher: { "@id": `${site.url}/#organization` },
         },
+        breadcrumbSchema("/blog", { name: post.title, path }),
       ]}
     >
       <PageHero

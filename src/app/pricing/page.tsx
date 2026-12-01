@@ -5,7 +5,8 @@ import { ComparePlans } from "@/components/sections/business-phone-systems/Compa
 import { Plans } from "@/components/sections/business-phone-systems/Plans";
 import { Faq } from "@/components/sections/Faq";
 import { PageHero } from "@/components/sections/PageHero";
-import { webPageSchema } from "@/lib/schema";
+import { planCatalogSchema, webPageSchema } from "@/lib/schema";
+import { ogImage } from "@/lib/seo";
 
 const path = "/pricing";
 const title = "Business Phone Plans and Pricing | Atlantis Utility";
@@ -16,13 +17,13 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { url: path, title, description },
-  twitter: { title, description },
+  openGraph: { url: path, title, description, images: [ogImage] },
+  twitter: { title, description, images: [ogImage.url] },
 };
 
 export default function PricingPage() {
   return (
-    <PageShell schema={[webPageSchema("WebPage", path, title, description)]}>
+    <PageShell schema={[webPageSchema("WebPage", path, title, description), planCatalogSchema(path)]}>
       <PageHero
         title={
           <>

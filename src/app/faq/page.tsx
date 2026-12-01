@@ -22,6 +22,7 @@ import { potsFaqs } from "@/content/pots";
 import { sipFaqs } from "@/content/sip-trunking";
 import { ucaasFaqs } from "@/content/ucaas";
 import { webPageSchema } from "@/lib/schema";
+import { ogImage } from "@/lib/seo";
 
 const path = "/faq";
 const title = "Business Phone System FAQ | Atlantis Utility";
@@ -32,8 +33,8 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { url: path, title, description },
-  twitter: { title, description },
+  openGraph: { url: path, title, description, images: [ogImage] },
+  twitter: { title, description, images: [ogImage.url] },
 };
 
 // Every FAQ on the site: the general groups, then each page's own questions.

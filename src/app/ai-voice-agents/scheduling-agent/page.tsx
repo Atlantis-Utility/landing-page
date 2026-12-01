@@ -11,6 +11,7 @@ import { bookingActions, schedulingPageFaqs } from "@/content/ai-scheduling";
 import { faqText } from "@/content/faq";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
+import { ogImage } from "@/lib/seo";
 
 const path = "/ai-voice-agents/scheduling-agent";
 const title = "AI Scheduling Agent: Book Appointments by Phone | Atlantis";
@@ -30,8 +31,8 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { url: path, title, description },
-  twitter: { title, description },
+  openGraph: { url: path, title, description, images: [ogImage] },
+  twitter: { title, description, images: [ogImage.url] },
 };
 
 // Concept: a booking desk. Book a time yourself, then the three things callers

@@ -1,14 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState, type FormEvent, type HTMLInputAutoCompleteAttribute } from "react";
+import { useId, useState, useTransition, type FormEvent, type HTMLInputAutoCompleteAttribute } from "react";
+import { sendContact } from "@/app/contact-us/actions";
 import { buttonClass } from "@/components/ui/ButtonLink";
+import { readContact, topics, validate, type Errors, type Field } from "@/lib/contact";
 import { business } from "@/lib/site";
-
-type Field = "name" | "business" | "phone" | "email" | "city";
-type Errors = Partial<Record<Field, string>>;
-
-const topics = ["Business Phone Systems", "Managed IT", "Cybersecurity", "Security Cameras", "Something else"];
 
 // In display order, so a failed submit focuses the first problem on the page.
 const inputs: {
@@ -25,65 +22,60 @@ const inputs: {
   { name: "city", label: "City and state", type: "text", autoComplete: "address-level2", placeholder: "Ventura, CA" },
 ];
 
-function validate(data: FormData): Errors {
-  const get = (k: Field) => String(data.get(k) ?? "").trim();
-  const errors: Errors = {};
-  if (!get("name")) errors.name = "Enter your name so we know who to reply to.";
-  if (!get("business")) errors.business = "Enter your business name.";
-  if (!get("phone")) errors.phone = "Enter a phone number so we can reach you.";
-  else if (get("phone").replace(/\D/g, "").length < 7) errors.phone = "Enter a phone number like (805) 658-2329.";
-  if (!get("email")) errors.email = "Enter your email address so we can reply.";
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(get("email"))) errors.email = "Enter an email address like name@company.com.";
-  if (!get("city")) errors.city = "Enter your city and state, like Ventura, CA.";
-  return errors;
-}
-
-// No form backend yet: a valid submission opens the visitor's email app
-// with the message filled in, addressed to the business inbox. Swap
-// `send` for a server action or form service to send it directly.
+// Checked here as the visitor types, then sent by the sendContact server
+// action, which checks again and emails the business inbox through Resend.
 export function ContactForm() {
   const id = useId();
   const [errors, setErrors] = useState<Errors>({});
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<{ kind: "sent" | "error"; text: string } | null>(null);
+  const [pending, startTransition] = useTransition();
 
   const fieldId = (name: string) => `${id}-${name}`;
   const errorId = (name: Field) => `${id}-${name}-error`;
 
   const checkField = (name: Field, form: HTMLFormElement | null) => {
     if (!form) return;
-    const next = validate(new FormData(form));
+    const next = validate(readContact(new FormData(form)));
     setErrors((prev) => ({ ...prev, [name]: next[name] }));
   };
 
-  const send = (data: FormData) => {
-    const get = (k: string) => String(data.get(k) ?? "").trim();
-    const details = [
-      ["Name", get("name")],
-      ["Business", get("business")],
-      ["Phone", get("phone")],
-      ["Email", get("email")],
-      ["City and state", get("city")],
-      ["Needs help with", get("topic")],
-    ]
-      .filter(([, value]) => value)
-      .map(([key, value]) => `${key}: ${value}`);
-    const subject = get("topic") ? `Website enquiry: ${get("topic")}` : "Website enquiry";
-    const body = [...details, "", get("message")].join("\n");
-    window.location.href = `mailto:${business.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const focusFirst = (form: HTMLFormElement, errs: Errors) => {
+    const first = inputs.find((input) => errs[input.name]);
+    if (first) form.querySelector<HTMLElement>(`[name="${first.name}"]`)?.focus();
+    return Boolean(first);
   };
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const next = validate(data);
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const next = validate(readContact(data));
     setErrors(next);
-    const first = inputs.find((input) => next[input.name]);
-    if (first) {
-      e.currentTarget.querySelector<HTMLElement>(`[name="${first.name}"]`)?.focus();
-      return;
-    }
-    send(data);
-    setSent(true);
+    setStatus(null);
+    if (focusFirst(form, next)) return;
+
+    startTransition(async () => {
+      const result = await sendContact(data).catch(() => null);
+      if (result?.ok) {
+        const name = readContact(data).name.split(" ")[0];
+        form.reset();
+        setStatus({
+          kind: "sent",
+          text: `Thanks${name ? `, ${name}` : ""}. Your message is on its way to our team, and we’ll get back to you soon.`,
+        });
+        return;
+      }
+      if (result?.errors) {
+        setErrors(result.errors);
+        focusFirst(form, result.errors);
+      }
+      setStatus({
+        kind: "error",
+        text:
+          result?.message ??
+          `We couldn’t send your message right now. Please call ${business.phone.display} or email ${business.email}.`,
+      });
+    });
   };
 
   const label = "block text-small font-bold text-ink";
@@ -93,7 +85,13 @@ export function ContactForm() {
   const inlineLink = "font-medium text-brand-strong underline underline-offset-4 hover:no-underline";
 
   return (
-    <form noValidate onSubmit={onSubmit} className="grid gap-6 sm:grid-cols-2">
+    <form noValidate onSubmit={onSubmit} aria-busy={pending} className="grid gap-6 sm:grid-cols-2">
+      {/* Spam trap: hidden from people and screen readers; bots fill it in. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor={fieldId("company_website")}>Leave this empty</label>
+        <input id={fieldId("company_website")} name="company_website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+
       {inputs.map((input) => (
         <div key={input.name} className={input.name === "city" ? "sm:col-span-2" : undefined}>
           <label htmlFor={fieldId(input.name)} className={label}>
@@ -145,8 +143,12 @@ export function ContactForm() {
       </div>
 
       <div className="flex flex-col gap-4 text-center sm:col-span-2">
-        <button type="submit" className={`${buttonClass()} w-full`}>
-          Send message
+        <button
+          type="submit"
+          disabled={pending}
+          className={`${buttonClass()} w-full disabled:cursor-wait disabled:opacity-60`}
+        >
+          {pending ? "Sending…" : "Send message"}
         </button>
         <p className="text-body-sm">
           Urgent? Call{" "}
@@ -170,9 +172,13 @@ export function ContactForm() {
         .
       </p>
 
-      <p role="status" className="text-body-sm sm:col-span-2 empty:hidden">
-        {sent &&
-          `Your email app should open with your message ready to send. If it doesn’t, email ${business.email} or call ${business.phone.display}.`}
+      <p
+        role={status?.kind === "error" ? "alert" : "status"}
+        className={`text-body-sm font-bold sm:col-span-2 empty:hidden ${
+          status?.kind === "error" ? "text-brand-strong" : "text-ink"
+        }`}
+      >
+        {status?.text}
       </p>
     </form>
   );

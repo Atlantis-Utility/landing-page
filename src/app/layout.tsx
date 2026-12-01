@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { ogImage } from "@/lib/seo";
 import { business, officeHours, site, socialLinks } from "@/lib/site";
 import { lineSeed, manrope } from "./fonts";
 import "./globals.css";
@@ -20,11 +21,13 @@ export const metadata: Metadata = {
     url: "/",
     title: `${site.title} | ${site.name}`,
     description: site.description,
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.title} | ${site.name}`,
     description: site.description,
+    images: [ogImage.url],
   },
 };
 

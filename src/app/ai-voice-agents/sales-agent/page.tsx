@@ -13,6 +13,7 @@ import { salesPageFaqs, salesQuestions } from "@/content/ai-sales";
 import { faqText } from "@/content/faq";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
+import { ogImage } from "@/lib/seo";
 
 const path = "/ai-voice-agents/sales-agent";
 const title = "AI Sales Agent for Inbound Calls | Atlantis";
@@ -23,8 +24,8 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { url: path, title, description },
-  twitter: { title, description },
+  openGraph: { url: path, title, description, images: [ogImage] },
+  twitter: { title, description, images: [ogImage.url] },
 };
 
 // Concept: a pipeline. Two endings to the same call, the board leads move

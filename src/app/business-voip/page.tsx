@@ -12,6 +12,7 @@ import { startingPrice, voipPageFaqs } from "@/content/business-voip";
 import { faqText } from "@/content/faq";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
+import { ogImage } from "@/lib/seo";
 
 const path = "/business-voip";
 const title = "Business VoIP Phone Service and Plans | Atlantis Utility";
@@ -21,8 +22,8 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { url: path, title, description },
-  twitter: { title, description },
+  openGraph: { url: path, title, description, images: [ogImage] },
+  twitter: { title, description, images: [ogImage.url] },
 };
 
 export default function BusinessVoipPage() {

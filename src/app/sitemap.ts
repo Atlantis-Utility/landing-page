@@ -1,13 +1,14 @@
 import type { MetadataRoute } from "next";
 import { allPosts, postPath } from "@/content/posts";
 import { productPath, products } from "@/content/products";
-import { type Page, pages } from "@/lib/pages";
+import { livePages } from "@/lib/pages";
 import { site } from "@/lib/site";
 
-// Every page in the approved sitemap (src/lib/pages.ts), plus each phone and guide.
+// Every built page in the approved sitemap (src/lib/pages.ts), plus each
+// phone and guide. Unbuilt (draft) pages are noindex, so they stay out.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    ...(pages as readonly Page[]).map((page) => ({
+    ...livePages.map((page) => ({
       url: page.path === "/" ? site.url : `${site.url}${page.path}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,

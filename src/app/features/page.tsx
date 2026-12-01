@@ -4,6 +4,7 @@ import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FeatureDirectory } from "@/components/sections/features/FeatureDirectory";
 import { PageHero } from "@/components/sections/PageHero";
 import { webPageSchema } from "@/lib/schema";
+import { ogImage } from "@/lib/seo";
 
 const path = "/features";
 const title = "Business Phone System Features | Atlantis Utility";
@@ -14,8 +15,8 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { url: path, title, description },
-  twitter: { title, description },
+  openGraph: { url: path, title, description, images: [ogImage] },
+  twitter: { title, description, images: [ogImage.url] },
 };
 
 export default function FeaturesPage() {

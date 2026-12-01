@@ -15,6 +15,10 @@ export type Post = {
   date: string; // ISO yyyy-mm-dd
   image: string;
   alt: string;
+  /** Search result title, when the headline runs past about 60 characters. */
+  seoTitle?: string;
+  /** Meta description for search and AI answers (about 150 characters). */
+  metaDescription?: string;
   /** object-position for the card crop */
   position: string;
   body: Block[];
@@ -23,6 +27,7 @@ export type Post = {
 const posts: Post[] = [
   {
     slug: "real-cost-of-missed-business-calls",
+    metaDescription: "What missed calls really cost a small business, why calls go unanswered, and simple phone system fixes that help your team answer every customer call.",
     title: "The Real Cost of Missed Business Calls",
     summary: "What unanswered calls cost a small business, and simple ways to fix it.",
     category: "Customer Experience",
@@ -73,6 +78,8 @@ const posts: Post[] = [
   },
   {
     slug: "copper-line-retirement",
+    seoTitle: "Copper Line Retirement: Protect Your Business",
+    metaDescription: "Carriers are retiring copper phone lines. See which business lines are affected, what replaces copper, and how to plan the switch before the deadline.",
     title: "Copper Line Retirement: Protect Your Business Before the Deadline",
     summary: "Which lines are affected, what replaces them, and how to plan the switch.",
     category: "Copper Lines",
@@ -123,6 +130,7 @@ const posts: Post[] = [
   },
   {
     slug: "signs-your-phone-system-is-costing-you-customers",
+    metaDescription: "Five warning signs your business phone system is costing you customers, from busy signals to desk-only answering, and what a modern system does instead.",
     title: "5 Signs Your Phone System Is Costing You Customers",
     summary: "Warning signs your current setup is turning callers away.",
     category: "Phone Systems",
@@ -169,6 +177,7 @@ const posts: Post[] = [
   },
   {
     slug: "what-to-expect-when-switching-phone-systems",
+    metaDescription: "What to expect when you switch business phone systems: a step-by-step look at a planned changeover, from proposal to go-live, with your phones working throughout.",
     title: "What to Expect When You Switch Business Phone Systems",
     summary: "A step-by-step look at a planned changeover, from proposal to go-live.",
     category: "Switching",

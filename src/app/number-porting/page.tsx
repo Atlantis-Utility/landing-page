@@ -14,6 +14,7 @@ import { faqText } from "@/content/faq";
 import { portingDelays, portingPageFaqs } from "@/content/number-porting";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
+import { ogImage } from "@/lib/seo";
 
 const path = "/number-porting";
 const title = "Business Number Porting | Keep Your Numbers | Atlantis";
@@ -24,8 +25,8 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { url: path, title, description },
-  twitter: { title, description },
+  openGraph: { url: path, title, description, images: [ogImage] },
+  twitter: { title, description, images: [ogImage.url] },
 };
 
 export default function NumberPortingPage() {
