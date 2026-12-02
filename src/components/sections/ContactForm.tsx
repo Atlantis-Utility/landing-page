@@ -66,6 +66,11 @@ export function ContactForm() {
       const result = await sendContact(data).catch(() => null);
       if (result?.ok) {
         const name = readContact(data).name.split(" ")[0];
+        // For a "form submitted" conversion trigger in Google Tag Manager.
+        // The form sends without a page load, so GTM can't see it otherwise.
+        // No personal details go to the data layer.
+        const w = window as Window & { dataLayer?: object[] };
+        (w.dataLayer ??= []).push({ event: "generate_lead", form: "contact", topic: readContact(data).topic || undefined });
         form.reset();
         setStatus({ kind: "sent", text: name });
         return;
