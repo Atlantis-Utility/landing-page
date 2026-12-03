@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 // Google Tag Manager: Analytics, Ads and Meta tags are set up in GTM itself.
-const GTM_ID = "GTM-NXVD22SJ";
+const GTM_ID = "GTM-WTGJJXQN";
 
 export const viewport: Viewport = {
   themeColor: "#fffbf9",
