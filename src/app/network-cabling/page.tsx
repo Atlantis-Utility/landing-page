@@ -1,7 +1,8 @@
-import { PlaceholderPage, placeholderMetadata } from "@/components/layout/PlaceholderPage";
+import { ItServicePage, itServiceMetadata } from "@/components/sections/it-services/ItServicePage";
+import { networkCabling } from "@/content/it-services";
 
-export const metadata = placeholderMetadata("/network-cabling");
+export const metadata = itServiceMetadata(networkCabling);
 
 export default function Page() {
-  return <PlaceholderPage path="/network-cabling" />;
+  return <ItServicePage page={networkCabling} />;
 }

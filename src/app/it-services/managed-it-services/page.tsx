@@ -1,7 +1,8 @@
-import { PlaceholderPage, placeholderMetadata } from "@/components/layout/PlaceholderPage";
+import { ItServicePage, itServiceMetadata } from "@/components/sections/it-services/ItServicePage";
+import { managedIt } from "@/content/it-services";
 
-export const metadata = placeholderMetadata("/it-services/managed-it-services");
+export const metadata = itServiceMetadata(managedIt);
 
 export default function Page() {
-  return <PlaceholderPage path="/it-services/managed-it-services" />;
+  return <ItServicePage page={managedIt} />;
 }

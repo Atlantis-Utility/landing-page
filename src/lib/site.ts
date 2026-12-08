@@ -1,3 +1,7 @@
+import { industryPages, industryPath, industryPhotoFallback } from "@/content/industry-pages";
+import { itServicePages, managedIt } from "@/content/it-services";
+import { customSoftware } from "@/components/sections/custom-software/content";
+import { securitySystems } from "@/components/sections/security-systems/content";
 import type { NavGroup, NavLink, NavPlainLink, PagePath } from "./pages";
 
 export const site = {
@@ -48,6 +52,47 @@ export const mainNav: (NavGroup | NavPlainLink)[] = [
   },
   { label: "Products", path: "/products" },
   {
+    label: "Industries",
+    columns: 2,
+    quickLinks: false,
+    description: "Phone systems set up for the way your industry works.",
+    image: { src: "/images/industries-workers-from-different-fields-smiling.jpg", alt: "" },
+    links: [
+      { path: "/industries" },
+      { path: "/industries/healthcare" },
+      { path: "/industries/professional-services" },
+      { path: "/industries/real-estate" },
+      { path: "/industries/construction" },
+      { path: "/industries/manufacturing-warehousing" },
+      { path: "/industries/hospitality" },
+      { path: "/industries/retail" },
+      { path: "/industries/government" },
+      { path: "/industries/education" },
+      { path: "/industries/call-centers" },
+      { path: "/industries/restaurants" },
+      { path: "/industries/non-profit" },
+      { path: "/industries/ad-agencies" },
+      { path: "/industries/franchises" },
+      { path: "/industries/auto-shops" },
+      { path: "/industries/tech-companies" },
+      { path: "/industries/startups" },
+      { path: "/industries/financial-services" },
+      { path: "/industries/churches" },
+    ],
+  },
+  {
+    label: "IT Services",
+    description: "Managed IT, networks, cabling and security from the same Atlantis team.",
+    image: { src: managedIt.photo.src, alt: "" },
+    links: [
+      { path: "/it-services/managed-it-services" },
+      { path: "/it-services/network-security" },
+      { path: "/network-cabling" },
+      { path: "/security-systems" },
+      { path: "/it-services/custom-software-development" },
+    ],
+  },
+  {
     label: "Company",
     description: "A business telecom team since 1984.",
     image: { src: "/images/placeholder-photo.svg", alt: "" },
@@ -61,51 +106,8 @@ export const mainNav: (NavGroup | NavPlainLink)[] = [
   },
 ];
 
-// Hidden from the header for now. To show them again, move each group back
-// into `mainNav` (Industries after Products, then IT Services).
-export const hiddenNav: NavGroup[] = [
-  {
-    label: "Industries",
-    columns: 2,
-    description: "Phone systems set up for the way your industry works.",
-    image: { src: "/images/placeholder-photo.svg", alt: "" },
-    links: [
-      { path: "/industries" },
-      { path: "/industries/healthcare", image: "/images/placeholder-photo.svg" },
-      { path: "/industries/professional-services", image: "/images/placeholder-photo.svg" },
-      { path: "/industries/real-estate", image: "/images/placeholder-photo.svg" },
-      { path: "/industries/construction", image: "/images/placeholder-photo.svg" },
-      { path: "/industries/manufacturing-warehousing", image: "/images/placeholder-photo.svg" },
-      { path: "/industries/hospitality", image: "/images/placeholder-photo.svg" },
-      { path: "/industries/retail", image: "/images/placeholder-photo.svg" },
-      { path: "/industries/government", image: "/images/placeholder-photo.svg" },
-      { path: "/industries/education", image: "/images/placeholder-photo.svg" },
-      { path: "/industries/call-centers", image: "/images/placeholder-photo.svg" },
-      { path: "/industries/restaurants", image: "/images/placeholder-photo.svg" },
-      { path: "/industries/non-profit", image: "/images/placeholder-photo.svg" },
-      { path: "/industries/ad-agencies", image: "/images/placeholder-photo.svg" },
-      { path: "/industries/franchises", image: "/images/placeholder-photo.svg" },
-      { path: "/industries/auto-shops", image: "/images/placeholder-photo.svg" },
-      { path: "/industries/tech-companies", image: "/images/placeholder-photo.svg" },
-      { path: "/industries/startups", image: "/images/placeholder-photo.svg" },
-      { path: "/industries/financial-services", image: "/images/placeholder-photo.svg" },
-      { path: "/industries/churches", image: "/images/placeholder-photo.svg" },
-    ],
-  },
-  {
-    label: "IT Services",
-    description: "Managed IT, networks, cabling and security from the same Atlantis team.",
-    image: { src: "/images/placeholder-photo.svg", alt: "" },
-    links: [
-      { path: "/it-services" },
-      { path: "/it-services/managed-it-services" },
-      { path: "/it-services/network-security" },
-      { path: "/network-cabling" },
-      { path: "/security-systems" },
-      { path: "/it-services/custom-software-development" },
-    ],
-  },
-];
+// Hidden from the header. To hide a group, move it here from `mainNav`.
+export const hiddenNav: NavGroup[] = [];
 
 // What the mega menu card shows while a link is hovered or focused: a line
 // about the page and its photo (placeholder until real photos are supplied).
@@ -131,6 +133,15 @@ export const menuPreviews: Partial<Record<PagePath, { description: string; image
   "/reviews": { description: "What businesses say about working with Atlantis.", image: "/images/reviews-five-star-rating-on-phone.jpg" },
   "/faq": { description: "Straight answers about pricing, switching, equipment and support.", image: "/images/faq-light-bulb-on-orange.jpg" },
   "/blog": { description: "Guides on phone systems, copper retirement and missed calls.", image: "/images/blog-desk-notebook-coffee-on-orange.jpg" },
+  "/industries": { description: "Phone systems set up for the way your industry works.", image: "/images/industries-workers-from-different-fields-smiling.jpg" },
+  // Each IT service page: its one-line summary and the photo from its page.
+  ...Object.fromEntries(
+    [...itServicePages, securitySystems, customSoftware].map((p) => [p.path, { description: p.summary, image: p.photo.src }]),
+  ),
+  // Each industry page: its one-line summary and the photo from its page.
+  ...Object.fromEntries(
+    industryPages.map((p) => [industryPath(p), { description: p.summary, image: p.photo?.src ?? industryPhotoFallback.src }]),
+  ),
 };
 
 // Shown in their own column in every mega menu. A group that also lists one
@@ -190,7 +201,7 @@ export const footerNav = [
     links: [
       { label: "Business Phone Systems", href: "/business-phone-systems" },
       { label: "Business VoIP", href: "/business-voip" },
-      { label: "Hosted PBX", href: "/hosted-pbx" },
+      { label: "Hosted PBX", href: "/hosted-voip-pbx" },
       { label: "SIP Trunking", href: "/sip-trunking" },
       { label: "Copper Line Replacement", href: "/pots-line-replacement" },
     ],

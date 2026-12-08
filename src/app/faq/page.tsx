@@ -15,7 +15,7 @@ import { integrationFaqs } from "@/content/integrations";
 import { voipFaqs } from "@/content/business-voip";
 import { catalogFaqs } from "@/content/catalog";
 import { type Faq, faqGroups, faqText } from "@/content/faq";
-import { healthcareFaqs } from "@/content/healthcare";
+import { industryPages } from "@/content/industry-pages";
 import { pbxFaqs } from "@/content/hosted-pbx";
 import { portingFaqs } from "@/content/number-porting";
 import { potsFaqs } from "@/content/pots";
@@ -62,14 +62,14 @@ const groups = [
   { id: "ai-support-agent", title: "AI Support Agent", items: supportFaqs },
   { id: "ai-sales-agent", title: "AI Sales Agent", items: salesFaqs },
   { id: "ai-scheduling-agent", title: "AI Scheduling Agent", items: schedulingFaqs },
-  { id: "healthcare", title: "Healthcare", items: healthcareFaqs },
+  ...industryPages.map((p) => ({ id: `industry-${p.slug}`, title: p.name, items: p.faqs })),
 ]
   .map((g) => ({ ...g, items: unique(g.items) }))
   .filter((g) => g.items.length > 0);
 
 // The sidebar groups the topics into a few categories.
 const categoryOf = (id: string) =>
-  id.startsWith("ai-") ? "AI Agents" : id === "healthcare" ? "Industries" : faqGroups.some((g) => g.id === id) ? "General" : "Phone Systems";
+  id.startsWith("ai-") ? "AI Agents" : id.startsWith("industry-") ? "Industries" : faqGroups.some((g) => g.id === id) ? "General" : "Phone Systems";
 const categories: TopicCategory[] = ["General", "Phone Systems", "AI Agents", "Industries"]
   .map((title) => ({
     title,

@@ -1,6 +1,6 @@
 // The Industries overview. Features named here are in src/content/plans.ts, though
-// some depend on the plan. Every row shares this placeholder photo for now: give a
-// row its own `image` when its real photo is ready.
+// some depend on the plan. Each row shows the photo its industry page opens with
+// (`photo` in src/content/industry-pages); this placeholder covers a page without one.
 export const industryPlaceholderImage = {
   src: "/images/placeholder-photo.svg",
   alt: "Photo needed for this industry",
@@ -8,7 +8,7 @@ export const industryPlaceholderImage = {
 
 export const industryAnchor = (href: string) => `industry-${href.split("/").pop()}`;
 
-export const industries: { name: string; href: string; body: string; image?: { src: string; alt: string } }[] = [
+export const industries: { name: string; href: string; body: string}[] = [
   {
     name: "Healthcare",
     href: "/industries/healthcare",
