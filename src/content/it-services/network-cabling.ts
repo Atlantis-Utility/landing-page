@@ -1,6 +1,8 @@
-import type { ItServicePage } from "./types";
+import type { ItServiceBase } from "./types";
 
-export const networkCabling: ItServicePage = {
+type PlaceIcon = "desk" | "wifi" | "camera" | "closet";
+
+export const networkCabling = {
   path: "/network-cabling",
   title: "Network Cabling for Business Offices | Atlantis",
   description:
@@ -17,50 +19,83 @@ export const networkCabling: ItServicePage = {
     alt: "Technician testing network cables at a rack with a handheld cable analyzer",
   },
   banner: { src: "/images/network-cabling-technician-organizing-rack-wide.jpg", position: "object-[75%_40%]" },
-  overview: {
-    eyebrow: "What We Handle",
-    lead: "The cabling behind",
-    bold: "your phones and network.",
-    body: [
-      "Good cabling is easy to ignore until it fails. We run cable to where your team actually works, and bring it back to a network closet you can find your way around.",
-      "Because we look after phones and networks too, the cabling is planned around everything that will plug into it.",
-    ],
-    items: [
-      "Data cabling for desk phones and computers",
-      "Cable runs for Wi-Fi access points and security cameras",
-      "Network closets and racks organized and labeled",
-      "New cabling for office moves and buildouts",
-      "Old and unused cable cleaned up",
-      "Cabling planned with your phones and network",
-    ],
-  },
-  fixes: {
-    eyebrow: "Common Problems",
-    lead: "Cabling problems that slow offices down,",
-    bold: "and how we help fix them.",
+
+  // The physical route of one connection, so it's a real sequence.
+  route: {
+    eyebrow: "From Desk to Closet",
+    lead: "How one cable gets",
+    bold: "from your desk to the network.",
+    body: "Every connection in the office follows the same path. Each part of it is planned, so the run works when it goes in and you can still trace it years later.",
     items: [
       {
-        topic: "A tangle in the closet",
-        before: "Years of added cables make it hard to trace anything.",
-        after: "We organize and label the closet, so every cable leads somewhere you can find.",
+        title: "The wall jack",
+        body: "A labeled jack where the phone or computer plugs in, placed where your team actually sits.",
       },
       {
-        topic: "Not enough connections",
-        before: "New desks end up on long patch cables and small extra switches.",
-        after: "We add runs where your team works now and leave room to grow.",
+        title: "Through walls and ceilings",
+        body: "The cable runs out of sight, kept clear of power lines and lighting that can interfere with data.",
       },
       {
-        topic: "Weak Wi-Fi in parts of the office",
-        before: "Access points sit wherever a cable happened to reach, not where coverage is needed.",
-        after: "We run cable to where your access points should be.",
+        title: "The patch panel",
+        body: "Each run ends at a numbered port in the closet that matches the label on the wall jack.",
       },
       {
-        topic: "Moving offices",
-        before: "The new space has no cabling, or cabling that doesn’t match your layout.",
-        after: "We plan the cabling with your phones and network, so it’s ready when you move in.",
+        title: "The switch",
+        body: "A short patch cable connects the port to your network, and the desk is online.",
       },
     ],
   },
+
+  places: {
+    eyebrow: "Where It Runs",
+    lead: "Where the cable runs,",
+    bold: "and what it connects.",
+    body: "Tell us how your space is laid out, and we’ll plan a run for everything that needs one.",
+    items: [
+      { icon: "desk", place: "At each desk", body: "Data runs for desk phones and computers, where your team actually sits." },
+      { icon: "wifi", place: "In the ceiling", body: "Cable to each Wi-Fi access point, placed where coverage is needed." },
+      { icon: "camera", place: "At doors and outside", body: "Runs for security cameras covering entrances, parking and storage." },
+      { icon: "closet", place: "In the closet", body: "Every run brought back to one rack, organized and labeled." },
+    ] satisfies { icon: PlaceIcon; place: string; body: string }[],
+  },
+
+  signs: {
+    eyebrow: "Signs It Needs Work",
+    lead: "Signs your cabling",
+    bold: "is holding you back.",
+    body: "Cabling rarely fails all at once. It shows up as small problems your team learns to work around.",
+    items: [
+      "No one can tell which cable in the closet goes where",
+      "New desks rely on long patch cables or small extra switches",
+      "Cables run across floors or along the walls",
+      "Some rooms have weak Wi-Fi or none at all",
+      "A connection drops when someone bumps a cable",
+      "Old cable from past tenants is still in the ceiling",
+    ],
+    close: "Any of these sound familiar? We can tidy what’s there, add connections where you need them and replace what’s causing problems.",
+  },
+
+  move: {
+    eyebrow: "Moving Offices",
+    lead: "Planning a move?",
+    bold: "Bring us in early.",
+    body: "Cabling is easiest before the walls and ceilings are finished. The earlier we see the space, the less you pay for work around finished rooms.",
+    items: [
+      {
+        when: "When you have a floor plan",
+        body: "Send it over with where desks, printers, access points and cameras will go. We plan the runs and the closet from there.",
+      },
+      {
+        when: "Before ceilings and walls close",
+        body: "Cable goes in while the space is open, so runs are hidden and nothing has to be opened up later.",
+      },
+      {
+        when: "Before move-in day",
+        body: "Phones, network and cabling are ready together, so your team can plug in and start work.",
+      },
+    ],
+  },
+
   team: {
     lead: "Planned with",
     bold: "your phones and network.",
@@ -75,20 +110,17 @@ export const networkCabling: ItServicePage = {
         body: "We can tidy what’s there, add connections where you need them and replace cabling that’s causing problems.",
       },
     ],
+    leaves: {
+      title: "Every job leaves you with",
+      items: [
+        "Every run labeled at both ends",
+        "Runs brought back to one organized rack",
+        "Room to add connections later",
+        "Cabling planned around your phones, Wi-Fi and cameras",
+      ],
+    },
   },
-  feature: {
-    kind: "places",
-    eyebrow: "Where It Runs",
-    lead: "Where the cable runs,",
-    bold: "and what it connects.",
-    body: "Tell us how your space is laid out, and we’ll plan a run for everything that needs one.",
-    items: [
-      { icon: "desk", place: "At each desk", body: "Data runs for desk phones and computers, where your team actually sits." },
-      { icon: "wifi", place: "In the ceiling", body: "Cable to each Wi-Fi access point, placed where coverage is needed." },
-      { icon: "camera", place: "At doors and outside", body: "Runs for security cameras covering entrances, parking and storage." },
-      { icon: "closet", place: "In the closet", body: "Every run brought back to one rack, organized and labeled." },
-    ],
-  },
+
   faqTitle: { lead: "Network cabling", bold: "questions, answered." },
   faqs: [
     {
@@ -116,4 +148,4 @@ export const networkCabling: ItServicePage = {
     },
   ],
   faqCta: "Talk to Us About Cabling",
-};
+} satisfies ItServiceBase & Record<string, unknown>;

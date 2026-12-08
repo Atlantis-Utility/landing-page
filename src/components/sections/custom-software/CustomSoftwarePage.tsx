@@ -1,3 +1,4 @@
+import { Check } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
@@ -47,14 +48,11 @@ export function CustomSoftwarePage() {
         }
         body={page.heroBody}
         primary={{ label: "Tell Us What You Need", href: "/contact-us" }}
-        contents={[
-          { label: "What we build", href: "#software-builds" },
-          { label: "How a build works", href: "#software-process" },
-          { label: "Questions", href: "#software-faq-title" },
-        ]}
+        secondary={{ label: "See What We Build", href: "#software-builds" }}
       />
 
       <Builds />
+      <Ideas />
       <Process />
       <FromACall />
 
@@ -93,6 +91,40 @@ function Builds() {
                 <span className="font-display font-bold text-brand-strong">For example: </span>
                 {b.example}
               </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+// Starting points grouped by the team that would use them. Follows the builds
+// grid directly, so it only pads its bottom.
+function Ideas() {
+  return (
+    <section aria-labelledby="software-ideas-title" className="pb-20 lg:pb-28">
+      <div className="container-page">
+        <div className="grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-16">
+          <SectionHeading id="software-ideas-title" eyebrow="Ideas to Start From">
+            Not sure what to build? <span className="font-bold">Start with what your team repeats.</span>
+          </SectionHeading>
+          <p data-reveal="fade" className="max-w-[34rem] text-body">
+            Most useful builds start with a task someone does by hand every day. Here are some places to look.
+          </p>
+        </div>
+        <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-line">
+          {page.ideas.map((g) => (
+            <li key={g.team} className="border-t-2 border-brand pt-6 lg:px-8 lg:first:pl-0 lg:last:pr-0">
+              <h3 className="font-display text-route-title font-bold">{g.team}</h3>
+              <ul className="mt-4 grid gap-3">
+                {g.items.map((it) => (
+                  <li key={it} className="flex gap-3 text-body-snug text-ink/80">
+                    <Check size={20} weight="bold" aria-hidden="true" className="mt-0.5 shrink-0 text-brand" />
+                    {it}
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
         </ul>

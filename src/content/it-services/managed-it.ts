@@ -1,6 +1,8 @@
-import type { ItServicePage } from "./types";
+import type { Item, ItServiceBase } from "./types";
 
-export const managedIt: ItServicePage = {
+type ScopeIcon = "internet" | "firewall" | "switches" | "wifi" | "phones" | "cabling";
+
+export const managedIt = {
   path: "/it-services/managed-it-services",
   title: "Managed IT Services for Small Businesses | Atlantis",
   description:
@@ -17,23 +19,71 @@ export const managedIt: ItServicePage = {
     alt: "IT technician walking a business owner through the equipment in their network rack",
   },
   banner: { src: "/images/managed-it-team-reviewing-network-on-laptop-wide.jpg", position: "object-[70%_40%]" },
-  overview: {
-    eyebrow: "What We Handle",
-    lead: "One team for",
-    bold: "your phones and your network.",
-    body: [
-      "When calls break up or the Wi-Fi drops, it’s hard to know who to call. With Atlantis looking after both, you make one call and we work out where the problem is.",
-      "We can run your network for you, or work alongside the IT provider you already have.",
-    ],
+
+  scope: {
+    eyebrow: "What We Look After",
+    lead: "Everything your network runs on,",
+    bold: "with one number to call.",
+    body: "Your phones, computers and Wi-Fi depend on the same few pieces of equipment. We look after each of them, so there’s one team to call when something isn’t right.",
+    center: "One call to Atlantis",
     items: [
-      "Routers, switches and Wi-Fi, set up and kept up to date",
-      "Help for your team when something on the network stops working",
-      "A network set up so phone calls stay clear",
-      "New staff, devices and offices added as you grow",
-      "Older equipment replaced before it fails",
-      "One contact for your phones, network and cabling",
-    ],
+      {
+        icon: "internet",
+        title: "Internet and router",
+        body: "The connection into your office and the router that shares it. We set it up, keep it updated and help work out whether a problem is the line or your equipment.",
+      },
+      {
+        icon: "firewall",
+        title: "Firewall",
+        body: "Set up for your business and for your phone calls, then kept up to date as your setup changes.",
+      },
+      {
+        icon: "switches",
+        title: "Switches",
+        body: "The boxes that connect every wired device. We keep them labeled, updated and set up so calls get through first.",
+      },
+      {
+        icon: "wifi",
+        title: "Wi-Fi",
+        body: "Access points placed where your team works, with guest Wi-Fi kept apart from your business devices.",
+      },
+      {
+        icon: "phones",
+        title: "Phone system",
+        body: "Your Atlantis phones and the network they run on, looked after by the same team.",
+      },
+      {
+        icon: "cabling",
+        title: "Cabling",
+        body: "The runs to every desk, access point and camera, and the network closet they all come back to.",
+      },
+    ] satisfies (Item & { icon: ScopeIcon })[],
   },
+
+  dayToDay: {
+    eyebrow: "Day to Day",
+    lead: "What looking after it",
+    bold: "actually means.",
+    items: [
+      {
+        title: "When something stops working",
+        body: "Call us. We already know how your network is set up, so we start from where the problem is instead of asking how everything is connected.",
+      },
+      {
+        title: "When your business changes",
+        body: "New staff, new devices, an extra room or a second office. We add them to the network and keep your records up to date.",
+      },
+      {
+        title: "Over time",
+        body: "Equipment gets its updates, and we tell you what’s getting old before it fails, so replacements can be planned and budgeted.",
+      },
+    ] satisfies Item[],
+    record: {
+      title: "Your network, written down.",
+      body: "We keep a record of what’s on your network, how it’s connected and where the logins are, so the next person who needs it can find it.",
+    },
+  },
+
   fixes: {
     eyebrow: "Common Problems",
     lead: "The IT problems small offices know,",
@@ -59,8 +109,42 @@ export const managedIt: ItServicePage = {
         before: "Older routers and switches stop getting updates, then stop working.",
         after: "We tell you what’s getting old and plan replacements before it fails.",
       },
+      {
+        topic: "Wi-Fi drops in parts of the office",
+        before: "One router tries to cover the whole space, and the far rooms lose signal.",
+        after: "We place access points where your team works and run cable to each one.",
+      },
     ],
   },
+
+  fit: {
+    eyebrow: "Who It’s For",
+    lead: "A good fit",
+    bold: "if this sounds like you.",
+    body: "Managed IT from Atlantis suits small and growing offices where the network has to work, but nobody’s job is to look after it.",
+    items: [
+      "You don’t have an IT person, or your office manager has quietly become one",
+      "Your phones and internet come from providers that blame each other",
+      "You’re adding staff, rooms or a second location",
+      "Your IT company handles computers, but not the network your phones use",
+      "No one is sure how the network was set up or where the logins are",
+      "You want one contact for phones, network and cabling",
+    ],
+  },
+
+  steps: {
+    eyebrow: "How It Starts",
+    lead: "Getting started takes",
+    bold: "one conversation.",
+    body: "You don’t need to know how your network was set up. Tell us what you can, and we’ll work out the rest with you.",
+    items: [
+      { title: "Tell us what you have", body: "Your internet provider, router, Wi-Fi, phones and anything else on the network." },
+      { title: "We go through it with you", body: "We look at how it’s set up today and what’s been causing problems." },
+      { title: "We suggest what comes first", body: "You get a plain list of what to look after first, with a quote." },
+      { title: "We look after it from then on", body: "Day to day for you, or alongside the IT provider you already have." },
+    ] satisfies Item[],
+  },
+
   team: {
     lead: "Two ways",
     bold: "to work with us.",
@@ -74,21 +158,9 @@ export const managedIt: ItServicePage = {
         title: "Alongside your IT provider",
         body: "Already have an IT company? We work with them on the network your phones depend on, so everyone knows who handles what.",
       },
-    ],
+    ] satisfies Item[],
   },
-  feature: {
-    kind: "steps",
-    eyebrow: "How It Starts",
-    lead: "Getting started takes",
-    bold: "one conversation.",
-    body: "You don’t need to know how your network was set up. Tell us what you can, and we’ll work out the rest with you.",
-    items: [
-      { title: "Tell us what you have", body: "Your internet provider, router, Wi-Fi, phones and anything else on the network." },
-      { title: "We go through it with you", body: "We look at how it’s set up today and what’s been causing problems." },
-      { title: "We suggest what comes first", body: "You get a plain list of what to look after first, with a quote." },
-      { title: "We look after it from then on", body: "Day to day for you, or alongside the IT provider you already have." },
-    ],
-  },
+
   faqTitle: { lead: "Managed IT", bold: "questions, answered." },
   faqs: [
     {
@@ -99,7 +171,7 @@ export const managedIt: ItServicePage = {
     {
       question: "What do you look after?",
       answer:
-        "Your network: routers, switches, Wi-Fi and the cabling behind them, along with the phone system that runs on it. Ask us about anything else on your list and we’ll tell you what we can take on.",
+        "Your network: internet and router, firewall, switches, Wi-Fi and the cabling behind them, along with the phone system that runs on it. Ask us about anything else on your list and we’ll tell you what we can take on.",
     },
     {
       question: "Why have one team for phones and the network?",
@@ -118,4 +190,4 @@ export const managedIt: ItServicePage = {
     },
   ],
   faqCta: "Talk to Us About Your IT",
-};
+} satisfies ItServiceBase & Record<string, unknown>;

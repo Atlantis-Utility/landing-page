@@ -1,9 +1,11 @@
+import { CheckCircle } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FaqSplit } from "@/components/sections/FaqSplit";
 import { PageHero } from "@/components/sections/PageHero";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { faqText } from "@/content/faq";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
@@ -49,22 +51,11 @@ export function SecuritySystemsPage() {
         body={page.heroBody}
         primary={{ label: "Plan Your Cameras", href: "/contact-us" }}
         secondary={{ label: "See Where Cameras Go", href: "#cameras-where" }}
-        media={
-          <div className="relative aspect-[3/2] overflow-hidden rounded-[0.625rem]">
-            <Image
-              src={page.photo.src}
-              alt={page.photo.alt}
-              fill
-              priority
-              unoptimized
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-        }
       />
 
       <Zones />
+      <Cameras />
+      <Choosing />
       <HowItConnects />
 
       <FaqSplit
@@ -107,6 +98,116 @@ function Zones() {
             </li>
           ))}
         </ul>
+      </div>
+    </section>
+  );
+}
+
+// The camera types, set out like the phone catalog: photo, what it is, where
+// it fits, and a way to ask about it.
+function Cameras() {
+  return (
+    <section id="cameras-types" aria-labelledby="cameras-types-title" className="scroll-mt-24 bg-sand py-20 lg:py-28">
+      <div className="container-page">
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading id="cameras-types-title" eyebrow="Security Cameras">
+            The right camera <span className="font-bold">for each view.</span>
+          </SectionHeading>
+          <p data-reveal="fade" className="text-body-sm text-ink/80">
+            {page.cameras.length} camera types
+          </p>
+        </div>
+        <nav aria-label="Camera types" className="mt-8">
+          <ul className="flex flex-wrap gap-3">
+            {page.cameras.map((c) => (
+              <li key={c.slug}>
+                <a
+                  href={`#camera-${c.slug}`}
+                  className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-5 text-small font-bold transition-colors hover:border-brand-strong hover:text-brand-strong focus-visible:border-brand-strong focus-visible:text-brand-strong"
+                >
+                  {c.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-[1.875rem]">
+          {page.cameras.map((c) => (
+            <li key={c.slug} id={`camera-${c.slug}`} className="scroll-mt-28">
+              <article className="flex h-full flex-col rounded-[1.25rem] border border-line bg-card p-4 transition-colors duration-300 focus-within:border-brand hover:border-brand sm:p-5">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[0.75rem]">
+                  <Image
+                    src={c.image.src}
+                    alt={c.image.alt}
+                    fill
+                    unoptimized
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+                    className={`object-cover ${c.image.position}`}
+                  />
+                </div>
+                <div className="flex flex-1 flex-col px-1 pt-5 pb-1">
+                  <p className="text-small font-bold text-subhead">{c.mount}</p>
+                  <h3 className="mt-1 font-display text-title-lg font-bold">{c.name}</h3>
+                  <p className="mt-2 text-body-sm text-ink/80">{c.body}</p>
+                  <p className="mt-5 font-display text-small font-bold">Good for</p>
+                  <ul className="mt-2 grid gap-1.5">
+                    {c.goodFor.map((g) => (
+                      <li key={g} className="flex items-center gap-2 text-small text-ink/80">
+                        <CheckCircle size={16} weight="fill" aria-hidden="true" className="shrink-0 text-brand" />
+                        {g}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto pt-6">
+                    <ButtonLink href="/contact-us" size="sm" variant="outline-brand" aria-label={`Ask about a ${c.name.toLowerCase()}`}>
+                      Ask About This Camera
+                    </ButtonLink>
+                  </div>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-10 max-w-[44rem] text-body-sm text-ink/80">
+          Cameras record to a video recorder or other storage we set up with them. Which models fit depends on your
+          space, so tell us what you need to see and we’ll recommend the cameras for it.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+// What decides which camera goes where, so the choice makes sense.
+function Choosing() {
+  return (
+    <section aria-labelledby="cameras-choosing-title" className="py-20 lg:py-28">
+      <div className="container-page grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div>
+          <SectionHeading id="cameras-choosing-title" eyebrow="Choosing Cameras">
+            What decides <span className="font-bold">the camera for each spot.</span>
+          </SectionHeading>
+          <p data-reveal="fade" className="mt-4 max-w-[30rem] text-body">
+            Two cameras can look alike and see very differently. These four things narrow it down.
+          </p>
+          <div className="relative mt-8 aspect-[3/2] overflow-hidden rounded-[0.625rem]">
+            <Image
+              src={page.photo.src}
+              alt={page.photo.alt}
+              fill
+              unoptimized
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+        <dl className="grid gap-x-10 sm:grid-cols-2">
+          {page.choosing.map((c) => (
+            <div key={c.title} className="border-t border-line py-6">
+              <dt className="font-display text-route-title font-bold">{c.title}</dt>
+              <dd className="mt-2 text-body-snug text-ink/80">{c.body}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

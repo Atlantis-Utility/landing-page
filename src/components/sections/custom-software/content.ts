@@ -39,6 +39,42 @@ export const customSoftware = {
       example: "A simple internal app for bookings, jobs or stock.",
     },
   ],
+  // Starting points by team, drawn from what the AI agents, SMS and
+  // integrations pages already offer. Ideas, not past projects.
+  ideas: [
+    {
+      team: "Front desk",
+      items: [
+        "Answer common questions after hours",
+        "Book, move and confirm appointments",
+        "Text callers directions or a form after the call",
+      ],
+    },
+    {
+      team: "Sales",
+      items: [
+        "Log every new lead from a call in your CRM",
+        "Flag missed calls from new numbers for follow-up",
+        "Ask callers a few questions before they reach your team",
+      ],
+    },
+    {
+      team: "Support",
+      items: [
+        "Open a ticket from a call with the details filled in",
+        "Send the caller a text when their request is logged",
+        "Route urgent calls to the right person",
+      ],
+    },
+    {
+      team: "Operations",
+      items: [
+        "Replace a shared spreadsheet with a simple app",
+        "Track jobs, bookings or stock in one place",
+        "Get call details into the tools you already use",
+      ],
+    },
+  ],
   steps: [
     { title: "Share", body: "Tell us what you need it to do, the tools you already use and the information it should work from." },
     { title: "Build", body: "We build it from what you tell us, and check it with you along the way." },

@@ -1,8 +1,8 @@
-import type { ItServicePage } from "./types";
+import type { ItServiceBase } from "./types";
 
 // No compliance claims here (HIPAA, PCI and the like): those depend on how a
 // business runs, so the page points people to ask instead.
-export const networkSecurity: ItServicePage = {
+export const networkSecurity = {
   path: "/it-services/network-security",
   title: "Business Network Security Services | Atlantis",
   description:
@@ -19,24 +19,58 @@ export const networkSecurity: ItServicePage = {
     alt: "IT lead on a phone call while checking network equipment on a laptop",
   },
   banner: { src: "/images/network-security-engineer-inspecting-rack-wide.jpg", position: "object-[30%_30%]" },
-  overview: {
-    eyebrow: "What We Handle",
-    lead: "Security built into",
-    bold: "the network you already use.",
-    body: [
-      "Most break-ins don’t need anything clever. They find a default password, an out-of-date router or a Wi-Fi network everyone has used. We close those gaps first.",
-      "Then we keep them closed, because equipment needs updates and staff come and go.",
-    ],
+
+  // Outside in: each layer sits inside the one before it on the page.
+  layers: {
+    eyebrow: "How We Protect It",
+    lead: "Protection in layers,",
+    bold: "from the edge of your network in.",
+    body: "Most break-ins don’t need anything clever. They find a default password, an out-of-date router or a Wi-Fi network everyone has used. Each layer closes a different kind of gap.",
     items: [
-      "Firewalls set up and kept up to date",
-      "Guest Wi-Fi kept separate from your business devices",
-      "Secure remote access for staff working away from the office",
-      "Strong passwords on routers, switches and Wi-Fi",
-      "Security updates on your network equipment",
-      "Phones, cameras and computers kept on their own networks where it helps",
+      {
+        label: "The edge",
+        title: "Where the internet meets your office",
+        body: "A firewall decides what’s allowed in and out. We set it up for your business and your phone calls, and keep it up to date.",
+        points: [
+          "Firewall set up and kept current",
+          "Only what your phones and systems need is opened",
+          "Router logins changed from the ones it came with",
+        ],
+      },
+      {
+        label: "Wi-Fi",
+        title: "Separate networks for separate jobs",
+        body: "Guests don’t need to share a network with your computers or card readers. We split them up.",
+        points: [
+          "Guest Wi-Fi kept apart from business devices",
+          "Strong Wi-Fi passwords, changed when they need to be",
+          "Cameras and phones on their own networks where it helps",
+        ],
+      },
+      {
+        label: "Equipment",
+        title: "Everything plugged into it",
+        body: "Routers, switches and access points need security updates like any computer. We keep them current and tell you when something stops getting updates.",
+        points: [
+          "Security updates on network equipment",
+          "A record of what’s on your network",
+          "Old equipment flagged for replacement",
+        ],
+      },
+      {
+        label: "People",
+        title: "The people who use it",
+        body: "Staff come and go, and some work away from the office. We set up access so each person can reach what they need, and take it away when they leave.",
+        points: [
+          "Secure remote access for staff away from the office",
+          "Access removed when someone leaves",
+          "Logins kept on record for when you need them",
+        ],
+      },
     ],
   },
-  fixes: {
+
+  gaps: {
     eyebrow: "Common Gaps",
     lead: "The network gaps we find most,",
     bold: "and how we help close them.",
@@ -63,6 +97,31 @@ export const networkSecurity: ItServicePage = {
       },
     ],
   },
+
+  staff: {
+    eyebrow: "Staff Changes",
+    lead: "Staff changes are",
+    bold: "security changes too.",
+    body: "Most offices remember the laptop and forget the network. Tell us when someone joins or leaves, and we’ll take care of the network and phone side.",
+    joins: {
+      title: "When someone joins",
+      items: [
+        "Their own access to the network, not a shared login",
+        "Secure remote access if they work away from the office",
+        "Their phone and extension added to your system",
+      ],
+    },
+    leaves: {
+      title: "When someone leaves",
+      items: [
+        "Remote access removed",
+        "Shared Wi-Fi passwords changed",
+        "Network logins they knew changed",
+        "Their extension reassigned or removed",
+      ],
+    },
+  },
+
   team: {
     lead: "Security that keeps",
     bold: "your calls clear.",
@@ -78,24 +137,8 @@ export const networkSecurity: ItServicePage = {
       },
     ],
   },
-  feature: {
-    kind: "checklist",
-    eyebrow: "Quick Check",
-    lead: "Check your network",
-    bold: "against the basics.",
-    body: "Tick what’s already in place. Nothing you tick leaves this page.",
-    items: [
-      "Router and Wi-Fi passwords have been changed from the ones they came with",
-      "Guests use a separate Wi-Fi network from your business devices",
-      "Network equipment still receives security updates",
-      "Staff working from home connect through secure remote access",
-      "Your firewall is set up for your phone calls",
-      "Someone keeps a record of your network logins and equipment",
-    ],
-    allDone: "All six are in place. We can still check how your setup handles calls.",
-    someLeft: "Ask us about the rest and we’ll help close the gaps.",
-  },
-  photoSide: "right",
+
+
   faqTitle: { lead: "Network security", bold: "questions, answered." },
   faqs: [
     {
@@ -125,4 +168,4 @@ export const networkSecurity: ItServicePage = {
     },
   ],
   faqCta: "Talk to Us About Security",
-};
+} satisfies ItServiceBase & Record<string, unknown>;
