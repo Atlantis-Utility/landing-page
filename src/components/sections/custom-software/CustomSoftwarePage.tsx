@@ -66,7 +66,7 @@ export function CustomSoftwarePage() {
         items={page.faqs}
         ctaLabel="Tell Us What You Need"
       />
-      <ClosingCta image={page.banner.src} imageAlt={page.banner.alt} imagePosition={page.banner.position} />
+      <ClosingCta subline="Tell us what you need and we’ll put together a quote." image={page.banner.src} imageAlt={page.banner.alt} imagePosition={page.banner.position} />
     </PageShell>
   );
 }
@@ -110,7 +110,7 @@ function Ideas() {
             Not sure what to build? <span className="font-bold">Start with what your team repeats.</span>
           </SectionHeading>
           <p data-reveal="fade" className="max-w-[34rem] text-body">
-            Most useful builds start with a task someone does by hand every day. Here are some places to look.
+            Useful builds often start with a task someone does by hand every day. Here are some places to look.
           </p>
         </div>
         <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-line">
@@ -182,7 +182,7 @@ function FromACall() {
         <div className="grid gap-8 rounded-[1.25rem] bg-night p-7 text-on-dark lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16 lg:p-14">
           <div>
             <h2 id="software-call-title" data-reveal="lines" className="text-h2">
-              Most of it starts <span className="font-bold">with a phone call.</span>
+              A lot of it starts <span className="font-bold">with a phone call.</span>
             </h2>
             <p data-reveal="fade" className="mt-4 max-w-[36rem] text-body text-on-dark/85">
               A new lead, a booking, a support request. Because we run your phone system, we can connect what happens on

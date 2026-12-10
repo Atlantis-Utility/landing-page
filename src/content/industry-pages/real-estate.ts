@@ -7,13 +7,13 @@ export const realEstate: IndustryPage = {
   name: "Real Estate",
   title: "Real Estate Phone Systems for Brokerages | Atlantis",
   description:
-    "Phone systems for brokerages, agents and property managers. Take calls on your cell with the business number, text on Pro and up, and route leads to the right agent.",
+    `Phone systems for brokerages, agents and property managers. Take calls on your cell with the business number, text ${planPhrase("Business texting (SMS/MMS)")}, and route leads to the right agent.`,
   service: { name: "Real Estate Phone Systems", serviceType: "Business phone systems for real estate brokerages" },
   summary: "Help agents stay reachable at showings, with the business number on their calls.",
   hero: {
     lead: "Real Estate Phone Systems",
     bold: "That Keep Agents Reachable Away From the Desk",
-    body: "Agents spend the day at showings, listings and closings, and buyers don’t wait for a callback. Atlantis puts your business number on your agents’ cell phones, so calls reach them away from the office.",
+    body: "Agents spend the day at showings, listings and closings, and a buyer may call the next agent if no one picks up. Atlantis puts your business number on your agents’ cell phones, so calls reach them away from the office.",
   },
   photo: {
     src: "/images/realtor-on-phone-outside-listed-home.jpg",
@@ -26,7 +26,7 @@ export const realEstate: IndustryPage = {
     bold: "to the right agent.",
     caption: "Common real estate calls and how each can be handled",
     items: [
-      { caller: "“I’m calling about a listing.”", handled: "Ring the listing agent or a ring group of agents." },
+      { caller: "“I’m calling about a listing.”", handled: `Ring the listing agent, or a ring group of agents ${planPhrase("Ring groups and hunt groups")}.` },
       { caller: "“I want to sell my home.”", handled: "Give sellers their own menu option for your listing team." },
       { caller: "“Is my agent available?”", handled: "Callers can find any agent by name in the company directory." },
       { caller: "“I’m a tenant with a maintenance issue.”", handled: "Send property management calls to their own team and voicemail." },

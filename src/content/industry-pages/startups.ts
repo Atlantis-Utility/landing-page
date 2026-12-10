@@ -79,7 +79,7 @@ export const startups: IndustryPage = {
       },
       {
         title: "Remote-first companies",
-        body: `Give everyone the company number on their phone, and on their laptop ${planPhrase("Desktop app")}, wherever they live.`,
+        body: `Give everyone the company number on their phone, and on their laptop ${planPhrase("Desktop app")}, wherever they work in the US.`,
         icon: "Globe",
       },
       {
@@ -96,7 +96,7 @@ export const startups: IndustryPage = {
     items: [
       { title: "Business VoIP", body: `Answer your business number from a cell phone or desk phone, or from a laptop ${planPhrase("Desktop app")}.`, href: "/business-voip" },
       { title: "UCaaS", body: `Calls, video, chat and texting from one provider, under one business identity. Video and texting are ${planPhrase("Videoconferencing")}, team chat ${planPhrase("Team chat")}.`, href: "/ucaas" },
-      { title: "Business SMS", body: `Text customers from your business number, ${planPhrase("Business texting (SMS/MMS)")}.`, href: "/business-sms" },
+      { title: "Business SMS", body: `Text customers from your business number, ${planPhrase("Business texting (SMS/MMS)")}. Only text customers who’ve agreed to receive texts.`, href: "/business-sms" },
       { title: "AI Receptionist", body: "An add-on that greets callers and sends them to the right person.", href: "/ai-voice-agents/ai-receptionist" },
     ],
   },

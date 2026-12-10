@@ -68,7 +68,7 @@ export function SecuritySystemsPage() {
         items={page.faqs}
         ctaLabel="Talk to Us About Cameras"
       />
-      <ClosingCta image={null} />
+      <ClosingCta subline="Tell us what you need and we’ll put together a quote." image={null} />
     </PageShell>
   );
 }

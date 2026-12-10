@@ -39,7 +39,7 @@ export const retail: IndustryPage = {
     items: [
       {
         problem: "Staff leave customers to answer the phone",
-        fix: "An auto attendant shares your hours and address, so only the calls that need a person ring through.",
+        fix: "An auto attendant shares your hours and address, so fewer calls need a person to answer.",
         plan: planNote("Auto attendant"),
         icon: "Storefront",
       },
@@ -95,8 +95,8 @@ export const retail: IndustryPage = {
     intro: "These are the services that keep calls moving while staff help customers.",
     items: [
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment in the back room.", href: "/hosted-voip-pbx" },
-      { title: "Business SMS", body: `Text pickup notices and order updates from your business number, ${planPhrase("Business texting (SMS/MMS)")}.`, href: "/business-sms" },
-      { title: "AI Receptionist", body: "An add-on that answers common questions and passes callers to your team.", href: "/ai-voice-agents/ai-receptionist" },
+      { title: "Business SMS", body: `Text pickup notices and order updates from your business number, ${planPhrase("Business texting (SMS/MMS)")}. Only text customers who’ve agreed to receive texts.`, href: "/business-sms" },
+      { title: "AI Receptionist", body: "An add-on that greets callers and sends them to the right person on your team.", href: "/ai-voice-agents/ai-receptionist" },
       { title: "Business Phones", body: "Desk and cordless phones for the counter, the floor and the office.", href: "/products" },
     ],
   },

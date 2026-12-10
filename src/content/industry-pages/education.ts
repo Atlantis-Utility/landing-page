@@ -7,13 +7,13 @@ export const education: IndustryPage = {
   name: "Education",
   title: "School Phone Systems for K–12 and Colleges | Atlantis",
   description:
-    "Phone systems for schools and colleges. Route attendance, enrollment and teacher calls, page classrooms, and announce closures from any desk phone.",
+    "Phone systems for schools and colleges. Route attendance, enrollment and teacher calls, announce closures from any desk phone, and page classrooms on higher plans.",
   service: { name: "School Phone Systems", serviceType: "Business phone systems for schools and colleges" },
   summary: "Route attendance, enrollment and teacher calls, and page classrooms.",
   hero: {
     lead: "Phone Systems for Schools",
     bold: "That Get Families to the Right Office",
-    body: "Parents call about attendance, enrollment and pickups while the front office is managing a building full of students. Atlantis routes those calls by department and lets you reach classrooms with one announcement.",
+    body: `Parents call about attendance, enrollment and pickups while the front office is managing a building full of students. Atlantis routes those calls by department and, ${planPhrase("Phone paging")}, lets you page classroom desk phones with one announcement.`,
   },
   photo: {
     src: "/images/school-secretary-on-phone-at-front-office.jpg",
@@ -57,7 +57,7 @@ export const education: IndustryPage = {
       },
       {
         problem: "Closures need to reach callers fast",
-        fix: "Change the greeting from any desk phone or online, so callers hear about a closure once it’s decided.",
+        fix: "Change the greeting from any desk phone or online, so callers hear the new message as soon as you change it.",
         plan: planNote("Change greetings by phone"),
         icon: "CalendarCheck",
       },
@@ -97,7 +97,7 @@ export const education: IndustryPage = {
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment to keep on site.", href: "/hosted-voip-pbx" },
       { title: "Business Phones", body: "Desk and cordless phones for the front office, classrooms and staff on the move.", href: "/products" },
       { title: "POTS Line Replacement", body: "Plan ahead for copper lines still running fire alarms, elevators and fax machines.", href: "/pots-line-replacement" },
-      { title: "Number Porting", body: "Keep the numbers families already know.", href: "/number-porting" },
+      { title: "Number Porting", body: "In most cases, keep the numbers families already know.", href: "/number-porting" },
     ],
   },
   plans: {
@@ -120,12 +120,12 @@ export const education: IndustryPage = {
     {
       question: "Can we change the greeting for a closure?",
       answer:
-        "Yes. Record or switch greetings from any desk phone or online, so callers hear about a closure right away.",
+        "Yes. Record or switch greetings from any desk phone or online, so callers hear the new message as soon as you change it.",
     },
     {
       question: "Can several campuses share one system?",
       answer:
-        `Yes. Staff can dial extensions and transfer calls between campuses, and multi-site management is ${planPhrase("Multi-site management")}. Like any internet phone service, 911 calls depend on power, internet and a registered address for each location. We set up emergency addresses during installation.`,
+        `Yes. Staff can dial extensions and transfer calls between campuses, and multi-site management is ${planPhrase("Multi-site management")}. Like any internet phone service, 911 calls depend on power, internet and a registered address for each location. We help you register an emergency address for each location during setup.`,
     },
     fireAlarmFaq,
   ],

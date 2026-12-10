@@ -45,7 +45,7 @@ export const hospitality: IndustryPage = {
       {
         problem: "Staff are spread across the property",
         fix: "Intercom and phone paging reach housekeeping, maintenance and the kitchen, and cordless phones move with your staff.",
-        plan: planNote(["Intercom", "Intercom and paging"]),
+        plan: `Intercom and paging ${planPhrase("Intercom")}, cordless phones available`,
         icon: "SpeakerHigh",
       },
       {
@@ -96,7 +96,7 @@ export const hospitality: IndustryPage = {
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment in the back office.", href: "/hosted-voip-pbx" },
       { title: "Business Phones", body: "Desk and cordless phones for the front desk, the office and staff on the move.", href: "/products" },
       { title: "AI Receptionist", body: "An add-on that greets callers at busy times and sends them to the right desk.", href: "/ai-voice-agents/ai-receptionist" },
-      { title: "Business SMS", body: `Text guests confirmations and directions from your business number, ${planPhrase("Business texting (SMS/MMS)")}.`, href: "/business-sms" },
+      { title: "Business SMS", body: `Text guests confirmations and directions from your business number, ${planPhrase("Business texting (SMS/MMS)")}. Only text guests who’ve agreed to receive texts.`, href: "/business-sms" },
     ],
   },
   plans: {

@@ -40,7 +40,7 @@ export const managedIt = {
       {
         icon: "switches",
         title: "Switches",
-        body: "The boxes that connect every wired device. We keep them labeled, updated and set up so calls get through first.",
+        body: "The boxes that connect every wired device. We keep them labeled, updated and set up to give phone calls priority.",
       },
       {
         icon: "wifi",
@@ -97,7 +97,7 @@ export const managedIt = {
       {
         topic: "Calls break up when the office is busy",
         before: "Video calls, downloads and backups share the connection with your phones.",
-        after: "We set up your network so phone calls get through first.",
+        after: "We set up your network to give phone calls priority over other traffic.",
       },
       {
         topic: "Problems bounce between providers",
@@ -176,7 +176,7 @@ export const managedIt = {
     {
       question: "Why have one team for phones and the network?",
       answer:
-        "Call quality depends on the network. When one team looks after both, problems get fixed instead of being passed between providers.",
+        "Call quality depends on the network. When one team looks after both, you have one team to call instead of problems being passed between providers.",
     },
     {
       question: "How do we get started?",

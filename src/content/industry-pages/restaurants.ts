@@ -38,7 +38,7 @@ export const restaurants: IndustryPage = {
     items: [
       {
         problem: "The phone rings in the middle of the rush",
-        fix: "An auto attendant shares your hours, address and parking, so only the calls that need a person ring through.",
+        fix: "An auto attendant shares your hours, address and parking, so fewer calls need a person to answer.",
         plan: planNote("Auto attendant"),
         icon: "ForkKnife",
       },
@@ -93,8 +93,8 @@ export const restaurants: IndustryPage = {
     bold: "the host stand phone.",
     intro: "These are the services that keep calls moving while your team serves.",
     items: [
-      { title: "AI Receptionist", body: "An add-on that answers common questions and passes callers to your team.", href: "/ai-voice-agents/ai-receptionist" },
-      { title: "Business SMS", body: `Text guests when a table or order is ready, from your business number ${planPhrase("Business texting (SMS/MMS)")}.`, href: "/business-sms" },
+      { title: "AI Receptionist", body: "An add-on that greets callers and sends them to the right person on your team.", href: "/ai-voice-agents/ai-receptionist" },
+      { title: "Business SMS", body: `Text guests when a table or order is ready, from your business number ${planPhrase("Business texting (SMS/MMS)")}. Only text guests who’ve agreed to receive texts.`, href: "/business-sms" },
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment in the back office.", href: "/hosted-voip-pbx" },
       { title: "Business Phones", body: "Desk and cordless phones for the host stand, the kitchen and the office.", href: "/products" },
     ],
@@ -128,7 +128,7 @@ export const restaurants: IndustryPage = {
     {
       question: "Can an AI agent answer calls when we’re busy?",
       answer:
-        `Yes. AI agents are available ${planPhrase("AI receptionist")} on every plan. An AI receptionist can answer common questions and pass callers to your team.`,
+        `Yes. AI agents are available ${planPhrase("AI receptionist")} on every plan. An AI receptionist can greet callers and send them to the right person on your team.`,
       link: { href: "/ai-voice-agents/ai-receptionist", label: "Learn about the AI receptionist" },
     },
   ],

@@ -6,13 +6,13 @@ export const adAgencies: IndustryPage = {
   name: "Ad Agencies",
   title: "Phone Systems for Ad and Marketing Agencies | Atlantis",
   description:
-    "Phone systems for ad, media and PR agencies. Give each account team a line, hold client reviews over video and track calls by client for billing.",
+    "Phone systems for ad, media and PR agencies. Answer the agency’s number from anywhere, and on higher plans ring account teams together, hold video reviews and track calls by client.",
   service: { name: "Agency Phone Systems", serviceType: "Business phone systems for advertising agencies" },
   summary: "Keep clients close to their account team, in the office or away from it.",
   hero: {
     lead: "Phone Systems for Ad Agencies",
     bold: "That Keep Clients Close to Their Account Team",
-    body: "Clients expect to reach their account team the moment something changes, and your people are in reviews, shoots and meetings. Atlantis gives each team a line, rings them wherever they are and brings video into the same system.",
+    body: `Clients expect to reach their account team the moment something changes, and your people are in reviews, shoots and meetings. Atlantis can give each account team a ring group, ring desk and cell phones together and bring video into the same system, all ${planPhrase("Ring groups and hunt groups")}.`,
   },
   photo: {
     src: "/images/agency-director-on-desk-phone-in-studio.jpg",
@@ -27,7 +27,7 @@ export const adAgencies: IndustryPage = {
     items: [
       { caller: "“I need my account manager.”", handled: "Reach them by direct extension or the directory." },
       { caller: "“We’d like to talk about a new project.”", handled: "Send new business calls to your new business lead." },
-      { caller: "“Can we move today’s review?”", handled: "Ring the whole account team with a ring group." },
+      { caller: "“Can we move today’s review?”", handled: `Ring the whole account team with a ring group, ${planPhrase("Ring groups and hunt groups")}.` },
       { caller: "“Who handles media buying?”", handled: "Give each department its own menu option." },
       { caller: "“I’m calling about an invoice.”", handled: "Send billing questions to finance." },
     ],
@@ -50,7 +50,7 @@ export const adAgencies: IndustryPage = {
       },
       {
         problem: "Client reviews happen across too many tools",
-        fix: "Videoconferencing runs client reviews on the same system as your calls, chat and texts.",
+        fix: "Videoconferencing runs client reviews on the same system as your calls and texts.",
         plan: planNote("Videoconferencing"),
         icon: "VideoCamera",
       },

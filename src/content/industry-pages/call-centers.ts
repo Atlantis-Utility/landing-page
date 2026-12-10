@@ -7,13 +7,13 @@ export const callCenters: IndustryPage = {
   name: "Call Centers",
   title: "Call Center Phone Systems With Call Queues | Atlantis",
   description:
-    "Phone systems for call centers. Queue callers, route them by skill or language, see call volume in reports and connect calls to your CRM.",
+    `Phone systems for call centers. Queue callers, route them by skill or language, see call volume in reports and connect calls to your CRM, ${planPhrase("Call queues")}.`,
   service: { name: "Call Center Phone Systems", serviceType: "Business phone systems for call centers" },
   summary: "Queue callers and send each one to the next free agent.",
   hero: {
     lead: "Call Center Phone Systems",
     bold: "That Send Callers to the Next Free Agent",
-    body: "When calls are the work, a caller shouldn’t wait without hearing anything, and an agent shouldn’t sit idle while another is swamped. Atlantis queues callers, spreads calls across your team and shows supervisors what’s happening.",
+    body: `When calls are the work, a caller shouldn’t wait without hearing anything, and an agent shouldn’t sit idle while another is swamped. Atlantis queues callers, spreads calls across your team and shows supervisors what’s happening, ${planPhrase("Call queues")}.`,
   },
   photo: {
     src: "/images/call-center-agent-smiling-on-customer-call.jpg",
@@ -26,10 +26,10 @@ export const callCenters: IndustryPage = {
     bold: "to the right agent.",
     caption: "Common call center calls and how each can be handled",
     items: [
-      { caller: "“I need help with my account.”", handled: "Send support calls to a queue for the next free agent." },
-      { caller: "“Can I speak to someone in Spanish?”", handled: "Skill-based routing sends the call by language." },
-      { caller: "“I’d like to buy.”", handled: "Route sales calls to their own queue." },
-      { caller: "“I’ve been waiting a while.”", handled: "Queue messages play while callers wait." },
+      { caller: "“I need help with my account.”", handled: `Send support calls to a queue for the next free agent, ${planPhrase("Call queues")}.` },
+      { caller: "“Can I speak to someone in Spanish?”", handled: `Skill-based routing sends the call by language, ${planPhrase("Skill-based routing")}.` },
+      { caller: "“I’d like to buy.”", handled: `Route sales calls to their own queue, ${planPhrase("Call queues")}.` },
+      { caller: "“I’ve been waiting a while.”", handled: `Queue messages play while callers wait, ${planPhrase("Queue messages")}.` },
       { caller: "“I’m calling after hours.”", handled: "Send the call to voicemail or an overflow number." },
     ],
   },
@@ -57,7 +57,7 @@ export const callCenters: IndustryPage = {
       },
       {
         problem: "Agents retype what the caller already said",
-        fix: "Screen pops show caller information as the call rings, and CRM integrations connect calls to your customer records.",
+        fix: "Screen pops show caller information as the call rings, and CRM integrations can connect calls to your customer records. Ask about your CRM.",
         plan: planNote("Screen pops"),
         icon: "Database",
       },
@@ -79,7 +79,7 @@ export const callCenters: IndustryPage = {
       },
       {
         title: "Remote and hybrid teams",
-        body: `Agents answer from the desktop app or web phone at home, in the same queues as the office. Both apps are ${planPhrase("Desktop app")}.`,
+        body: `Agents answer from the desktop app or web phone at home, in the same queues as the office. Both apps are ${planPhrase("Desktop app")}, and queues ${planPhrase("Call queues")}.`,
         icon: "Globe",
       },
       {
@@ -96,7 +96,7 @@ export const callCenters: IndustryPage = {
     items: [
       { title: "UCaaS", body: `Calls, video, chat and texting for your agents, under one business identity. Video and texting are ${planPhrase("Videoconferencing")}, team chat ${planPhrase("Team chat")}.`, href: "/ucaas" },
       { title: "Integrations", body: `Connect calls to your CRM ${planPhrase("CRM integrations")}, Microsoft Teams on Enterprise, and email.`, href: "/integrations" },
-      { title: "AI Support Agent", body: "An add-on that answers common questions and writes up support tickets from calls.", href: "/ai-voice-agents/support-agent" },
+      { title: "AI Support Agent", body: "Add-ons that answer common questions (AI support agent) and create support tickets from calls (AI ticket creation).", href: "/ai-voice-agents/support-agent" },
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment to keep on site.", href: "/hosted-voip-pbx" },
     ],
   },

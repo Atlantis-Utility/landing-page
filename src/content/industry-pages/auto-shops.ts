@@ -7,13 +7,13 @@ export const autoShops: IndustryPage = {
   name: "Auto Shops",
   title: "Auto Shop Phone Systems for Repair Shops | Atlantis",
   description:
-    "Phone systems for auto repair shops and service departments. Separate appointment, status and parts calls, ring the bay and text customers updates.",
+    "Phone systems for auto repair shops and service departments. Separate appointment, status and parts calls, and on higher plans ring the bay and text updates.",
   service: { name: "Auto Shop Phone Systems", serviceType: "Business phone systems for auto repair shops" },
   summary: "Separate appointment, status and parts calls, and text updates from the shop.",
   hero: {
     lead: "Auto Shop Phone Systems",
     bold: "That Answer While You’re Under the Hood",
-    body: "Customers call about appointments, repair status and parts while your techs are in the bay and your service writer is at the counter. Atlantis separates those calls and lets you text updates from the shop’s number.",
+    body: `Customers call about appointments, repair status and parts while your techs are in the bay and your service writer is at the counter. Atlantis separates those calls and, ${planPhrase("Business texting (SMS/MMS)")}, lets you text updates from the shop’s number.`,
   },
   photo: {
     src: "/images/mechanic-on-phone-at-repair-shop-computer.jpg",
@@ -27,7 +27,7 @@ export const autoShops: IndustryPage = {
     caption: "Common auto shop calls and how each can be handled",
     items: [
       { caller: "“Can I book an appointment?”", handled: "Send scheduling calls to the service desk." },
-      { caller: "“Is my car ready?”", handled: "Ring the service writer, or text the customer an update." },
+      { caller: "“Is my car ready?”", handled: `Ring the service writer, or text the customer an update ${planPhrase("Business texting (SMS/MMS)")}.` },
       { caller: "“Do you have this part?”", handled: "Send parts questions to the parts counter." },
       { caller: "“How much will the repair cost?”", handled: "Ring the service writer’s phone or cell phone." },
       { caller: "“I’m calling after you’ve closed.”", handled: "Play your hours and send the call to voicemail." },
@@ -39,7 +39,7 @@ export const autoShops: IndustryPage = {
     items: [
       {
         problem: "The phone rings while everyone is working on cars",
-        fix: "An auto attendant separates appointments, repair status and parts, so each call goes to the person who can answer it.",
+        fix: "An auto attendant separates appointments, repair status and parts, so calls go to the person who handles them.",
         plan: planNote("Auto attendant"),
         icon: "Wrench",
       },
@@ -94,8 +94,8 @@ export const autoShops: IndustryPage = {
     bold: "the service desk phone.",
     intro: "These are the services that keep calls moving while your techs work.",
     items: [
-      { title: "Business SMS", body: `Text customers repair updates and photos from the shop’s number, ${planPhrase("Business texting (SMS/MMS)")}.`, href: "/business-sms" },
-      { title: "AI Scheduling Agent", body: "An add-on that books, moves and cancels appointments by phone.", href: "/ai-voice-agents/scheduling-agent" },
+      { title: "Business SMS", body: `Text customers repair updates and photos from the shop’s number, ${planPhrase("Business texting (SMS/MMS)")}. Only text customers who’ve agreed to receive texts.`, href: "/business-sms" },
+      { title: "AI Scheduling Agent", body: "An add-on that helps callers book, change or cancel appointments by phone.", href: "/ai-voice-agents/scheduling-agent" },
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment in the back office.", href: "/hosted-voip-pbx" },
       { title: "Business Phones", body: "Desk and cordless phones for the counter, the office and the bay.", href: "/products" },
     ],
@@ -120,7 +120,7 @@ export const autoShops: IndustryPage = {
     {
       question: "Can an AI agent book appointments?",
       answer:
-        `Yes. AI agents are available ${planPhrase("AI booking and scheduling")} on every plan, and the AI scheduling agent books, moves and cancels appointments by phone.`,
+        `Yes. AI agents are available ${planPhrase("AI booking and scheduling")} on every plan, and the AI scheduling agent helps callers book, change or cancel appointments by phone.`,
       link: { href: "/ai-voice-agents/scheduling-agent", label: "Learn about the AI scheduling agent" },
     },
     {

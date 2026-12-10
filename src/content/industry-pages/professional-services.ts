@@ -7,13 +7,13 @@ export const professionalServices: IndustryPage = {
   name: "Professional Services",
   title: "Phone Systems for Professional Services Firms | Atlantis",
   description:
-    "Phone systems for law, accounting and consulting firms. Give clients a direct line to their person, track calls by client and answer from anywhere.",
+    "Phone systems for law, accounting and consulting firms. Give clients a direct line to their person, answer from anywhere and, on higher plans, track calls by client.",
   service: { name: "Professional Services Phone Systems", serviceType: "Business phone systems for professional services firms" },
   summary: "Give clients a direct line to the person handling their work.",
   hero: {
     lead: "Phone Systems for Professional Services",
     bold: "That Put Clients Through to Their Person",
-    body: "Clients call to reach the person handling their work, not a general line. Atlantis gives each person a direct extension, rings them wherever they’re working and shows your firm’s number on outgoing calls.",
+    body: `Clients call to reach the person handling their work, not a general line. Atlantis gives each person a direct extension, rings their desk and cell phone together ${planPhrase("Simultaneous ring")} and shows your firm’s number on outgoing calls.`,
   },
   photo: {
     src: "/images/accountant-on-desk-phone-reviewing-documents.jpg",
@@ -97,7 +97,7 @@ export const professionalServices: IndustryPage = {
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment in the office.", href: "/hosted-voip-pbx" },
       { title: "Business VoIP", body: `Answer the firm’s number from a desk phone or cell phone, or from a computer ${planPhrase("Desktop app")}.`, href: "/business-voip" },
       { title: "Integrations", body: `Connect calls to your CRM ${planPhrase("CRM integrations")}, Microsoft Teams on Enterprise, and email.`, href: "/integrations" },
-      { title: "Number Porting", body: "Keep the numbers your clients already have saved.", href: "/number-porting" },
+      { title: "Number Porting", body: "In most cases, keep the numbers your clients already know.", href: "/number-porting" },
     ],
   },
   plans: {

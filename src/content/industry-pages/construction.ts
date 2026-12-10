@@ -6,13 +6,13 @@ export const construction: IndustryPage = {
   name: "Construction",
   title: "Construction Phone Systems for Contractors | Atlantis",
   description:
-    "Phone systems for contractors and trades. Reach crews on site from the business number, route estimates and billing, and forward urgent calls after hours.",
+    "Phone systems for contractors and trades. Reach crews on site from the business number, route estimates and billing, and send after-hours calls to an on-call phone.",
   service: { name: "Construction Phone Systems", serviceType: "Business phone systems for construction companies" },
   summary: "Reach crews on the job site, with your business number on outgoing calls.",
   hero: {
     lead: "Construction Phone Systems",
     bold: "That Reach Your Crews on the Job Site",
-    body: "Your office takes calls from clients, suppliers and inspectors while your team is spread across sites. Atlantis rings the right people wherever they’re working, and shows your business number on outgoing calls.",
+    body: `Your office takes calls from clients, suppliers and inspectors while your team is spread across sites. Atlantis can ring your crews on the mobile app at the job site, ring desk and cell phones together ${planPhrase("Simultaneous ring")}, and show your business number on outgoing calls.`,
   },
   photo: {
     src: "/images/site-foreman-on-phone-at-framing-job.jpg",
@@ -56,7 +56,7 @@ export const construction: IndustryPage = {
       },
       {
         problem: "Urgent calls come in after hours",
-        fix: "Business hours routing forwards urgent calls to an on-call phone and sends the rest to voicemail.",
+        fix: "After hours, calls can forward to an on-call phone, or a menu option can send urgent calls there and the rest to voicemail.",
         plan: planNote("Business hours routing"),
         icon: "MoonStars",
       },
@@ -94,7 +94,7 @@ export const construction: IndustryPage = {
     intro: "These are the services that keep calls moving between the office and the field.",
     items: [
       { title: "Business VoIP", body: "Answer the business number from a cell phone on site or a desk phone in the office.", href: "/business-voip" },
-      { title: "Business SMS", body: `Text customers photos, schedules and arrival times from your business number, ${planPhrase("Business texting (SMS/MMS)")}.`, href: "/business-sms" },
+      { title: "Business SMS", body: `Text customers photos, schedules and arrival times from your business number, ${planPhrase("Business texting (SMS/MMS)")}. Only text customers who’ve agreed to receive texts.`, href: "/business-sms" },
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment in the office.", href: "/hosted-voip-pbx" },
       { title: "POTS Line Replacement", body: "Plan ahead for the copper lines still running alarms and fax machines.", href: "/pots-line-replacement" },
     ],

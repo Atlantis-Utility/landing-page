@@ -66,7 +66,7 @@ export const securitySystems = {
       slug: "ptz",
       name: "PTZ camera",
       mount: "Pan, tilt and zoom",
-      body: "A camera that turns and zooms on command, so one camera can cover a large open area and follow what’s happening.",
+      body: "A camera that turns and zooms on command, so one camera can cover a large open area.",
       goodFor: ["Large lots and yards", "Warehouses", "Open shop floors"],
       image: { src: "/images/security-camera-ptz-under-canopy.jpg", alt: "PTZ dome security camera hanging from an outdoor canopy", position: "object-[60%_45%]" },
     },
@@ -92,7 +92,7 @@ export const securitySystems = {
   parts: [
     {
       title: "Cable to every camera",
-      body: "Each camera gets its own run back to your network closet, planned with the rest of your cabling.",
+      body: "Wired cameras get their own runs back to your network closet, planned with the rest of your cabling.",
       link: { label: "About network cabling", href: "/network-cabling" },
     },
     {

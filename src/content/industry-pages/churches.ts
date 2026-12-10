@@ -7,7 +7,7 @@ export const churches: IndustryPage = {
   name: "Churches",
   title: "Church Phone Systems for Church Offices | Atlantis",
   description:
-    "Phone systems for churches and ministries. Share service times in your greeting, route calls by ministry and forward urgent pastoral calls after hours.",
+    "Phone systems for churches and ministries. Share service times in your greeting, route calls by ministry and give urgent calls an after-hours menu option.",
   service: { name: "Church Phone Systems", serviceType: "Business phone systems for churches" },
   summary: "Share service times in your greeting and reach a pastor when it matters.",
   hero: {
@@ -30,7 +30,7 @@ export const churches: IndustryPage = {
       { caller: "“I need to talk to the pastor.”", handled: "Ring the pastor’s extension or cell phone." },
       { caller: "“We’d like to plan a wedding.”", handled: "Send weddings, baptisms and memorials to the church office." },
       { caller: "“How do I sign up for youth group?”", handled: "Give each ministry its own menu option." },
-      { caller: "“It’s urgent and the office is closed.”", handled: "Forward urgent calls to an on-call pastor." },
+      { caller: "“It’s urgent and the office is closed.”", handled: "An after-hours menu option forwards urgent calls to an on-call pastor." },
     ],
   },
   problems: {
@@ -39,7 +39,7 @@ export const churches: IndustryPage = {
     items: [
       {
         problem: "The same questions fill the office’s day",
-        fix: "An auto attendant shares service times and directions, so only the calls that need a person ring through.",
+        fix: "An auto attendant shares service times and directions, so fewer calls need a person to answer.",
         plan: planNote("Auto attendant"),
         icon: "Church",
       },
@@ -51,7 +51,7 @@ export const churches: IndustryPage = {
       },
       {
         problem: "Urgent calls come after hours",
-        fix: "Business hours routing forwards urgent calls to an on-call pastor and sends the rest to voicemail.",
+        fix: "After hours, a menu option can forward urgent calls to an on-call pastor and send the rest to voicemail.",
         plan: planNote("Business hours routing"),
         icon: "MoonStars",
       },

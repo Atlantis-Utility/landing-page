@@ -96,8 +96,8 @@ export const nonProfit: IndustryPage = {
     items: [
       { title: "Business VoIP", body: `Answer the organization’s number from a cell phone or desk phone, or from a computer ${planPhrase("Desktop app")}.`, href: "/business-voip" },
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment to keep on site.", href: "/hosted-voip-pbx" },
-      { title: "Business SMS", body: `Text volunteers reminders and updates from your business number, ${planPhrase("Business texting (SMS/MMS)")}.`, href: "/business-sms" },
-      { title: "Number Porting", body: "Keep the numbers your donors and clients already know.", href: "/number-porting" },
+      { title: "Business SMS", body: `Text volunteers reminders and updates from your business number, ${planPhrase("Business texting (SMS/MMS)")}. Only text people who’ve agreed to receive texts.`, href: "/business-sms" },
+      { title: "Number Porting", body: "In most cases, keep the numbers your donors and clients already know.", href: "/number-porting" },
     ],
   },
   plans: {

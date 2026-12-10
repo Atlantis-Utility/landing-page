@@ -6,7 +6,7 @@ export const techCompanies: IndustryPage = {
   name: "Tech Companies",
   title: "Cloud Phone Systems for Tech Companies | Atlantis",
   description:
-    "Cloud phone systems for software and tech teams. Answer from your phone or computer, queue sales and support calls, and connect calls to your CRM and tools.",
+    "Cloud phone systems for software and tech teams. Answer from your phone or computer, and on higher plans queue sales and support calls and connect calls to your CRM.",
   service: { name: "Phone Systems for Tech Companies", serviceType: "Cloud business phone systems for technology companies" },
   summary: "Run your phones in the cloud, with mobile, desktop and web apps and your CRM connected.",
   hero: {
@@ -25,8 +25,8 @@ export const techCompanies: IndustryPage = {
     bold: "to the right team.",
     caption: "Common tech company calls and how each can be handled",
     items: [
-      { caller: "“I’d like a demo.”", handled: "Send sales calls to the sales team or its queue." },
-      { caller: "“Something isn’t working.”", handled: "Route support calls to a queue for the next free engineer." },
+      { caller: "“I’d like a demo.”", handled: `Send sales calls to the sales team, or to its queue ${planPhrase("Call queues")}.` },
+      { caller: "“Something isn’t working.”", handled: `Route support calls to a queue for the next free engineer, ${planPhrase("Call queues")}.` },
       { caller: "“I have a billing question.”", handled: "Send billing questions to finance." },
       { caller: "“I’m a partner.”", handled: "Give partners and resellers their own menu option." },
       { caller: "“I’m calling outside your hours.”", handled: "Send late calls to voicemail or an on-call number." },
@@ -50,7 +50,7 @@ export const techCompanies: IndustryPage = {
       },
       {
         problem: "Call data lives outside your CRM",
-        fix: "CRM integrations and screen pops bring caller details into the tools you use, and webhooks send call data to your own apps.",
+        fix: "CRM integrations and screen pops can bring caller details into your CRM (ask about yours), and webhooks send call data to your own apps.",
         plan: planNote(["CRM integrations", "CRM and screen pops"], ["Web hooks", "Webhooks"]),
         icon: "Database",
       },
@@ -73,7 +73,7 @@ export const techCompanies: IndustryPage = {
       },
       {
         title: "IT and managed service providers",
-        body: `Route support calls by skill ${planPhrase("Skill-based routing")}, and forward urgent calls to an on-call engineer after hours.`,
+        body: `Route support calls by skill ${planPhrase("Skill-based routing")}, and give urgent calls an after-hours menu option that forwards to an on-call engineer.`,
         icon: "Desktop",
       },
       {
@@ -83,7 +83,7 @@ export const techCompanies: IndustryPage = {
       },
       {
         title: "Distributed teams",
-        body: `Give everyone the company number on their phone, and on their laptop ${planPhrase("Desktop app")}, wherever they work.`,
+        body: `Give everyone the company number on their phone, and on their laptop ${planPhrase("Desktop app")}, at home or in the office.`,
         icon: "Globe",
       },
     ],
@@ -95,8 +95,8 @@ export const techCompanies: IndustryPage = {
     items: [
       { title: "UCaaS", body: `Calls, video, chat and texting from one provider, under one business identity. Video and texting are ${planPhrase("Videoconferencing")}, team chat ${planPhrase("Team chat")}.`, href: "/ucaas" },
       { title: "Integrations", body: `Connect calls to your CRM ${planPhrase("CRM integrations")}, Microsoft Teams on Enterprise, and email.`, href: "/integrations" },
-      { title: "AI Support Agent", body: "An add-on that answers common questions and writes up support tickets from calls.", href: "/ai-voice-agents/support-agent" },
-      { title: "Business SMS", body: `Text customers from your business number, ${planPhrase("Business texting (SMS/MMS)")}.`, href: "/business-sms" },
+      { title: "AI Support Agent", body: "Add-ons that answer common questions (AI support agent) and create support tickets from calls (AI ticket creation).", href: "/ai-voice-agents/support-agent" },
+      { title: "Business SMS", body: `Text customers from your business number, ${planPhrase("Business texting (SMS/MMS)")}. Only text customers who’ve agreed to receive texts.`, href: "/business-sms" },
     ],
   },
   plans: {

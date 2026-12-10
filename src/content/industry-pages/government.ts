@@ -79,7 +79,7 @@ export const government: IndustryPage = {
       },
       {
         title: "Utility and special districts",
-        body: `Queue billing calls on busy days with call queues ${planPhrase("Call queues")}, and forward outage calls to an on-call phone after hours.`,
+        body: `Queue billing calls on busy days with call queues ${planPhrase("Call queues")}, and give outages an after-hours menu option that forwards to an on-call phone.`,
         icon: "Lightning",
       },
       {
@@ -97,7 +97,7 @@ export const government: IndustryPage = {
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment to keep on site.", href: "/hosted-voip-pbx" },
       { title: "SIP Trunking", body: `Keep the phone system you already own and connect it over the internet, ${planPhrase("SIP trunking")}.`, href: "/sip-trunking" },
       { title: "POTS Line Replacement", body: "Plan ahead for copper lines still running alarms, elevators and emergency phones.", href: "/pots-line-replacement" },
-      { title: "Number Porting", body: "Keep the numbers residents already know.", href: "/number-porting" },
+      { title: "Number Porting", body: "In most cases, keep the numbers residents already know.", href: "/number-porting" },
     ],
   },
   plans: {
@@ -126,7 +126,7 @@ export const government: IndustryPage = {
     {
       question: "Can departments in different buildings share one system?",
       answer:
-        `Yes. Staff can dial extensions and transfer calls between buildings, and multi-site management is ${planPhrase("Multi-site management")}. Like any internet phone service, 911 calls depend on power, internet and a registered address for each location. We set up emergency addresses during installation.`,
+        `Yes. Staff can dial extensions and transfer calls between buildings, and multi-site management is ${planPhrase("Multi-site management")}. Like any internet phone service, 911 calls depend on power, internet and a registered address for each location. We help you register an emergency address for each location during setup.`,
     },
     keepNumbersFaq(),
   ],

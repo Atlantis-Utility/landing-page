@@ -6,7 +6,7 @@ export const franchises: IndustryPage = {
   name: "Franchises",
   title: "Franchise Phone Systems for Every Location | Atlantis",
   description:
-    "Phone systems for franchisors and franchisees. Give every location the same greeting, transfer calls between them and see call activity in one place.",
+    "Phone systems for franchisors and franchisees. Give every location the same greeting, transfer calls between them and, on higher plans, see call reports across locations.",
   service: { name: "Franchise Phone Systems", serviceType: "Business phone systems for franchises" },
   summary: "Give every location the same greeting and connect them on one system.",
   hero: {
@@ -38,8 +38,8 @@ export const franchises: IndustryPage = {
     items: [
       {
         problem: "Every location sets up its phones differently",
-        fix: `Use the same greeting, menu and hold music at each location, and manage them all from one portal ${planPhrase("Multi-site management")}.`,
-        plan: planNote(["Custom greetings and menus", "Greetings and menus"], "Multi-site management"),
+        fix: `Use the same greeting and menu at each location, add your own hold music ${planPhrase("Custom music on hold")}, and manage them all from one portal ${planPhrase("Multi-site management")}.`,
+        plan: planNote(["Custom greetings and menus", "Greetings and menus"], ["Custom music on hold", "custom hold music"], "Multi-site management"),
         icon: "Storefront",
       },
       {
@@ -96,7 +96,7 @@ export const franchises: IndustryPage = {
       { title: "Hosted VoIP PBX", body: "One phone system in the cloud for every location, with no PBX equipment at any of them.", href: "/hosted-voip-pbx" },
       { title: "Business Phones", body: "Desk and cordless phones, configured and shipped to each location.", href: "/products" },
       { title: "AI Receptionist", body: "An add-on that greets callers the same way at every location.", href: "/ai-voice-agents/ai-receptionist" },
-      { title: "Number Porting", body: "Keep the numbers each location already has.", href: "/number-porting" },
+      { title: "Number Porting", body: "In most cases, keep the numbers each location’s customers already know.", href: "/number-porting" },
     ],
   },
   plans: {
@@ -117,7 +117,7 @@ export const franchises: IndustryPage = {
     },
     {
       question: "Can each location keep its own number?",
-      answer: "Yes. Each location can keep its own number, and we’ll look into moving the ones you have before you switch.",
+      answer: "In most cases, yes. We’ll look into moving each location’s number before you switch.",
       link: { href: "/number-porting", label: "Learn about number porting" },
     },
     {

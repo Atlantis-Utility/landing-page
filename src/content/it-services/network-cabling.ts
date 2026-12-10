@@ -25,7 +25,7 @@ export const networkCabling = {
     eyebrow: "From Desk to Closet",
     lead: "How one cable gets",
     bold: "from your desk to the network.",
-    body: "Every connection in the office follows the same path. Each part of it is planned, so the run works when it goes in and you can still trace it years later.",
+    body: "Every connection in the office follows the same path. Each part of it is planned and labeled, so you can still trace it years later.",
     items: [
       {
         title: "The wall jack",
@@ -79,7 +79,7 @@ export const networkCabling = {
     eyebrow: "Moving Offices",
     lead: "Planning a move?",
     bold: "Bring us in early.",
-    body: "Cabling is easiest before the walls and ceilings are finished. The earlier we see the space, the less you pay for work around finished rooms.",
+    body: "Cabling is easiest before the walls and ceilings are finished. The earlier we see the space, the less work there is around finished rooms.",
     items: [
       {
         when: "When you have a floor plan",
@@ -111,7 +111,7 @@ export const networkCabling = {
       },
     ],
     leaves: {
-      title: "Every job leaves you with",
+      title: "When we finish, you have",
       items: [
         "Runs labeled at both ends",
         "Runs brought back to one organized rack",

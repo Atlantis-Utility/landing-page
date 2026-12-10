@@ -6,7 +6,7 @@ export const manufacturingWarehousing: IndustryPage = {
   name: "Manufacturing & Warehousing",
   title: "Manufacturing and Warehouse Phone Systems | Atlantis",
   description:
-    "Phone systems for plants and warehouses. Reach staff on the floor with cordless phones and paging, and route orders, shipping and purchasing calls.",
+    "Phone systems for plants and warehouses. Reach staff on the floor with cordless phones, and paging on higher plans, and route orders, shipping and purchasing calls.",
   service: { name: "Manufacturing and Warehouse Phone Systems", serviceType: "Business phone systems for manufacturers and warehouses" },
   summary: "Reach people on the floor and at the dock, not only at a desk.",
   hero: {
@@ -142,7 +142,7 @@ export const manufacturingWarehousing: IndustryPage = {
     {
       question: "What about copper lines for alarms and gate phones?",
       answer:
-        "Those can usually move to a managed adapter. Before any line is cancelled, we help identify what’s connected to it so you can transition safely.",
+        "It depends on your alarm panel, the gate equipment and your local fire authority. Before any copper line is cancelled, we help identify what’s connected to it so you can confirm the right replacement with your alarm company or gate vendor.",
       link: { href: "/pots-line-replacement", label: "Learn about POTS line replacement" },
     },
   ],

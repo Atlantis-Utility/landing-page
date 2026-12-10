@@ -1,3 +1,4 @@
+import { planPhrase } from "@/content/plan-availability";
 import type { Faq } from "@/content/faq";
 
 // Grounded in what Atlantis already offers: custom AI agents "set up for other
@@ -11,7 +12,7 @@ export const customSoftware = {
     "Custom AI agents, phone system integrations and software built around how your business works, by the team behind your phones. Tell us what you need built.",
   summary: "AI agents, integrations and software built for your business.",
   heroBody:
-    "When off-the-shelf tools don’t fit, Atlantis builds what does: AI agents for tasks your team repeats, connections between your phone system and your other apps, and software made for your business.",
+    "When off-the-shelf tools don’t fit, Atlantis can build what does: AI agents for tasks your team repeats, connections between your phone system and your other apps, and software made for your business.",
   photo: {
     src: "/images/custom-software-team-planning-app-at-whiteboard.jpg",
     alt: "Software team planning an app at a whiteboard beside a screen of code",
@@ -89,7 +90,7 @@ export const customSoftware = {
     },
     {
       question: "Can you connect our phone system to our CRM?",
-      answer: "Ask about yours. We connect phone systems to CRMs and can send call data to your other apps as calls happen.",
+      answer: `Ask about yours. CRM integrations come ${planPhrase("CRM integrations")} and web hooks ${planPhrase("Web hooks")}. For a CRM or app that isn’t covered, we can look at building the connection.`,
     },
     {
       question: "How is this different from your AI voice agents?",

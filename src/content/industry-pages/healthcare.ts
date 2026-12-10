@@ -96,7 +96,7 @@ export const healthcare: IndustryPage = {
     intro: "These are the services that keep calls moving across your practice.",
     items: [
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment to keep on site.", href: "/hosted-voip-pbx" },
-      { title: "Business VoIP", body: "Answer the practice’s number from a desk phone, cell phone or computer.", href: "/business-voip" },
+      { title: "Business VoIP", body: `Answer the practice’s number from a desk phone, cell phone or, ${planPhrase("Desktop app")}, a computer.`, href: "/business-voip" },
       { title: "POTS Line Replacement", body: "Plan ahead for the copper lines still running fax machines, alarms and elevators.", href: "/pots-line-replacement" },
       { title: "Business Phones", body: "Desk and cordless phones for the front desk, exam rooms and back office.", href: "/products" },
     ],

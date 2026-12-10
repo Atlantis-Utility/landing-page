@@ -72,7 +72,7 @@ export const networkSecurity = {
 
   gaps: {
     eyebrow: "Common Gaps",
-    lead: "The network gaps we find most,",
+    lead: "The network gaps we often find,",
     bold: "and how we help close them.",
     items: [
       {
@@ -123,13 +123,13 @@ export const networkSecurity = {
   },
 
   team: {
-    lead: "Security that keeps",
-    bold: "your calls clear.",
+    lead: "Security set up",
+    bold: "with your calls in mind.",
     body: "A firewall that isn’t set up for voice can drop calls or cut off audio. Because we look after your phones too, security and call quality are set up together.",
     panels: [
       {
         title: "Set up with your phones in mind",
-        body: "We set up your firewall and network so calls come through clearly, without opening more than your phones need.",
+        body: "We set up your firewall and network with voice traffic in mind, without opening more than your phones need.",
       },
       {
         title: "One team to call",
@@ -147,14 +147,14 @@ export const networkSecurity = {
         "No. Equipment needs updates, passwords change and staff come and go. We set things up properly first, then keep them current.",
     },
     {
-      question: "Can guests use our Wi-Fi safely?",
+      question: "Can guests use our Wi-Fi?",
       answer:
-        "Yes. We give guests their own Wi-Fi network, kept separate from your computers, phones and card readers.",
+        "Yes. We can give guests their own Wi-Fi network, kept separate from your computers, phones and card readers.",
     },
     {
       question: "Will a firewall affect our phone calls?",
       answer:
-        "It can if it isn’t set up for voice. Because we look after your phones too, we set up your firewall so calls stay clear.",
+        "It can if it isn’t set up for voice. Because we look after your phones too, we set up your firewall with voice traffic in mind.",
     },
     {
       question: "Can staff connect to the office from home?",
