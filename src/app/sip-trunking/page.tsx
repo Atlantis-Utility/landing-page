@@ -225,7 +225,7 @@ export default function SipTrunkingPage() {
         ctaLabel="Ask Us About SIP Trunking"
       />
 
-      <ClosingCta image="/images/sip-trunking-team-reviewing-tablet-wide.jpg" imagePosition="object-[30%_35%]" />
+      <ClosingCta image="/images/sip-trunking-team-reviewing-tablet-wide.jpg" imageAlt="Team reviewing a tablet together outside the office" imagePosition="object-[30%_35%]" />
     </PageShell>
   );
 }

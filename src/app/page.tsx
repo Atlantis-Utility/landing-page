@@ -20,7 +20,7 @@ export default function Home() {
         <Features />
         <About />
         <Reviews />
-        <ClosingCta image="/images/business-team-coworking.png" />
+        <ClosingCta image="/images/business-team-coworking.png" imageAlt="Business team working together in a shared office" />
         <Guides />
       </main>
       <SiteFooter />

@@ -13,7 +13,7 @@ import { PlanRows } from "@/components/sections/PlanRows";
 import { faqText } from "@/content/faq";
 import { getIndustryPage, industryPageFaqs, industryPages, industryPath } from "@/content/industry-pages";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
-import { ogImage } from "@/lib/seo";
+import { shareImages } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -28,12 +28,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!page) notFound();
   const { title, description } = page;
   const path = industryPath(page);
+  const images = shareImages(page.photo);
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: path },
-    openGraph: { url: path, title, description, images: [ogImage] },
-    twitter: { title, description, images: [ogImage.url] },
+    openGraph: { url: path, title, description, images: images.openGraph },
+    twitter: { title, description, images: images.twitter },
   };
 }
 
@@ -103,7 +104,7 @@ export default async function IndustryPageRoute({ params }: Props) {
         }
         items={faqs}
       />
-      <ClosingCta image={page.banner?.src} imagePosition={page.banner?.position} />
+      <ClosingCta image={page.banner?.src} imageAlt={page.banner?.alt} imagePosition={page.banner?.position} />
     </PageShell>
   );
 }

@@ -10,7 +10,7 @@ export const securitySystems = {
     "Security cameras planned around what your business needs to see. Atlantis runs the cable, sets the cameras up on your network and looks after them with your phones.",
   summary: "Cameras planned, cabled and set up on your network.",
   heroBody:
-    "Atlantis plans your cameras around what you need to see, runs the cable behind them and sets them up on your network. The team behind your phones looks after them too.",
+    "Atlantis plans your cameras around what you need to see, runs the cable behind them and sets them up on your network. The team behind your phones supports them too.",
   photo: {
     src: "/images/security-camera-technician-mounting-camera-outside-business.jpg",
     alt: "Technician setting up a security camera on the outside wall of a business",
@@ -115,12 +115,17 @@ export const securitySystems = {
     {
       question: "Will cameras slow down our network or calls?",
       answer:
-        "Not when they’re set up properly. We keep cameras on their own network, so video doesn’t compete with your phone calls.",
+        "Not when they’re set up on their own network segment, which is how we install them, so video doesn’t compete with your phone calls.",
     },
     {
       question: "Can we view the cameras from a phone?",
       answer:
         "Ask us. Viewing options depend on the cameras and recorder you choose. We’ll set up access for the people who need it.",
+    },
+    {
+      question: "What does camera support include?",
+      answer:
+        "Firmware updates, adding or removing who can view the cameras, and troubleshooting when a camera or recorder stops working. Support is available Mon to Fri, 8am to 5pm PT.",
     },
     {
       question: "How long is footage kept?",

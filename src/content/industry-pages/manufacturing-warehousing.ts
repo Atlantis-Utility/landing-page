@@ -1,3 +1,4 @@
+import { planNote, planPhrase } from "../plan-availability";
 import type { IndustryPage } from "./types";
 
 export const manufacturingWarehousing: IndustryPage = {
@@ -17,7 +18,7 @@ export const manufacturingWarehousing: IndustryPage = {
     src: "/images/warehouse-supervisor-on-phone-with-checklist.jpg",
     alt: "Warehouse supervisor in a hard hat on a phone call, holding a checklist",
   },
-  banner: { src: "/images/warehouse-manager-scanning-inventory-wide.jpg", position: "object-[70%_50%]" },
+  banner: { src: "/images/warehouse-manager-scanning-inventory-wide.jpg", alt: "Warehouse manager scanning inventory on the shelves", position: "object-[70%_50%]" },
   calls: {
     eyebrow: "Common Caller Questions",
     lead: "Send each caller",
@@ -38,25 +39,25 @@ export const manufacturingWarehousing: IndustryPage = {
       {
         problem: "The person a caller needs is on the floor",
         fix: "Cordless phones move with your staff, and call parking lets them pick up a held call from any phone in the building.",
-        plan: "Cordless phones available, call parking on Pro and up",
+        plan: `Cordless phones available, call parking ${planPhrase("Call parking")}`,
         icon: "Warehouse",
       },
       {
         problem: "Announcements can’t reach the whole building",
         fix: "Phone paging sends announcements to a group of desk phones, and overhead paging connects your phone system to speakers.",
-        plan: "Phone paging on Pro and up, overhead paging as an add-on",
+        plan: planNote("Phone paging", "Overhead paging"),
         icon: "SpeakerHigh",
       },
       {
         problem: "Every call goes through reception",
         fix: "An auto attendant sends orders, shipping and purchasing calls straight to the right team.",
-        plan: "Included on every plan",
+        plan: planNote("Auto attendant"),
         icon: "Signpost",
       },
       {
         problem: "Shifts change but the phones don’t",
         fix: "Business hours routing changes where calls go by time of day, and hot desking lets each shift log in to a shared phone.",
-        plan: "Business hours routing on every plan, hot desking on Premium and up",
+        plan: planNote("Business hours routing", "Hot desking"),
         icon: "Hourglass",
       },
     ],
@@ -67,7 +68,7 @@ export const manufacturingWarehousing: IndustryPage = {
     items: [
       {
         title: "Manufacturers",
-        body: "Connect the front office, production floor and shipping, and page supervisors when a call is waiting.",
+        body: `Connect the front office, production floor and shipping, and page supervisors when a call is waiting, with phone paging ${planPhrase("Phone paging")}.`,
         icon: "Factory",
       },
       {
@@ -82,7 +83,7 @@ export const manufacturingWarehousing: IndustryPage = {
       },
       {
         title: "Multi-site operations",
-        body: "Dial extensions and transfer calls between plants and warehouses. Enterprise adds multi-site management.",
+        body: `Dial extensions and transfer calls between plants and warehouses. Multi-site management is ${planPhrase("Multi-site management")}.`,
         icon: "Buildings",
       },
     ],
@@ -95,13 +96,13 @@ export const manufacturingWarehousing: IndustryPage = {
       { title: "Business Phones", body: "Desk and cordless phones for the office, the floor and the dock.", href: "/products" },
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment to keep on site.", href: "/hosted-voip-pbx" },
       { title: "POTS Line Replacement", body: "Plan ahead for copper lines still running alarms, gate phones and fax machines.", href: "/pots-line-replacement" },
-      { title: "SIP Trunking", body: "Keep the phone system you own and connect it over the internet.", href: "/sip-trunking" },
+      { title: "SIP Trunking", body: `Keep the phone system you own and connect it over the internet, ${planPhrase("SIP trunking")}.`, href: "/sip-trunking" },
     ],
   },
   note: {
     lead: "A straight answer",
     bold: "on overhead paging.",
-    body: "Overhead paging is an add-on that connects your phone system to overhead speakers. Whether your current speakers can connect depends on the equipment, so tell us what you have and we’ll check it with you before you switch.",
+    body: `Overhead paging is available ${planPhrase("Overhead paging")}. It connects your phone system to overhead speakers. Whether your current speakers can connect depends on the equipment, so tell us what you have and we’ll check it with you before you switch.`,
     cta: "Ask About Paging",
     topicsTitle: "Worth telling us",
     topics: [
@@ -114,14 +115,14 @@ export const manufacturingWarehousing: IndustryPage = {
   plans: {
     lead: "Plans that fit",
     bold: "the size of your operation.",
-    intro: "Front offices often start with Basic or Pro. Pro adds intercom and paging, Premium adds hot desking and call queues, and multi-site operations can ask about Enterprise.",
+    intro: `Need intercom and paging? They’re ${planPhrase("Phone paging")}. Need hot desking and call queues? They’re ${planPhrase("Hot desking")}. Managing several sites from one portal? Multi-site management is ${planPhrase("Multi-site management")}. Not sure which plan fits? We’ll help you pick.`,
   },
   faqTitle: { lead: "Manufacturing and warehouse phone", bold: "questions." },
   faqs: [
     {
       question: "Can we page across the building?",
       answer:
-        "Yes. Phone paging on Pro and up sends announcements to a group of desk phones. Overhead paging, an add-on, connects your phone system to overhead speakers.",
+        `Yes. Phone paging ${planPhrase("Phone paging")} sends announcements to a group of desk phones. Overhead paging, available ${planPhrase("Overhead paging")}, connects your phone system to overhead speakers.`,
     },
     {
       question: "Do you offer cordless phones?",
@@ -136,7 +137,7 @@ export const manufacturingWarehousing: IndustryPage = {
     {
       question: "Can calls go to different people by shift?",
       answer:
-        "Yes. Business hours routing sends calls differently by time of day, and on Premium and up, hot desking lets each shift log in to a shared phone.",
+        `Yes. Business hours routing sends calls differently by time of day, and ${planPhrase("Hot desking")}, hot desking lets each shift log in to a shared phone.`,
     },
     {
       question: "What about copper lines for alarms and gate phones?",

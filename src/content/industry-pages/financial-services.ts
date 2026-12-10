@@ -1,3 +1,4 @@
+import { planNote, planPhrase } from "../plan-availability";
 import type { IndustryPage } from "./types";
 
 // The compliance wording makes no compliance claim: have Atlantis review it,
@@ -19,7 +20,7 @@ export const financialServices: IndustryPage = {
     src: "/images/financial-advisor-on-call-reviewing-document.jpg",
     alt: "Financial advisor on a call while reviewing a client document",
   },
-  banner: { src: "/images/financial-advisor-meeting-clients-wide.jpg", position: "object-[70%_50%]" },
+  banner: { src: "/images/financial-advisor-meeting-clients-wide.jpg", alt: "Financial advisor meeting with clients", position: "object-[70%_50%]" },
   calls: {
     eyebrow: "Common Client Calls",
     lead: "Send each client",
@@ -40,25 +41,25 @@ export const financialServices: IndustryPage = {
       {
         problem: "Clients can’t reach their advisor",
         fix: "Each advisor gets a direct extension, and simultaneous ring rings their desk phone and cell phone together.",
-        plan: "Direct extensions on every plan, simultaneous ring on Pro and up",
+        plan: planNote(["Direct extension per user", "Direct extensions"], "Simultaneous ring"),
         icon: "Signpost",
       },
       {
         problem: "Calls need to be kept for review",
         fix: "Call recording records calls automatically or on demand, and queue recording covers calls that come through a queue.",
-        plan: "Call recording on Pro and up, queue recording on Premium and up",
+        plan: planNote("Call recording", "Queue recording"),
         icon: "ShieldCheck",
       },
       {
         problem: "Spam calls interrupt the team",
         fix: "Block numbers and anonymous callers, and enhanced call blocking helps screen out spam and robocalls before they ring.",
-        plan: "Call blocking on every plan, enhanced call blocking on Premium and up",
+        plan: planNote("Call blocking", "Enhanced call blocking"),
         icon: "Prohibit",
       },
       {
         problem: "Client details are in another system",
         fix: "Screen pops show caller information as the call rings, and CRM integrations connect calls to client records.",
-        plan: "Included on Premium and up",
+        plan: planNote("Screen pops", ["CRM integrations", "CRM integrations"]),
         icon: "Database",
       },
     ],
@@ -69,12 +70,12 @@ export const financialServices: IndustryPage = {
     items: [
       {
         title: "Wealth and advisory firms",
-        body: "Give each advisor a direct line, and see client details on screen with Premium.",
+        body: `Give each advisor a direct line, and see client details on screen with screen pops ${planPhrase("Screen pops")}.`,
         icon: "ChartLineUp",
       },
       {
         title: "Insurance agencies",
-        body: "Route quotes, claims and service calls separately, and queue them on busy days with Premium.",
+        body: `Route quotes, claims and service calls separately, and queue them on busy days with call queues ${planPhrase("Call queues")}.`,
         icon: "Umbrella",
       },
       {
@@ -84,7 +85,7 @@ export const financialServices: IndustryPage = {
       },
       {
         title: "Accounting and tax firms",
-        body: "Handle tax season with ring groups and call queues, and track calls by client with account codes.",
+        body: `Handle tax season with ring groups ${planPhrase("Ring groups and hunt groups")} and call queues ${planPhrase("Call queues")}, and track calls by client with account codes ${planPhrase("Account code tracking")}.`,
         icon: "Calculator",
       },
     ],
@@ -95,8 +96,8 @@ export const financialServices: IndustryPage = {
     intro: "These are the services that keep client calls moving to the right advisor.",
     items: [
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment in the office.", href: "/hosted-voip-pbx" },
-      { title: "Integrations", body: "Connect calls to your CRM, Microsoft Teams and email.", href: "/integrations" },
-      { title: "Business VoIP", body: "Answer the firm’s number from a desk phone, cell phone or computer.", href: "/business-voip" },
+      { title: "Integrations", body: `Connect calls to your CRM ${planPhrase("CRM integrations")}, Microsoft Teams on Enterprise, and email.`, href: "/integrations" },
+      { title: "Business VoIP", body: `Answer the firm’s number from a desk phone or cell phone, or from a computer ${planPhrase("Desktop app")}.`, href: "/business-voip" },
       { title: "Number Porting", body: "Keep the numbers your clients already have saved.", href: "/number-porting" },
     ],
   },
@@ -111,7 +112,7 @@ export const financialServices: IndustryPage = {
   plans: {
     lead: "Plans that fit",
     bold: "the size of your firm.",
-    intro: "Small firms often start with Pro, which adds call recording and simultaneous ring. Firms that want screen pops and CRM integrations usually choose Premium, and multi-branch firms can ask about Enterprise.",
+    intro: `Need call recording and simultaneous ring? They’re ${planPhrase("Call recording")}. Want screen pops and CRM integrations? They’re ${planPhrase("Screen pops")}. Managing several branches from one portal? Multi-site management is ${planPhrase("Multi-site management")}. Not sure which plan fits? We’ll help you pick.`,
   },
   faqTitle: { lead: "Financial services phone", bold: "questions." },
   faqs: [
@@ -123,20 +124,20 @@ export const financialServices: IndustryPage = {
     {
       question: "Can we record client calls?",
       answer:
-        "Yes. Call recording comes with Pro and up. Consent rules for recording differ from state to state, so check them with your compliance team before you turn it on.",
+        `Yes. Call recording is included ${planPhrase("Call recording")}. Consent rules for recording differ from state to state, so check them with your compliance team before you turn it on. California and some other states require everyone on the call to agree to recording. We can add a recording notice to your greeting.`,
     },
     {
       question: "Can advisors answer from their cell phones?",
-      answer: "Yes. The mobile app comes with every plan, and calls made from it show your firm’s number.",
+      answer: `Yes. The mobile app is included ${planPhrase("Mobile app")}, and calls made from it show your firm’s number.`,
     },
     {
       question: "Can we block spam calls?",
       answer:
-        "Yes. Every plan can block numbers and anonymous callers, and enhanced call blocking on Premium and up helps screen out spam and robocalls.",
+        `Yes. Every plan can block numbers and anonymous callers, and enhanced call blocking ${planPhrase("Enhanced call blocking")} helps screen out spam and robocalls.`,
     },
     {
       question: "Can we connect calls to our CRM?",
-      answer: "Yes, on Premium and up. Ask about your CRM.",
+      answer: `Yes, ${planPhrase("CRM integrations")}. Ask about your CRM.`,
       link: { href: "/integrations", label: "See integrations" },
     },
   ],

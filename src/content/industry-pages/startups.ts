@@ -1,3 +1,4 @@
+import { planNote, planPhrase, startingPrice } from "../plan-availability";
 import { keepNumbersFaq } from "./shared";
 import type { IndustryPage } from "./types";
 
@@ -18,7 +19,7 @@ export const startups: IndustryPage = {
     src: "/images/startup-founder-on-phone-with-laptop.jpg",
     alt: "Startup founder on a phone call with a laptop open",
   },
-  banner: { src: "/images/startup-team-coworking-space-wide.jpg" },
+  banner: { src: "/images/startup-team-coworking-space-wide.jpg", alt: "Startup team working in a coworking space" },
   calls: {
     eyebrow: "Common Caller Needs",
     lead: "Send each caller",
@@ -38,26 +39,26 @@ export const startups: IndustryPage = {
     items: [
       {
         problem: "Founders hand out their personal cell number",
-        fix: "The mobile app puts a business number on your own phone, so customers never need your personal one.",
-        plan: "Included on every plan",
+        fix: "The mobile app puts a business number on your own phone, so you don’t have to hand out your personal one.",
+        plan: planNote("Mobile app"),
         icon: "DeviceMobile",
       },
       {
         problem: "There’s no office yet",
-        fix: "You don’t need desk phones. Answer from the mobile app, or from the desktop app and web phone on Pro and up.",
-        plan: "Mobile app on every plan, desktop app and web phone on Pro and up",
+        fix: `You don’t need desk phones. Answer from the mobile app, or from the desktop app and web phone ${planPhrase("Desktop app")}.`,
+        plan: planNote("Mobile app", ["Desktop app", "Desktop app and web phone"]),
         icon: "Globe",
       },
       {
         problem: "A small team covers every call",
         fix: "An auto attendant gives callers a menu, so a team of three sounds organized, and ring groups share the calls.",
-        plan: "Auto attendant on every plan, ring groups on Pro and up",
+        plan: planNote("Auto attendant", ["Ring groups and hunt groups", "Ring groups"]),
         icon: "Signpost",
       },
       {
         problem: "Today’s setup won’t fit next year",
         fix: "Add users from the admin portal as you hire, and move to a plan with more features when you need them.",
-        plan: "Plans start at $19.99 per user, per month",
+        plan: `Plans start at ${startingPrice} per user, per month`,
         icon: "RocketLaunch",
       },
     ],
@@ -68,7 +69,7 @@ export const startups: IndustryPage = {
     items: [
       {
         title: "Founders",
-        body: "Start on Basic with a business number, an auto attendant and the mobile app.",
+        body: `Start with a business number, an auto attendant and the mobile app, included ${planPhrase("Auto attendant")}.`,
         icon: "Lightbulb",
       },
       {
@@ -78,12 +79,12 @@ export const startups: IndustryPage = {
       },
       {
         title: "Remote-first companies",
-        body: "Give everyone the company number on their laptop and phone, wherever they live.",
+        body: `Give everyone the company number on their phone, and on their laptop ${planPhrase("Desktop app")}, wherever they live.`,
         icon: "Globe",
       },
       {
         title: "Scaling teams",
-        body: "Add call queues and CRM integrations on Premium when sales and support take off.",
+        body: `Add call queues and CRM integrations, ${planPhrase("Call queues")}, when sales and support take off.`,
         icon: "ChartLineUp",
       },
     ],
@@ -93,27 +94,27 @@ export const startups: IndustryPage = {
     bold: "your first business number.",
     intro: "These are the services that grow with you from the first hire.",
     items: [
-      { title: "Business VoIP", body: "Answer your business number from a cell phone, laptop or desk phone.", href: "/business-voip" },
-      { title: "UCaaS", body: "Calls, video, chat and texting from one provider, under one business identity.", href: "/ucaas" },
-      { title: "Business SMS", body: "Text customers from your business number, on Pro and up.", href: "/business-sms" },
+      { title: "Business VoIP", body: `Answer your business number from a cell phone or desk phone, or from a laptop ${planPhrase("Desktop app")}.`, href: "/business-voip" },
+      { title: "UCaaS", body: `Calls, video, chat and texting from one provider, under one business identity. Video and texting are ${planPhrase("Videoconferencing")}, team chat ${planPhrase("Team chat")}.`, href: "/ucaas" },
+      { title: "Business SMS", body: `Text customers from your business number, ${planPhrase("Business texting (SMS/MMS)")}.`, href: "/business-sms" },
       { title: "AI Receptionist", body: "An add-on that greets callers and sends them to the right person.", href: "/ai-voice-agents/ai-receptionist" },
     ],
   },
   plans: {
     lead: "Plans that fit",
     bold: "the size of your startup.",
-    intro: "Founders often start with Basic. Early teams usually move to Pro for texting and video, and Premium adds call queues and CRM integrations as sales and support grow.",
+    intro: `Need a business number, an auto attendant and the mobile app? They’re ${planPhrase("Auto attendant")}. Need texting and video? They’re ${planPhrase("Videoconferencing")}. Need call queues and CRM integrations as sales and support grow? They’re ${planPhrase("Call queues")}. Not sure which plan fits? We’ll help you pick.`,
   },
   faqTitle: { lead: "Startup phone", bold: "questions." },
   faqs: [
     {
       question: "Do we need desk phones?",
       answer:
-        "No. The mobile app comes with every plan, and Pro and up add the desktop app and web phone. Add desk phones whenever you want them.",
+        `No. The mobile app comes ${planPhrase("Mobile app")}, and the desktop app and web phone are ${planPhrase("Desktop app")}. Add desk phones whenever you want them.`,
     },
     {
       question: "Can we get a toll-free number?",
-      answer: "Yes. Every plan includes one free toll-free number, and more are available as an add-on.",
+      answer: `Yes. Every plan includes one free toll-free number, and more are available ${planPhrase("Toll-free numbers")}.`,
     },
     {
       question: "Will callers see our business number when we call from a cell phone?",

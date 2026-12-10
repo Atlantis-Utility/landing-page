@@ -204,7 +204,7 @@ export default function BusinessSmsPage() {
         ctaLabel="Ask About Business Texting"
       />
 
-      <ClosingCta image="/images/business-sms-texting-at-desk-wide.jpg" imagePosition="object-[40%_50%]" />
+      <ClosingCta image="/images/business-sms-texting-at-desk-wide.jpg" imageAlt="Person texting a customer from a phone at a desk" imagePosition="object-[40%_50%]" />
     </PageShell>
   );
 }

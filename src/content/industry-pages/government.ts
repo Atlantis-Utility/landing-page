@@ -1,3 +1,4 @@
+import { planNote, planPhrase } from "../plan-availability";
 import { keepNumbersFaq } from "./shared";
 import type { IndustryPage } from "./types";
 
@@ -18,7 +19,7 @@ export const government: IndustryPage = {
     src: "/images/city-hall-clerk-on-phone-at-service-counter.jpg",
     alt: "City hall clerk on the phone at a public service counter",
   },
-  banner: { src: "/images/pasadena-city-hall-wide.jpg" },
+  banner: { src: "/images/pasadena-city-hall-wide.jpg", alt: "Pasadena City Hall" },
   calls: {
     eyebrow: "Common Resident Calls",
     lead: "Send each resident",
@@ -38,26 +39,26 @@ export const government: IndustryPage = {
     items: [
       {
         problem: "Every call starts at the front counter",
-        fix: "An auto attendant offers a menu of departments, so residents reach the right office without a transfer.",
-        plan: "Included on every plan",
+        fix: "An auto attendant offers a menu of departments, so residents can reach the right office with fewer transfers.",
+        plan: planNote("Auto attendant"),
         icon: "Signpost",
       },
       {
         problem: "Closures and changed hours catch residents out",
         fix: "Change the greeting from a desk phone or online, and route calls differently on holidays and during closures.",
-        plan: "Included on every plan",
+        plan: planNote("Business hours routing"),
         icon: "CalendarCheck",
       },
       {
         problem: "Departments are spread across buildings",
-        fix: "Dial extensions and transfer calls between buildings on one system, and manage every site from one portal on Enterprise.",
-        plan: "Extensions on every plan, multi-site management on Enterprise",
+        fix: `Dial extensions and transfer calls between buildings on one system, and manage each site from one portal ${planPhrase("Multi-site management")}.`,
+        plan: planNote(["Extension dialing", "Extensions"], "Multi-site management"),
         icon: "Buildings",
       },
       {
         problem: "Busy days flood one line",
         fix: "Call queues hold residents in line and play messages while they wait, and call center reporting shows when the busy days are.",
-        plan: "Included on Premium and up",
+        plan: planNote("Call queues", "Call center reporting"),
         icon: "Hourglass",
       },
     ],
@@ -78,7 +79,7 @@ export const government: IndustryPage = {
       },
       {
         title: "Utility and special districts",
-        body: "Queue billing calls on busy days, and forward outage calls to an on-call phone after hours.",
+        body: `Queue billing calls on busy days with call queues ${planPhrase("Call queues")}, and forward outage calls to an on-call phone after hours.`,
         icon: "Lightning",
       },
       {
@@ -94,7 +95,7 @@ export const government: IndustryPage = {
     intro: "These are the services that keep calls moving between residents and your departments.",
     items: [
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment to keep on site.", href: "/hosted-voip-pbx" },
-      { title: "SIP Trunking", body: "Keep the phone system you already own and connect it over the internet.", href: "/sip-trunking" },
+      { title: "SIP Trunking", body: `Keep the phone system you already own and connect it over the internet, ${planPhrase("SIP trunking")}.`, href: "/sip-trunking" },
       { title: "POTS Line Replacement", body: "Plan ahead for copper lines still running alarms, elevators and emergency phones.", href: "/pots-line-replacement" },
       { title: "Number Porting", body: "Keep the numbers residents already know.", href: "/number-porting" },
     ],
@@ -102,14 +103,14 @@ export const government: IndustryPage = {
   plans: {
     lead: "Plans that fit",
     bold: "the size of your office.",
-    intro: "Small offices often start with Basic or Pro. Offices with busy public lines usually choose Premium for call queues, and multi-building offices can ask about Enterprise.",
+    intro: `Need ring groups or call recording? They’re ${planPhrase("Ring groups and hunt groups")}. Need call queues for a busy public line? They’re ${planPhrase("Call queues")}. Managing several buildings from one portal? Multi-site management is ${planPhrase("Multi-site management")}. Not sure which plan fits? We’ll help you pick.`,
   },
   faqTitle: { lead: "Government phone", bold: "questions." },
   faqs: [
     {
       question: "Can residents choose a department from a menu?",
       answer:
-        "Yes. The auto attendant on every plan can list your departments, and the company directory lets callers find staff by name.",
+        `Yes. The auto attendant ${planPhrase("Auto attendant")} can list your departments, and the company directory lets callers find staff by name.`,
     },
     {
       question: "Can we announce closures and holiday hours?",
@@ -119,13 +120,13 @@ export const government: IndustryPage = {
     {
       question: "Can we keep the phone system we already have?",
       answer:
-        "Often, yes. SIP trunking connects an existing phone system to our service, and it comes with Enterprise.",
+        `Often, yes. SIP trunking connects an existing phone system to our service, and it’s included ${planPhrase("SIP trunking")}.`,
       link: { href: "/sip-trunking", label: "Learn about SIP trunking" },
     },
     {
       question: "Can departments in different buildings share one system?",
       answer:
-        "Yes. Staff can dial extensions and transfer calls between buildings, and Enterprise adds multi-site management.",
+        `Yes. Staff can dial extensions and transfer calls between buildings, and multi-site management is ${planPhrase("Multi-site management")}. Like any internet phone service, 911 calls depend on power, internet and a registered address for each location. We set up emergency addresses during installation.`,
     },
     keepNumbersFaq(),
   ],

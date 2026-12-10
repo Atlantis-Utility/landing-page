@@ -1,3 +1,4 @@
+import { planNote, planPhrase } from "../plan-availability";
 import { comparePlansLink } from "./shared";
 import type { IndustryPage } from "./types";
 
@@ -11,14 +12,14 @@ export const callCenters: IndustryPage = {
   summary: "Queue callers and send each one to the next free agent.",
   hero: {
     lead: "Call Center Phone Systems",
-    bold: "That Send Every Caller to the Next Free Agent",
+    bold: "That Send Callers to the Next Free Agent",
     body: "When calls are the work, a caller shouldn’t wait without hearing anything, and an agent shouldn’t sit idle while another is swamped. Atlantis queues callers, spreads calls across your team and shows supervisors what’s happening.",
   },
   photo: {
     src: "/images/call-center-agent-smiling-on-customer-call.jpg",
     alt: "Call center agent smiling while helping a customer on his headset",
   },
-  banner: { src: "/images/call-center-agents-headsets-wide.jpg" },
+  banner: { src: "/images/call-center-agents-headsets-wide.jpg", alt: "Call center agents on headsets at their desks" },
   calls: {
     eyebrow: "Common Caller Needs",
     lead: "Send each caller",
@@ -39,25 +40,25 @@ export const callCenters: IndustryPage = {
       {
         problem: "Callers hang up while they wait",
         fix: "Call queues hold callers in line, play messages and send each call to the next free agent.",
-        plan: "Included on Premium and up",
+        plan: planNote("Call queues"),
         icon: "Hourglass",
       },
       {
         problem: "The wrong agent gets the call",
         fix: "Skill-based routing matches callers to agents by skill, language or team.",
-        plan: "Included on Premium and up",
+        plan: planNote("Skill-based routing"),
         icon: "Signpost",
       },
       {
         problem: "Supervisors can’t see the floor",
         fix: "Call center reporting shows call volume, queue activity and team performance.",
-        plan: "Included on Premium and up",
+        plan: planNote("Call center reporting"),
         icon: "ChartBar",
       },
       {
         problem: "Agents retype what the caller already said",
         fix: "Screen pops show caller information as the call rings, and CRM integrations connect calls to your customer records.",
-        plan: "Included on Premium and up",
+        plan: planNote("Screen pops"),
         icon: "Database",
       },
     ],
@@ -68,17 +69,17 @@ export const callCenters: IndustryPage = {
     items: [
       {
         title: "Customer support teams",
-        body: "Queue support calls, tag each one with a reason or outcome, and record queue calls for review.",
+        body: `Queue support calls, tag each one with a reason or outcome, and record queue calls for review, all ${planPhrase("Call queues")}.`,
         icon: "Headset",
       },
       {
         title: "Inbound sales",
-        body: "Give sales its own queue, and see caller details on screen before you answer.",
+        body: `Give sales its own queue, and see caller details on screen before you answer, with screen pops ${planPhrase("Screen pops")}.`,
         icon: "ChartLineUp",
       },
       {
         title: "Remote and hybrid teams",
-        body: "Agents answer from the desktop app or web phone at home, in the same queues as the office.",
+        body: `Agents answer from the desktop app or web phone at home, in the same queues as the office. Both apps are ${planPhrase("Desktop app")}.`,
         icon: "Globe",
       },
       {
@@ -93,8 +94,8 @@ export const callCenters: IndustryPage = {
     bold: "your queues.",
     intro: "These are the services that keep callers moving to the next free agent.",
     items: [
-      { title: "UCaaS", body: "Calls, video, chat and texting for your agents, under one business identity.", href: "/ucaas" },
-      { title: "Integrations", body: "Connect calls to your CRM, Microsoft Teams and email.", href: "/integrations" },
+      { title: "UCaaS", body: `Calls, video, chat and texting for your agents, under one business identity. Video and texting are ${planPhrase("Videoconferencing")}, team chat ${planPhrase("Team chat")}.`, href: "/ucaas" },
+      { title: "Integrations", body: `Connect calls to your CRM ${planPhrase("CRM integrations")}, Microsoft Teams on Enterprise, and email.`, href: "/integrations" },
       { title: "AI Support Agent", body: "An add-on that answers common questions and writes up support tickets from calls.", href: "/ai-voice-agents/support-agent" },
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment to keep on site.", href: "/hosted-voip-pbx" },
     ],
@@ -102,7 +103,7 @@ export const callCenters: IndustryPage = {
   note: {
     lead: "A straight answer",
     bold: "on call recording.",
-    body: "Call recording comes with Pro and up, and queue recording with Premium and up. Recording laws differ from state to state, and some require everyone on the call to agree, so check the rules with your legal team and set your greeting to match.",
+    body: `Call recording is included ${planPhrase("Call recording")}, and queue recording ${planPhrase("Queue recording")}. Recording laws differ from state to state, so check the rules with your legal team. California and some other states require everyone on the call to agree to recording. We can add a recording notice to your greeting.`,
     cta: "Ask About Call Recording",
     topicsTitle: "Worth raising",
     topics: [
@@ -115,34 +116,34 @@ export const callCenters: IndustryPage = {
   plans: {
     lead: "Plans that fit",
     bold: "the size of your center.",
-    intro: "Call centers usually choose Premium, which adds call queues, skill-based routing and reporting. Larger centers and custom setups can ask about Enterprise.",
+    intro: `Need call queues, skill-based routing and reporting? They’re ${planPhrase("Call queues")}. Running a larger center or a custom setup? Ask about Enterprise. Not sure which plan fits? We’ll help you pick.`,
   },
   faqTitle: { lead: "Call center phone", bold: "questions." },
   faqs: [
     {
       question: "Which plan includes call queues?",
       answer:
-        "Premium and Enterprise. Both include call queues, skill-based routing, queue messages, queue recording and call center reporting.",
+        `Call queues are ${planPhrase("Call queues")}, along with skill-based routing, queue messages, queue recording and call center reporting.`,
       link: comparePlansLink,
     },
     {
       question: "Can we route callers by language?",
-      answer: "Yes, on Premium and up. Skill-based routing sends callers to agents by skill, language or team.",
+      answer: `Yes, ${planPhrase("Skill-based routing")}. Skill-based routing sends callers to agents by skill, language or team.`,
     },
     {
       question: "Can agents work from home?",
       answer:
-        "Yes. Agents can answer from the mobile app on every plan, or from the desktop app and web phone on Pro and up.",
+        `Yes. Agents can answer from the mobile app ${planPhrase("Mobile app")}, or from the desktop app and web phone ${planPhrase("Web phone")}.`,
     },
     {
       question: "Can supervisors see call volume?",
       answer:
-        "Yes, on Premium and up. Call center reporting shows call volume, queue activity and team performance.",
+        `Yes, ${planPhrase("Call center reporting")}. Call center reporting shows call volume, queue activity and team performance.`,
     },
     {
       question: "Can we record calls?",
       answer:
-        "Yes. Call recording comes with Pro and up, and queue recording with Premium and up. Check the recording consent rules that apply to you before you turn it on.",
+        `Yes. Call recording is included ${planPhrase("Call recording")}, and queue recording ${planPhrase("Queue recording")}. Check the recording consent rules that apply to you before you turn it on. California and some other states require everyone on the call to agree to recording. We can add a recording notice to your greeting.`,
     },
   ],
 };

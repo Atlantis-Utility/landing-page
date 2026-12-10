@@ -1,3 +1,4 @@
+import { planNote, planPhrase } from "../plan-availability";
 import type { IndustryPage } from "./types";
 
 export const hospitality: IndustryPage = {
@@ -17,7 +18,7 @@ export const hospitality: IndustryPage = {
     src: "/images/hotel-receptionist-answering-guest-call.jpg",
     alt: "Hotel receptionist answering a guest call at the front desk",
   },
-  banner: { src: "/images/hotel-front-desk-guest-wide.jpg", position: "object-[70%_50%]" },
+  banner: { src: "/images/hotel-front-desk-guest-wide.jpg", alt: "Guest checking in at a hotel front desk", position: "object-[70%_50%]" },
   calls: {
     eyebrow: "Common Guest Calls",
     lead: "Send each guest",
@@ -38,25 +39,25 @@ export const hospitality: IndustryPage = {
       {
         problem: "The front desk is on the phone while guests wait",
         fix: "An auto attendant answers common questions and sends reservation, housekeeping and event calls to their own team.",
-        plan: "Included on every plan",
+        plan: planNote("Auto attendant"),
         icon: "Bed",
       },
       {
         problem: "Staff are spread across the property",
         fix: "Intercom and phone paging reach housekeeping, maintenance and the kitchen, and cordless phones move with your staff.",
-        plan: "Intercom and paging on Pro and up",
+        plan: planNote(["Intercom", "Intercom and paging"]),
         icon: "SpeakerHigh",
       },
       {
         problem: "Busy periods leave callers ringing",
         fix: "Ring groups ring several phones at once, and call queues hold callers in line for the next free person.",
-        plan: "Ring groups on Pro and up, call queues on Premium and up",
+        plan: planNote(["Ring groups and hunt groups", "Ring groups"], "Call queues"),
         icon: "Hourglass",
       },
       {
         problem: "Overnight calls have nowhere to go",
         fix: "Business hours routing sends late calls to the night desk or an on-call phone.",
-        plan: "Included on every plan",
+        plan: planNote("Business hours routing"),
         icon: "MoonStars",
       },
     ],
@@ -67,7 +68,7 @@ export const hospitality: IndustryPage = {
     items: [
       {
         title: "Hotels and motels",
-        body: "Separate reservations, the front desk and housekeeping, and queue calls when the lines are busy.",
+        body: `Separate reservations, the front desk and housekeeping, and queue calls when the lines are busy with call queues ${planPhrase("Call queues")}.`,
         icon: "Bed",
       },
       {
@@ -77,12 +78,12 @@ export const hospitality: IndustryPage = {
       },
       {
         title: "Event venues",
-        body: "Give events and catering their own line and voicemail, and text planners from your business number on Pro and up.",
+        body: `Give events and catering their own line and voicemail, and text planners from your business number ${planPhrase("Business texting (SMS/MMS)")}.`,
         icon: "CalendarCheck",
       },
       {
         title: "Groups of properties",
-        body: "Dial extensions and transfer calls between properties on one system. Enterprise adds multi-site management.",
+        body: `Dial extensions and transfer calls between properties on one system. Multi-site management is ${planPhrase("Multi-site management")}.`,
         icon: "Buildings",
       },
     ],
@@ -95,25 +96,25 @@ export const hospitality: IndustryPage = {
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment in the back office.", href: "/hosted-voip-pbx" },
       { title: "Business Phones", body: "Desk and cordless phones for the front desk, the office and staff on the move.", href: "/products" },
       { title: "AI Receptionist", body: "An add-on that greets callers at busy times and sends them to the right desk.", href: "/ai-voice-agents/ai-receptionist" },
-      { title: "Business SMS", body: "Text guests confirmations and directions from your business number, on Pro and up.", href: "/business-sms" },
+      { title: "Business SMS", body: `Text guests confirmations and directions from your business number, ${planPhrase("Business texting (SMS/MMS)")}.`, href: "/business-sms" },
     ],
   },
   plans: {
     lead: "Plans that fit",
     bold: "the size of your property.",
-    intro: "Small properties often start with Basic or Pro. Pro adds intercom and paging, Premium adds call queues for busy reservation lines, and groups of properties can ask about Enterprise.",
+    intro: `Need intercom and paging? They’re ${planPhrase("Intercom")}. Need call queues for busy reservation lines? They’re ${planPhrase("Call queues")}. Managing a group of properties from one portal? Multi-site management is ${planPhrase("Multi-site management")}. Not sure which plan fits? We’ll help you pick.`,
   },
   faqTitle: { lead: "Hospitality phone", bold: "questions." },
   faqs: [
     {
       question: "Can guests reach the right department without the front desk?",
       answer:
-        "Yes. An auto attendant on every plan lets callers choose reservations, housekeeping, events or another department from a menu.",
+        `Yes. An auto attendant ${planPhrase("Auto attendant")} lets callers choose reservations, housekeeping, events or another department from a menu.`,
     },
     {
       question: "Can staff page each other across the property?",
       answer:
-        "Yes. Intercom and phone paging come with Pro and up, and overhead paging is available as an add-on.",
+        `Yes. Intercom and phone paging are included ${planPhrase("Phone paging")}, and overhead paging is available ${planPhrase("Overhead paging")}.`,
     },
     {
       question: "Can you connect guest room phones?",
@@ -127,7 +128,7 @@ export const hospitality: IndustryPage = {
     },
     {
       question: "Can we text guests?",
-      answer: "Yes, on Pro and up. Send and receive texts, photos and files from your business number.",
+      answer: `Yes, ${planPhrase("Business texting (SMS/MMS)")}. Send and receive texts, photos and files from your business number. Only text customers who’ve agreed to receive texts, and honor opt-out requests.`,
       link: { href: "/business-sms", label: "Learn about business texting" },
     },
   ],

@@ -68,13 +68,12 @@ function Route() {
             {route.body}
           </p>
         </div>
-        <ol className="relative mt-12 grid gap-10 lg:mt-16 lg:grid-cols-4 lg:gap-8">
+        {/* A plain list with the step number as text, so the number isn't read or shown twice. */}
+        <ul className="relative mt-12 grid gap-10 lg:mt-16 lg:grid-cols-4 lg:gap-8">
           <span aria-hidden="true" className="absolute top-6 right-[12.5%] left-[12.5%] hidden h-1 rounded-full bg-brand-gradient lg:block" />
           {route.items.map((s, i) => (
             <li key={s.title} className="relative grid grid-cols-[3rem_minmax(0,1fr)] gap-5 lg:block lg:text-center">
-              <span
-                aria-hidden="true"
-                className="relative flex size-12 items-center justify-center rounded-full border-2 border-brand bg-canvas font-display text-title font-bold text-brand-strong lg:mx-auto"
+              <span className="relative flex size-12 items-center justify-center rounded-full border-2 border-brand bg-canvas font-display text-title font-bold text-brand-strong lg:mx-auto"
               >
                 {i + 1}
               </span>
@@ -84,7 +83,7 @@ function Route() {
               </div>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   );

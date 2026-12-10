@@ -117,7 +117,7 @@ export default function IntegrationsPage() {
         ctaLabel="Ask About Integrations"
       />
 
-      <ClosingCta image="/images/integrations-connected-apps-on-phone-wide.jpg" imagePosition="object-[60%_40%]" />
+      <ClosingCta image="/images/integrations-connected-apps-on-phone-wide.jpg" imageAlt="App icons connected on a smartphone screen" imagePosition="object-[60%_40%]" />
     </PageShell>
   );
 }

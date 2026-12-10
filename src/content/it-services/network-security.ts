@@ -12,20 +12,20 @@ export const networkSecurity = {
   hero: {
     lead: "Network Security",
     bold: "For the Network Your Business Runs On",
-    body: "Your phones, computers, cameras and card readers all share one network. Atlantis helps keep it locked down, so a default password or an old router doesn’t become a way in.",
+    body: "Your phones, computers, cameras and card readers all share one network. Atlantis helps lock it down, so a default password or an old router is less likely to become a way in.",
   },
   photo: {
     src: "/images/network-security-lead-on-call-checking-network.jpg",
     alt: "IT lead on a phone call while checking network equipment on a laptop",
   },
-  banner: { src: "/images/network-security-engineer-inspecting-rack-wide.jpg", position: "object-[30%_30%]" },
+  banner: { src: "/images/network-security-engineer-inspecting-rack-wide.jpg", alt: "Network engineer inspecting equipment in a server rack", position: "object-[30%_30%]" },
 
   // Outside in: each layer sits inside the one before it on the page.
   layers: {
     eyebrow: "How We Protect It",
     lead: "Protection in layers,",
     bold: "from the edge of your network in.",
-    body: "Most break-ins don’t need anything clever. They find a default password, an out-of-date router or a Wi-Fi network everyone has used. Each layer closes a different kind of gap.",
+    body: "Many break-ins start with simple gaps. They find a default password, an out-of-date router or a Wi-Fi network everyone has used. Each layer closes a different kind of gap.",
     items: [
       {
         label: "The edge",
@@ -63,7 +63,7 @@ export const networkSecurity = {
         body: "Staff come and go, and some work away from the office. We set up access so each person can reach what they need, and take it away when they leave.",
         points: [
           "Secure remote access for staff away from the office",
-          "Access removed when someone leaves",
+          "Access removed when you tell us someone has left",
           "Logins kept on record for when you need them",
         ],
       },
@@ -102,7 +102,7 @@ export const networkSecurity = {
     eyebrow: "Staff Changes",
     lead: "Staff changes are",
     bold: "security changes too.",
-    body: "Most offices remember the laptop and forget the network. Tell us when someone joins or leaves, and we’ll take care of the network and phone side.",
+    body: "It’s easy to secure the laptops and overlook the network. Tell us when someone joins or leaves, and we’ll take care of the network and phone side.",
     joins: {
       title: "When someone joins",
       items: [
@@ -159,7 +159,7 @@ export const networkSecurity = {
     {
       question: "Can staff connect to the office from home?",
       answer:
-        "Yes. We can set up secure remote access, so staff reach office files and systems without leaving your network exposed.",
+        "Yes. We can set up secure remote access, so staff reach office files and systems through a secure connection instead of open ports.",
     },
     {
       question: "Can you help us meet industry rules like HIPAA?",

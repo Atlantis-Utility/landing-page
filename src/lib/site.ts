@@ -6,10 +6,12 @@ import type { NavGroup, NavLink, NavPlainLink, PagePath } from "./pages";
 
 export const site = {
   name: "Atlantis",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // Set NEXT_PUBLIC_SITE_URL in Vercel for every environment; without it,
+  // canonical and share URLs fall back to the production domain.
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.atlantisutility.com",
   title: "Business Phone Systems for Your Business",
   description:
-    "Atlantis configures, ships and supports business phone systems nationwide. Answer every call at the desk, on a cell or after hours. Atlantis team since 1984.",
+    "Atlantis configures, ships and supports business phone systems nationwide. Take calls at the desk, on your cell, or route them after hours. Serving businesses since 1984.",
   foundingYear: 1984,
   region: "United States",
 };
@@ -37,7 +39,7 @@ export const mainNav: (NavGroup | NavPlainLink)[] = [
   },
   {
     label: "Features & AI",
-    description: "Texting, integrations and AI agents that answer, book and follow up for you.",
+    description: "Texting, integrations and AI agents that can answer calls, help book appointments and send follow-ups.",
     image: { src: "/images/placeholder-photo.svg", alt: "" },
     links: [
       { path: "/features" },
@@ -94,7 +96,7 @@ export const mainNav: (NavGroup | NavPlainLink)[] = [
   },
   {
     label: "Company",
-    description: "A business telecom team since 1984.",
+    description: "Serving businesses since 1984.",
     image: { src: "/images/placeholder-photo.svg", alt: "" },
     links: [
       { path: "/about-us" },
@@ -129,7 +131,7 @@ export const menuPreviews: Partial<Record<PagePath, { description: string; image
   "/ai-voice-agents/support-agent": { description: "Answers common questions and writes up support tickets from calls.", image: "/images/ai-support-robot-on-desk.jpg" },
   "/ai-voice-agents/sales-agent": { description: "Picks up new-customer calls and passes ready buyers to your sales team.", image: "/images/ai-sales-agent-robot-over-hand.jpg" },
   "/ai-voice-agents/scheduling-agent": { description: "Books, moves and cancels appointments by phone.", image: "/images/ai-scheduling-calendar-over-laptop.jpg" },
-  "/about-us": { description: "A business phone team since 1984, now in VoIP and the cloud.", image: "/images/about-team-smiling-in-office-meeting.jpg" },
+  "/about-us": { description: "Serving businesses since 1984, now in VoIP and the cloud.", image: "/images/about-team-smiling-in-office-meeting.jpg" },
   "/reviews": { description: "What businesses say about working with Atlantis.", image: "/images/reviews-five-star-rating-on-phone.jpg" },
   "/faq": { description: "Straight answers about pricing, switching, equipment and support.", image: "/images/faq-light-bulb-on-orange.jpg" },
   "/blog": { description: "Guides on phone systems, copper retirement and missed calls.", image: "/images/blog-desk-notebook-coffee-on-orange.jpg" },
@@ -171,7 +173,7 @@ export const business = {
   },
   phone: { display: "(805) 658-2329", tel: "+18056582329" },
   email: "customers@atlantisutility.com",
-  hoursSummary: "Mon to Fri, 8am to 5pm",
+  hoursSummary: "Mon to Fri, 8am to 5pm PT",
   timeZone: "America/Los_Angeles",
   reviewsUrl: "https://share.google/m7GhQaNt6yLIyA8cb",
 } as const;
@@ -192,7 +194,6 @@ export const socialLinks = [
   { label: "Instagram", href: "https://www.instagram.com/atlantisutilityinc/", icon: "instagram" },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/atlantis-utility/", icon: "linkedin" },
   { label: "YouTube", href: "https://www.youtube.com/@AtlantisUtility", icon: "youtube" },
-  { label: "Google reviews", href: "https://share.google/m7GhQaNt6yLIyA8cb", icon: "google" },
 ] as const;
 
 export const footerNav = [
@@ -203,7 +204,7 @@ export const footerNav = [
       { label: "Business VoIP", href: "/business-voip" },
       { label: "Hosted PBX", href: "/hosted-voip-pbx" },
       { label: "SIP Trunking", href: "/sip-trunking" },
-      { label: "Copper Line Replacement", href: "/pots-line-replacement" },
+      { label: "POTS Line Replacement", href: "/pots-line-replacement" },
     ],
   },
   {
@@ -218,7 +219,8 @@ export const footerNav = [
     links: [
       { label: "About Atlantis", href: "/about-us" },
       { label: "Our History", href: "/about-us#our-history" },
-      { label: "Customer Reviews", href: "https://share.google/m7GhQaNt6yLIyA8cb" },
+      { label: "Customer Reviews", href: "/reviews" },
+      { label: "Google Reviews", href: "https://share.google/m7GhQaNt6yLIyA8cb" },
       { label: "Blog & Resources", href: "/blog" },
       { label: "Contact Us", href: "/contact-us" },
     ],

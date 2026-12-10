@@ -23,7 +23,7 @@ export function IndustryServices({ services }: Pick<IndustryPage, "services">) {
                 className="group/row flex items-center justify-between gap-6 py-6 transition-colors hover:text-brand-strong focus-visible:text-brand-strong"
               >
                 <span>
-                  <span className="block font-display text-title-lg font-bold">{service.title}</span>
+                  <span className="block font-display text-title-lg font-bold">{service.title}</span>{" "}
                   <span className="mt-1 block text-body-snug text-ink">{service.body}</span>
                 </span>
                 <CaretRight

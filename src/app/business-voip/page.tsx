@@ -154,7 +154,7 @@ export default function BusinessVoipPage() {
         items={voipPageFaqs}
       />
 
-      <ClosingCta image="/images/business-team-discussing-voip-plan.jpg" imagePosition="object-[center_30%]" />
+      <ClosingCta image="/images/business-team-discussing-voip-plan.jpg" imageAlt="Business team discussing a phone plan around a table" imagePosition="object-[center_30%]" />
     </PageShell>
   );
 }

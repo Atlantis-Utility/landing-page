@@ -215,9 +215,9 @@ export function DesktopNav() {
                     />
                     {/* Re-keyed per preview so the text eases in each time it changes. */}
                     <span key={card.href} className="flex flex-col motion-safe:animate-[sms-in_0.4s_cubic-bezier(0.22,1,0.36,1)_both]">
-                      <span className="font-display text-title-lg font-bold">{card.title}</span>
+                      <span className="font-display text-title-lg font-bold">{card.title}</span>{" "}
                       <span className="mt-2 text-body-sm text-on-dark/85">{card.body}</span>
-                    </span>
+                    </span>{" "}
                     <span className="mt-4 inline-flex items-center gap-2 font-display text-label font-bold text-amber">
                       {card.cta}
                       <svg

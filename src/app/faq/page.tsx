@@ -132,7 +132,7 @@ export default function FaqPage() {
           </aside>
         </div>
       </div>
-      <ClosingCta image="/images/faq-light-bulb-on-orange-wide.jpg" imagePosition="object-[50%_40%]" />
+      <ClosingCta image="/images/faq-light-bulb-on-orange-wide.jpg" imageAlt="Light bulb on an orange background" imagePosition="object-[50%_40%]" />
     </PageShell>
   );
 }

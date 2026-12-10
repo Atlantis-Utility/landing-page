@@ -1,3 +1,4 @@
+import { planNote, planPhrase } from "../plan-availability";
 import { fireAlarmFaq } from "./shared";
 import type { IndustryPage } from "./types";
 
@@ -8,17 +9,17 @@ export const education: IndustryPage = {
   description:
     "Phone systems for schools and colleges. Route attendance, enrollment and teacher calls, page classrooms, and announce closures from any desk phone.",
   service: { name: "School Phone Systems", serviceType: "Business phone systems for schools and colleges" },
-  summary: "Route attendance, enrollment and teacher calls, and page every room.",
+  summary: "Route attendance, enrollment and teacher calls, and page classrooms.",
   hero: {
     lead: "Phone Systems for Schools",
     bold: "That Get Families to the Right Office",
-    body: "Parents call about attendance, enrollment and pickups while the front office is managing a building full of students. Atlantis routes those calls by department and lets you reach every room with one announcement.",
+    body: "Parents call about attendance, enrollment and pickups while the front office is managing a building full of students. Atlantis routes those calls by department and lets you reach classrooms with one announcement.",
   },
   photo: {
     src: "/images/school-secretary-on-phone-at-front-office.jpg",
     alt: "School secretary on the phone at the front office",
   },
-  banner: { src: "/images/students-walking-school-hallway-wide.jpg", position: "object-[70%_50%]" },
+  banner: { src: "/images/students-walking-school-hallway-wide.jpg", alt: "Students walking down a school hallway", position: "object-[70%_50%]" },
   calls: {
     eyebrow: "Common Family Calls",
     lead: "Send each family",
@@ -39,25 +40,25 @@ export const education: IndustryPage = {
       {
         problem: "The front office answers every call",
         fix: "An auto attendant sends attendance, enrollment and transportation calls to their own people and voicemail boxes.",
-        plan: "Included on every plan",
+        plan: planNote("Auto attendant"),
         icon: "Signpost",
       },
       {
         problem: "Teachers can’t take calls during class",
         fix: "Each teacher gets an extension and voicemail, with messages sent to email so they can reply between classes.",
-        plan: "Included on every plan",
+        plan: planNote("Voicemail to email"),
         icon: "Voicemail",
       },
       {
         problem: "Announcements need to reach every room",
         fix: "Phone paging announces to a group of desk phones, and overhead paging connects your phone system to speakers.",
-        plan: "Phone paging on Pro and up, overhead paging as an add-on",
+        plan: planNote("Phone paging", "Overhead paging"),
         icon: "SpeakerHigh",
       },
       {
         problem: "Closures need to reach callers fast",
-        fix: "Change the greeting from any desk phone or online, so callers hear about a closure as soon as it’s decided.",
-        plan: "Included on every plan",
+        fix: "Change the greeting from any desk phone or online, so callers hear about a closure once it’s decided.",
+        plan: planNote("Change greetings by phone"),
         icon: "CalendarCheck",
       },
     ],
@@ -68,7 +69,7 @@ export const education: IndustryPage = {
     items: [
       {
         title: "Elementary and middle schools",
-        body: "Give attendance its own line, and page classrooms from the front office on Pro and up.",
+        body: `Give attendance its own line, and page classrooms from the front office with phone paging ${planPhrase("Phone paging")}.`,
         icon: "Student",
       },
       {
@@ -78,12 +79,12 @@ export const education: IndustryPage = {
       },
       {
         title: "Colleges and training centers",
-        body: "Queue admissions and financial aid calls on busy days, with call queues on Premium and up.",
+        body: `Queue admissions and financial aid calls on busy days, with call queues ${planPhrase("Call queues")}.`,
         icon: "GraduationCap",
       },
       {
         title: "Districts and multi-campus schools",
-        body: "Dial extensions and transfer calls between campuses. Enterprise adds multi-site management.",
+        body: `Dial extensions and transfer calls between campuses. Multi-site management is ${planPhrase("Multi-site management")}.`,
         icon: "Buildings",
       },
     ],
@@ -102,14 +103,14 @@ export const education: IndustryPage = {
   plans: {
     lead: "Plans that fit",
     bold: "the size of your school.",
-    intro: "Small schools often start with Pro, which adds intercom and paging. Schools with busy admissions lines usually choose Premium, and districts can ask about Enterprise.",
+    intro: `Need intercom and paging? They’re ${planPhrase("Intercom")}. Need call queues for a busy admissions line? They’re ${planPhrase("Call queues")}. Running several campuses from one portal? Multi-site management is ${planPhrase("Multi-site management")}. Not sure which plan fits? We’ll help you pick.`,
   },
   faqTitle: { lead: "School phone", bold: "questions." },
   faqs: [
     {
       question: "Can we page classrooms?",
       answer:
-        "Yes. Phone paging on Pro and up announces to a group of desk phones, and overhead paging, an add-on, connects to speakers.",
+        `Yes. Phone paging ${planPhrase("Phone paging")} announces to a group of desk phones, and overhead paging, available ${planPhrase("Overhead paging")}, connects to speakers.`,
     },
     {
       question: "Can parents leave an attendance message?",
@@ -124,7 +125,7 @@ export const education: IndustryPage = {
     {
       question: "Can several campuses share one system?",
       answer:
-        "Yes. Staff can dial extensions and transfer calls between campuses, and Enterprise adds multi-site management.",
+        `Yes. Staff can dial extensions and transfer calls between campuses, and multi-site management is ${planPhrase("Multi-site management")}. Like any internet phone service, 911 calls depend on power, internet and a registered address for each location. We set up emergency addresses during installation.`,
     },
     fireAlarmFaq,
   ],

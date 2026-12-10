@@ -38,7 +38,7 @@ export type IndustryPage = {
   /** Beside the caller table. Falls back to the placeholder until supplied. */
   photo?: { src: string; alt: string };
   /** Wide photo behind the closing call to action. `position` is an object-position class. */
-  banner?: { src: string; position?: string };
+  banner?: { src: string; alt: string; position?: string };
 
   calls: SplitHeading & {
     eyebrow: string;

@@ -1,3 +1,4 @@
+import { planNote, planPhrase } from "../plan-availability";
 import { keepNumbersFaq } from "./shared";
 import type { IndustryPage } from "./types";
 
@@ -12,13 +13,13 @@ export const professionalServices: IndustryPage = {
   hero: {
     lead: "Phone Systems for Professional Services",
     bold: "That Put Clients Through to Their Person",
-    body: "Clients call to reach the person handling their work, not a general line. Atlantis gives each person a direct extension, rings them wherever they’re working and keeps your firm’s number on every call.",
+    body: "Clients call to reach the person handling their work, not a general line. Atlantis gives each person a direct extension, rings them wherever they’re working and shows your firm’s number on outgoing calls.",
   },
   photo: {
     src: "/images/accountant-on-desk-phone-reviewing-documents.jpg",
     alt: "Accountant on a desk phone while reviewing documents",
   },
-  banner: { src: "/images/professional-team-meeting-wide.jpg" },
+  banner: { src: "/images/professional-team-meeting-wide.jpg", alt: "Professional team in a meeting" },
   calls: {
     eyebrow: "Common Client Calls",
     lead: "Send each client",
@@ -39,25 +40,25 @@ export const professionalServices: IndustryPage = {
       {
         problem: "Clients can’t reach the person on their file",
         fix: "Each person gets a direct extension, and simultaneous ring rings their desk phone and cell phone together.",
-        plan: "Direct extensions on every plan, simultaneous ring on Pro and up",
+        plan: planNote(["Direct extension per user", "Direct extensions"], "Simultaneous ring"),
         icon: "Signpost",
       },
       {
         problem: "Time on the phone is hard to bill",
-        fix: "Account codes tag calls by client or matter, and call detail records show the time and length of every call.",
-        plan: "Call detail records on every plan, account codes on Premium and up",
+        fix: "Account codes tag calls by client or matter, and call detail records show the time and length of each call.",
+        plan: planNote("Call detail records", ["Account code tracking", "Account codes"]),
         icon: "Calculator",
       },
       {
         problem: "Your team works from the office, home and meetings",
-        fix: "Answer from the mobile app or, on Pro and up, the desktop app and web phone, with your firm’s number showing on every call.",
-        plan: "Mobile app on every plan, desktop app and web phone on Pro and up",
+        fix: `Answer from the mobile app or, ${planPhrase("Desktop app")}, the desktop app and web phone, with your firm’s number showing on outgoing calls.`,
+        plan: planNote("Mobile app", ["Desktop app", "Desktop app and web phone"]),
         icon: "DeviceMobile",
       },
       {
         problem: "Messages wait until someone is back at a desk",
         fix: "Voicemail to email sends each message to the inbox, and voicemail transcription lets you read it between meetings.",
-        plan: "Voicemail to email on every plan, transcription on Pro and up",
+        plan: planNote("Voicemail to email", ["Voicemail transcription", "Transcription"]),
         icon: "Voicemail",
       },
     ],
@@ -73,17 +74,17 @@ export const professionalServices: IndustryPage = {
       },
       {
         title: "Accounting firms",
-        body: "Handle busy season with ring groups and call queues, and tag client calls with account codes on Premium.",
+        body: `Handle busy season with ring groups ${planPhrase("Ring groups and hunt groups")} and call queues ${planPhrase("Call queues")}, and tag client calls with account codes ${planPhrase("Account code tracking")}.`,
         icon: "Calculator",
       },
       {
         title: "Consultancies",
-        body: "Keep consultants reachable on client sites with the mobile app, and meet over video on Pro and up.",
+        body: `Keep consultants reachable on client sites with the mobile app, and meet over video ${planPhrase("Videoconferencing")}.`,
         icon: "Briefcase",
       },
       {
         title: "Multi-office firms",
-        body: "Dial extensions and transfer calls between offices on one system. Enterprise adds multi-site management.",
+        body: `Dial extensions and transfer calls between offices on one system. Multi-site management is ${planPhrase("Multi-site management")}.`,
         icon: "Buildings",
       },
     ],
@@ -94,37 +95,37 @@ export const professionalServices: IndustryPage = {
     intro: "These are the services that keep client calls moving across your firm.",
     items: [
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment in the office.", href: "/hosted-voip-pbx" },
-      { title: "Business VoIP", body: "Answer the firm’s number from a desk phone, cell phone or computer.", href: "/business-voip" },
-      { title: "Integrations", body: "Connect calls to your CRM, Microsoft Teams and email.", href: "/integrations" },
+      { title: "Business VoIP", body: `Answer the firm’s number from a desk phone or cell phone, or from a computer ${planPhrase("Desktop app")}.`, href: "/business-voip" },
+      { title: "Integrations", body: `Connect calls to your CRM ${planPhrase("CRM integrations")}, Microsoft Teams on Enterprise, and email.`, href: "/integrations" },
       { title: "Number Porting", body: "Keep the numbers your clients already have saved.", href: "/number-porting" },
     ],
   },
   plans: {
     lead: "Plans that fit",
     bold: "the size of your firm.",
-    intro: "Most small firms start with Basic or Pro. Firms that bill by the call often choose Premium for account codes, and multi-office firms can ask about Enterprise.",
+    intro: `Need simultaneous ring, call recording or video? They’re ${planPhrase("Simultaneous ring")}. Billing by the call? Account codes are ${planPhrase("Account code tracking")}. Managing several offices from one portal? Multi-site management is ${planPhrase("Multi-site management")}. Not sure which plan fits? We’ll help you pick.`,
   },
   faqTitle: { lead: "Professional services phone", bold: "questions." },
   faqs: [
     {
       question: "Can each person at the firm have their own line?",
       answer:
-        "Yes. Every user gets a direct extension on every plan, and extra phone numbers are available as an add-on, so clients can dial a person without going through the menu.",
+        `Yes. Every user gets a direct extension ${planPhrase("Direct extension per user")}, and extra phone numbers are available ${planPhrase("Extra phone numbers")}, so clients can dial a person without going through the menu.`,
     },
     {
       question: "Can we track calls by client or matter?",
       answer:
-        "Yes, on Premium and up. Account code tracking tags calls by client or project, and call detail records on every plan show the time and length of each call.",
+        `Yes, ${planPhrase("Account code tracking")}. Account code tracking tags calls by client or project, and call detail records ${planPhrase("Call detail records")} show the time and length of each call.`,
     },
     {
       question: "Can we record client calls?",
       answer:
-        "Call recording is included on Pro and up. Consent rules for recording differ from state to state, so check them with your counsel before you turn it on.",
+        `Call recording is included ${planPhrase("Call recording")}. Consent rules for recording differ from state to state, so check them with your counsel before you turn it on. California and some other states require everyone on the call to agree to recording. We can add a recording notice to your greeting.`,
     },
     {
       question: "Can staff take calls from home?",
       answer:
-        "Yes. Every plan includes the mobile app, and Pro and up add the desktop app and web phone. Calls show your firm’s number.",
+        `Yes. Every plan includes the mobile app, and the desktop app and web phone are ${planPhrase("Desktop app")}. Calls show your firm’s number.`,
     },
     keepNumbersFaq(),
   ],

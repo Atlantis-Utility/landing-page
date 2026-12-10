@@ -26,7 +26,7 @@ export type ItServiceBase = {
   /** Used on the page and as the menu card photo. */
   photo: { src: string; alt: string };
   /** Wide photo behind the closing call to action. `position` is an object-position class. */
-  banner: { src: string; position?: string };
+  banner: { src: string; alt: string; position?: string };
   faqTitle: SplitHeading;
   /** At most five. */
   faqs: Faq[];

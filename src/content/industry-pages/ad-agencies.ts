@@ -1,3 +1,4 @@
+import { planNote, planPhrase } from "../plan-availability";
 import type { IndustryPage } from "./types";
 
 export const adAgencies: IndustryPage = {
@@ -17,7 +18,7 @@ export const adAgencies: IndustryPage = {
     src: "/images/agency-director-on-desk-phone-in-studio.jpg",
     alt: "Agency director on a desk phone in a creative studio",
   },
-  banner: { src: "/images/ad-agency-team-reviewing-campaign-wide.jpg" },
+  banner: { src: "/images/ad-agency-team-reviewing-campaign-wide.jpg", alt: "Agency team reviewing a campaign together" },
   calls: {
     eyebrow: "Common Client Calls",
     lead: "Send each client",
@@ -37,26 +38,26 @@ export const adAgencies: IndustryPage = {
     items: [
       {
         problem: "Clients can’t reach their team",
-        fix: "Ring groups ring everyone on an account at once, so a client call never depends on one person being free.",
-        plan: "Included on Pro and up",
+        fix: "Ring groups ring everyone on an account at once, so a client call doesn’t depend on one person being free.",
+        plan: planNote("Ring groups and hunt groups"),
         icon: "UsersThree",
       },
       {
         problem: "Your team works in the office, at home and on set",
-        fix: "Answer from the mobile app, the desktop app or the web phone, with the agency’s number showing on every call.",
-        plan: "Mobile app on every plan, desktop app and web phone on Pro and up",
+        fix: "Answer from the mobile app, the desktop app or the web phone, with the agency’s number showing on outgoing calls.",
+        plan: planNote("Mobile app", ["Desktop app", "Desktop app and web phone"]),
         icon: "DeviceMobile",
       },
       {
         problem: "Client reviews happen across too many tools",
         fix: "Videoconferencing runs client reviews on the same system as your calls, chat and texts.",
-        plan: "Included on Pro and up",
+        plan: planNote("Videoconferencing"),
         icon: "VideoCamera",
       },
       {
         problem: "Time on client calls doesn’t get billed",
         fix: "Account codes tag calls by client or project, ready for billing and reporting.",
-        plan: "Included on Premium and up",
+        plan: planNote("Account code tracking"),
         icon: "Calculator",
       },
     ],
@@ -67,12 +68,12 @@ export const adAgencies: IndustryPage = {
     items: [
       {
         title: "Creative agencies",
-        body: "Give each account team a ring group, and run reviews over video on Pro and up.",
+        body: `Give each account team a ring group, and run reviews over video, both ${planPhrase("Videoconferencing")}.`,
         icon: "Palette",
       },
       {
         title: "Media buying agencies",
-        body: "Route media, billing and client services separately, and track calls by client on Premium.",
+        body: `Route media, billing and client services separately, and track calls by client with account codes ${planPhrase("Account code tracking")}.`,
         icon: "ChartBar",
       },
       {
@@ -82,7 +83,7 @@ export const adAgencies: IndustryPage = {
       },
       {
         title: "Digital and web studios",
-        body: "Work from the desktop app and web phone, and connect calls to your CRM on Premium and up.",
+        body: `Work from the desktop app and web phone ${planPhrase("Desktop app")}, and connect calls to your CRM ${planPhrase("CRM integrations")}.`,
         icon: "Desktop",
       },
     ],
@@ -92,31 +93,31 @@ export const adAgencies: IndustryPage = {
     bold: "your client lines.",
     intro: "These are the services that keep client calls and reviews in one place.",
     items: [
-      { title: "UCaaS", body: "Calls, video, chat and texting from one provider, under one business identity.", href: "/ucaas" },
-      { title: "Integrations", body: "Connect calls to your CRM, Microsoft Teams and email.", href: "/integrations" },
-      { title: "Business VoIP", body: "Answer the agency’s number from a cell phone, desk phone or computer.", href: "/business-voip" },
+      { title: "UCaaS", body: `Calls, video, chat and texting from one provider, under one business identity. Video and texting are ${planPhrase("Videoconferencing")}, team chat ${planPhrase("Team chat")}.`, href: "/ucaas" },
+      { title: "Integrations", body: `Connect calls to your CRM ${planPhrase("CRM integrations")}, Microsoft Teams on Enterprise, and email.`, href: "/integrations" },
+      { title: "Business VoIP", body: `Answer the agency’s number from a cell phone or desk phone, or from a computer ${planPhrase("Desktop app")}.`, href: "/business-voip" },
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment in the office.", href: "/hosted-voip-pbx" },
     ],
   },
   plans: {
     lead: "Plans that fit",
     bold: "the size of your agency.",
-    intro: "Most agencies start with Pro, which adds video, ring groups and the desktop app. Agencies that bill by the call often choose Premium, and larger agencies can ask about Enterprise.",
+    intro: `Need video, ring groups and the desktop app? Start with Pro. They’re ${planPhrase("Videoconferencing")}. Billing by the call? Account codes are ${planPhrase("Account code tracking")}. Need Teams integration or a custom setup? Ask about Enterprise. Not sure which plan fits? We’ll help you pick.`,
   },
   faqTitle: { lead: "Agency phone", bold: "questions." },
   faqs: [
     {
       question: "Can each client have a line for their account team?",
       answer:
-        "Yes. Ring groups on Pro and up ring the whole team at once, and extra phone numbers are available as an add-on if a client needs its own number.",
+        `Yes. Ring groups ${planPhrase("Ring groups and hunt groups")} ring the whole team at once, and extra phone numbers are available ${planPhrase("Extra phone numbers")} if a client needs its own number.`,
     },
     {
       question: "Can we hold video reviews with clients?",
-      answer: "Yes. Videoconferencing is included on Pro and up.",
+      answer: `Yes. Videoconferencing is included ${planPhrase("Videoconferencing")}.`,
     },
     {
       question: "Can we track calls by client?",
-      answer: "Yes, on Premium and up. Account code tracking tags calls by client or project for billing and reporting.",
+      answer: `Yes, ${planPhrase("Account code tracking")}. Account code tracking tags calls by client or project for billing and reporting.`,
     },
     {
       question: "Does it work with Microsoft Teams?",
@@ -126,7 +127,7 @@ export const adAgencies: IndustryPage = {
     {
       question: "Can staff answer from home?",
       answer:
-        "Yes. Every plan includes the mobile app, and Pro and up add the desktop app and web phone. Calls show the agency’s number.",
+        `Yes. Every plan includes the mobile app, and the desktop app and web phone are ${planPhrase("Desktop app")}. Calls show the agency’s number.`,
     },
   ],
 };

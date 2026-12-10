@@ -66,7 +66,7 @@ export function CustomSoftwarePage() {
         items={page.faqs}
         ctaLabel="Tell Us What You Need"
       />
-      <ClosingCta image={page.banner.src} imagePosition={page.banner.position} />
+      <ClosingCta image={page.banner.src} imageAlt={page.banner.alt} imagePosition={page.banner.position} />
     </PageShell>
   );
 }

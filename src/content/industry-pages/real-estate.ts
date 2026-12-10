@@ -1,3 +1,4 @@
+import { planNote, planPhrase } from "../plan-availability";
 import { keepNumbersFaq } from "./shared";
 import type { IndustryPage } from "./types";
 
@@ -6,19 +7,19 @@ export const realEstate: IndustryPage = {
   name: "Real Estate",
   title: "Real Estate Phone Systems for Brokerages | Atlantis",
   description:
-    "Phone systems for brokerages, agents and property managers. Take calls and texts on your cell with the business number, and route leads to the right agent.",
+    "Phone systems for brokerages, agents and property managers. Take calls on your cell with the business number, text on Pro and up, and route leads to the right agent.",
   service: { name: "Real Estate Phone Systems", serviceType: "Business phone systems for real estate brokerages" },
-  summary: "Keep agents reachable at showings, with the business number on every call.",
+  summary: "Help agents stay reachable at showings, with the business number on their calls.",
   hero: {
     lead: "Real Estate Phone Systems",
     bold: "That Keep Agents Reachable Away From the Desk",
-    body: "Agents spend the day at showings, listings and closings, and buyers don’t wait for a callback. Atlantis puts your business number on every agent’s cell phone, so calls and texts reach them wherever they are.",
+    body: "Agents spend the day at showings, listings and closings, and buyers don’t wait for a callback. Atlantis puts your business number on your agents’ cell phones, so calls reach them away from the office.",
   },
   photo: {
     src: "/images/realtor-on-phone-outside-listed-home.jpg",
     alt: "Real estate agent on a phone call outside a home for sale",
   },
-  banner: { src: "/images/realtor-showing-couple-new-home-wide.jpg" },
+  banner: { src: "/images/realtor-showing-couple-new-home-wide.jpg", alt: "Real estate agent showing a couple around a new home" },
   calls: {
     eyebrow: "Common Caller Questions",
     lead: "Send each caller",
@@ -39,25 +40,25 @@ export const realEstate: IndustryPage = {
       {
         problem: "Agents miss calls while they’re out showing homes",
         fix: "The mobile app rings agents’ cell phones on the business line, and simultaneous ring rings the desk phone and cell phone together.",
-        plan: "Mobile app on every plan, simultaneous ring on Pro and up",
+        plan: planNote("Mobile app", ["Simultaneous ring", "simultaneous ring"]),
         icon: "DeviceMobile",
       },
       {
         problem: "Clients only have an agent’s personal number",
-        fix: "Calls and texts sent from the app show your business number, so client conversations stay with the brokerage.",
-        plan: "Mobile app on every plan, business texting on Pro and up",
+        fix: `Calls from the app show your business number. Business texting from the app is available ${planPhrase("Business texting (SMS/MMS)")}. Only text clients who’ve agreed to receive texts, and honor opt-out requests.`,
+        plan: planNote("Mobile app", ["Business texting (SMS/MMS)", "business texting"]),
         icon: "ChatText",
       },
       {
         problem: "New leads go cold in voicemail",
         fix: "Find me / follow me rings several numbers in order until someone answers, and ring groups share incoming leads across the team.",
-        plan: "Included on Pro and up",
+        plan: planNote(["Find me / follow me", "Find me / follow me"], ["Ring groups and hunt groups", "ring groups"]),
         icon: "Hourglass",
       },
       {
         problem: "Weekend calls have nowhere to go",
         fix: "Business hours routing handles weekends and holidays its own way, sending calls to the agent on duty or to voicemail.",
-        plan: "Included on every plan",
+        plan: planNote("Business hours routing"),
         icon: "CalendarCheck",
       },
     ],
@@ -68,12 +69,12 @@ export const realEstate: IndustryPage = {
     items: [
       {
         title: "Residential brokerages",
-        body: "Share buyer and seller leads with ring groups, and keep every agent on the brokerage’s number.",
+        body: `Share buyer and seller leads with ring groups ${planPhrase("Ring groups and hunt groups")}, and keep your agents on the brokerage’s number.`,
         icon: "HouseLine",
       },
       {
         title: "Commercial real estate",
-        body: "Give brokers direct extensions for the clients and owners they work with, and hold video calls on Pro and up.",
+        body: `Give brokers direct extensions for the clients and owners they work with, and hold video calls with clients ${planPhrase("Videoconferencing")}.`,
         icon: "Buildings",
       },
       {
@@ -93,8 +94,8 @@ export const realEstate: IndustryPage = {
     bold: "your agents’ phones.",
     intro: "These are the services that keep leads and clients moving to the right agent.",
     items: [
-      { title: "Business VoIP", body: "Answer the business number from a cell phone, desk phone or computer.", href: "/business-voip" },
-      { title: "Business SMS", body: "Text photos, documents and showing times from your business number, on Pro and up.", href: "/business-sms" },
+      { title: "Business VoIP", body: `Answer the business number from a cell phone, a desk phone or, ${planPhrase("Desktop app")}, a computer.`, href: "/business-voip" },
+      { title: "Business SMS", body: `Text photos, documents and showing times from your business number, ${planPhrase("Business texting (SMS/MMS)")}. Only text clients who’ve agreed to receive texts.`, href: "/business-sms" },
       { title: "AI Receptionist", body: "An add-on that greets callers and sends them to the right agent.", href: "/ai-voice-agents/ai-receptionist" },
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud for the whole brokerage.", href: "/hosted-voip-pbx" },
     ],
@@ -102,7 +103,7 @@ export const realEstate: IndustryPage = {
   plans: {
     lead: "Plans that fit",
     bold: "the size of your team.",
-    intro: "Solo agents often start with Basic or Pro. Brokerages that share leads across a team usually choose Pro or Premium, and multi-office brokerages can ask about Enterprise.",
+    intro: "Need texting? Start with Pro. Need more texts, or call queues for a larger team? Look at Premium. Multi-office brokerages can ask about Enterprise for multi-site management.",
   },
   faqTitle: { lead: "Real estate phone", bold: "questions." },
   faqs: [
@@ -114,7 +115,7 @@ export const realEstate: IndustryPage = {
     {
       question: "Can agents text clients from the business number?",
       answer:
-        "Yes, on Pro and up. Pro includes 250 texts a month and Premium includes 1,000, with photos and files. More texts are available as an add-on.",
+        "Yes, on Pro and up. Pro includes 250 texts a month and Premium includes 1,000, with photos and files. More texts are available as an add-on. Only text clients who’ve agreed to receive texts, and honor opt-out requests.",
       link: { href: "/business-sms", label: "Learn about business texting" },
     },
     {

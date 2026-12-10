@@ -16,7 +16,7 @@ export const customSoftware = {
     src: "/images/custom-software-team-planning-app-at-whiteboard.jpg",
     alt: "Software team planning an app at a whiteboard beside a screen of code",
   },
-  banner: { src: "/images/custom-software-developers-reviewing-build-wide.jpg", position: "object-[35%_35%]" },
+  banner: { src: "/images/custom-software-developers-reviewing-build-wide.jpg", alt: "Developers reviewing a software build together", position: "object-[35%_35%]" },
   builds: [
     {
       title: "AI agents for your own tasks",
@@ -25,8 +25,8 @@ export const customSoftware = {
     },
     {
       title: "Your phone system, connected",
-      body: "We connect your phone system to your CRM and the tools your team already uses, so call details land in the right place.",
-      example: "Every call logged against the right customer record.",
+      body: "We connect your phone system to your CRM and the tools your team already uses, so call details go to the apps you already use.",
+      example: "Calls logged against the matching customer record.",
     },
     {
       title: "Call data, sent where you need it",
@@ -100,7 +100,7 @@ export const customSoftware = {
     {
       question: "Do we need to use Atlantis phones?",
       answer:
-        "Many of our builds start from an Atlantis phone system, but not all of them. Tell us what you use today and we’ll tell you what’s possible.",
+        "Builds often start from an Atlantis phone system, but not all of them. Tell us what you use today and we’ll tell you what’s possible.",
     },
     {
       question: "How is a custom build priced?",

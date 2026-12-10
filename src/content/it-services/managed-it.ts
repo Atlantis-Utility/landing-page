@@ -12,13 +12,13 @@ export const managedIt = {
   hero: {
     lead: "Managed IT Services",
     bold: "From the Team Behind Your Phones",
-    body: "Your phones, computers and Wi-Fi all depend on the same network. Atlantis looks after it day to day, so when something stops working you make one call to a team that already knows your setup.",
+    body: "Your phones, computers and Wi-Fi all depend on the same network. Atlantis looks after it day to day, so when something stops working you make one call to a team that has your setup documented.",
   },
   photo: {
     src: "/images/managed-it-technician-walking-owner-through-network.jpg",
     alt: "IT technician walking a business owner through the equipment in their network rack",
   },
-  banner: { src: "/images/managed-it-team-reviewing-network-on-laptop-wide.jpg", position: "object-[70%_40%]" },
+  banner: { src: "/images/managed-it-team-reviewing-network-on-laptop-wide.jpg", alt: "IT team reviewing a network diagram on a laptop", position: "object-[70%_40%]" },
 
   scope: {
     eyebrow: "What We Look After",
@@ -67,7 +67,7 @@ export const managedIt = {
     items: [
       {
         title: "When something stops working",
-        body: "Call us. We already know how your network is set up, so we start from where the problem is instead of asking how everything is connected.",
+        body: "Call us, Mon to Fri, 8am to 5pm PT. Once we’ve documented your network, we start from where the problem is instead of asking how everything is connected. Ask us about options for after-hours issues.",
       },
       {
         title: "When your business changes",
@@ -75,12 +75,12 @@ export const managedIt = {
       },
       {
         title: "Over time",
-        body: "Equipment gets its updates, and we tell you what’s getting old before it fails, so replacements can be planned and budgeted.",
+        body: "Equipment gets its updates, and we let you know when equipment is getting old or stops receiving updates, so replacements can be planned and budgeted.",
       },
     ] satisfies Item[],
     record: {
       title: "Your network, written down.",
-      body: "We keep a record of what’s on your network, how it’s connected and where the logins are, so the next person who needs it can find it.",
+      body: "We keep a secure record of your network setup and admin access, so the next person who needs it can find it.",
     },
   },
 
@@ -102,12 +102,12 @@ export const managedIt = {
       {
         topic: "Problems bounce between providers",
         before: "The phone company blames the network, and the IT company blames the phones.",
-        after: "One team looks after both, so there’s no one to pass the problem to.",
+        after: "One team handles both your phones and your network, so problems don’t get passed between providers.",
       },
       {
         topic: "Equipment fails without warning",
         before: "Older routers and switches stop getting updates, then stop working.",
-        after: "We tell you what’s getting old and plan replacements before it fails.",
+        after: "We let you know when equipment is getting old or stops receiving updates, and plan replacements with you.",
       },
       {
         topic: "Wi-Fi drops in parts of the office",

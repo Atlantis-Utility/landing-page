@@ -6,16 +6,17 @@ import { FaqSplit } from "@/components/sections/FaqSplit";
 import { faqText } from "@/content/faq";
 import type { ItServiceBase, SplitHeading } from "@/content/it-services";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
-import { ogImage } from "@/lib/seo";
+import { shareImages } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export function itServiceMetadata({ path, title, description }: ItServiceBase): Metadata {
+export function itServiceMetadata({ path, title, description, photo }: ItServiceBase): Metadata {
+  const images = shareImages(photo);
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: path },
-    openGraph: { url: path, title, description, images: [ogImage] },
-    twitter: { title, description, images: [ogImage.url] },
+    openGraph: { url: path, title, description, images: images.openGraph },
+    twitter: { title, description, images: images.twitter },
   };
 }
 
@@ -70,7 +71,7 @@ export function ItServiceShell({
         ctaLabel={page.faqCta}
         flushTop={faqFlushTop}
       />
-      <ClosingCta image={page.banner.src} imagePosition={page.banner.position} />
+      <ClosingCta image={page.banner.src} imageAlt={page.banner.alt} imagePosition={page.banner.position} />
     </PageShell>
   );
 }

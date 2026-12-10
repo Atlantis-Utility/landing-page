@@ -40,6 +40,7 @@ export default function PricingPage() {
       <ClosingCta
         eyebrow="Simple Setup. Plug and Play."
         image="/images/pricing-two-colleagues-reviewing-plan-wide.jpg"
+        imageAlt="Two colleagues reviewing a phone plan together"
         imagePosition="object-[40%_0%]"
         title={
           <>

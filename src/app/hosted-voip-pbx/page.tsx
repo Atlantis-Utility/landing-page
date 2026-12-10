@@ -78,7 +78,7 @@ export default function HostedPbxPage() {
         }
         items={pbxPageFaqs}
       />
-      <ClosingCta image="/images/hosted-pbx-agent-on-headset-call-wide.jpg" imagePosition="object-[72%_40%]" />
+      <ClosingCta image="/images/hosted-pbx-agent-on-headset-call-wide.jpg" imageAlt="Agent on a headset call at a computer" imagePosition="object-[72%_40%]" />
     </PageShell>
   );
 }

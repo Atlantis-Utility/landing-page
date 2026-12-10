@@ -107,7 +107,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                     opens: d.opens,
                     closes: d.closes,
                   })),
-                sameAs: socialLinks.filter((s) => s.icon !== "google").map((s) => s.href),
+                sameAs: socialLinks.map((s) => s.href),
               },
               {
                 "@type": "WebSite",

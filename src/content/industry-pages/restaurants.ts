@@ -1,3 +1,4 @@
+import { planNote, planPhrase } from "../plan-availability";
 import type { IndustryPage } from "./types";
 
 export const restaurants: IndustryPage = {
@@ -11,13 +12,13 @@ export const restaurants: IndustryPage = {
   hero: {
     lead: "Restaurant Phone Systems",
     bold: "That Answer While Your Team Serves",
-    body: "The phone rings hardest when the dining room is full. Atlantis answers the questions every restaurant gets, from hours to directions, and rings the host stand when a caller needs a person.",
+    body: "The phone rings hardest when the dining room is full. Atlantis answers the questions restaurants often get, from hours to directions, and rings the host stand when a caller needs a person.",
   },
   photo: {
     src: "/images/host-taking-reservation-on-restaurant-phone.jpg",
     alt: "Restaurant host taking a reservation on the phone",
   },
-  banner: { src: "/images/restaurant-dining-room-guests-wide.jpg" },
+  banner: { src: "/images/restaurant-dining-room-guests-wide.jpg", alt: "Guests dining in a restaurant dining room" },
   calls: {
     eyebrow: "Common Diner Calls",
     lead: "Send each caller",
@@ -38,25 +39,25 @@ export const restaurants: IndustryPage = {
       {
         problem: "The phone rings in the middle of the rush",
         fix: "An auto attendant shares your hours, address and parking, so only the calls that need a person ring through.",
-        plan: "Included on every plan",
+        plan: planNote("Auto attendant"),
         icon: "ForkKnife",
       },
       {
         problem: "Takeout calls tie up the host",
         fix: "Ring groups ring the takeout station and the host stand together, so whoever is free answers.",
-        plan: "Included on Pro and up",
+        plan: planNote(["Ring groups and hunt groups", "Ring groups"]),
         icon: "Hourglass",
       },
       {
         problem: "Callers don’t know you’re closed",
         fix: "Business hours routing plays a closed message, and you can change the greeting for holidays from a desk phone.",
-        plan: "Included on every plan",
+        plan: planNote("Business hours routing"),
         icon: "MoonStars",
       },
       {
         problem: "Catering and event enquiries get lost",
         fix: "A menu option for catering sends those calls to a voicemail box that goes to email, so the right person follows up.",
-        plan: "Included on every plan",
+        plan: planNote("Voicemail to email"),
         icon: "Voicemail",
       },
     ],
@@ -72,17 +73,17 @@ export const restaurants: IndustryPage = {
       },
       {
         title: "Quick service and takeout",
-        body: "Send order calls to the takeout station, and text customers when their order is ready on Pro and up.",
+        body: `Send order calls to the takeout station, and text customers when their order is ready, ${planPhrase("Business texting (SMS/MMS)")}.`,
         icon: "Hamburger",
       },
       {
         title: "Cafés and bakeries",
-        body: "Start on Basic with an auto attendant and the mobile app, so the owner can answer from anywhere.",
+        body: `The auto attendant and the mobile app come ${planPhrase("Auto attendant")}, so the owner can answer from anywhere.`,
         icon: "Coffee",
       },
       {
         title: "Restaurant groups",
-        body: "Put every location on one system and transfer calls between them. Enterprise adds multi-site management.",
+        body: `Put your locations on one system and transfer calls between them. Multi-site management is ${planPhrase("Multi-site management")}.`,
         icon: "Buildings",
       },
     ],
@@ -93,7 +94,7 @@ export const restaurants: IndustryPage = {
     intro: "These are the services that keep calls moving while your team serves.",
     items: [
       { title: "AI Receptionist", body: "An add-on that answers common questions and passes callers to your team.", href: "/ai-voice-agents/ai-receptionist" },
-      { title: "Business SMS", body: "Text guests when a table or order is ready, from your business number on Pro and up.", href: "/business-sms" },
+      { title: "Business SMS", body: `Text guests when a table or order is ready, from your business number ${planPhrase("Business texting (SMS/MMS)")}.`, href: "/business-sms" },
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment in the back office.", href: "/hosted-voip-pbx" },
       { title: "Business Phones", body: "Desk and cordless phones for the host stand, the kitchen and the office.", href: "/products" },
     ],
@@ -101,7 +102,7 @@ export const restaurants: IndustryPage = {
   plans: {
     lead: "Plans that fit",
     bold: "the size of your restaurant.",
-    intro: "Single restaurants often start with Basic or Pro. Pro adds ring groups and texting, and restaurant groups can ask about Enterprise for multi-site management.",
+    intro: `Need ring groups and texting? They’re ${planPhrase("Ring groups and hunt groups")}. Running a restaurant group from one portal? Multi-site management is ${planPhrase("Multi-site management")}. Not sure which plan fits? We’ll help you pick.`,
   },
   faqTitle: { lead: "Restaurant phone", bold: "questions." },
   faqs: [
@@ -112,11 +113,11 @@ export const restaurants: IndustryPage = {
     },
     {
       question: "Can calls ring the host stand and the takeout station together?",
-      answer: "Yes, on Pro and up. Ring groups ring several phones at once or in order.",
+      answer: `Yes, ${planPhrase("Ring groups and hunt groups")}. Ring groups ring several phones at once or in order.`,
     },
     {
       question: "Can we text guests when their order is ready?",
-      answer: "Yes, on Pro and up. Send and receive texts, photos and files from your business number.",
+      answer: `Yes, ${planPhrase("Business texting (SMS/MMS)")}. Send and receive texts, photos and files from your business number. Only text customers who’ve agreed to receive texts, and honor opt-out requests.`,
       link: { href: "/business-sms", label: "Learn about business texting" },
     },
     {
@@ -127,7 +128,7 @@ export const restaurants: IndustryPage = {
     {
       question: "Can an AI agent answer calls when we’re busy?",
       answer:
-        "Yes. AI agents are an add-on on every plan. An AI receptionist can answer common questions and pass callers to your team.",
+        `Yes. AI agents are available ${planPhrase("AI receptionist")} on every plan. An AI receptionist can answer common questions and pass callers to your team.`,
       link: { href: "/ai-voice-agents/ai-receptionist", label: "Learn about the AI receptionist" },
     },
   ],

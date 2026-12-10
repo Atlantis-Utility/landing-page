@@ -19,7 +19,7 @@ export const pages = [
   { path: "/hosted-voip-pbx", title: "Hosted VoIP PBX", label: "Hosted PBX", parent: "/business-phone-systems" },
   { path: "/ucaas", title: "UCaaS (Unified Communications)", label: "UCaaS", parent: "/business-phone-systems" },
   { path: "/sip-trunking", title: "SIP Trunking", parent: "/business-phone-systems" },
-  { path: "/pots-line-replacement", title: "POTS Line Replacement", label: "POTS Replacement", parent: "/business-phone-systems" },
+  { path: "/pots-line-replacement", title: "POTS Line Replacement", label: "POTS Line Replacement", parent: "/business-phone-systems" },
   { path: "/number-porting", title: "Number Porting", parent: "/business-phone-systems" },
 
   // Features and AI
@@ -50,7 +50,7 @@ export const pages = [
   { path: "/industries/education", title: "Education", parent: "/industries" },
   { path: "/industries/call-centers", title: "Call Centers", parent: "/industries" },
   { path: "/industries/restaurants", title: "Restaurants", parent: "/industries" },
-  { path: "/industries/non-profit", title: "Non Profit", parent: "/industries" },
+  { path: "/industries/non-profit", title: "Nonprofit", parent: "/industries" },
   { path: "/industries/ad-agencies", title: "Ad Agencies", parent: "/industries" },
   { path: "/industries/franchises", title: "Franchises", parent: "/industries" },
   { path: "/industries/auto-shops", title: "Auto Shops", parent: "/industries" },

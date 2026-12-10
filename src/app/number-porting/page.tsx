@@ -147,7 +147,7 @@ export default function NumberPortingPage() {
         ctaLabel="Ask About My Numbers"
       />
 
-      <ClosingCta image="/images/number-porting-woman-on-desk-phone-wide.jpg" imagePosition="object-[75%_35%]" />
+      <ClosingCta image="/images/number-porting-woman-on-desk-phone-wide.jpg" imageAlt="Woman talking on an office desk phone" imagePosition="object-[75%_35%]" />
     </PageShell>
   );
 }

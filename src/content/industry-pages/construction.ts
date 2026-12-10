@@ -1,3 +1,4 @@
+import { planNote, planPhrase } from "../plan-availability";
 import type { IndustryPage } from "./types";
 
 export const construction: IndustryPage = {
@@ -7,17 +8,17 @@ export const construction: IndustryPage = {
   description:
     "Phone systems for contractors and trades. Reach crews on site from the business number, route estimates and billing, and forward urgent calls after hours.",
   service: { name: "Construction Phone Systems", serviceType: "Business phone systems for construction companies" },
-  summary: "Reach crews on the job site, with your business number on every call.",
+  summary: "Reach crews on the job site, with your business number on outgoing calls.",
   hero: {
     lead: "Construction Phone Systems",
     bold: "That Reach Your Crews on the Job Site",
-    body: "Your office takes calls from clients, suppliers and inspectors while your team is spread across sites. Atlantis rings the right people wherever they’re working, and keeps your business number on every call.",
+    body: "Your office takes calls from clients, suppliers and inspectors while your team is spread across sites. Atlantis rings the right people wherever they’re working, and shows your business number on outgoing calls.",
   },
   photo: {
     src: "/images/site-foreman-on-phone-at-framing-job.jpg",
     alt: "Site foreman on a cell phone at a house framing job",
   },
-  banner: { src: "/images/construction-crew-reviewing-plans-on-site-wide.jpg", position: "object-[70%_50%]" },
+  banner: { src: "/images/construction-crew-reviewing-plans-on-site-wide.jpg", alt: "Construction crew reviewing plans on a job site", position: "object-[70%_50%]" },
   calls: {
     eyebrow: "Common Caller Questions",
     lead: "Send each caller",
@@ -38,25 +39,25 @@ export const construction: IndustryPage = {
       {
         problem: "The office can’t reach the crew",
         fix: "The mobile app puts each foreman on the business system, so the office can transfer a call straight to their cell phone.",
-        plan: "Included on every plan",
+        plan: planNote("Mobile app"),
         icon: "HardHat",
       },
       {
         problem: "Client calls go to someone’s personal cell",
         fix: "Calls made from the mobile app show your business number, so the conversation stays with the company.",
-        plan: "Included on every plan",
+        plan: planNote("Mobile app"),
         icon: "DeviceMobile",
       },
       {
         problem: "One person in the office answers everything",
         fix: "An auto attendant sends estimates, billing and project calls to the right people, and ring groups ring several phones at once.",
-        plan: "Auto attendant on every plan, ring groups on Pro and up",
+        plan: planNote("Auto attendant", ["Ring groups and hunt groups", "Ring groups"]),
         icon: "Signpost",
       },
       {
         problem: "Urgent calls come in after hours",
         fix: "Business hours routing forwards urgent calls to an on-call phone and sends the rest to voicemail.",
-        plan: "Included on every plan",
+        plan: planNote("Business hours routing"),
         icon: "MoonStars",
       },
     ],
@@ -72,7 +73,7 @@ export const construction: IndustryPage = {
       },
       {
         title: "Specialty trades",
-        body: "Electrical, plumbing and HVAC companies can text photos and arrival times from the business number on Pro and up.",
+        body: `Electrical, plumbing and HVAC companies can text photos and arrival times from the business number ${planPhrase("Business texting (SMS/MMS)")}.`,
         icon: "Wrench",
       },
       {
@@ -82,7 +83,7 @@ export const construction: IndustryPage = {
       },
       {
         title: "Multi-office contractors",
-        body: "Dial extensions and transfer calls between offices and yards. Enterprise adds multi-site management.",
+        body: `Dial extensions and transfer calls between offices and yards. Multi-site management is ${planPhrase("Multi-site management")}.`,
         icon: "Buildings",
       },
     ],
@@ -93,7 +94,7 @@ export const construction: IndustryPage = {
     intro: "These are the services that keep calls moving between the office and the field.",
     items: [
       { title: "Business VoIP", body: "Answer the business number from a cell phone on site or a desk phone in the office.", href: "/business-voip" },
-      { title: "Business SMS", body: "Text customers photos, schedules and arrival times from your business number, on Pro and up.", href: "/business-sms" },
+      { title: "Business SMS", body: `Text customers photos, schedules and arrival times from your business number, ${planPhrase("Business texting (SMS/MMS)")}.`, href: "/business-sms" },
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment in the office.", href: "/hosted-voip-pbx" },
       { title: "POTS Line Replacement", body: "Plan ahead for the copper lines still running alarms and fax machines.", href: "/pots-line-replacement" },
     ],
@@ -101,7 +102,7 @@ export const construction: IndustryPage = {
   plans: {
     lead: "Plans that fit",
     bold: "the size of your company.",
-    intro: "Small contractors often start with Basic, since the mobile app comes with every plan. Companies that need ring groups and texting usually choose Pro, and larger or multi-office companies can ask about Enterprise.",
+    intro: `The mobile app is included ${planPhrase("Mobile app")}. Need ring groups and texting? They’re ${planPhrase("Ring groups and hunt groups")}. Managing several offices from one portal? Multi-site management is ${planPhrase("Multi-site management")}. Not sure which plan fits? We’ll help you pick.`,
   },
   faqTitle: { lead: "Construction phone", bold: "questions." },
   faqs: [
@@ -122,13 +123,13 @@ export const construction: IndustryPage = {
     {
       question: "Can we text customers photos and updates?",
       answer:
-        "Yes, on Pro and up. Send and receive texts, photos and files from your business number.",
+        `Yes, ${planPhrase("Business texting (SMS/MMS)")}. Send and receive texts, photos and files from your business number. Only text customers who’ve agreed to receive texts, and honor opt-out requests.`,
       link: { href: "/business-sms", label: "Learn about business texting" },
     },
     {
       question: "Does the office need desk phones?",
       answer:
-        "Not necessarily. Staff can use desk phones, the mobile app or, on Pro and up, the desktop app. Many offices mix desk phones and apps.",
+        `Not necessarily. Staff can use desk phones, the mobile app or, ${planPhrase("Desktop app")}, the desktop app. Many offices mix desk phones and apps.`,
       link: { href: "/products", label: "See our phones" },
     },
   ],

@@ -1,3 +1,4 @@
+import { planNote, planPhrase } from "../plan-availability";
 import type { IndustryPage } from "./types";
 
 export const franchises: IndustryPage = {
@@ -10,14 +11,14 @@ export const franchises: IndustryPage = {
   summary: "Give every location the same greeting and connect them on one system.",
   hero: {
     lead: "Franchise Phone Systems",
-    bold: "That Give Every Location the Same Experience",
-    body: "Each location needs its own phones, and every customer should hear the same greeting and get the same service. Atlantis puts your locations on one system, so they share a standard setup and can pass calls between them.",
+    bold: "That Give Your Locations the Same Setup",
+    body: "Each location needs its own phones, and customers should hear the same greeting wherever they call. Atlantis puts your locations on one system, so they share a standard setup and can pass calls between them.",
   },
   photo: {
     src: "/images/studio-manager-on-phone-at-front-desk.jpg",
     alt: "Fitness studio manager on the phone at the front desk",
   },
-  banner: { src: "/images/fitness-studio-group-class-wide.jpg" },
+  banner: { src: "/images/fitness-studio-group-class-wide.jpg", alt: "Group class in a fitness studio" },
   calls: {
     eyebrow: "Common Customer Calls",
     lead: "Send each customer",
@@ -37,26 +38,26 @@ export const franchises: IndustryPage = {
     items: [
       {
         problem: "Every location sets up its phones differently",
-        fix: "Use the same greeting, menu and hold music at every location, and manage them all from one portal on Enterprise.",
-        plan: "Greetings and menus on every plan, multi-site management on Enterprise",
+        fix: `Use the same greeting, menu and hold music at each location, and manage them all from one portal ${planPhrase("Multi-site management")}.`,
+        plan: planNote(["Custom greetings and menus", "Greetings and menus"], "Multi-site management"),
         icon: "Storefront",
       },
       {
         problem: "Calls can’t move between locations",
         fix: "Staff dial an extension to reach another location and transfer callers there directly.",
-        plan: "Included on every plan",
+        plan: planNote("Extension dialing"),
         icon: "Signpost",
       },
       {
         problem: "Head office can’t see what’s happening",
-        fix: "Call detail records show every call’s time and length, and call center reporting shows volume and team performance.",
-        plan: "Call detail records on every plan, reporting on Premium and up",
+        fix: "Call detail records show each call’s time and length, and call center reporting shows volume and team performance.",
+        plan: planNote("Call detail records", ["Call center reporting", "Reporting"]),
         icon: "ChartBar",
       },
       {
         problem: "Opening a new location takes too long",
         fix: "Phones are configured and shipped ready to plug in, and they set themselves up when connected.",
-        plan: "Included on every plan",
+        plan: planNote("Phone auto setup"),
         icon: "Plugs",
       },
     ],
@@ -77,7 +78,7 @@ export const franchises: IndustryPage = {
       },
       {
         title: "Service franchises",
-        body: "Keep technicians reachable on the mobile app, and text arrival times from the business number on Pro and up.",
+        body: `Keep technicians reachable on the mobile app, and text arrival times from the business number ${planPhrase("Business texting (SMS/MMS)")}.`,
         icon: "Wrench",
       },
       {
@@ -101,14 +102,14 @@ export const franchises: IndustryPage = {
   plans: {
     lead: "Plans that fit",
     bold: "the size of your system.",
-    intro: "Single locations often start with Basic or Pro. Owners of several locations usually choose Premium, and franchise systems that want multi-site management can ask about Enterprise.",
+    intro: `Need ring groups and texting? They’re ${planPhrase("Ring groups and hunt groups")}. Want call reporting across locations? It’s ${planPhrase("Call center reporting")}. Managing the whole system from one portal? Multi-site management is ${planPhrase("Multi-site management")}. Not sure which plan fits? We’ll help you pick.`,
   },
   faqTitle: { lead: "Franchise phone", bold: "questions." },
   faqs: [
     {
       question: "Can every location use the same greeting and menu?",
       answer:
-        "Yes. Set up one standard greeting and menu, and give each location its own hours. Enterprise adds multi-site management.",
+        `Yes. Set up one standard greeting and menu, and give each location its own hours. Multi-site management is ${planPhrase("Multi-site management")}.`,
     },
     {
       question: "Can staff transfer calls between locations?",
@@ -122,12 +123,12 @@ export const franchises: IndustryPage = {
     {
       question: "How do we add a new location?",
       answer:
-        "Tell us what the location needs. We configure and ship the phones, and Enterprise adds bulk user import for adding many people at once.",
+        `Tell us what the location needs. We configure and ship the phones, and bulk user import, ${planPhrase("Bulk user import")}, adds many people at once.`,
     },
     {
       question: "Can head office see call activity across locations?",
       answer:
-        "Yes. Call detail records come with every plan, and call center reporting on Premium and up shows volume and team performance.",
+        `Yes. Call detail records come ${planPhrase("Call detail records")}, and call center reporting ${planPhrase("Call center reporting")} shows volume and team performance.`,
     },
   ],
 };

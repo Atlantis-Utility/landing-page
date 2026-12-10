@@ -62,7 +62,7 @@ export function PlanRows({
             >
               <h3 className="font-display text-title-lg font-bold">{plan.name}</h3>
               <p className={`text-body-snug ${plan.popular ? "text-on-dark/85" : ""}`}>
-                {notes?.[plan.name] ?? plan.description}
+                {notes?.[plan.name] ?? plan.description}{" "}
                 {plan.popular && (
                   <span className="ml-3 inline-block rounded-full bg-amber px-2.5 py-0.5 font-display text-xs font-bold whitespace-nowrap text-ink">
                     {popularLabel}

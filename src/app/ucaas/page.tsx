@@ -189,7 +189,7 @@ export default function UcaasPage() {
         ctaLabel="Ask Us About UCaaS"
       />
 
-      <ClosingCta image="/images/ucaas-video-meeting-on-laptop-wide.jpg" imagePosition="object-[70%_50%]" />
+      <ClosingCta image="/images/ucaas-video-meeting-on-laptop-wide.jpg" imageAlt="Video meeting open on a laptop screen" imagePosition="object-[70%_50%]" />
     </PageShell>
   );
 }

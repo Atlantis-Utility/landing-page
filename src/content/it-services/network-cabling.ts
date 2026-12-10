@@ -18,7 +18,7 @@ export const networkCabling = {
     src: "/images/network-cabling-technician-testing-cables.jpg",
     alt: "Technician testing network cables at a rack with a handheld cable analyzer",
   },
-  banner: { src: "/images/network-cabling-technician-organizing-rack-wide.jpg", position: "object-[75%_40%]" },
+  banner: { src: "/images/network-cabling-technician-organizing-rack-wide.jpg", alt: "Technician organizing network cables in a server rack", position: "object-[75%_40%]" },
 
   // The physical route of one connection, so it's a real sequence.
   route: {
@@ -55,7 +55,7 @@ export const networkCabling = {
       { icon: "desk", place: "At each desk", body: "Data runs for desk phones and computers, where your team actually sits." },
       { icon: "wifi", place: "In the ceiling", body: "Cable to each Wi-Fi access point, placed where coverage is needed." },
       { icon: "camera", place: "At doors and outside", body: "Runs for security cameras covering entrances, parking and storage." },
-      { icon: "closet", place: "In the closet", body: "Every run brought back to one rack, organized and labeled." },
+      { icon: "closet", place: "In the closet", body: "Runs brought back to one rack, organized and labeled." },
     ] satisfies { icon: PlaceIcon; place: string; body: string }[],
   },
 
@@ -87,11 +87,11 @@ export const networkCabling = {
       },
       {
         when: "Before ceilings and walls close",
-        body: "Cable goes in while the space is open, so runs are hidden and nothing has to be opened up later.",
+        body: "Cable goes in while the walls are open, so runs stay hidden and you avoid opening finished walls later.",
       },
       {
         when: "Before move-in day",
-        body: "Phones, network and cabling are ready together, so your team can plug in and start work.",
+        body: "We coordinate phones, network and cabling so your team can plug in and start work on move-in day.",
       },
     ],
   },
@@ -113,7 +113,7 @@ export const networkCabling = {
     leaves: {
       title: "Every job leaves you with",
       items: [
-        "Every run labeled at both ends",
+        "Runs labeled at both ends",
         "Runs brought back to one organized rack",
         "Room to add connections later",
         "Cabling planned around your phones, Wi-Fi and cameras",
