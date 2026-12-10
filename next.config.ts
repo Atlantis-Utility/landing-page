@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { legacyRedirects } from "./src/lib/legacy-redirects";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -11,10 +12,12 @@ const nextConfig: NextConfig = {
     formats: ["image/webp"],
   },
   partialPrefetching: true,
-  // Old product URLs, kept working after the catalog moved to one page per phone.
   async redirects() {
     return [
+      // Old product URLs, kept working after the catalog moved to one page per phone.
       { source: "/products/yealink-cordless", destination: "/products/yealink-w73p", permanent: true },
+      // The old WordPress site's pages and posts.
+      ...legacyRedirects,
     ];
   },
   turbopack: {

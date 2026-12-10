@@ -227,6 +227,22 @@ const posts: Post[] = [
       },
     ],
   },
+  {
+    // Long-form guide with its own page layout: src/app/blog/voip-phone/page.tsx.
+    // The fields here drive its card on /blog, related links and the sitemap.
+    slug: "voip-phone",
+    title: "How a VoIP Phone Keeps Your Business Reachable Anywhere",
+    seoTitle: "VoIP Phone for Business: How It Works",
+    metaDescription:
+      "What is a VoIP phone and how does it work? See the phones, numbers and setup that keep your business reachable at the desk, at home or on the road.",
+    summary: "What a VoIP phone is, how it works, which kind your team needs, and what to check before you switch.",
+    category: "Business VoIP",
+    date: "2026-12-07",
+    image: "/images/blog/voip-phone-receptionist-answering-desk-call.jpg",
+    alt: "Receptionist answering a VoIP phone at a busy front desk",
+    position: "object-center",
+    body: [],
+  },
 ];
 
 // Newest first.
