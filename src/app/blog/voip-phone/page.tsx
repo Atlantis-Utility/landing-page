@@ -781,8 +781,8 @@ export default function VoipPhonePost() {
 
                 <figure>
                   <Image
-                    src="/images/blog/voip-phone-technician-setting-up-ip-desk-phone.webp"
-                    alt="Technician setting up an IP desk phone for a small business"
+                    src="/images/blog/voip-phone-desk-phone-poe-one-cable.webp"
+                    alt="Yealink IP desk phone connected to a PoE network switch by a single cable"
                     width={1600}
                     height={900}
                     unoptimized
