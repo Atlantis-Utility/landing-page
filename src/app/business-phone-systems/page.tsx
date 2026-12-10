@@ -78,6 +78,7 @@ export default function BusinessPhoneSystemsPage() {
             </>,
           ]}
           primary={{ label: "See Our Process", href: "#process" }}
+          secondary={{ label: "Read the VoIP Phone Guide", href: "/blog/voip-phone" }}
           image={media.callFlow}
           imageSide="left"
         />

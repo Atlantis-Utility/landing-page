@@ -4,9 +4,9 @@ import { PostCard } from "./PostCard";
 
 // The three guides featured on the homepage, in this order.
 const guides = [
+  "voip-phone",
   "real-cost-of-missed-business-calls",
   "copper-line-retirement",
-  "signs-your-phone-system-is-costing-you-customers",
 ].map((slug) => getPost(slug)!);
 
 export function Guides() {

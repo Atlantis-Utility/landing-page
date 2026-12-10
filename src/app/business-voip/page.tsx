@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { MediaSplit } from "@/components/sections/business-phone-systems/MediaSplit";
 import { VoipBenefits } from "@/components/sections/business-voip/VoipBenefits";
@@ -110,7 +111,11 @@ export default function BusinessVoipPage() {
           </>,
           <>
             <strong>Something to answer on:</strong> IP desk phones, the mobile
-            app or the web phone. Your current phones may also work.
+            app or the web phone. Your current phones may also work. Our{" "}
+            <Link href="/blog/voip-phone" className="font-bold text-brand-strong underline underline-offset-4 hover:no-underline">
+              VoIP phone guide
+            </Link>{" "}
+            helps you choose.
           </>,
           <>
             <strong>Your current phone numbers:</strong> in most cases, they can

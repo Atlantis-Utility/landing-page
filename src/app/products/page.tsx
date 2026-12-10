@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FaqSplit } from "@/components/sections/FaqSplit";
@@ -116,6 +117,13 @@ export default function ProductsPage() {
               ))}
             </ul>
           </nav>
+          <p className="mt-6 max-w-[40rem] text-body-sm text-ink/80">
+            Not sure whether someone needs a desk phone, a cordless phone or just the app? Our{" "}
+            <Link href="/blog/voip-phone" className="font-bold text-brand-strong underline underline-offset-4 hover:no-underline">
+              guide to VoIP phones
+            </Link>{" "}
+            walks through which kind fits each person.
+          </p>
           {groups.map((g) => (
             <div key={g.id} id={g.id} className="mt-14 scroll-mt-28 lg:mt-20">
               <h3 id={`${g.id}-title`} className="font-display text-title-lg font-bold">
