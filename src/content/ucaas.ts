@@ -7,7 +7,7 @@ export const comparison: { topic: string; before: string; after: string }[] = [
   {
     topic: "Business calling",
     before: "Phone system on its own",
-    after: "Included, with unlimited calling to the US, Canada, Mexico and Puerto Rico",
+    after: "Included, with unlimited calling in the US, plus Canada, Mexico and Puerto Rico on Pro and above",
   },
   { topic: "Video meetings", before: "Separate app and login", after: "Included on Pro and above" },
   {
