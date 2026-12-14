@@ -41,7 +41,7 @@ export const comparison: { topic: string; landline: string; voip: string }[] = [
   {
     topic: "Calls across North America",
     landline: "Long distance is often billed by the minute",
-    voip: "Unlimited to the US and Canada.",
+    voip: "Unlimited in the US on every plan, and to Canada on Pro and up.",
   },
   {
     topic: "If your internet goes down",

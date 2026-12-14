@@ -21,7 +21,7 @@ export const plans: Plan[] = [
     unit: "per user / month",
     cta: "Get Started With Basic",
     features: [
-      "Unlimited calling in the US, Canada, Mexico, and Puerto Rico",
+      "Unlimited calling in the US",
       "One free toll-free number",
       "Auto attendant (virtual receptionist)",
       "Mobile app",
@@ -44,6 +44,7 @@ export const plans: Plan[] = [
     popular: true,
     features: [
       "Everything in Basic",
+      "Unlimited calling to Canada, Mexico, and Puerto Rico",
       "Business texting (250 / month)",
       "Desktop app",
       "Videoconferencing",
@@ -126,7 +127,8 @@ export const compareGroups: CompareGroup[] = [
       { name: "Main business number", description: "Your main number, new or moved from your current provider.", values: ["included", "included", "included", "included"] },
       { name: "Direct extension per user", description: "Assign each team member a dedicated extension so customers can reach them directly.", values: ["included", "included", "included", "included"] },
       { name: "Number transfer", description: "Bring your current business number with you, in most cases.", values: ["included", "included", "included", "included"] },
-      { name: "Unlimited calling in the US, Canada, Mexico, and Puerto Rico", description: "Call mobile phones and landlines in these countries at no extra cost.", values: ["included", "included", "included", "included"] },
+      { name: "Unlimited calling in the US", description: "Call mobile phones and landlines across the US at no extra cost.", values: ["included", "included", "included", "included"] },
+      { name: "Unlimited calling to Canada, Mexico, and Puerto Rico", description: "Call mobile phones and landlines in these countries at no extra cost.", values: ["none", "included", "included", "included"] },
       { name: "One free toll-free number", description: "A number callers can reach at no cost to them.", values: ["included", "included", "included", "included"] },
       { name: "Toll-free numbers", description: "Add more toll-free numbers for different departments, locations, or campaigns.", values: ["addon", "addon", "addon", "addon"] },
       { name: "Extra phone numbers", description: "More numbers for teams, locations, or campaigns.", values: ["addon", "addon", "addon", "addon"] },
