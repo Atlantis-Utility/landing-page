@@ -13,8 +13,8 @@ import {
   Microphone,
   NotePencil,
   Printer,
-  Robot,
-  Sparkle,
+  Buildings,
+  Lock,
   Tag,
   Briefcase,
   CalendarCheck,
@@ -22,24 +22,24 @@ import {
   Megaphone,
   UsersThree,
   Voicemail,
-  WebhooksLogo,
   WhatsappLogo,
 } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FaqSplit } from "@/components/sections/FaqSplit";
 import { PageHero } from "@/components/sections/PageHero";
 import { AppPreview } from "@/components/sections/shared-sms/AppPreview";
 import { Overview } from "@/components/sections/shared-sms/Overview";
-import { CallSummaryCard, RunHistory } from "@/components/sections/shared-sms/SharedSmsVisuals";
+import { Photo } from "@/components/sections/shared-sms/AppPreview";
+import { BrandLogo } from "@/components/sections/shared-sms/BrandLogos";
+import { RunHistory } from "@/components/sections/shared-sms/SharedSmsVisuals";
+import { TaskBoard } from "@/components/sections/shared-sms/TaskBoard";
 import { TemplateTabs } from "@/components/sections/shared-sms/TemplateTabs";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { faqText } from "@/content/faq";
 import {
-  aiFeatures,
   alsoInPortal,
   inboxGroups,
   integrationsEarly,
@@ -51,6 +51,7 @@ import {
   priceTiles,
   sampleBill,
   sharedSmsFaqs,
+  taskPoints,
   useCases,
 } from "@/content/shared-sms";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
@@ -60,7 +61,7 @@ import { site } from "@/lib/site";
 const path = "/shared-sms";
 const title = "Shared SMS Inbox and Text Automation for Teams | Atlantis";
 const description =
-  "A shared SMS inbox for your team from $19.99 per user per month, with notes, tasks and tags, scheduled texts, 40+ templates, integrations and AI call summaries.";
+  "A shared SMS inbox for your team from $19.99 per user per month, with notes, tasks and tags, scheduled texts, 40+ templates, a task board and integrations.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -77,8 +78,8 @@ const inboxIcons = [
 ];
 // Two replies from different teammates, as the customer and the team see them.
 const teamReplies = [
-  { by: "Sam", time: "9:14 AM", text: "Yes, your installation is confirmed for Thursday at 9:00 AM." },
-  { by: "Jordan", time: "9:20 AM", text: "I’ll be your technician and will bring a spare handset." },
+  { by: "Sam", who: "sam" as const, time: "9:14 AM", text: "Yes, your installation is confirmed for Thursday at 9:00 AM." },
+  { by: "Jordan", who: "jordan" as const, time: "9:20 AM", text: "I’ll be your technician and will bring a spare handset." },
 ];
 const safeguardIcons = [HandPalm, Gauge, ClockCountdown];
 const portalIcons = [Voicemail, Printer];
@@ -87,7 +88,7 @@ const useCaseIcons = [Briefcase, Megaphone, CalendarCheck, FirstAidKit];
 function Badge({ children, dark = false }: { children: string; dark?: boolean }) {
   return (
     <span
-      className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-xs font-bold ${
+      className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap ${
         dark ? "bg-amber/20 text-amber" : "bg-amber/15 text-subhead"
       }`}
     >
@@ -195,27 +196,44 @@ export default function SharedSmsPage() {
                 <ChatsCircle size={18} aria-hidden="true" className="text-brand" /> What the customer sees
               </p>
               <div className="mt-4 rounded-[1.25rem] bg-card p-4 shadow-[0_20px_40px_-30px_rgb(0_0_0/0.5)]">
-                <p className="text-xs font-bold">(805) 555-0142</p>
+                <div className="flex items-center gap-2.5 border-b border-line-light pb-3">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-night text-on-dark">
+                    <Buildings size={18} aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block text-small font-bold">Your business</span>
+                    <span className="block text-xs text-ink/60">(805) 555-0100</span>
+                  </span>
+                </div>
                 {teamReplies.map((m) => (
-                  <p key={m.by} className="mt-2 max-w-[95%] rounded-[1rem] rounded-bl-sm bg-sand px-3 py-2 text-small">
+                  <p key={m.by} className="mt-3 max-w-[95%] rounded-[1rem] rounded-bl-sm bg-sand px-3 py-2 text-small">
                     {m.text}
                   </p>
                 ))}
+                <p className="mt-3 text-xs text-ink/55">No staff names, just your company.</p>
               </div>
             </div>
             <div className="bg-paper p-6 lg:p-8">
               <p className="flex items-center gap-2 text-small font-bold text-ink/70">
                 <EyeSlash size={18} aria-hidden="true" className="text-brand" /> What your team sees
               </p>
-              <div className="mt-4 rounded-[1.25rem] bg-card p-4 text-right shadow-[0_20px_40px_-30px_rgb(0_0_0/0.5)]">
+              <div className="mt-4 rounded-[1.25rem] bg-card p-4 shadow-[0_20px_40px_-30px_rgb(0_0_0/0.5)]">
+                <div className="flex items-center gap-2.5 border-b border-line-light pb-3">
+                  <Photo who="maria" size="md" />
+                  <span>
+                    <span className="block text-small font-bold">Maria Lopez</span>
+                    <span className="block text-xs text-ink/60">Main line · (805) 555-0187</span>
+                  </span>
+                </div>
                 {teamReplies.map((m) => (
-                  <div key={m.by} className="mt-2 first:mt-0">
-                    <p className="ml-auto max-w-[95%] rounded-[1rem] rounded-br-sm bg-brand px-3 py-2 text-left text-small text-on-dark">
-                      {m.text}
-                    </p>
-                    <p className="mt-1.5 text-xs text-ink/65">
-                      Sent by {m.by} · Main line · {m.time}
-                    </p>
+                  <div key={m.by} className="mt-3 flex items-end justify-end gap-2">
+                    <div className="max-w-[85%] text-right">
+                      <p className="rounded-[1rem] rounded-br-sm bg-brand px-3 py-2 text-left text-small text-on-dark">{m.text}</p>
+                      <p className="mt-1 inline-flex items-center gap-1 text-xs text-ink/65">
+                        <Lock size={11} aria-hidden="true" /> Sent by {m.by} · {m.time}
+                      </p>
+                    </div>
+                    <Photo who={m.who} size="sm" />
                   </div>
                 ))}
               </div>
@@ -318,46 +336,30 @@ export default function SharedSmsPage() {
         </div>
       </section>
 
-      {/* AI: call summaries on a dark band, beside the AI features. */}
-      <section id="ai" aria-labelledby="ai-title" className="relative isolate scroll-mt-24 overflow-hidden bg-night py-20 text-on-dark lg:py-28">
-        <div className="container-page grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
-          <div>
-            <p data-reveal="fade" className="font-display text-eyebrow text-amber">
-              AI in the Portal
-            </p>
-            <h2 id="ai-title" data-reveal="lines" className="text-h2">
-              Every call, written up <span className="font-bold">and turned into a next step.</span>
-            </h2>
-            <ul className="mt-8 grid gap-5">
-              {aiFeatures.map((f) => (
-                <li key={f.title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 border-b border-on-dark/15 pb-5">
-                  <span className="flex size-10 items-center justify-center rounded-full bg-on-dark/10 text-amber">
-                    <Sparkle size={20} weight="fill" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h3 className="flex flex-wrap items-center gap-3 font-display text-card-title font-bold">
-                      {f.title} {f.badge && <Badge dark>{f.badge}</Badge>}
-                    </h3>
-                    <p className="mt-1 text-body-snug text-on-dark/80">{f.body}</p>
-                  </div>
+      {/* Tasks: follow-ups from conversations on a board, on a dark band. */}
+      <section id="tasks" aria-labelledby="tasks-title" className="relative isolate scroll-mt-24 overflow-hidden bg-night py-20 text-on-dark lg:py-28">
+        <div className="container-page">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+            <div>
+              <p data-reveal="fade" className="font-display text-eyebrow text-amber">
+                Tasks
+              </p>
+              <h2 id="tasks-title" data-reveal="lines" className="text-h2">
+                Every follow-up has an owner, <span className="font-bold">so nothing is left unattended.</span>
+              </h2>
+            </div>
+            <ul className="grid gap-x-8 gap-y-6 self-end sm:grid-cols-2">
+              {taskPoints.map((t) => (
+                <li key={t.title} className="border-t border-on-dark/20 pt-4">
+                  <h3 className="font-display text-card-title font-bold">{t.title}</h3>
+                  <p className="mt-1 text-body-snug text-on-dark/75">{t.body}</p>
                 </li>
               ))}
             </ul>
-            <Link
-              href="/ai-voice-agents"
-              className="mt-8 flex items-center gap-4 rounded-[1.25rem] border border-on-dark/15 p-5 transition-colors hover:border-amber focus-visible:border-amber"
-            >
-              <Robot size={32} aria-hidden="true" className="shrink-0 text-amber" />
-              <span>
-                <span className="block font-display text-card-title font-bold">AI voice agents, as an add-on</span>
-                <span className="mt-0.5 block text-body-snug text-on-dark/80">
-                  Agents that answer calls, help callers and pass them to your team.
-                </span>
-              </span>
-              <ArrowRight size={20} aria-hidden="true" className="ml-auto shrink-0" />
-            </Link>
           </div>
-          <CallSummaryCard />
+          <div className="mt-12 lg:mt-16">
+            <TaskBoard />
+          </div>
         </div>
       </section>
 
@@ -376,22 +378,22 @@ export default function SharedSmsPage() {
           <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
             {integrationsNow.map((x) => (
               <li key={x.name} className="rounded-[1.25rem] border border-line-light bg-card p-6">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <BrandLogo brand={x.brand} />
                   <h3 className="font-display text-title-sm font-bold">{x.name}</h3>
-                  {x.name.includes("webhook") ? (
-                    <WebhooksLogo size={24} aria-hidden="true" className="text-brand" />
-                  ) : (
-                    <span className="rounded-full bg-status-free/12 px-2.5 py-0.5 text-xs font-bold text-status-free">Available</span>
-                  )}
+                  <span className="ml-auto shrink-0 rounded-full bg-status-free/12 px-2.5 py-0.5 text-xs font-bold whitespace-nowrap text-status-free">Available</span>
                 </div>
                 <p className="mt-2 text-body-snug text-ink/80">{x.body}</p>
               </li>
             ))}
             {integrationsEarly.map((x) => (
               <li key={x.name} className="rounded-[1.25rem] border border-dashed border-line-dashed bg-paper p-6">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <BrandLogo brand={x.brand} />
                   <h3 className="font-display text-title-sm font-bold">{x.name}</h3>
-                  <Badge>Early access</Badge>
+                  <span className="ml-auto shrink-0">
+                    <Badge>Early access</Badge>
+                  </span>
                 </div>
                 <p className="mt-2 text-body-snug text-ink/80">{x.body}</p>
               </li>

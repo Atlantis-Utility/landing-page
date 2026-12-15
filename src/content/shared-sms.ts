@@ -1,3 +1,4 @@
+import type { Brand } from "@/components/sections/shared-sms/BrandLogos";
 import type { Faq } from "./faq";
 
 // Copy for the Shared SMS page. Every feature here comes from the Atlantis
@@ -11,7 +12,7 @@ export const inboxGroups: { title: string; items: Item[] }[] = [
   {
     title: "One inbox",
     items: [
-      { title: "One business number, one inbox", body: "Your whole team reads and replies from one shared inbox, and everyone can see where the conversation left off." },
+      { title: "One business number, one inbox", body: "Get a new local number or bring over the one you have. Your whole team reads and replies from one shared inbox, and everyone can see where the conversation left off." },
       { title: "Texts, pictures and files", body: "Photos and attachments (MMS) show inside the conversation." },
       { title: "Named group texts", body: "Give a group text a name, and each message shows which person in the group sent it." },
       { title: "More than one business number?", body: "Text from any of your numbers once each one is registered for business texting (10DLC). Ask us about pricing for extra numbers." },
@@ -98,28 +99,29 @@ export const templateGroups: { title: string; items: string[]; sample: string }[
   },
 ];
 
-// AI in the portal.
-export const aiFeatures: Item[] = [
-  { title: "Call recordings and transcripts", body: "Recorded calls come with a written transcript, so you can read a call instead of replaying it.", badge: "On request" },
-  { title: "AI-written call summaries", body: "A short written summary of each call, so you know what was discussed without listening back.", badge: "On request" },
-  { title: "Follow-up tasks from calls", body: "Follow-up tasks are created from calls automatically, so nothing promised on a call is forgotten.", badge: "On request" },
-  { title: "Voice dictation", body: "Speak a reply instead of typing it, right in the inbox." },
+// Tasks: follow-ups made from conversations, tracked on a board.
+export const taskPoints: Item[] = [
+  { title: "Made from a conversation", body: "Turn any text into a task, and it stays linked to the conversation it came from." },
+  { title: "Assigned to a person", body: "Every task has an owner, and “Only mine” shows each person their own list." },
+  { title: "Tags, priority and due dates", body: "See what’s urgent and what’s overdue at a glance." },
+  { title: "Backlog to Done", body: "Move tasks through Backlog, In progress, Review and Done, so nothing sits unattended." },
 ];
 
-export type Integration = { name: string; body: string };
+export type Integration = { name: string; brand: Brand; body: string };
 
 export const integrationsNow: Integration[] = [
-  { name: "HubSpot", body: "Brings contacts in, so texts from their numbers show who they are." },
-  { name: "Google Sheets", body: "Reads people from a sheet, such as a contact list, billing list or appointment schedule." },
-  { name: "Google Contacts", body: "Syncs each person’s own contacts to their phone." },
-  { name: "Microsoft 365", body: "Sign in with your work account, and see your Outlook calendar." },
-  { name: "Incoming webhook", body: "A private address that Zapier, Make, n8n or your CRM can send contacts and events to." },
-  { name: "Outgoing webhook", body: "Tells your other systems when something happens, such as a scheduled text going out. Every message is signed." },
+  { name: "HubSpot", brand: "hubspot", body: "Brings contacts in, so texts from their numbers show who they are." },
+  { name: "Google Sheets", brand: "google-sheets", body: "Reads people from a sheet, such as a contact list, billing list or appointment schedule." },
+  { name: "Google Contacts", brand: "google-contacts", body: "Syncs each person’s own contacts to their phone." },
+  { name: "Microsoft 365", brand: "microsoft-365", body: "Sign in with your work account, and see your Outlook calendar." },
+  { name: "Microsoft Teams", brand: "microsoft-teams", body: "Connect your Microsoft work account and use the portal alongside Teams." },
+  { name: "Incoming webhook", brand: "webhook", body: "A private address that Zapier, Make, n8n or your CRM can send contacts and events to." },
+  { name: "Outgoing webhook", brand: "webhook", body: "Tells your other systems when something happens, such as a scheduled text going out. Every message is signed." },
 ];
 
 export const integrationsEarly: Integration[] = [
-  { name: "WhatsApp Business", body: "Your own WhatsApp number in the same inbox as your texts." },
-  { name: "Zoho CRM", body: "Brings in your Zoho contacts and leads." },
+  { name: "WhatsApp Business", brand: "whatsapp", body: "Your own WhatsApp number in the same inbox as your texts." },
+  { name: "Zoho CRM", brand: "zoho", body: "Brings in your Zoho contacts and leads." },
 ];
 
 export const integrationsSoon = [
@@ -182,13 +184,19 @@ export const sharedSmsFaqs: Faq[] = [
   {
     question: "Does it work with our CRM?",
     answer:
-      "HubSpot, Google Sheets, Google Contacts and Microsoft 365 connect today, and Zoho CRM is in early access. Zapier, Make, n8n and most CRMs can connect through the incoming and outgoing webhooks.",
+      "HubSpot, Google Sheets, Google Contacts, Microsoft 365 and Microsoft Teams connect today, and Zoho CRM is in early access. Zapier, Make, n8n and most CRMs can connect through the incoming and outgoing webhooks.",
     link: { href: "/integrations", label: "See all integrations" },
   },
   {
     question: "Can we use WhatsApp too?",
     answer:
       "WhatsApp Business is in early access. It uses your own WhatsApp number, and those conversations sit in the same inbox as your texts.",
+  },
+  {
+    question: "Can we keep our current business number?",
+    answer:
+      "Yes. You can bring your existing number over to Atlantis (number porting), or get a new local number from us. Either way, it’s registered for business texting before you start.",
+    link: { href: "/number-porting", label: "About number porting" },
   },
   {
     question: "Do we need to register our numbers to text?",

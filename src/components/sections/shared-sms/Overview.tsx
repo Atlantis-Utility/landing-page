@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle, Lock, Sparkle, Tag } from "@phosphor-icons/react/ssr";
+import { ArrowRight, ArrowsLeftRight, CalendarBlank, CheckCircle, Lightning, Lock, Plus, Tag } from "@phosphor-icons/react/ssr";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Photo } from "./AppPreview";
+import { BrandLogo, type Brand } from "./BrandLogos";
 
 // Six-card overview of the shared inbox, each with a small drawn preview of
 // the feature and a link to the section (or page) that covers it.
@@ -20,22 +22,33 @@ const Pill = ({ children, className = "" }: { children: ReactNode; className?: s
   </span>
 );
 
+const logos: Brand[] = ["hubspot", "google-sheets", "google-contacts", "microsoft-365", "microsoft-teams", "webhook", "whatsapp", "zoho"];
+
 const cards: { title: string; body: string; link: { label: string; href: string }; art: ReactNode }[] = [
   {
-    title: "Text from the number customers already know",
-    body: "Registration and your first campaign review are included, so your business number is ready to text.",
-    link: { label: "About business texting", href: "/business-sms" },
+    title: "Get a new number, or keep the one you have",
+    body: "Pick a new local number or port your existing one. Registration and your first campaign review are included.",
+    link: { label: "About number porting", href: "/number-porting" },
     art: (
       <Frame>
-        <div className="mx-auto w-full max-w-[15rem] rounded-[0.875rem] bg-card p-3">
-          <div className="flex items-center justify-between">
-            <span className="font-display font-bold tabular-nums">(805) 555-0142</span>
-            <CheckCircle size={18} weight="fill" className="text-status-free" />
+        <div className="grid grid-cols-2 gap-2">
+          <div className="rounded-[0.875rem] bg-card p-3">
+            <span className="flex size-7 items-center justify-center rounded-full bg-brand/10 text-brand">
+              <Plus size={14} weight="bold" />
+            </span>
+            <p className="mt-2 font-bold">New local number</p>
+            <p className="tabular-nums text-ink/60">(805) 555-0142</p>
           </div>
-          <p className="mt-1 text-ink/60">Registered for business texting</p>
+          <div className="rounded-[0.875rem] bg-card p-3 ring-2 ring-brand">
+            <span className="flex size-7 items-center justify-center rounded-full bg-brand text-on-dark">
+              <ArrowsLeftRight size={14} weight="bold" />
+            </span>
+            <p className="mt-2 font-bold">Port your number</p>
+            <p className="tabular-nums text-ink/60">(805) 555-0100</p>
+          </div>
         </div>
         <Pill className="mx-auto">
-          <CheckCircle size={12} weight="fill" className="text-status-free" /> Campaign approved
+          <CheckCircle size={12} weight="fill" className="text-status-free" /> Registered for business texting
         </Pill>
       </Frame>
     ),
@@ -50,12 +63,15 @@ const cards: { title: string; body: string; link: { label: string; href: string 
         <p className="ml-auto inline-flex items-center gap-1 text-[0.6875rem] text-ink/60">
           <Lock size={10} /> Sent by Priya
         </p>
-        <div className="flex -space-x-2">
-          {["SR", "JP", "PS"].map((i, n) => (
-            <span key={i} className={`flex size-8 items-center justify-center rounded-full border-2 border-sand font-display text-[0.625rem] font-bold ${n === 2 ? "bg-brand text-on-dark" : "bg-card"}`}>
-              {i}
-            </span>
-          ))}
+        <div className="flex items-center gap-2">
+          <div className="flex -space-x-2">
+            {(["sam", "jordan", "priya"] as const).map((who) => (
+              <span key={who} className="rounded-full ring-2 ring-sand">
+                <Photo who={who} size="sm" />
+              </span>
+            ))}
+          </div>
+          <span className="text-[0.6875rem] text-ink/60">3 teammates in this inbox</span>
         </div>
       </Frame>
     ),
@@ -66,16 +82,29 @@ const cards: { title: string; body: string; link: { label: string; href: string 
     link: { label: "Workflows", href: "#workflows" },
     art: (
       <Frame>
-        <div className="flex flex-wrap justify-center gap-1.5">
-          {["Once", "Daily", "Weekdays", "Weekly", "Monthly"].map((o, i) => (
-            <Pill key={o} className={i === 3 ? "bg-night! text-on-dark" : ""}>
-              {o}
-            </Pill>
-          ))}
-        </div>
-        <div className="mx-auto flex w-full max-w-[15rem] items-center justify-between rounded-[0.75rem] bg-card px-3 py-2">
-          <span className="font-bold">Appointment reminders</span>
-          <span className="rounded-full bg-status-free/12 px-2 py-0.5 font-bold text-status-free">Sent</span>
+        <div className="rounded-[0.875rem] bg-card p-3">
+          <div className="flex items-center gap-2">
+            <span className="flex size-7 items-center justify-center rounded-[0.5rem] bg-brand/10 text-brand">
+              <Lightning size={14} weight="fill" />
+            </span>
+            <span className="font-bold">Appointment reminders</span>
+            <span className="ml-auto rounded-full bg-status-free/12 px-2 py-0.5 text-[0.625rem] font-bold text-status-free">Active</span>
+          </div>
+          <div className="mt-2.5 grid grid-cols-5 rounded-[0.5rem] bg-sand p-0.5 text-center text-[0.625rem] font-bold">
+            {["Once", "Daily", "Weekdays", "Weekly", "Monthly"].map((o) => (
+              <span key={o} className={`rounded-[0.375rem] py-1 ${o === "Weekly" ? "bg-night text-on-dark" : "text-ink/60"}`}>
+                {o}
+              </span>
+            ))}
+          </div>
+          <div className="mt-2.5 flex items-center justify-between text-[0.6875rem] text-ink/60">
+            <span className="inline-flex items-center gap-1">
+              <CalendarBlank size={11} /> Next: Mon 8:00 AM
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <CheckCircle size={11} weight="fill" className="text-status-free" /> Last: 24 of 24 sent
+            </span>
+          </div>
         </div>
       </Frame>
     ),
@@ -98,34 +127,41 @@ const cards: { title: string; body: string; link: { label: string; href: string 
     ),
   },
   {
-    title: "Let AI write up every call",
-    body: "Transcripts, call summaries and follow-up tasks created from your calls, on request.",
-    link: { label: "AI in the portal", href: "#ai" },
+    title: "Turn texts into tasks",
+    body: "Assign a follow-up from any conversation and track it on a board from Backlog to Done.",
+    link: { label: "Tasks", href: "#tasks" },
     art: (
       <Frame>
-        <div className="flex h-7 items-end gap-[3px]">
-          {[4, 7, 10, 6, 9, 12, 8, 5, 10, 11, 7, 4, 8, 10, 6, 9, 5, 7, 10, 6].map((h, i) => (
-            <span key={i} className="w-full rounded-full bg-brand/70" style={{ height: `${h * 8}%` }} />
+        <div className="grid grid-cols-3 gap-1.5">
+          {[
+            { col: "Backlog", title: "Send the quote", who: "priya" as const },
+            { col: "In progress", title: "Bring a spare handset", who: "jordan" as const },
+            { col: "Done", title: "Call back", who: "sam" as const },
+          ].map((t) => (
+            <div key={t.col} className="rounded-[0.75rem] bg-card/60 p-1.5">
+              <p className="px-1 pb-1.5 text-[0.625rem] font-bold text-ink/55">{t.col}</p>
+              <div className="rounded-[0.5rem] bg-card p-2 shadow-[0_1px_2px_rgb(0_0_0/0.06)]">
+                <p className={`text-[0.6875rem] font-bold leading-tight ${t.col === "Done" ? "text-ink/50 line-through" : ""}`}>{t.title}</p>
+                <div className="mt-1.5 flex items-center justify-between">
+                  <Photo who={t.who} size="xs" />
+                  {t.col === "Done" && <CheckCircle size={12} weight="fill" className="text-status-free" />}
+                </div>
+              </div>
+            </div>
           ))}
-        </div>
-        <div className="rounded-[0.75rem] bg-card px-3 py-2">
-          <p className="flex items-center gap-1 font-bold text-subhead">
-            <Sparkle size={12} weight="fill" /> AI summary
-          </p>
-          <p className="mt-0.5">Customer asked to add two users. Quote due Friday.</p>
         </div>
       </Frame>
     ),
   },
   {
     title: "Connect the tools you already use",
-    body: "HubSpot, Google, Microsoft 365 and webhooks for Zapier, Make and n8n.",
+    body: "HubSpot, Google, Microsoft 365, Teams and webhooks for Zapier, Make and n8n.",
     link: { label: "Integrations", href: "#integrations" },
     art: (
       <Frame>
-        <div className="flex flex-wrap justify-center gap-1.5">
-          {["HubSpot", "Google Sheets", "Google Contacts", "Microsoft 365", "Webhooks"].map((n) => (
-            <Pill key={n}>{n}</Pill>
+        <div className="mx-auto grid grid-cols-4 gap-2">
+          {logos.map((b) => (
+            <BrandLogo key={b} brand={b} />
           ))}
         </div>
         <Pill className="mx-auto">

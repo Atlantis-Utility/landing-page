@@ -37,19 +37,19 @@ import {
 // are stock photos with made-up names; numbers use 555-01xx, which is reserved
 // for fiction.
 
-const photos = {
+export const photos = {
   maria: "/images/shared-sms/avatar-maria.webp",
   sam: "/images/shared-sms/avatar-sam.webp",
   jordan: "/images/shared-sms/avatar-jordan.webp",
   daniel: "/images/shared-sms/avatar-daniel.webp",
   priya: "/images/shared-sms/avatar-priya.webp",
 };
-type Person = keyof typeof photos;
+export type Person = keyof typeof photos;
 
 const sizes = { xs: 20, sm: 28, md: 36, lg: 40, xl: 72 } as const;
 type Size = keyof typeof sizes;
 
-function Photo({ who, size = "md", ring = false }: { who: Person; size?: Size; ring?: boolean }) {
+export function Photo({ who, size = "md", ring = false }: { who: Person; size?: Size; ring?: boolean }) {
   const px = sizes[size];
   return (
     <Image
