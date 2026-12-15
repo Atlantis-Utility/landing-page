@@ -207,8 +207,8 @@ export default function SharedSmsPage() {
               </p>
               <div className="mt-4 rounded-[1.25rem] bg-card p-4 shadow-[0_20px_40px_-30px_rgb(0_0_0/0.5)]">
                 <div className="flex items-center gap-2.5 border-b border-line-light pb-3">
-                  <span className="flex h-11 w-16 shrink-0 items-center justify-center rounded-[0.75rem] bg-night px-2">
-                    <Image src="/images/atlantis-logo.svg" alt="" width={98} height={60} unoptimized className="h-8 w-auto" />
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-night">
+                    <Image src="/images/atlantis-logo.svg" alt="" width={98} height={60} unoptimized className="h-auto w-[78%]" />
                   </span>
                   <span>
                     <span className="block text-small font-bold">Atlantis Utility</span>
