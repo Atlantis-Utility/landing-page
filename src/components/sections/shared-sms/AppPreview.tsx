@@ -1,42 +1,77 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import {
   AddressBook,
+  ArrowDownLeft,
+  At,
   Bell,
   BookOpenText,
   CalendarBlank,
   CaretDown,
   CaretUpDown,
   ChatCircleText,
+  Check,
   CheckSquare,
+  DotsThree,
   EnvelopeSimple,
   Gear,
   Lightning,
-  ListPlus,
   Lock,
   MagnifyingGlass,
   Microphone,
   NotePencil,
   PaperPlaneTilt,
   Paperclip,
-  PencilSimple,
   Phone,
+  PhoneCall,
+  PhoneX,
   Printer,
   SquaresFour,
+  Tag,
   Tray,
   Users,
-  UsersThree,
 } from "@phosphor-icons/react/ssr";
 
 // A picture of the Atlantis portal's Messages screen, drawn in HTML and styled
-// with the website's colors. It follows the real layout: sidebar, top bar,
-// conversation list, conversation and details. Names and numbers are
-// examples (555-01xx is reserved for fiction).
+// with the website's colors: sidebar, top bar, conversation list, conversation
+// and contact details, with the same conversation in the mobile app. People
+// are stock photos with made-up names; numbers use 555-01xx, which is reserved
+// for fiction.
 
-function Avatar({ label, tone = "soft", size = "md" }: { label: string; tone?: "soft" | "brand" | "night"; size?: "sm" | "md" | "lg" }) {
-  const tones = { soft: "bg-brand/10 text-brand-strong", brand: "bg-brand text-on-dark", night: "bg-night text-on-dark" };
-  const sizes = { sm: "size-7 text-[0.625rem]", md: "size-9 text-[0.6875rem]", lg: "size-12 text-small" };
+const photos = {
+  maria: "/images/shared-sms/avatar-maria.webp",
+  sam: "/images/shared-sms/avatar-sam.webp",
+  jordan: "/images/shared-sms/avatar-jordan.webp",
+  daniel: "/images/shared-sms/avatar-daniel.webp",
+  priya: "/images/shared-sms/avatar-priya.webp",
+};
+type Person = keyof typeof photos;
+
+const sizes = { xs: 20, sm: 28, md: 36, lg: 40, xl: 72 } as const;
+type Size = keyof typeof sizes;
+
+function Photo({ who, size = "md", ring = false }: { who: Person; size?: Size; ring?: boolean }) {
+  const px = sizes[size];
   return (
-    <span className={`flex shrink-0 items-center justify-center rounded-full font-display font-bold ${tones[tone]} ${sizes[size]}`}>
+    <Image
+      src={photos[who]}
+      alt=""
+      width={px}
+      height={px}
+      unoptimized
+      className={`shrink-0 rounded-full object-cover ${ring ? "ring-2 ring-card" : ""}`}
+      style={{ width: px, height: px }}
+    />
+  );
+}
+
+function Initials({ label, size = "md" }: { label: string; size?: Size }) {
+  const px = sizes[size];
+  return (
+    <span
+      className="flex shrink-0 items-center justify-center rounded-full bg-brand/10 font-display text-[0.6875rem] font-bold text-brand-strong"
+      style={{ width: px, height: px }}
+    >
       {label}
     </span>
   );
@@ -58,34 +93,73 @@ function SideItem({ icon, label, active = false, badge }: { icon: ReactNode; lab
 
 const Group = ({ label }: { label: string }) => <p className="mt-4 mb-1 px-2.5 text-[0.6875rem] font-bold text-ink/45">{label}</p>;
 
-const conversations = [
-  { avatar: "42", name: "(805) 555-0142", preview: "Missed your call", time: "1:33 PM", unread: true },
-  { avatar: "ML", name: "Maria Lopez", preview: "Perfect, see you Thursday", time: "10:27 AM", unread: false },
-  { avatar: "FD", name: "Front desk team", preview: "You: I’ll be your technician…", time: "Dec 14", unread: false, active: true },
-  { avatar: "19", name: "(805) 555-0119", preview: "Hi, is the office open Saturday?", time: "Dec 11", unread: true },
-  { avatar: "DR", name: "Daniel Reyes", preview: "Thanks for the quick reply!", time: "Dec 9", unread: false },
-  { avatar: "63", name: "(805) 555-0163", preview: "Can I move my appointment?", time: "Dec 8", unread: true },
+type Row = { name: string; preview: ReactNode; time: string; unread?: boolean; active?: boolean; avatar: ReactNode };
+
+const rows: Row[] = [
+  { avatar: <Photo who="maria" size="lg" />, name: "Maria Lopez", preview: "Perfect, see you Thursday!", time: "10:27 AM", active: true },
+  {
+    avatar: <Initials label="42" size="lg" />,
+    name: "(805) 555-0142",
+    preview: (
+      <>
+        <ArrowDownLeft size={11} className="text-brand" /> Missed your call
+      </>
+    ),
+    time: "9:41 AM",
+    unread: true,
+  },
+  {
+    avatar: (
+      <span className="relative block size-10 shrink-0">
+        <span className="absolute top-0 left-0">
+          <Photo who="sam" size="sm" ring />
+        </span>
+        <span className="absolute right-0 bottom-0">
+          <Photo who="jordan" size="sm" ring />
+        </span>
+      </span>
+    ),
+    name: "Front desk team",
+    preview: "Jordan: Route list is updated",
+    time: "Dec 14",
+  },
+  { avatar: <Photo who="daniel" size="lg" />, name: "Daniel Reyes", preview: "Thanks for the quick reply!", time: "Dec 11" },
+  { avatar: <Initials label="19" size="lg" />, name: "(805) 555-0119", preview: "Is the office open Saturday?", time: "Dec 9", unread: true },
 ];
 
-const tags = ["Urgent", "Follow up", "Support", "Billing", "Sales", "Resolved"];
-
-function Outgoing({ by, initials, time, children }: { by: string; initials: string; time: string; children: ReactNode }) {
+function Outgoing({ who, by, time, children }: { who: Person; by: string; time: string; children: ReactNode }) {
   return (
     <div className="flex items-end justify-end gap-2.5">
-      <div className="max-w-[78%] text-right">
-        <p className="rounded-[1rem] rounded-br-sm bg-brand px-4 py-2.5 text-left text-on-dark">{children}</p>
+      <div className="max-w-[76%] text-right">
+        <p className="rounded-[1.125rem] rounded-br-sm bg-brand px-4 py-2.5 text-left text-on-dark">{children}</p>
         <p className="mt-1 inline-flex items-center gap-1 text-[0.6875rem] text-ink/55">
-          <Lock size={10} /> {by} · {time} · visible to your team only
+          <Lock size={10} /> Sent by {by} · {time} · visible to your team only
         </p>
       </div>
-      <Avatar label={initials} size="sm" />
+      <Photo who={who} size="md" />
     </div>
   );
 }
 
+function Incoming({ children, time }: { children: ReactNode; time: string }) {
+  return (
+    <div className="flex items-end gap-2.5">
+      <Photo who="maria" size="md" />
+      <div className="max-w-[76%]">
+        <p className="rounded-[1.125rem] rounded-bl-sm bg-sand px-4 py-2.5">{children}</p>
+        <p className="mt-1 text-[0.6875rem] text-ink/55">Maria Lopez · {time}</p>
+      </div>
+    </div>
+  );
+}
+
+const IconButton = ({ children }: { children: ReactNode }) => (
+  <span className="flex size-8 items-center justify-center rounded-full text-ink/70">{children}</span>
+);
+
 export function AppPreview() {
   return (
-    <div aria-hidden="true" className="select-none">
+    <div aria-hidden="true" className="relative select-none xl:mr-10">
       <div className="overflow-hidden rounded-[1.25rem] border border-on-dark/10 bg-paper text-[0.8125rem] leading-[1.35] text-ink shadow-[0_50px_100px_-50px_rgb(0_0_0/0.8)]">
         <div className="grid lg:grid-cols-[12rem_minmax(0,1fr)]">
           {/* Sidebar */}
@@ -116,6 +190,25 @@ export function AppPreview() {
                 <SideItem icon={<CheckSquare size={16} />} label="Tasks" />
                 <SideItem icon={<BookOpenText size={16} />} label="Notes" />
               </ul>
+              <Group label="Team" />
+              <ul className="grid gap-1.5 px-2.5 pt-1 text-ink/75">
+                {(
+                  [
+                    ["sam", "Sam Rivera", "You"],
+                    ["jordan", "Jordan Park", ""],
+                    ["priya", "Priya Shah", ""],
+                  ] as const
+                ).map(([who, name, note]) => (
+                  <li key={who} className="flex items-center gap-2.5">
+                    <span className="relative">
+                      <Photo who={who} size="xs" />
+                      <span className="absolute -right-0.5 -bottom-0.5 size-2 rounded-full bg-status-free ring-2 ring-card" />
+                    </span>
+                    <span className="truncate">{name}</span>
+                    {note && <span className="text-ink/45">{note}</span>}
+                  </li>
+                ))}
+              </ul>
             </div>
             <ul className="border-t border-line-light p-2.5">
               <SideItem icon={<Gear size={16} />} label="Settings" />
@@ -139,7 +232,7 @@ export function AppPreview() {
                 <Bell size={18} />
                 <span className="absolute -top-1 -right-1 size-2 rounded-full bg-brand" />
               </span>
-              <Avatar label="SR" size="sm" tone="brand" />
+              <Photo who="sam" size="sm" />
             </div>
 
             {/* Page header */}
@@ -154,34 +247,30 @@ export function AppPreview() {
             </div>
 
             {/* Three panes */}
-            <div className="mx-5 mb-5 grid overflow-hidden rounded-[1rem] border border-line-light bg-card md:grid-cols-[15.5rem_minmax(0,1fr)] xl:grid-cols-[15.5rem_minmax(0,1fr)_15rem]">
+            <div className="mx-5 mb-5 grid overflow-hidden rounded-[1rem] border border-line-light bg-card md:grid-cols-[16rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,1fr)_15.5rem]">
               {/* Conversation list */}
               <div className="hidden border-r border-line-light md:block">
                 <div className="flex items-center gap-2 border-b border-line-light p-3">
-                  <span className="flex flex-1 items-center gap-1.5 rounded-[0.625rem] bg-sand px-2.5 py-1.5 text-ink/50">
-                    <MagnifyingGlass size={13} /> Search
+                  <span className="flex items-center gap-1 rounded-full bg-brand/10 px-2.5 py-1 font-bold text-brand-strong">
+                    Open <CaretDown size={10} />
                   </span>
-                  <span className="flex items-center gap-1 rounded-[0.625rem] bg-sand px-2.5 py-1.5">
-                    All · 24 <CaretDown size={10} />
-                  </span>
-                  <span className="flex size-7 items-center justify-center rounded-full bg-brand text-on-dark">
+                  <span className="hidden rounded-full bg-sand px-2.5 py-1 2xl:inline">Unread</span>
+                  <span className="rounded-full bg-sand px-2.5 py-1 whitespace-nowrap">All · 24</span>
+                  <span className="ml-auto flex size-7 items-center justify-center rounded-full bg-brand text-on-dark">
                     <NotePencil size={14} />
                   </span>
                 </div>
-                <ul>
-                  {conversations.map((c) => (
-                    <li
-                      key={c.name}
-                      className={`flex gap-2.5 border-b border-line-light px-3 py-2.5 ${c.active ? "bg-brand/[0.06] shadow-[inset_3px_0_0_var(--color-brand)]" : ""}`}
-                    >
-                      <Avatar label={c.avatar} tone={c.avatar === "FD" ? "night" : "soft"} />
+                <ul className="p-1.5">
+                  {rows.map((c) => (
+                    <li key={c.name} className={`flex gap-3 rounded-[0.75rem] px-2.5 py-2.5 ${c.active ? "bg-sand" : ""}`}>
+                      {c.avatar}
                       <div className="min-w-0 flex-1">
                         <div className="flex items-baseline justify-between gap-2">
-                          <p className={`truncate ${c.unread ? "font-bold" : ""}`}>{c.name}</p>
+                          <p className={`truncate ${c.unread ? "font-bold" : "font-medium"}`}>{c.name}</p>
                           <span className="shrink-0 text-[0.6875rem] text-ink/50">{c.time}</span>
                         </div>
                         <div className="mt-0.5 flex items-center gap-2">
-                          <p className="truncate text-xs text-ink/60">{c.preview}</p>
+                          <p className="flex min-w-0 items-center gap-1 truncate text-xs text-ink/60">{c.preview}</p>
                           {c.unread && <span className="ml-auto size-2 shrink-0 rounded-full bg-brand" />}
                         </div>
                       </div>
@@ -191,36 +280,56 @@ export function AppPreview() {
               </div>
 
               {/* Conversation */}
-              <div className="flex min-h-[27rem] flex-col">
+              <div className="flex min-h-[30rem] flex-col xl:min-h-[34rem]">
                 <div className="flex items-center gap-3 border-b border-line-light px-4 py-3">
-                  <Avatar label="FD" tone="night" />
+                  <Photo who="maria" size="md" />
                   <div className="min-w-0">
-                    <p className="font-bold">Front desk team</p>
-                    <p className="text-xs text-ink/55">Group · 3 people</p>
+                    <p className="font-bold">Maria Lopez</p>
+                    <p className="text-xs text-ink/55">(805) 555-0187</p>
                   </div>
-                  <span className="ml-auto flex size-8 items-center justify-center rounded-full bg-sand">
-                    <PencilSimple size={14} />
-                  </span>
-                  <span className="hidden items-center gap-1.5 rounded-full bg-sand px-3 py-1.5 font-bold sm:flex">
-                    <EnvelopeSimple size={14} /> Mark unread
-                  </span>
+                  <div className="ml-auto flex items-center">
+                    <IconButton>
+                      <Phone size={16} />
+                    </IconButton>
+                    <IconButton>
+                      <Check size={16} />
+                    </IconButton>
+                    <IconButton>
+                      <EnvelopeSimple size={16} />
+                    </IconButton>
+                    <IconButton>
+                      <DotsThree size={18} weight="bold" />
+                    </IconButton>
+                  </div>
                 </div>
 
-                <div className="flex flex-1 flex-col gap-4 bg-paper/60 px-4 py-5">
-                  <p className="mx-auto rounded-full bg-sand px-3 py-1 text-[0.6875rem] text-ink/60">Today</p>
-                  <div className="flex items-end gap-2.5">
-                    <Avatar label="ML" size="sm" />
-                    <div className="max-w-[78%]">
-                      <p className="rounded-[1rem] rounded-bl-sm bg-sand px-4 py-2.5">Hi! Can someone confirm the install is still Thursday?</p>
-                      <p className="mt-1 text-[0.6875rem] text-ink/55">Maria Lopez · 9:58 AM</p>
+                <div className="flex flex-1 flex-col gap-4 px-4 py-5">
+                  <Incoming time="9:58 AM">Hi! Is my phone install still on for Thursday?</Incoming>
+
+                  {/* Internal note thread: only the team sees it */}
+                  <div className="ml-[2.875rem] max-w-[86%] rounded-[1rem] border border-line-light bg-card p-3 shadow-[0_1px_3px_rgb(0_0_0/0.06)]">
+                    <p className="flex items-center gap-1.5 text-[0.6875rem] font-bold text-ink/55">
+                      <Lock size={11} /> Internal note · only your team sees this
+                    </p>
+                    <div className="mt-2.5 flex items-start gap-2">
+                      <Photo who="sam" size="sm" />
+                      <p className="rounded-[0.75rem] bg-amber/20 px-2.5 py-1.5">
+                        <span className="font-bold text-brand-strong">@Jordan</span> can you bring a spare handset on Thursday?
+                      </p>
+                    </div>
+                    <div className="mt-2 flex items-start gap-2">
+                      <Photo who="jordan" size="sm" />
+                      <p className="rounded-[0.75rem] bg-amber/20 px-2.5 py-1.5">Yes, I’ll have it with me.</p>
                     </div>
                   </div>
-                  <Outgoing by="Sent by Sam" initials="SR" time="10:05 AM">
+
+                  <Outgoing who="sam" by="Sam" time="10:05 AM">
                     Yes, your installation is confirmed for Thursday at 9:00 AM.
                   </Outgoing>
-                  <Outgoing by="Sent by Jordan" initials="JP" time="10:10 AM">
-                    I’ll be your technician. Questions before then? Just reply to this text.
+                  <Outgoing who="jordan" by="Jordan" time="10:12 AM">
+                    I’m your technician, and I’ll bring a spare handset.
                   </Outgoing>
+                  <Incoming time="10:27 AM">Perfect, see you Thursday!</Incoming>
                 </div>
 
                 <div className="border-t border-line-light px-4 pt-3 pb-2.5">
@@ -228,7 +337,7 @@ export function AppPreview() {
                     <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-sand">
                       <Paperclip size={14} />
                     </span>
-                    <span className="flex-1 truncate rounded-[0.75rem] border border-line-light px-3 py-2 text-ink/45">Reply to Front desk team…</span>
+                    <span className="flex-1 truncate rounded-[0.75rem] border border-line-light px-3 py-2 text-ink/45">Reply to Maria…</span>
                     <span className="hidden size-8 shrink-0 items-center justify-center rounded-full bg-sand sm:flex">
                       <Microphone size={14} />
                     </span>
@@ -239,76 +348,80 @@ export function AppPreview() {
                       <PaperPlaneTilt size={14} weight="fill" />
                     </span>
                   </div>
-                  <p className="mt-1.5 text-[0.6875rem] text-ink/50">From extension 100 · (805) 555-0100</p>
+                  <p className="mt-1.5 text-[0.6875rem] text-ink/50">From your main line · (805) 555-0100</p>
                 </div>
               </div>
 
-              {/* Details */}
-              <aside className="hidden border-l border-line-light xl:block">
-                <div className="border-b border-line-light p-4">
-                  <div className="flex items-center gap-3">
-                    <Avatar label="FD" tone="night" size="lg" />
-                    <div>
-                      <p className="font-display text-body-sm font-bold">Front desk team</p>
-                      <p className="text-xs text-ink/55">Group · 3 people</p>
-                    </div>
-                  </div>
-                  <span className="mt-3 flex items-center justify-center gap-1.5 rounded-full bg-brand py-2 font-bold text-on-dark">
-                    <Phone size={14} weight="fill" /> Call
-                  </span>
-                </div>
-                <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2 border-b border-line-light p-4 text-xs">
-                  <dt className="text-ink/55">Our number</dt>
-                  <dd className="text-right font-bold">(805) 555-0100</dd>
-                  <dt className="text-ink/55">Your extension</dt>
-                  <dd className="text-right font-bold">102</dd>
-                  <dt className="text-ink/55">Status</dt>
-                  <dd className="text-right">
-                    <span className="rounded-full bg-status-free/12 px-2 py-0.5 font-bold text-status-free">Read</span>
-                  </dd>
-                </dl>
-                <div className="border-b border-line-light p-4">
-                  <p className="text-xs font-bold text-ink/55">Who can see this</p>
-                  <div className="mt-2 flex items-start gap-2 rounded-[0.75rem] border border-brand bg-brand/[0.04] p-2.5">
-                    <span className="mt-0.5 size-3 shrink-0 rounded-full border-[3.5px] border-brand" />
-                    <span>
-                      <span className="flex items-center gap-1 font-bold">
-                        <UsersThree size={13} /> Everyone with Messages
-                      </span>
-                      <span className="text-[0.6875rem] text-ink/55">The shared inbox default</span>
-                    </span>
-                  </div>
-                  <div className="mt-2 flex items-start gap-2 rounded-[0.75rem] border border-line-light p-2.5">
-                    <span className="mt-0.5 size-3 shrink-0 rounded-full border border-line-strong/50" />
-                    <span className="flex items-center gap-1 font-bold">
-                      <Lock size={13} /> Only these people
-                    </span>
-                  </div>
-                </div>
-                <div className="p-4">
-                  <p className="text-xs font-bold text-ink/55">Tags</p>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
-                    {tags.map((t) => (
-                      <span
-                        key={t}
-                        className={`rounded-full border px-2 py-0.5 text-[0.6875rem] ${t === "Billing" ? "border-brand bg-brand/10 font-bold text-brand-strong" : "border-line-light text-ink/70"}`}
-                      >
-                        {t}
+              {/* Contact details */}
+              <aside className="hidden border-l border-line-light px-5 pt-7 xl:block">
+                <div className="flex flex-col items-center text-center">
+                  <Photo who="maria" size="xl" />
+                  <p className="mt-3 font-display text-card-title font-bold">Maria Lopez</p>
+                  <div className="mt-4 flex gap-2">
+                    {[<Phone key="p" size={16} />, <ChatCircleText key="t" size={16} />, <EnvelopeSimple key="e" size={16} />, <DotsThree key="m" size={18} weight="bold" />].map((icon, i) => (
+                      <span key={i} className="flex size-9 items-center justify-center rounded-[0.625rem] bg-sand text-ink/75">
+                        {icon}
                       </span>
                     ))}
                   </div>
-                  <span className="mt-3 flex items-center gap-1.5 rounded-full bg-sand px-3 py-1.5 text-xs font-bold">
-                    <ListPlus size={14} /> Create task from this conversation
-                  </span>
-                  <p className="mt-4 text-xs font-bold text-ink/55">Notes</p>
-                  <p className="mt-2 rounded-[0.75rem] bg-sand p-2.5 text-xs text-ink/75">Install confirmed. Jordan is bringing a spare handset.</p>
                 </div>
+                <dl className="mt-6 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-3 text-xs">
+                  <dt className="flex items-center gap-1.5 text-ink/55">
+                    <Phone size={13} /> Phone
+                  </dt>
+                  <dd className="text-right font-medium">(805) 555-0187</dd>
+                  <dt className="flex items-center gap-1.5 text-ink/55">
+                    <At size={13} /> Email
+                  </dt>
+                  <dd className="truncate text-right font-medium">maria@example.com</dd>
+                  <dt className="flex items-center gap-1.5 text-ink/55">
+                    <Tag size={13} /> Tag
+                  </dt>
+                  <dd className="text-right">
+                    <span className="rounded-full bg-brand/10 px-2 py-0.5 font-bold text-brand-strong">New install</span>
+                  </dd>
+                </dl>
               </aside>
             </div>
           </div>
         </div>
       </div>
 
+      {/* The same conversation in the mobile app */}
+      <div className="absolute -right-10 -bottom-10 hidden w-[15rem] overflow-hidden rounded-[2.25rem] border-[7px] border-night bg-card text-[0.6875rem] leading-[1.35] text-ink shadow-[0_40px_80px_-30px_rgb(0_0_0/0.75)] xl:block">
+        <div className="m-2 flex items-center gap-2 rounded-[1.25rem] bg-night px-2.5 py-2 text-on-dark">
+          <Photo who="maria" size="sm" />
+          <div className="min-w-0">
+            <p className="font-bold">Maria Lopez</p>
+            <p className="text-[0.625rem] text-on-dark/60">Main line</p>
+          </div>
+          <span className="ml-auto flex size-6 items-center justify-center rounded-full bg-brand">
+            <PhoneX size={12} weight="fill" />
+          </span>
+          <span className="flex size-6 items-center justify-center rounded-full bg-status-free">
+            <PhoneCall size={12} weight="fill" />
+          </span>
+        </div>
+        <div className="flex flex-col gap-2 px-3 pt-1 pb-3">
+          <p className="max-w-[85%] rounded-[0.875rem] rounded-bl-sm bg-sand px-2.5 py-1.5">Hi! Is my phone install still on for Thursday?</p>
+          <p className="ml-auto max-w-[85%] rounded-[0.875rem] rounded-br-sm bg-brand px-2.5 py-1.5 text-on-dark">
+            Yes, your installation is confirmed for Thursday at 9:00 AM.
+          </p>
+          <p className="-mt-1 flex items-center justify-end gap-1 text-[0.5625rem] text-ink/50">
+            <Lock size={8} /> Sent by Sam
+          </p>
+          <p className="ml-auto max-w-[85%] rounded-[0.875rem] rounded-br-sm bg-brand px-2.5 py-1.5 text-on-dark">
+            I’m your technician, and I’ll bring a spare handset.
+          </p>
+          <p className="-mt-1 flex items-center justify-end gap-1 text-[0.5625rem] text-ink/50">
+            <Lock size={8} /> Sent by Jordan
+          </p>
+          <p className="max-w-[85%] rounded-[0.875rem] rounded-bl-sm bg-sand px-2.5 py-1.5">Perfect, see you Thursday!</p>
+          <div className="mt-1 flex items-center gap-2 rounded-full border border-line-light px-3 py-1.5 text-ink/45">
+            Reply… <Microphone size={11} className="ml-auto" />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
