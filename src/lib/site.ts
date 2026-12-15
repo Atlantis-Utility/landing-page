@@ -122,7 +122,7 @@ export const menuPreviews: Partial<Record<PagePath, { description: string; image
   "/features": { description: "Every calling, routing, texting and AI feature, with the plan it comes on.", image: "/images/features-team-laughing-at-laptop.jpg" },
   "/contact-us": { description: "Talk to our team about your phones, numbers and the plan that fits.", image: "/images/contact-hand-using-smartphone-contact-icons.jpg" },
   "/business-sms": { description: "Text customers from your business number, with photos and files.", image: "/images/business-sms-reply-from-laptop-and-phone.jpg" },
-  "/shared-sms": { description: "One team inbox for every company number, with workflows, templates and AI.", image: "/images/business-sms-texting-at-desk-wide.jpg" },
+  "/shared-sms": { description: "One team inbox for customer texts, from $19.99 per user per month.", image: "/images/business-sms-texting-at-desk-wide.jpg" },
   "/integrations": { description: "Connect your phone system to your CRM, Microsoft Teams and email.", image: "/images/integrations-connected-apps-on-phone.jpg" },
   "/ai-voice-agents": { description: "AI agents that answer calls, help callers and pass them to your team.", image: "/images/ai-agents-chatbot-on-phone.jpg" },
   "/ai-voice-agents/ai-receptionist": { description: "Greets every caller and sends them to the right person or team.", image: "/images/ai-receptionist-woman-checking-calls-on-phone.jpg" },

@@ -16,7 +16,10 @@ import {
   Robot,
   Sparkle,
   Tag,
-  Tray,
+  Briefcase,
+  CalendarCheck,
+  FirstAidKit,
+  Megaphone,
   UsersThree,
   Voicemail,
   WebhooksLogo,
@@ -42,7 +45,11 @@ import {
   integrationsSoon,
   repeatOptions,
   safeguards,
+  messagingRates,
+  priceTiles,
+  sampleBill,
   sharedSmsFaqs,
+  useCases,
 } from "@/content/shared-sms";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
 import { ogImage } from "@/lib/seo";
@@ -51,7 +58,7 @@ import { site } from "@/lib/site";
 const path = "/shared-sms";
 const title = "Shared SMS Inbox and Text Automation for Teams | Atlantis";
 const description =
-  "One shared inbox for every company number, with notes, tasks and tags, scheduled texts, 40+ templates, CRM integrations and AI call summaries.";
+  "A shared SMS inbox for your team from $19.99 per user per month, with notes, tasks and tags, scheduled texts, 40+ templates, integrations and AI call summaries.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -73,6 +80,7 @@ const teamReplies = [
 ];
 const safeguardIcons = [HandPalm, Gauge, ClockCountdown];
 const portalIcons = [Voicemail, Printer];
+const useCaseIcons = [Briefcase, Megaphone, CalendarCheck, FirstAidKit];
 
 function Badge({ children, dark = false }: { children: string; dark?: boolean }) {
   return (
@@ -98,6 +106,12 @@ export default function SharedSmsPage() {
           description,
           url: absoluteUrl(path),
           provider: { "@id": `${site.url}/#organization` },
+          offers: {
+            "@type": "Offer",
+            price: "19.99",
+            priceCurrency: "USD",
+            description: "Per user per month, plus $10 per campaign per month and SMS/MMS usage.",
+          },
         },
         {
           "@type": "FAQPage",
@@ -117,9 +131,9 @@ export default function SharedSmsPage() {
             <span className="font-bold">One Shared Inbox</span>
           </>
         }
-        body="Your whole team answers texts to every company number from one place. Customers always hear from your company, and you can see which team member handled each conversation. Then let workflows send the reminders and updates you send every week."
+        body="Your whole team reads and replies to customer texts from one shared inbox on your business number. Customers always hear from your company, and you can see which team member handled each conversation. Then let workflows send the reminders and updates you send every week."
         primary={{ label: "Get a Shared Inbox", href: "/contact-us" }}
-        secondary={{ label: "See Texts by Plan", href: "/pricing#compare" }}
+        secondary={{ label: "See Pricing", href: "#pricing" }}
         media={<InboxMock />}
       />
 
@@ -131,7 +145,7 @@ export default function SharedSmsPage() {
               One inbox, one team, <span className="font-bold">no customer left on read.</span>
             </SectionHeading>
             <p data-reveal="fade" className="max-w-[30rem] text-body text-ink/80">
-              Texts to every company number land in the same place. Everyone sees the same conversations, so customers
+              Texts to your business number land in one place. Everyone sees where the conversation left off, so customers
               get one clear answer instead of three, or none.
             </p>
           </div>
@@ -279,6 +293,27 @@ export default function SharedSmsPage() {
         </div>
       </section>
 
+      {/* Who uses it: four kinds of teams. */}
+      <section aria-labelledby="uses-title" className="pb-20 lg:pb-28">
+        <div className="container-page">
+          <SectionHeading id="uses-title" eyebrow="How Teams Use It">
+            Built for teams <span className="font-bold">that live on the phone.</span>
+          </SectionHeading>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+            {useCases.map((u, i) => {
+              const Icon = useCaseIcons[i];
+              return (
+                <li key={u.title} className="rounded-[1.25rem] border border-line-light bg-card p-6">
+                  <Icon size={30} aria-hidden="true" className="text-brand" />
+                  <h3 className="mt-4 font-display text-title-sm font-bold">{u.title}</h3>
+                  <p className="mt-1.5 text-body-snug text-ink/80">{u.body}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
       {/* AI: call summaries on a dark band, beside the AI features. */}
       <section id="ai" aria-labelledby="ai-title" className="relative isolate scroll-mt-24 overflow-hidden bg-night py-20 text-on-dark lg:py-28">
         <div className="container-page grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
@@ -377,6 +412,77 @@ export default function SharedSmsPage() {
         </div>
       </section>
 
+      {/* Pricing: per user, per campaign, plus usage. */}
+      <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-24 pb-20 lg:pb-28">
+        <div className="container-page">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+            <SectionHeading id="pricing-title" eyebrow="Pricing">
+              Simple pricing <span className="font-bold">for your whole team.</span>
+            </SectionHeading>
+            <p data-reveal="fade" className="max-w-[30rem] text-body text-ink/80">
+              One shared inbox on a single eligible U.S. business number. Pay per user, per approved campaign, and for
+              the messages you send and receive.
+            </p>
+          </div>
+
+          <dl className="mt-12 grid overflow-hidden rounded-[1.5rem] bg-gradient-to-r from-brand-from to-brand-to text-on-dark sm:grid-cols-3 lg:mt-16">
+            {priceTiles.map((t) => (
+              <div key={t.label} className="border-on-dark/20 px-7 py-8 not-last:border-b sm:not-last:border-r sm:not-last:border-b-0 lg:px-10 lg:py-10">
+                <dt className="sr-only">{t.label}</dt>
+                <dd>
+                  <span className="block font-display text-stat font-bold">{t.value}</span>
+                  <span className="mt-1 block text-body-sm font-bold">{t.label}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
+            <div>
+              <h3 className="font-display text-route-title font-bold">Messaging and registration</h3>
+              <table className="mt-4 w-full text-left">
+                <tbody>
+                  {messagingRates.map((r) => (
+                    <tr key={r.item} className="border-b border-line">
+                      <th scope="row" className="py-4 pr-4 text-body-snug font-normal">
+                        {r.item}
+                      </th>
+                      <td className="py-4 text-right font-display text-body-sm font-bold whitespace-nowrap text-brand-strong">
+                        {r.price}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="mt-4 text-small text-ink/70">
+                Rates apply to incoming and outgoing messages. Long texts and texts with emojis may count as multiple SMS
+                segments. Contact us for pricing on additional numbers.
+              </p>
+            </div>
+            <div className="grid content-start gap-4">
+              <div className="rounded-[1.25rem] border-l-4 border-brand bg-brand/8 p-6">
+                <div className="flex items-start justify-between gap-4">
+                  <h3 className="font-display text-title-sm font-bold">{sampleBill.title}</h3>
+                  <p className="font-display text-route-title font-bold text-brand-strong">{sampleBill.total}</p>
+                </div>
+                <p className="mt-2 text-body-snug text-ink/80">{sampleBill.breakdown}</p>
+              </div>
+              <div className="rounded-[1.25rem] bg-sand p-6">
+                <h3 className="font-display text-title-sm font-bold">What does the campaign fee cover?</h3>
+                <p className="mt-2 text-body-snug text-ink/80">
+                  A 10DLC campaign describes how your business uses a local number for texting. Once approved, each
+                  active campaign costs $10 per month, even if you send no texts. You pay it once per campaign, however
+                  many users share it.
+                </p>
+              </div>
+              <ButtonLink href="/contact-us" className="w-full sm:w-auto sm:px-9">
+                Get Started With Shared SMS
+              </ButtonLink>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Also in the portal, and a pointer to texting registration. */}
       <section aria-labelledby="portal-title" className="bg-soft-glow py-20 lg:py-28">
         <div className="container-page grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
@@ -385,8 +491,8 @@ export default function SharedSmsPage() {
               Texts, calls and faxes, <span className="font-bold">all in one place.</span>
             </SectionHeading>
             <p data-reveal="fade" className="mt-4 max-w-[30rem] text-body text-ink/80">
-              Business texting is included on Pro and up. Before you text customers, US carriers require your numbers to
-              be registered, and we walk you through it.
+              Before you text customers, US carriers require your business and number to be registered. Your initial
+              registration and first campaign review are included, and we walk you through it.
             </p>
             <ButtonLink href="/business-sms" variant="outline-brand" data-reveal="fade" className="mt-8 w-full sm:w-auto sm:px-9">
               About Business Texting
@@ -405,16 +511,6 @@ export default function SharedSmsPage() {
                 </li>
               );
             })}
-            <li className="flex gap-5 rounded-[1.25rem] border border-line-light bg-card p-6">
-              <Tray size={32} aria-hidden="true" className="shrink-0 text-brand" />
-              <div>
-                <h3 className="font-display text-title-sm font-bold">Your texting plan</h3>
-                <p className="mt-1 text-body-snug text-ink/80">
-                  Pro includes 250 texts a month, Premium 1,000, and Enterprise is custom. Extra texts can be added on any
-                  plan.
-                </p>
-              </div>
-            </li>
           </ul>
         </div>
       </section>

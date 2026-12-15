@@ -11,7 +11,7 @@ export const inboxGroups: { title: string; items: Item[] }[] = [
   {
     title: "One inbox",
     items: [
-      { title: "Every company number together", body: "One shared inbox for every company number, so the whole team works from the same conversations." },
+      { title: "One business number, one inbox", body: "Your whole team reads and replies from one shared inbox, and everyone can see where the conversation left off." },
       { title: "Texts, pictures and files", body: "Photos and attachments (MMS) show inside the conversation." },
       { title: "Named group texts", body: "Give a group text a name, and each message shows which person in the group sent it." },
       { title: "Text anyone, from any number", body: "Start a new text to any number, or reply from any company number." },
@@ -147,7 +147,7 @@ export const sharedSmsFaqs: Faq[] = [
   {
     question: "What is a shared SMS inbox?",
     answer:
-      "It’s one place where your whole team reads and answers the texts sent to your company numbers. Everyone sees the same conversations, so customers get one consistent reply instead of three, or none.",
+      "It’s one place where your whole team reads and answers the texts sent to your business number. Everyone can see where the conversation left off, so customers get one consistent reply instead of three, or none.",
   },
   {
     question: "Do customers see which employee replied?",
@@ -155,10 +155,19 @@ export const sharedSmsFaqs: Faq[] = [
       "No. Every text goes out from your company number, without the name of the person who sent it. Inside the inbox, your team sees who sent each message, so you can always tell who handled a conversation.",
   },
   {
-    question: "Which plans include business texting?",
+    question: "How much does the shared SMS inbox cost?",
     answer:
-      "Business texting is included on Pro, Premium and Enterprise. Pro includes 250 texts a month, Premium includes 1,000, and Enterprise is custom. Ask us which portal features fit your plan.",
-    link: { href: "/pricing#compare", label: "Compare plans" },
+      "$19.99 per user per month, plus $10 per month for each approved texting campaign, plus usage: $0.0199 per SMS segment and $0.0399 per MMS message. Initial business registration and your first campaign review are included. For example, 3 users with 1 campaign and 500 SMS segments comes to $79.92 a month, before MMS and taxes.",
+  },
+  {
+    question: "What does the monthly campaign fee cover?",
+    answer:
+      "A 10DLC campaign describes how your business uses a local number for texting. Once approved, each active campaign costs $10 per month, even if you send no texts. Your business pays the fee once per campaign, however many users share it.",
+  },
+  {
+    question: "Are incoming texts charged too?",
+    answer:
+      "Yes. Usage rates apply to incoming and outgoing messages. Long texts and texts with emojis may count as more than one SMS segment.",
   },
   {
     question: "Can we send texts automatically?",
@@ -184,7 +193,33 @@ export const sharedSmsFaqs: Faq[] = [
   {
     question: "Do we need to register our numbers to text?",
     answer:
-      "Yes. US carriers require businesses to register the numbers they text from. We walk you through registration as part of setup.",
-    link: { href: "/business-sms", label: "About business texting" },
+      "Yes. US carriers require businesses to register the numbers they text from. Your initial business registration and first campaign review are included, and we walk you through it.",
   },
+];
+
+// Pricing, from the Shared SMS Inbox price sheet (December 2026).
+export const priceTiles = [
+  { value: "$19.99", label: "per user per month" },
+  { value: "$10", label: "per campaign per month" },
+  { value: "+ usage", label: "SMS and MMS" },
+];
+
+export const messagingRates = [
+  { item: "Initial business registration and first campaign review", price: "Included" },
+  { item: "SMS text messages", price: "$0.0199 / segment" },
+  { item: "MMS picture and media messages", price: "$0.0399 / message" },
+];
+
+export const sampleBill = {
+  total: "$79.92",
+  title: "Sample monthly bill for 3 users",
+  breakdown: "3 users ($59.97) + 1 campaign ($10) + 500 SMS segments ($9.95). Excludes MMS and taxes.",
+};
+
+// How teams use the shared inbox.
+export const useCases: Item[] = [
+  { title: "Staffing companies", body: "Coordinate interviews and confirm shift availability." },
+  { title: "Marketing teams", body: "Follow up with leads who agreed to receive texts." },
+  { title: "Appointment setters", body: "Book appointments, send reminders and handle changes." },
+  { title: "Hospitals and doctors’ offices", body: "Schedule, confirm and reschedule patient appointments." },
 ];
