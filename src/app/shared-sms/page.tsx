@@ -134,7 +134,7 @@ export default function SharedSmsPage() {
             <span className="font-bold">One Shared Inbox</span>
           </>
         }
-        body="Your whole team reads and replies to customer texts from one shared inbox on your business number. Customers always hear from your company, and you can see which team member handled each conversation. Then let workflows send the reminders and updates you send every week."
+        body="One inbox for your team’s customer texts. Customers hear from your company, you see who replied, and workflows handle the routine messages."
         primary={{ label: "Get a Shared Inbox", href: "/contact-us" }}
         secondary={{ label: "See Pricing", href: "#pricing" }}
         below={<AppPreview />}
