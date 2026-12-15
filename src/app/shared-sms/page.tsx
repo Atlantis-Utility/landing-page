@@ -66,6 +66,11 @@ const inboxIcons = [
   [Tag, MagnifyingGlass, AddressBook, EyeSlash],
   [NotePencil, CheckSquare, CalendarBlank, Microphone],
 ];
+// Two replies from different teammates, as the customer and the team see them.
+const teamReplies = [
+  { by: "Sam", time: "9:14 AM", text: "Yes, your installation is confirmed for Thursday at 9:00 AM." },
+  { by: "Jordan", time: "9:20 AM", text: "I’ll be your technician and will bring a spare handset." },
+];
 const safeguardIcons = [HandPalm, Gauge, ClockCountdown];
 const portalIcons = [Voicemail, Printer];
 
@@ -116,14 +121,6 @@ export default function SharedSmsPage() {
         primary={{ label: "Get a Shared Inbox", href: "/contact-us" }}
         secondary={{ label: "See Texts by Plan", href: "/pricing#compare" }}
         media={<InboxMock />}
-        contents={[
-          { label: "Shared inbox", href: "#inbox" },
-          { label: "Workflows", href: "#workflows" },
-          { label: "Templates", href: "#templates" },
-          { label: "AI", href: "#ai" },
-          { label: "Integrations", href: "#integrations" },
-          { label: "FAQ", href: "#faq" },
-        ]}
       />
 
       {/* The shared inbox: three columns of what the team can do together. */}
@@ -181,9 +178,11 @@ export default function SharedSmsPage() {
               </p>
               <div className="mt-4 rounded-[1.25rem] bg-card p-4 shadow-[0_20px_40px_-30px_rgb(0_0_0/0.5)]">
                 <p className="text-xs font-bold">(805) 555-0142</p>
-                <p className="mt-2 max-w-[95%] rounded-[1rem] rounded-bl-sm bg-sand px-3 py-2 text-small">
-                  Yes, your installation is confirmed for Thursday at 9:00 AM.
-                </p>
+                {teamReplies.map((m) => (
+                  <p key={m.by} className="mt-2 max-w-[95%] rounded-[1rem] rounded-bl-sm bg-sand px-3 py-2 text-small">
+                    {m.text}
+                  </p>
+                ))}
               </div>
             </div>
             <div className="bg-paper p-6 lg:p-8">
@@ -191,10 +190,16 @@ export default function SharedSmsPage() {
                 <EyeSlash size={18} aria-hidden="true" className="text-brand" /> What your team sees
               </p>
               <div className="mt-4 rounded-[1.25rem] bg-card p-4 text-right shadow-[0_20px_40px_-30px_rgb(0_0_0/0.5)]">
-                <p className="ml-auto max-w-[95%] rounded-[1rem] rounded-br-sm bg-brand px-3 py-2 text-left text-small text-on-dark">
-                  Yes, your installation is confirmed for Thursday at 9:00 AM.
-                </p>
-                <p className="mt-1.5 text-xs text-ink/65">Sent by Sam · Main line · 9:14 AM</p>
+                {teamReplies.map((m) => (
+                  <div key={m.by} className="mt-2 first:mt-0">
+                    <p className="ml-auto max-w-[95%] rounded-[1rem] rounded-br-sm bg-brand px-3 py-2 text-left text-small text-on-dark">
+                      {m.text}
+                    </p>
+                    <p className="mt-1.5 text-xs text-ink/65">
+                      Sent by {m.by} · Main line · {m.time}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

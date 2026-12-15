@@ -13,7 +13,7 @@ export const inboxGroups: { title: string; items: Item[] }[] = [
     items: [
       { title: "Every company number together", body: "One shared inbox for every company number, so the whole team works from the same conversations." },
       { title: "Texts, pictures and files", body: "Photos and attachments (MMS) show inside the conversation." },
-      { title: "Group texts", body: "Each message shows which person in the group sent it." },
+      { title: "Named group texts", body: "Give a group text a name, and each message shows which person in the group sent it." },
       { title: "Text anyone, from any number", body: "Start a new text to any number, or reply from any company number." },
     ],
   },

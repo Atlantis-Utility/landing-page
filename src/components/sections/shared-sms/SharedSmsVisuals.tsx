@@ -15,7 +15,7 @@ import { runHistory } from "@/content/shared-sms";
 
 const threads = [
   { name: "Maria Lopez", preview: "Can someone confirm Thursday?", tag: "Install", unread: true, line: "Main line" },
-  { name: "Harbor Dental", preview: "Photo attached", tag: "Billing", unread: false, line: "Billing" },
+  { name: "Harbor Dental billing (group)", preview: "Dr. Kim: Photo attached", tag: "Billing", unread: false, line: "Billing" },
   { name: "(805) 555-0168", preview: "STOP", tag: "Opted out", unread: false, line: "Main line" },
 ];
 
@@ -50,14 +50,17 @@ export function InboxMock() {
             <p className="max-w-[90%] rounded-[1rem] rounded-bl-sm bg-sand px-3 py-2 text-xs">
               Hi! Can someone confirm the install is still Thursday?
             </p>
-            <div className="ml-auto max-w-[90%] text-right">
-              <p className="rounded-[1rem] rounded-br-sm bg-brand px-3 py-2 text-left text-xs text-on-dark">
-                Yes, your installation is confirmed for Thursday at 9:00 AM.
-              </p>
-              <p className="mt-1 inline-flex items-center gap-1 text-[0.6875rem] text-ink/60">
-                <Lock size={10} /> Sent by Sam · visible to your team only
-              </p>
-            </div>
+            {[
+              { by: "Sam", text: "Yes, your installation is confirmed for Thursday at 9:00 AM." },
+              { by: "Jordan", text: "I’ll be your technician and will bring a spare handset." },
+            ].map((m) => (
+              <div key={m.by} className="ml-auto max-w-[90%] text-right">
+                <p className="rounded-[1rem] rounded-br-sm bg-brand px-3 py-2 text-left text-xs text-on-dark">{m.text}</p>
+                <p className="mt-1 inline-flex items-center gap-1 text-[0.6875rem] text-ink/60">
+                  <Lock size={10} /> Sent by {m.by} · visible to your team only
+                </p>
+              </div>
+            ))}
             <div className="mt-1 rounded-[0.75rem] border border-dashed border-amber bg-amber/10 px-3 py-2 text-[0.6875rem]">
               <p className="flex items-center gap-1 font-bold">
                 <Lock size={11} /> Internal note
