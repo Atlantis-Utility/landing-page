@@ -243,6 +243,36 @@ const posts: Post[] = [
     position: "object-center",
     body: [],
   },
+  {
+    // Long-form guide with its own page layout: src/app/blog/voip-services/page.tsx.
+    slug: "voip-services",
+    title: "How to Pick VoIP Services That Fit Your Business",
+    seoTitle: "VoIP Services for Business: How to Choose",
+    metaDescription:
+      "Comparing VoIP services for your business? See what's included, the main types, the questions to ask providers and how to compare quotes fairly.",
+    summary: "What VoIP services include, the main types, what to check, the questions to ask every provider and how to compare quotes fairly.",
+    category: "Business VoIP",
+    date: "2026-12-14",
+    image: "/images/blog/voip-services-business-owner-comparing-providers.jpg",
+    alt: "Business owner on a call comparing what each VoIP service plan includes",
+    position: "object-center",
+    body: [],
+  },
+  {
+    // Long-form guide with its own page layout: src/app/blog/voip-number/page.tsx.
+    slug: "voip-number",
+    title: "What Is a VoIP Number? How It Works and Why Businesses Use One",
+    seoTitle: "What Is a VoIP Number? Uses, Examples and Costs",
+    metaDescription:
+      "What is a VoIP number? How it works, what businesses use one for, texting, costs, and how to keep your current number when you switch providers.",
+    summary: "How VoIP numbers work, what businesses use them for, texting, costs, and how to keep your number when you switch.",
+    category: "Business VoIP",
+    date: "2026-12-14",
+    image: "/images/blog/voip-number-one-number-rings-every-device.jpg",
+    alt: "One VoIP number ringing on a desk phone, a cell phone app and a laptop at the same time",
+    position: "object-center",
+    body: [],
+  },
 ];
 
 // Newest first.
