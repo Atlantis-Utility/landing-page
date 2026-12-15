@@ -243,16 +243,16 @@ export function AppPreview() {
             </div>
 
             {/* Three panes */}
-            <div className="mx-5 mb-5 grid overflow-hidden rounded-[1rem] border border-line-light bg-card md:grid-cols-[16rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,1fr)_15.5rem]">
+            <div className="mx-5 mb-5 grid overflow-hidden rounded-[1rem] border border-line-light bg-card md:grid-cols-[18.5rem_minmax(0,1fr)] xl:grid-cols-[18.5rem_minmax(0,1fr)_15rem]">
               {/* Conversation list */}
               <div className="hidden border-r border-line-light md:block">
                 <div className="flex items-center gap-2 border-b border-line-light p-3">
                   <span className="flex items-center gap-1 rounded-full bg-brand/10 px-2.5 py-1 font-bold text-brand-strong">
                     Open <CaretDown size={10} />
                   </span>
-                  <span className="hidden rounded-full bg-sand px-2.5 py-1 2xl:inline">Unread</span>
-                  <span className="rounded-full bg-sand px-2.5 py-1 whitespace-nowrap">All · 24</span>
-                  <span className="ml-auto flex size-7 items-center justify-center rounded-full bg-brand text-on-dark">
+                  <span className="rounded-full bg-sand px-2.5 py-1 whitespace-nowrap">Unread</span>
+                  <span className="rounded-full bg-sand px-3 py-1 whitespace-nowrap">All · 24</span>
+                  <span className="ml-auto flex size-7 shrink-0 items-center justify-center rounded-full bg-brand text-on-dark">
                     <NotePencil size={14} />
                   </span>
                 </div>
