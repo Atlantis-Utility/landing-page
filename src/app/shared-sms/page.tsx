@@ -112,7 +112,7 @@ export default function SharedSmsPage() {
             <span className="font-bold">One Shared Inbox</span>
           </>
         }
-        body="Your whole team answers texts to every company number from one place, with notes, tasks and tags to keep track of who’s handling what. Then let workflows send the reminders and updates you send every week."
+        body="Your whole team answers texts to every company number from one place. Customers always hear from your company, and you can see which team member handled each conversation. Then let workflows send the reminders and updates you send every week."
         primary={{ label: "Get a Shared Inbox", href: "/contact-us" }}
         secondary={{ label: "See Texts by Plan", href: "/pricing#compare" }}
         media={<InboxMock />}
@@ -161,6 +161,42 @@ export default function SharedSmsPage() {
                 </ul>
               </div>
             ))}
+          </div>
+
+          {/* One voice outside, full accountability inside. */}
+          <div className="mt-6 grid gap-px overflow-hidden rounded-[1.5rem] border border-line bg-line md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,4fr)]">
+            <div className="bg-sand p-6 lg:p-8">
+              <p className="font-display text-eyebrow text-subhead">One company voice</p>
+              <h3 className="mt-2 font-display text-route-title font-bold">
+                Customers hear from your company. Your team knows who replied.
+              </h3>
+              <p className="mt-3 text-body-snug text-ink/80">
+                Every text goes out from your company number, with no staff names attached. Inside the inbox, each reply
+                is tracked to the person who sent it, so you always know who handled a conversation.
+              </p>
+            </div>
+            <div className="bg-paper p-6 lg:p-8">
+              <p className="flex items-center gap-2 text-small font-bold text-ink/70">
+                <ChatsCircle size={18} aria-hidden="true" className="text-brand" /> What the customer sees
+              </p>
+              <div className="mt-4 rounded-[1.25rem] bg-card p-4 shadow-[0_20px_40px_-30px_rgb(0_0_0/0.5)]">
+                <p className="text-xs font-bold">(805) 555-0142</p>
+                <p className="mt-2 max-w-[95%] rounded-[1rem] rounded-bl-sm bg-sand px-3 py-2 text-small">
+                  Yes, your installation is confirmed for Thursday at 9:00 AM.
+                </p>
+              </div>
+            </div>
+            <div className="bg-paper p-6 lg:p-8">
+              <p className="flex items-center gap-2 text-small font-bold text-ink/70">
+                <EyeSlash size={18} aria-hidden="true" className="text-brand" /> What your team sees
+              </p>
+              <div className="mt-4 rounded-[1.25rem] bg-card p-4 text-right shadow-[0_20px_40px_-30px_rgb(0_0_0/0.5)]">
+                <p className="ml-auto max-w-[95%] rounded-[1rem] rounded-br-sm bg-brand px-3 py-2 text-left text-small text-on-dark">
+                  Yes, your installation is confirmed for Thursday at 9:00 AM.
+                </p>
+                <p className="mt-1.5 text-xs text-ink/65">Sent by Sam · Main line · 9:14 AM</p>
+              </div>
+            </div>
           </div>
 
           <div className="mt-6 flex flex-col gap-4 rounded-[1.5rem] bg-night p-6 text-on-dark sm:flex-row sm:items-center lg:p-8">

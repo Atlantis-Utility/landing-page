@@ -150,6 +150,11 @@ export const sharedSmsFaqs: Faq[] = [
       "It’s one place where your whole team reads and answers the texts sent to your company numbers. Everyone sees the same conversations, so customers get one consistent reply instead of three, or none.",
   },
   {
+    question: "Do customers see which employee replied?",
+    answer:
+      "No. Every text goes out from your company number, without the name of the person who sent it. Inside the inbox, your team sees who sent each message, so you can always tell who handled a conversation.",
+  },
+  {
     question: "Which plans include business texting?",
     answer:
       "Business texting is included on Pro, Premium and Enterprise. Pro includes 250 texts a month, Premium includes 1,000, and Enterprise is custom. Ask us which portal features fit your plan.",

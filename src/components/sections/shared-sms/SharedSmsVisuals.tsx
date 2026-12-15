@@ -50,14 +50,19 @@ export function InboxMock() {
             <p className="max-w-[90%] rounded-[1rem] rounded-bl-sm bg-sand px-3 py-2 text-xs">
               Hi! Can someone confirm the install is still Thursday?
             </p>
-            <p className="ml-auto max-w-[90%] rounded-[1rem] rounded-br-sm bg-brand px-3 py-2 text-xs text-on-dark">
-              Yes, Thursday at 9 AM. Jordan will be there. — Sam
-            </p>
+            <div className="ml-auto max-w-[90%] text-right">
+              <p className="rounded-[1rem] rounded-br-sm bg-brand px-3 py-2 text-left text-xs text-on-dark">
+                Yes, your installation is confirmed for Thursday at 9:00 AM.
+              </p>
+              <p className="mt-1 inline-flex items-center gap-1 text-[0.6875rem] text-ink/60">
+                <Lock size={10} /> Sent by Sam · visible to your team only
+              </p>
+            </div>
             <div className="mt-1 rounded-[0.75rem] border border-dashed border-amber bg-amber/10 px-3 py-2 text-[0.6875rem]">
               <p className="flex items-center gap-1 font-bold">
                 <Lock size={11} /> Internal note
               </p>
-              <p className="mt-0.5 text-ink/75">Bring the spare handset. She asked twice.</p>
+              <p className="mt-0.5 text-ink/75">Customer requested a spare handset at installation.</p>
             </div>
             <div className="mt-auto flex items-center gap-2 rounded-full border border-line-light px-3 py-2 text-[0.6875rem] text-ink/55">
               <NotePencil size={12} /> Reply from Main line…
