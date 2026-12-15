@@ -32,7 +32,7 @@ export const callScenarios: { id: string; label: string; plan: string; steps: Fl
   {
     id: "open",
     label: "During business hours",
-    plan: "Auto attendant and ring groups are on every plan.",
+    plan: "The auto attendant is on every plan, and ring groups are on Pro and up.",
     steps: [
       { title: "A customer calls", body: "Your main, direct and toll-free numbers connect to one system.", icon: "incoming" },
       { title: "The auto attendant answers", body: "A greeting and menu you control offer clear options.", icon: "attendant" },
