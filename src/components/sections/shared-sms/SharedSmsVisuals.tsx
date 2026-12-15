@@ -11,17 +11,16 @@ import { runHistory } from "@/content/shared-sms";
 const statusStyle: Record<(typeof runHistory)[number]["status"], string> = {
   Sent: "bg-status-free/12 text-status-free",
   "Partly sent": "bg-status-call/15 text-orange",
-  Failed: "bg-status-busy/12 text-status-busy",
-  Skipped: "bg-line-light text-ink/70",
-  Missed: "bg-status-busy/12 text-status-busy",
+  "Not sent": "bg-status-busy/12 text-status-busy",
+  Stopped: "bg-line-light text-ink/70",
 };
 
 // Workflows: the history every scheduled text keeps.
 export function RunHistory() {
   return (
-    <div aria-label="Example workflow run history" className="rounded-[1.5rem] border border-line-light bg-card p-3 shadow-[0_30px_60px_-40px_rgb(0_0_0/0.45)]">
+    <div aria-label="Example sending history for scheduled texts" className="rounded-[1.5rem] border border-line-light bg-card p-3 shadow-[0_30px_60px_-40px_rgb(0_0_0/0.45)]">
       <div className="flex items-center justify-between px-3 pt-2 pb-3">
-        <p className="font-display text-body-sm font-bold">Run history</p>
+        <p className="font-display text-body-sm font-bold">Sending history</p>
         <p className="text-xs text-ink/60">Pacific time</p>
       </div>
       <ul className="grid gap-2">

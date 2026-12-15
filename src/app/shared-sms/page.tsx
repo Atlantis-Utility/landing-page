@@ -237,7 +237,7 @@ export default function SharedSmsPage() {
         </div>
       </section>
 
-      {/* Workflows: how often texts repeat, the run history and the safety rails. */}
+      {/* Workflows: how often texts repeat, the sending history and the safety rails. */}
       <section id="workflows" aria-labelledby="workflows-title" className="scroll-mt-24 bg-sand py-20 lg:py-28">
         <div className="container-page grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
           <div>
@@ -248,7 +248,7 @@ export default function SharedSmsPage() {
               Set a text once and let it repeat. Send it to one conversation or a list of numbers, with an optional end
               date. Times follow Pacific time, daylight saving included.
             </p>
-            <ul aria-label="How often a scheduled text can run" className="mt-8 flex flex-wrap gap-2">
+            <ul aria-label="How often a scheduled text can repeat" className="mt-8 flex flex-wrap gap-2">
               {repeatOptions.map((o) => (
                 <li key={o} className="rounded-full border border-line bg-card px-5 py-2.5 font-display text-label font-bold">
                   {o}
@@ -256,7 +256,7 @@ export default function SharedSmsPage() {
               ))}
             </ul>
             <p className="mt-6 max-w-[34rem] text-body-snug text-ink/80">
-              Every run is recorded as sent, partly sent, failed, skipped or missed, with the reason, so you always know
+              You can see every scheduled text and whether it was sent or not, with the reason, so you always know
               what went out.
             </p>
           </div>

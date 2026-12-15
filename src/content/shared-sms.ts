@@ -14,14 +14,14 @@ export const inboxGroups: { title: string; items: Item[] }[] = [
       { title: "One business number, one inbox", body: "Your whole team reads and replies from one shared inbox, and everyone can see where the conversation left off." },
       { title: "Texts, pictures and files", body: "Photos and attachments (MMS) show inside the conversation." },
       { title: "Named group texts", body: "Give a group text a name, and each message shows which person in the group sent it." },
-      { title: "Text anyone, from any number", body: "Start a new text to any number, or reply from any company number." },
+      { title: "More than one business number?", body: "Text from any of your numbers once each one is registered for business texting (10DLC). Ask us about pricing for extra numbers." },
     ],
   },
   {
     title: "Stay organized",
     items: [
       { title: "Tags", body: "Sort conversations with tags like “billing” or “install”." },
-      { title: "Search, filters and unread counts", body: "Find any conversation fast, across every number." },
+      { title: "Search, filters and unread counts", body: "Find any conversation fast." },
       { title: "Contacts built in", body: "Texts show the customer’s name, and new contacts save straight from a conversation." },
       { title: "Who can see what", body: "Limit a conversation to the people who need it." },
     ],
@@ -37,7 +37,7 @@ export const inboxGroups: { title: string; items: Item[] }[] = [
   },
 ];
 
-// Workflows: how often a scheduled text can run.
+// Workflows: how often a scheduled text repeats.
 export const repeatOptions = ["Once", "Daily", "Weekdays", "Weekly", "Monthly"];
 
 // Built-in safety for scheduled texts.
@@ -51,17 +51,17 @@ export const safeguards: Item[] = [
     body: "Each business has a daily sending limit, as a safety net against texts going out by mistake.",
   },
   {
-    title: "No late surprises",
-    body: "If a scheduled text can’t go out within two hours of its set time, it isn’t sent. It’s logged as missed, so no one gets a reminder after the appointment.",
+    title: "No late texts",
+    body: "If a scheduled text can’t go out within 2 hours of its set time, it won’t be sent late. It’s marked as not sent, so you can see it and follow up.",
   },
 ];
 
-// The run history a workflow keeps. Example rows for the page's illustration.
-export const runHistory: { name: string; when: string; status: "Sent" | "Partly sent" | "Failed" | "Skipped" | "Missed"; note: string }[] = [
+// The sending history for scheduled texts. Example rows for the page's illustration.
+export const runHistory: { name: string; when: string; status: "Sent" | "Partly sent" | "Not sent" | "Stopped"; note: string }[] = [
   { name: "Appointment reminders", when: "Today, 8:00 AM", status: "Sent", note: "24 of 24 delivered" },
   { name: "Payment due today", when: "Today, 9:00 AM", status: "Partly sent", note: "2 numbers opted out" },
-  { name: "Weekly check-in", when: "Mon, 10:00 AM", status: "Skipped", note: "End date reached" },
-  { name: "Holiday hours", when: "Dec 24, 7:00 AM", status: "Missed", note: "Ran more than 2 hours late" },
+  { name: "Weekly check-in", when: "Mon, 10:00 AM", status: "Stopped", note: "End date reached" },
+  { name: "Holiday hours", when: "Dec 24, 7:00 AM", status: "Not sent", note: "Over 2 hours late, so it wasn’t sent" },
 ];
 
 // Over 40 ready-made templates, in six groups. The sample is an illustration.
