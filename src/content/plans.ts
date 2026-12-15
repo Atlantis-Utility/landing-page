@@ -145,7 +145,7 @@ export const compareGroups: CompareGroup[] = [
       { name: "Fraud detection", description: "Helps flag unusual calling activity.", values: ["included", "included", "included", "included"] },
       { name: "Department management", description: "Organize users into departments for easier administration and call routing.", values: ["none", "none", "included", "included"] },
       { name: "Bulk user import", description: "Add many users at once.", values: ["none", "none", "none", "included"] },
-      { name: "Multi-site management", description: "Manage several locations on one system.", values: ["none", "none", "none", "included"] },
+      { name: "Multi-site management", description: "Manage the users, settings and reports for several locations from one admin portal. Staff on every plan can dial and transfer calls between locations.", values: ["none", "none", "none", "included"] },
       { name: "Device inventory", description: "Track all phones and devices in one place.", values: ["none", "none", "none", "included"] },
     ],
   },

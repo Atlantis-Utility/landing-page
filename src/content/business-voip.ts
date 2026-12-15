@@ -26,7 +26,7 @@ export const comparison: { topic: string; landline: string; voip: string }[] = [
   {
     topic: "Menus and call routing",
     landline: "Usually needs extra equipment on site",
-    voip: "Auto attendant and ring groups on every plan",
+    voip: "Auto attendant on every plan, ring groups on Pro and up",
   },
   {
     topic: "Voicemail",

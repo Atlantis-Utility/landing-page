@@ -22,7 +22,7 @@ export const phoneProblems: { problem: string; fix: string; plan: string }[] = [
   {
     problem: "Patients wait while every line is busy",
     fix: "Ring groups ring several phones at once or in order. Call queues hold callers in line and send them to the next free person.",
-    plan: "Ring groups on every plan, call queues on Premium and up",
+    plan: "Ring groups on Pro and up, call queues on Premium and up",
   },
   {
     problem: "Providers are hard to reach between patients",
