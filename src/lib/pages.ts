@@ -25,6 +25,7 @@ export const pages = [
   // Features and AI
   { path: "/features", title: "All Features" },
   { path: "/business-sms", title: "Business SMS", parent: "/features" },
+  { path: "/shared-sms", title: "Shared SMS Inbox", parent: "/business-sms" },
   { path: "/integrations", title: "Integrations", parent: "/features" },
   { path: "/ai-voice-agents", title: "AI Voice Agents", parent: "/features" },
   { path: "/ai-voice-agents/ai-receptionist", title: "AI Receptionist", parent: "/ai-voice-agents" },

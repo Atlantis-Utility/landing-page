@@ -9,6 +9,7 @@ import {
   VideoCamera,
 } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { SmsAllowance } from "@/components/sections/business-sms/SmsAllowance";
 import { SmsCallsAndTexts, SmsWhyText } from "@/components/sections/business-sms/SmsExtras";
@@ -132,6 +133,13 @@ export default function BusinessSmsPage() {
                 </li>
               ))}
             </ul>
+            <p className="mt-6 max-w-[34rem] text-body-snug text-ink/80">
+              Want the whole team working from the same conversations?{" "}
+              <Link href="/shared-sms" className="font-bold text-brand-strong underline underline-offset-4">
+                See the shared SMS inbox
+              </Link>
+              , with notes, tasks, scheduled texts and templates.
+            </p>
             <ButtonLink href="/contact-us" data-reveal="fade" className="mt-8 w-full max-sm:h-auto max-sm:min-h-15 max-sm:py-3 sm:w-auto sm:px-9">
               Add Texting to My Plan
             </ButtonLink>

@@ -1,0 +1,185 @@
+import type { Faq } from "./faq";
+
+// Copy for the Shared SMS page. Every feature here comes from the Atlantis
+// Portal feature sheet (December 2026). Items marked early access, on request
+// or coming soon must keep that label until the feature ships for everyone.
+
+export type Item = { title: string; body: string; badge?: string };
+
+// The shared inbox, in three groups.
+export const inboxGroups: { title: string; items: Item[] }[] = [
+  {
+    title: "One inbox",
+    items: [
+      { title: "Every company number together", body: "One shared inbox for every company number, so the whole team works from the same conversations." },
+      { title: "Texts, pictures and files", body: "Photos and attachments (MMS) show inside the conversation." },
+      { title: "Group texts", body: "Each message shows which person in the group sent it." },
+      { title: "Text anyone, from any number", body: "Start a new text to any number, or reply from any company number." },
+    ],
+  },
+  {
+    title: "Stay organized",
+    items: [
+      { title: "Tags", body: "Sort conversations with tags like “billing” or “install”." },
+      { title: "Search, filters and unread counts", body: "Find any conversation fast, across every number." },
+      { title: "Contacts built in", body: "Texts show the customer’s name, and new contacts save straight from a conversation." },
+      { title: "Who can see what", body: "Limit a conversation to the people who need it." },
+    ],
+  },
+  {
+    title: "Work as a team",
+    items: [
+      { title: "Internal notes", body: "Notes the customer never sees: what was promised and who is handling it." },
+      { title: "Tasks from a conversation", body: "Turn a text into a follow-up assigned to a teammate." },
+      { title: "Scheduled texts", body: "Schedule a text right from the conversation." },
+      { title: "Drafts and voice dictation", body: "Drafts are kept as you switch conversations, and you can dictate instead of typing." },
+    ],
+  },
+];
+
+// Workflows: how often a scheduled text can run.
+export const repeatOptions = ["Once", "Daily", "Weekdays", "Weekly", "Monthly"];
+
+// Built-in safety for scheduled texts.
+export const safeguards: Item[] = [
+  {
+    title: "Opt-outs honored automatically",
+    body: "Anyone who texts STOP or UNSUBSCRIBE is never texted again, until they text START.",
+  },
+  {
+    title: "A daily sending limit",
+    body: "Each business has a daily sending limit, as a safety net against texts going out by mistake.",
+  },
+  {
+    title: "No late surprises",
+    body: "A run more than two hours late is recorded as missed instead of sent late.",
+  },
+];
+
+// The run history a workflow keeps. Example rows for the page's illustration.
+export const runHistory: { name: string; when: string; status: "Sent" | "Partly sent" | "Failed" | "Skipped" | "Missed"; note: string }[] = [
+  { name: "Appointment reminders", when: "Today, 8:00 AM", status: "Sent", note: "24 of 24 delivered" },
+  { name: "Payment due today", when: "Today, 9:00 AM", status: "Partly sent", note: "2 numbers opted out" },
+  { name: "Weekly check-in", when: "Mon, 10:00 AM", status: "Skipped", note: "End date reached" },
+  { name: "Holiday hours", when: "Dec 24, 7:00 AM", status: "Missed", note: "Ran more than 2 hours late" },
+];
+
+// Over 40 ready-made templates, in six groups. The sample is an illustration.
+export const templateGroups: { title: string; items: string[]; sample: string }[] = [
+  {
+    title: "Appointments",
+    items: ["Reminders", "Confirmations", "Technician on the way", "After-visit follow-ups", "Missed appointments"],
+    sample: "Hi Maria, a reminder of your appointment tomorrow at 10:00 AM. Reply here if you need to reschedule.",
+  },
+  {
+    title: "Billing",
+    items: ["Payment reminders", "Due today", "Overdue notices", "Payment received", "Card expiring", "Statements"],
+    sample: "Thanks, James. We’ve received your payment of $148.00. No further action is needed.",
+  },
+  {
+    title: "Service and outages",
+    items: ["Planned maintenance", "Outage alerts and resolutions", "Number ports", "Service activation", "Equipment shipped"],
+    sample: "Good news: your phones shipped today and should arrive Thursday. We’ll text you when they’re delivered.",
+  },
+  {
+    title: "Customer care",
+    items: ["Welcome messages", "Check-ins", "Surveys", "Review requests", "Renewals", "Anniversaries"],
+    sample: "Thanks for choosing us, Priya! If we did a good job, would you leave us a quick review?",
+  },
+  {
+    title: "Office and hours",
+    items: ["Holiday closures", "Weather closures", "Emergency closures", "Hours changes", "Office moves"],
+    sample: "Our office is closed Monday for the holiday. We’re back Tuesday at 8:00 AM.",
+  },
+  {
+    title: "Team and marketing",
+    items: ["Stand-up reminders", "Timesheet reminders", "On-call hand-off", "Special offers", "Referral program", "Announcements"],
+    sample: "Reminder: timesheets are due by 5:00 PM today. Thanks, team!",
+  },
+];
+
+// AI in the portal.
+export const aiFeatures: Item[] = [
+  { title: "Call recordings and transcripts", body: "Recorded calls come with a written transcript, so you can read a call instead of replaying it.", badge: "On request" },
+  { title: "AI-written call summaries", body: "A short written summary of each call, so you know what was discussed without listening back.", badge: "On request" },
+  { title: "Follow-up tasks from calls", body: "Follow-up tasks are created from calls automatically, so nothing promised on a call is forgotten.", badge: "On request" },
+  { title: "Voice dictation", body: "Speak a reply instead of typing it, right in the inbox." },
+];
+
+export type Integration = { name: string; body: string };
+
+export const integrationsNow: Integration[] = [
+  { name: "HubSpot", body: "Brings contacts in, so texts from their numbers show who they are." },
+  { name: "Google Sheets", body: "Reads people from a sheet, such as a contact list, billing list or appointment schedule." },
+  { name: "Google Contacts", body: "Syncs each person’s own contacts to their phone." },
+  { name: "Microsoft 365", body: "Sign in with your work account, and see your Outlook calendar." },
+  { name: "Incoming webhook", body: "A private address that Zapier, Make, n8n or your CRM can send contacts and events to." },
+  { name: "Outgoing webhook", body: "Tells your other systems when something happens, such as a scheduled text going out. Every message is signed." },
+];
+
+export const integrationsEarly: Integration[] = [
+  { name: "WhatsApp Business", body: "Your own WhatsApp number in the same inbox, through Meta’s official API." },
+  { name: "Zoho CRM", body: "Brings in your Zoho contacts and leads." },
+];
+
+export const integrationsSoon = [
+  "Salesforce",
+  "Pipedrive",
+  "Microsoft Dynamics 365",
+  "Freshsales",
+  "ActiveCampaign",
+  "Copper",
+  "GoHighLevel",
+  "Monday CRM",
+  "Airtable",
+  "Calendly",
+  "QuickBooks",
+  "Stripe",
+];
+
+// Also in the portal.
+export const alsoInPortal: Item[] = [
+  { title: "One inbox for texts, voicemails and call history", body: "Everything a customer said to you, by text or by phone, in one place." },
+  { title: "Fax in the portal", body: "Send and receive faxes, with delivery status and the reason when one fails." },
+];
+
+export const sharedSmsFaqs: Faq[] = [
+  {
+    question: "What is a shared SMS inbox?",
+    answer:
+      "It’s one place where your whole team reads and answers the texts sent to your company numbers. Everyone sees the same conversations, so customers get one consistent reply instead of three, or none.",
+  },
+  {
+    question: "Which plans include business texting?",
+    answer:
+      "Business texting is included on Pro, Premium and Enterprise. Pro includes 250 texts a month, Premium includes 1,000, and Enterprise is custom. Ask us which portal features fit your plan.",
+    link: { href: "/pricing#compare", label: "Compare plans" },
+  },
+  {
+    question: "Can we send texts automatically?",
+    answer:
+      "Yes. Workflows send scheduled texts once, daily, on weekdays, weekly or monthly, to a conversation or a list of numbers. Over 40 ready-made templates cover reminders, billing, closures and more.",
+  },
+  {
+    question: "What happens when someone replies STOP?",
+    answer:
+      "They’re opted out automatically. Anyone who texts STOP or UNSUBSCRIBE is never texted by a workflow again, until they text START.",
+  },
+  {
+    question: "Does it work with our CRM?",
+    answer:
+      "HubSpot, Google Sheets, Google Contacts and Microsoft 365 connect today, and Zoho CRM is in early access. Zapier, Make, n8n and most CRMs can connect through the incoming and outgoing webhooks.",
+    link: { href: "/integrations", label: "See all integrations" },
+  },
+  {
+    question: "Can we use WhatsApp too?",
+    answer:
+      "WhatsApp Business is in early access. It uses your own WhatsApp number through Meta’s official API, and those conversations sit in the same inbox as your texts.",
+  },
+  {
+    question: "Do we need to register our numbers to text?",
+    answer:
+      "Yes. US carriers require businesses to register the numbers they text from. We walk you through registration as part of setup.",
+    link: { href: "/business-sms", label: "About business texting" },
+  },
+];

@@ -1,0 +1,406 @@
+import {
+  AddressBook,
+  ArrowRight,
+  CalendarBlank,
+  ChatsCircle,
+  CheckSquare,
+  ClockCountdown,
+  EyeSlash,
+  Gauge,
+  HandPalm,
+  Image as PhotoIcon,
+  MagnifyingGlass,
+  Microphone,
+  NotePencil,
+  Printer,
+  Robot,
+  Sparkle,
+  Tag,
+  Tray,
+  UsersThree,
+  Voicemail,
+  WebhooksLogo,
+  WhatsappLogo,
+} from "@phosphor-icons/react/ssr";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { PageShell } from "@/components/layout/PageShell";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { FaqSplit } from "@/components/sections/FaqSplit";
+import { PageHero } from "@/components/sections/PageHero";
+import { CallSummaryCard, InboxMock, RunHistory } from "@/components/sections/shared-sms/SharedSmsVisuals";
+import { TemplateTabs } from "@/components/sections/shared-sms/TemplateTabs";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { faqText } from "@/content/faq";
+import {
+  aiFeatures,
+  alsoInPortal,
+  inboxGroups,
+  integrationsEarly,
+  integrationsNow,
+  integrationsSoon,
+  repeatOptions,
+  safeguards,
+  sharedSmsFaqs,
+} from "@/content/shared-sms";
+import { absoluteUrl, webPageSchema } from "@/lib/schema";
+import { ogImage } from "@/lib/seo";
+import { site } from "@/lib/site";
+
+const path = "/shared-sms";
+const title = "Shared SMS Inbox and Text Automation for Teams | Atlantis";
+const description =
+  "One shared inbox for every company number, with notes, tasks and tags, scheduled texts, 40+ templates, CRM integrations and AI call summaries.";
+
+export const metadata: Metadata = {
+  title: { absolute: title },
+  description,
+  alternates: { canonical: path },
+  openGraph: { url: path, title, description, images: [ogImage] },
+  twitter: { title, description, images: [ogImage.url] },
+};
+
+const inboxIcons = [
+  [ChatsCircle, PhotoIcon, UsersThree, ArrowRight],
+  [Tag, MagnifyingGlass, AddressBook, EyeSlash],
+  [NotePencil, CheckSquare, CalendarBlank, Microphone],
+];
+const safeguardIcons = [HandPalm, Gauge, ClockCountdown];
+const portalIcons = [Voicemail, Printer];
+
+function Badge({ children, dark = false }: { children: string; dark?: boolean }) {
+  return (
+    <span
+      className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-xs font-bold ${
+        dark ? "bg-amber/20 text-amber" : "bg-amber/15 text-subhead"
+      }`}
+    >
+      {children}
+    </span>
+  );
+}
+
+export default function SharedSmsPage() {
+  return (
+    <PageShell
+      schema={[
+        webPageSchema("WebPage", path, title, description),
+        {
+          "@type": "Service",
+          name: "Shared SMS inbox",
+          serviceType: "Shared business text messaging and text automation",
+          description,
+          url: absoluteUrl(path),
+          provider: { "@id": `${site.url}/#organization` },
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: sharedSmsFaqs.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: { "@type": "Answer", text: faqText(f) },
+          })),
+        },
+      ]}
+    >
+      <PageHero
+        title={
+          <>
+            Every Customer Text,{" "}
+            <br className="max-sm:hidden" />
+            <span className="font-bold">One Shared Inbox</span>
+          </>
+        }
+        body="Your whole team answers texts to every company number from one place, with notes, tasks and tags to keep track of who’s handling what. Then let workflows send the reminders and updates you send every week."
+        primary={{ label: "Get a Shared Inbox", href: "/contact-us" }}
+        secondary={{ label: "See Texts by Plan", href: "/pricing#compare" }}
+        media={<InboxMock />}
+        contents={[
+          { label: "Shared inbox", href: "#inbox" },
+          { label: "Workflows", href: "#workflows" },
+          { label: "Templates", href: "#templates" },
+          { label: "AI", href: "#ai" },
+          { label: "Integrations", href: "#integrations" },
+          { label: "FAQ", href: "#faq" },
+        ]}
+      />
+
+      {/* The shared inbox: three columns of what the team can do together. */}
+      <section id="inbox" aria-labelledby="inbox-title" className="scroll-mt-24 py-20 lg:py-28">
+        <div className="container-page">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+            <SectionHeading id="inbox-title" eyebrow="Shared Texting">
+              One inbox, one team, <span className="font-bold">no customer left on read.</span>
+            </SectionHeading>
+            <p data-reveal="fade" className="max-w-[30rem] text-body text-ink/80">
+              Texts to every company number land in the same place. Everyone sees the same conversations, so customers
+              get one clear answer instead of three, or none.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-px overflow-hidden rounded-[1.5rem] border border-line bg-line lg:mt-16 lg:grid-cols-3">
+            {inboxGroups.map((group, g) => (
+              <div key={group.title} className="bg-paper p-6 lg:p-8">
+                <p className="font-display text-eyebrow text-subhead">{group.title}</p>
+                <ul className="mt-6 grid gap-6">
+                  {group.items.map((item, i) => {
+                    const Icon = inboxIcons[g][i];
+                    return (
+                      <li key={item.title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4">
+                        <span className="flex size-10 items-center justify-center rounded-full bg-sand text-brand">
+                          <Icon size={22} aria-hidden="true" />
+                        </span>
+                        <div>
+                          <h3 className="font-display text-card-title font-bold">{item.title}</h3>
+                          <p className="mt-1 text-body-snug text-ink/80">{item.body}</p>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-6 flex flex-col gap-4 rounded-[1.5rem] bg-night p-6 text-on-dark sm:flex-row sm:items-center lg:p-8">
+            <WhatsappLogo size={40} aria-hidden="true" className="shrink-0 text-amber" />
+            <div className="min-w-0">
+              <p className="flex flex-wrap items-center gap-3 font-display text-title font-bold">
+                WhatsApp in the same inbox <Badge dark>Early access</Badge>
+              </p>
+              <p className="mt-1 text-body-snug text-on-dark/80">
+                WhatsApp conversations sit beside your texts, with read ticks and approved templates for starting a
+                conversation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Workflows: how often texts repeat, the run history and the safety rails. */}
+      <section id="workflows" aria-labelledby="workflows-title" className="scroll-mt-24 bg-sand py-20 lg:py-28">
+        <div className="container-page grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+          <div>
+            <SectionHeading id="workflows-title" eyebrow="Workflows">
+              Texts that go out on time, <span className="font-bold">without anyone remembering.</span>
+            </SectionHeading>
+            <p data-reveal="fade" className="mt-4 max-w-[34rem] text-body text-ink/80">
+              Set a text once and let it repeat. Send it to one conversation or a list of numbers, with an optional end
+              date. Times follow Pacific time, daylight saving included.
+            </p>
+            <ul aria-label="How often a scheduled text can run" className="mt-8 flex flex-wrap gap-2">
+              {repeatOptions.map((o) => (
+                <li key={o} className="rounded-full border border-line bg-card px-5 py-2.5 font-display text-label font-bold">
+                  {o}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 max-w-[34rem] text-body-snug text-ink/80">
+              Every run is recorded as sent, partly sent, failed, skipped or missed, with the reason, so you always know
+              what went out.
+            </p>
+          </div>
+          <RunHistory />
+        </div>
+
+        <div className="container-page mt-14 lg:mt-20">
+          <ul className="grid gap-x-10 sm:grid-cols-3">
+            {safeguards.map((s, i) => {
+              const Icon = safeguardIcons[i];
+              return (
+                <li key={s.title} className="border-t-2 border-brand py-6">
+                  <Icon size={28} aria-hidden="true" className="text-brand" />
+                  <h3 className="mt-3 font-display text-title-sm font-bold">{s.title}</h3>
+                  <p className="mt-2 text-body-snug text-ink/80">{s.body}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* Templates: the library by group, with a sample message. */}
+      <section id="templates" aria-labelledby="templates-title" className="scroll-mt-24 py-20 lg:py-28">
+        <div className="container-page">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+            <SectionHeading id="templates-title" eyebrow="Over 40 Ready-Made Templates">
+              Start from a template, <span className="font-bold">not a blank screen.</span>
+            </SectionHeading>
+            <p data-reveal="fade" className="max-w-[30rem] text-body text-ink/80">
+              Reminders, billing notices, outage alerts, closures and team reminders are already written. Pick one and
+              schedule it.
+            </p>
+          </div>
+          <div className="mt-12 lg:mt-16">
+            <TemplateTabs />
+          </div>
+        </div>
+      </section>
+
+      {/* AI: call summaries on a dark band, beside the AI features. */}
+      <section id="ai" aria-labelledby="ai-title" className="relative isolate scroll-mt-24 overflow-hidden bg-night py-20 text-on-dark lg:py-28">
+        <div className="container-page grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+          <div>
+            <p data-reveal="fade" className="font-display text-eyebrow text-amber">
+              AI in the Portal
+            </p>
+            <h2 id="ai-title" data-reveal="lines" className="text-h2">
+              Every call, written up <span className="font-bold">and turned into a next step.</span>
+            </h2>
+            <ul className="mt-8 grid gap-5">
+              {aiFeatures.map((f) => (
+                <li key={f.title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 border-b border-on-dark/15 pb-5">
+                  <span className="flex size-10 items-center justify-center rounded-full bg-on-dark/10 text-amber">
+                    <Sparkle size={20} weight="fill" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="flex flex-wrap items-center gap-3 font-display text-card-title font-bold">
+                      {f.title} {f.badge && <Badge dark>{f.badge}</Badge>}
+                    </h3>
+                    <p className="mt-1 text-body-snug text-on-dark/80">{f.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/ai-voice-agents"
+              className="mt-8 flex items-center gap-4 rounded-[1.25rem] border border-on-dark/15 p-5 transition-colors hover:border-amber focus-visible:border-amber"
+            >
+              <Robot size={32} aria-hidden="true" className="shrink-0 text-amber" />
+              <span>
+                <span className="block font-display text-card-title font-bold">AI voice agents, as an add-on</span>
+                <span className="mt-0.5 block text-body-snug text-on-dark/80">
+                  Agents that answer calls, help callers and pass them to your team.
+                </span>
+              </span>
+              <ArrowRight size={20} aria-hidden="true" className="ml-auto shrink-0" />
+            </Link>
+          </div>
+          <CallSummaryCard />
+        </div>
+      </section>
+
+      {/* Integrations: available now, early access and coming soon. */}
+      <section id="integrations" aria-labelledby="integrations-title" className="scroll-mt-24 py-20 lg:py-28">
+        <div className="container-page">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+            <SectionHeading id="integrations-title" eyebrow="Integrations">
+              Connect the tools <span className="font-bold">your business already runs on.</span>
+            </SectionHeading>
+            <p data-reveal="fade" className="max-w-[30rem] text-body text-ink/80">
+              Bring in your contacts, calendars and lists, and tell your other systems when something happens.
+            </p>
+          </div>
+
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+            {integrationsNow.map((x) => (
+              <li key={x.name} className="rounded-[1.25rem] border border-line-light bg-card p-6">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-display text-title-sm font-bold">{x.name}</h3>
+                  {x.name.includes("webhook") ? (
+                    <WebhooksLogo size={24} aria-hidden="true" className="text-brand" />
+                  ) : (
+                    <span className="rounded-full bg-status-free/12 px-2.5 py-0.5 text-xs font-bold text-status-free">Available</span>
+                  )}
+                </div>
+                <p className="mt-2 text-body-snug text-ink/80">{x.body}</p>
+              </li>
+            ))}
+            {integrationsEarly.map((x) => (
+              <li key={x.name} className="rounded-[1.25rem] border border-dashed border-line-dashed bg-paper p-6">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-display text-title-sm font-bold">{x.name}</h3>
+                  <Badge>Early access</Badge>
+                </div>
+                <p className="mt-2 text-body-snug text-ink/80">{x.body}</p>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-6 grid gap-6 rounded-[1.5rem] bg-sand p-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-center lg:p-8">
+            <div>
+              <p className="font-display text-title font-bold">Coming soon</p>
+              <p className="mt-1 text-body-snug text-ink/80">
+                Zapier, Make and n8n already work today through the incoming and outgoing webhooks.
+              </p>
+            </div>
+            <ul className="flex flex-wrap gap-2">
+              {integrationsSoon.map((name) => (
+                <li key={name} className="rounded-full border border-line bg-card px-4 py-2 text-small font-bold text-ink/75">
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Also in the portal, and a pointer to texting registration. */}
+      <section aria-labelledby="portal-title" className="bg-soft-glow py-20 lg:py-28">
+        <div className="container-page grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+          <div>
+            <SectionHeading id="portal-title" eyebrow="Also in the Portal">
+              Texts, calls and faxes, <span className="font-bold">all in one place.</span>
+            </SectionHeading>
+            <p data-reveal="fade" className="mt-4 max-w-[30rem] text-body text-ink/80">
+              Business texting is included on Pro and up. Before you text customers, US carriers require your numbers to
+              be registered, and we walk you through it.
+            </p>
+            <ButtonLink href="/business-sms" variant="outline-brand" data-reveal="fade" className="mt-8 w-full sm:w-auto sm:px-9">
+              About Business Texting
+            </ButtonLink>
+          </div>
+          <ul className="grid content-center gap-4">
+            {alsoInPortal.map((p, i) => {
+              const Icon = portalIcons[i];
+              return (
+                <li key={p.title} className="flex gap-5 rounded-[1.25rem] border border-line-light bg-card p-6">
+                  <Icon size={32} aria-hidden="true" className="shrink-0 text-brand" />
+                  <div>
+                    <h3 className="font-display text-title-sm font-bold">{p.title}</h3>
+                    <p className="mt-1 text-body-snug text-ink/80">{p.body}</p>
+                  </div>
+                </li>
+              );
+            })}
+            <li className="flex gap-5 rounded-[1.25rem] border border-line-light bg-card p-6">
+              <Tray size={32} aria-hidden="true" className="shrink-0 text-brand" />
+              <div>
+                <h3 className="font-display text-title-sm font-bold">Your texting plan</h3>
+                <p className="mt-1 text-body-snug text-ink/80">
+                  Pro includes 250 texts a month, Premium 1,000, and Enterprise is custom. Extra texts can be added on any
+                  plan.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <div id="faq" className="scroll-mt-24 pt-20 lg:pt-28">
+        <FaqSplit
+          id="shared-sms-faq-title"
+          flushTop
+          title={
+            <>
+              Shared texting <span className="font-bold">questions, answered.</span>
+            </>
+          }
+          items={sharedSmsFaqs}
+          ctaLabel="Ask About a Shared Inbox"
+        />
+      </div>
+
+      <ClosingCta
+        title={
+          <>
+            Give your team <span className="font-bold">one inbox for every text.</span>
+          </>
+        }
+        image="/images/business-sms-reply-from-laptop-and-phone.jpg"
+        imagePosition="object-[50%_45%]"
+      />
+    </PageShell>
+  );
+}
