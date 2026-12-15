@@ -15,7 +15,7 @@ export const inboxGroups: { title: string; items: Item[] }[] = [
       { title: "One business number, one inbox", body: "A new local number or your own, ported in. The whole team replies from one inbox." },
       { title: "Texts, pictures and files", body: "Photos and attachments (MMS) show inside the conversation." },
       { title: "Named group texts", body: "Give a group text a name, and each message shows which person in the group sent it." },
-      { title: "More than one business number?", body: "Text from any number registered for business texting (10DLC). Extra numbers priced on request." },
+      { title: "More than one business number?", body: "Text from any number registered for business texting (10DLC). Each additional number is $7.99 per month." },
     ],
   },
   {
@@ -124,84 +124,60 @@ export const integrationsEarly: Integration[] = [
   { name: "Zoho CRM", brand: "zoho", body: "Brings in your Zoho contacts and leads." },
 ];
 
-export const integrationsSoon = [
-  "Salesforce",
-  "Pipedrive",
-  "Microsoft Dynamics 365",
-  "Freshsales",
-  "ActiveCampaign",
-  "Copper",
-  "GoHighLevel",
-  "Monday CRM",
-  "Airtable",
-  "Calendly",
-  "QuickBooks",
-  "Stripe",
+// Coming soon, in two groups. Brands without a logo file use a monogram.
+export type SoonItem = { name: string; brand?: Brand; letter?: string; color?: string };
+export const integrationsSoon: { group: string; items: SoonItem[] }[] = [
+  {
+    group: "CRM",
+    items: [
+      { name: "Salesforce", letter: "S", color: "#00A1E0" },
+      { name: "Pipedrive", letter: "P", color: "#1A7F4B" },
+      { name: "Microsoft Dynamics 365", letter: "D", color: "#002050" },
+      { name: "Freshsales", letter: "F", color: "#F26B21" },
+      { name: "ActiveCampaign", letter: "A", color: "#356AE6" },
+      { name: "Copper", letter: "C", color: "#E8505B" },
+      { name: "GoHighLevel", letter: "H", color: "#188BF6" },
+      { name: "Monday CRM", letter: "M", color: "#FF3D57" },
+    ],
+  },
+  {
+    group: "Business tools",
+    items: [
+      { name: "Airtable", brand: "airtable" },
+      { name: "Calendly", brand: "calendly" },
+      { name: "QuickBooks", brand: "quickbooks" },
+      { name: "Stripe", brand: "stripe" },
+    ],
+  },
 ];
 
-// Also in the portal.
+// Portal features that come with an Atlantis phone plan, not the Shared SMS plan.
 export const alsoInPortal: Item[] = [
-  { title: "One inbox for texts, voicemails and call history", body: "Everything a customer said to you, by text or by phone, in one place." },
-  { title: "Fax in the portal", body: "Send and receive faxes, with delivery status and the reason when one fails." },
+  { title: "Calls and voicemail", body: "Call history and voicemail beside your texts.", badge: "Phone plan" },
+  { title: "Fax in the portal", body: "Send and receive faxes, with delivery status for each one.", badge: "Phone plan" },
 ];
 
 export const sharedSmsFaqs: Faq[] = [
   {
     question: "What is a shared SMS inbox?",
     answer:
-      "It’s one place where your whole team reads and answers the texts sent to your business number. Everyone can see where the conversation left off, so customers get one consistent reply instead of three, or none.",
+      "A shared SMS inbox lets your whole team read and reply to the texts sent to your business number from one place. Customers receive every reply from your company number, and your team can see who handled each conversation.",
   },
   {
-    question: "Do customers see which employee replied?",
+    question: "Do we need an Atlantis phone plan to use it?",
     answer:
-      "No. Every text goes out from your company number, without the name of the person who sent it. Inside the inbox, your team sees who sent each message, so you can always tell who handled a conversation.",
+      "No. The Shared SMS plan gives your team texting in the Atlantis portal on its own. Calls, voicemail and fax are available in the same portal with an Atlantis phone plan.",
+    link: { href: "/pricing", label: "See phone plans" },
   },
   {
-    question: "How much does the shared SMS inbox cost?",
+    question: "What is 10DLC registration?",
     answer:
-      "$19.99 per user per month, plus $10 per month for each approved texting campaign, plus usage: $0.0199 per SMS segment and $0.0399 per MMS message. Initial business registration and your first campaign review are included. For example, 3 users with 1 campaign and 500 SMS segments comes to $79.92 a month, before MMS and taxes.",
+      "10DLC is the system US carriers use to approve business texting from local 10-digit numbers. Your business and your texting use (the campaign) must be registered before you can text customers. Your initial registration and first campaign review are included, and we manage the process.",
   },
   {
-    question: "What does the monthly campaign fee cover?",
+    question: "Who can we text?",
     answer:
-      "A 10DLC campaign describes how your business uses a local number for texting. Once approved, each active campaign costs $10 per month, even if you send no texts. Your business pays the fee once per campaign, however many users share it.",
-  },
-  {
-    question: "Are incoming texts charged too?",
-    answer:
-      "Yes. Usage rates apply to incoming and outgoing messages. Long texts and texts with emojis may count as more than one SMS segment.",
-  },
-  {
-    question: "Can we send texts automatically?",
-    answer:
-      "Yes. Workflows send scheduled texts once, daily, on weekdays, weekly or monthly, to a conversation or a list of numbers. Over 40 ready-made templates cover reminders, billing, closures and more.",
-  },
-  {
-    question: "What happens when someone replies STOP?",
-    answer:
-      "They’re opted out automatically. Anyone who texts STOP or UNSUBSCRIBE is never texted by a workflow again, until they text START.",
-  },
-  {
-    question: "Does it work with our CRM?",
-    answer:
-      "HubSpot, Google Sheets, Google Contacts, Microsoft 365 and Microsoft Teams connect today, and Zoho CRM is in early access. Zapier, Make, n8n and most CRMs can connect through the incoming and outgoing webhooks.",
-    link: { href: "/integrations", label: "See all integrations" },
-  },
-  {
-    question: "Can we use WhatsApp too?",
-    answer:
-      "WhatsApp Business is in early access. It uses your own WhatsApp number, and those conversations sit in the same inbox as your texts.",
-  },
-  {
-    question: "Can we keep our current business number?",
-    answer:
-      "Yes. You can bring your existing number over to Atlantis (number porting), or get a new local number from us. Either way, it’s registered for business texting before you start.",
-    link: { href: "/number-porting", label: "About number porting" },
-  },
-  {
-    question: "Do we need to register our numbers to text?",
-    answer:
-      "Yes. US carriers require businesses to register the numbers they text from. Your initial business registration and first campaign review are included, and we walk you through it.",
+      "Only people who have agreed to receive texts from your business. Opt-out requests such as STOP and UNSUBSCRIBE are applied automatically, and scheduled texts are not sent to anyone who has opted out.",
   },
 ];
 
@@ -220,7 +196,7 @@ export const feeRows: { item: string; detail: string; price: string }[] = [
   { item: "SMS", detail: "Per segment, incoming and outgoing", price: "$0.0199" },
   { item: "MMS", detail: "Per picture or media message", price: "$0.0399" },
   { item: "Registration and first campaign review", detail: "One time", price: "Included" },
-  { item: "Additional numbers", detail: "Each registered for texting", price: "On request" },
+  { item: "Additional number", detail: "Per number, registered for texting", price: "$7.99 / mo" },
 ];
 
 export const sampleBill = {

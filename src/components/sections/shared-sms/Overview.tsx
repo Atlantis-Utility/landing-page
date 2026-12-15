@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowsLeftRight, CalendarBlank, CheckCircle, FileText, Lightning, Lock, Plus, Tag } from "@phosphor-icons/react/ssr";
+import { ArrowRight, ArrowsLeftRight, CalendarBlank, CheckCircle, FileText, Lightning, Lock, Plus } from "@phosphor-icons/react/ssr";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Photo } from "./AppPreview";
 import { BrandLogo, type Brand } from "./BrandLogos";
@@ -54,10 +54,46 @@ function LogoTip({ brand, name, status, below }: { brand: Brand; name: string; s
   );
 }
 
+// The overview's small task board: one card mid-drag, one done.
+const miniBoard: {
+  title: string;
+  dot: string;
+  count: number;
+  cards: { title: string; tag: [string, string]; who: "sam" | "jordan" | "priya"; done?: boolean; lifted?: boolean }[];
+}[] = [
+  {
+    title: "Backlog",
+    dot: "bg-ink/35",
+    count: 2,
+    cards: [
+      { title: "Send the quote", tag: ["Sales", "#1f8a4c"], who: "priya" },
+      { title: "Confirm hours", tag: ["Support", "#2f6fdb"], who: "jordan" },
+    ],
+  },
+  {
+    title: "In progress",
+    dot: "bg-brand",
+    count: 2,
+    cards: [
+      { title: "Resend invoice", tag: ["Billing", "#7a4fd6"], who: "sam", lifted: true },
+      { title: "Spare handset", tag: ["Follow up", "#d58a00"], who: "jordan" },
+    ],
+  },
+  {
+    title: "Done",
+    dot: "bg-status-free",
+    count: 2,
+    cards: [
+      { title: "Call back", tag: ["Follow up", "#d58a00"], who: "sam", done: true },
+      { title: "Send receipt", tag: ["Billing", "#7a4fd6"], who: "sam", done: true },
+    ],
+  },
+];
+
 const cards: { title: string; body: string; link: { label: string; href: string }; art: ReactNode }[] = [
   {
-    title: "Get a new number, or keep the one you have",
-    body: "Pick a new local number or port your existing one. Registration and your first campaign review are included.",
+    title: "A new number or your existing one",
+    body: "Choose a new local number or port your current one. Registration and first campaign review included.",
     link: { label: "About number porting", href: "/number-porting" },
     art: (
       <Frame>
@@ -84,8 +120,8 @@ const cards: { title: string; body: string; link: { label: string; href: string 
     ),
   },
   {
-    title: "Share one inbox and stay in step",
-    body: "Everyone sees where the conversation left off, and who on the team sent each reply.",
+    title: "One inbox for the whole team",
+    body: "Full conversation history, with every reply attributed to the teammate who sent it.",
     link: { label: "Shared inbox", href: "#inbox" },
     art: (
       <Frame>
@@ -107,8 +143,8 @@ const cards: { title: string; body: string; link: { label: string; href: string 
     ),
   },
   {
-    title: "Send the weekly texts automatically",
-    body: "Reminders, payment notices and check-ins go out on schedule, and opt-outs are honored for you.",
+    title: "Automated, scheduled texts",
+    body: "Reminders, payment notices and check-ins sent on schedule, with opt-outs handled automatically.",
     link: { label: "Workflows", href: "#workflows" },
     art: (
       <Frame>
@@ -140,8 +176,8 @@ const cards: { title: string; body: string; link: { label: string; href: string 
     ),
   },
   {
-    title: "Start from a ready-made template",
-    body: "Over 40 templates for appointments, billing, outages, closures and your own team.",
+    title: "40+ ready-made templates",
+    body: "Templates for appointments, billing, service updates, closures and internal messages.",
     link: { label: "Templates", href: "#templates" },
     art: (
       <Frame>
@@ -166,26 +202,38 @@ const cards: { title: string; body: string; link: { label: string; href: string 
     ),
   },
   {
-    title: "Turn texts into tasks",
-    body: "Assign a follow-up from any conversation and track it on a board from Backlog to Done.",
+    title: "Tasks from conversations",
+    body: "Assign follow-ups from any conversation and track them from Backlog to Done.",
     link: { label: "Tasks", href: "#tasks" },
     art: (
       <Frame>
-        <div className="grid grid-cols-3 gap-1.5">
-          {[
-            { col: "Backlog", title: "Send the quote", who: "priya" as const },
-            { col: "In progress", title: "Bring a spare handset", who: "jordan" as const },
-            { col: "Done", title: "Call back", who: "sam" as const },
-          ].map((t) => (
-            <div key={t.col} className="rounded-[0.75rem] bg-card/60 p-1.5">
-              <p className="px-1 pb-1.5 text-[0.625rem] font-bold text-ink/55">{t.col}</p>
-              <div className="rounded-[0.5rem] bg-card p-2 shadow-[0_1px_2px_rgb(0_0_0/0.06)]">
-                <p className={`text-[0.6875rem] font-bold leading-tight ${t.col === "Done" ? "text-ink/50 line-through" : ""}`}>{t.title}</p>
-                <div className="mt-1.5 flex items-center justify-between">
-                  <Photo who={t.who} size="xs" />
-                  {t.col === "Done" && <CheckCircle size={12} weight="fill" className="text-status-free" />}
+        <div className="grid grid-cols-3 gap-2">
+          {miniBoard.map((col) => (
+            <div key={col.title} className="flex flex-col gap-1.5 rounded-[0.75rem] bg-card/55 p-1.5">
+              <p className="flex items-center gap-1.5 px-1 text-[0.625rem] font-bold text-ink/70">
+                <span className={`size-1.5 rounded-full ${col.dot}`} />
+                {col.title}
+                <span className="ml-auto font-normal text-ink/45">{col.count}</span>
+              </p>
+              {col.cards.map((c) => (
+                <div
+                  key={c.title}
+                  className={`rounded-[0.5rem] bg-card p-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.06)] ${
+                    c.lifted ? "-rotate-2 ring-1 ring-brand/40 shadow-[0_8px_16px_-6px_rgb(0_0_0/0.25)]" : ""
+                  }`}
+                >
+                  <p className={`truncate text-[0.625rem] font-bold ${c.done ? "text-ink/45 line-through" : ""}`}>{c.title}</p>
+                  <div className="mt-1 flex items-center gap-1">
+                    <span className="inline-flex min-w-0 items-center gap-0.5 truncate rounded-full border border-line-light px-1 text-[0.5rem] font-bold whitespace-nowrap text-ink/60">
+                      <span className="size-1 shrink-0 rounded-full" style={{ background: c.tag[1] }} />
+                      {c.tag[0]}
+                    </span>
+                    <span className="ml-auto">
+                      {c.done ? <CheckCircle size={12} weight="fill" className="text-status-free" /> : <Photo who={c.who} size="xs" />}
+                    </span>
+                  </div>
                 </div>
-              </div>
+              ))}
             </div>
           ))}
         </div>
@@ -193,7 +241,7 @@ const cards: { title: string; body: string; link: { label: string; href: string 
     ),
   },
   {
-    title: "Connect the tools you already use",
+    title: "Integrations",
     body: "HubSpot, Google, Microsoft 365, Teams and webhooks for Zapier, Make and n8n.",
     link: { label: "Integrations", href: "#integrations" },
     art: (
@@ -203,9 +251,6 @@ const cards: { title: string; body: string; link: { label: string; href: string 
             <LogoTip key={l.brand} {...l} below={i < 4} />
           ))}
         </div>
-        <Pill className="mx-auto">
-          <Tag size={11} /> Contacts synced
-        </Pill>
       </Frame>
     ),
   },
@@ -216,7 +261,7 @@ export function Overview() {
     <section aria-labelledby="overview-title" className="py-20 lg:py-28">
       <div className="container-page">
         <SectionHeading id="overview-title" eyebrow="Everything in One Place" align="center">
-          Keep every customer conversation <span className="font-bold">moving.</span>
+          Business texting, <span className="font-bold">organized.</span>
         </SectionHeading>
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
           {cards.map((c) => (

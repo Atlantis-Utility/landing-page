@@ -15,7 +15,6 @@ import {
   Microphone,
   NotePencil,
   Printer,
-  Buildings,
   Lock,
   Tag,
   Briefcase,
@@ -27,6 +26,7 @@ import {
   WhatsappLogo,
 } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PageShell } from "@/components/layout/PageShell";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FaqSplit } from "@/components/sections/FaqSplit";
@@ -34,7 +34,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { AppPreview } from "@/components/sections/shared-sms/AppPreview";
 import { Overview } from "@/components/sections/shared-sms/Overview";
 import { Photo } from "@/components/sections/shared-sms/AppPreview";
-import { BrandLogo } from "@/components/sections/shared-sms/BrandLogos";
+import { BrandLogo, Monogram } from "@/components/sections/shared-sms/BrandLogos";
 import { RunHistory } from "@/components/sections/shared-sms/SharedSmsVisuals";
 import { TaskBoard } from "@/components/sections/shared-sms/TaskBoard";
 import { TemplateTabs } from "@/components/sections/shared-sms/TemplateTabs";
@@ -151,10 +151,10 @@ export default function SharedSmsPage() {
         <div className="container-page">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
             <SectionHeading id="inbox-title" eyebrow="Shared Texting">
-              One inbox, one team, <span className="font-bold">no customer left on read.</span>
+              One shared inbox <span className="font-bold">for your entire team.</span>
             </SectionHeading>
             <p data-reveal="fade" className="max-w-[30rem] text-body text-ink/80">
-              Shared team texting on your business number. One clear reply, not three.
+              Shared team texting on your business number, with full visibility on every conversation.
             </p>
           </div>
 
@@ -207,11 +207,11 @@ export default function SharedSmsPage() {
               </p>
               <div className="mt-4 rounded-[1.25rem] bg-card p-4 shadow-[0_20px_40px_-30px_rgb(0_0_0/0.5)]">
                 <div className="flex items-center gap-2.5 border-b border-line-light pb-3">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-night text-on-dark">
-                    <Buildings size={18} aria-hidden="true" />
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-line-light bg-card p-1.5">
+                    <Image src="/images/atlantis-logo.svg" alt="" width={98} height={60} unoptimized className="h-auto w-full" />
                   </span>
                   <span>
-                    <span className="block text-small font-bold">Your business</span>
+                    <span className="block text-small font-bold">Atlantis Utility</span>
                     <span className="block text-xs text-ink/60">(805) 555-0100</span>
                   </span>
                 </div>
@@ -269,7 +269,7 @@ export default function SharedSmsPage() {
         <div className="container-page grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
           <div>
             <SectionHeading id="workflows-title" eyebrow="Workflows">
-              Texts that go out on time, <span className="font-bold">without anyone remembering.</span>
+              Scheduled texts, <span className="font-bold">sent automatically.</span>
             </SectionHeading>
             <p data-reveal="fade" className="mt-4 max-w-[34rem] text-body text-ink/80">
               Automated SMS on a schedule, to one customer or a whole list. Pacific time, optional end date.
@@ -309,7 +309,7 @@ export default function SharedSmsPage() {
         <div className="container-page">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
             <SectionHeading id="templates-title" eyebrow="Over 40 Ready-Made Templates">
-              Start from a template, <span className="font-bold">not a blank screen.</span>
+              Ready-made templates <span className="font-bold">for routine messages.</span>
             </SectionHeading>
             <p data-reveal="fade" className="max-w-[30rem] text-body text-ink/80">
               40+ business SMS templates, ready to send or schedule.
@@ -325,7 +325,7 @@ export default function SharedSmsPage() {
       <section aria-labelledby="uses-title" className="pb-20 lg:pb-28">
         <div className="container-page">
           <SectionHeading id="uses-title" eyebrow="How Teams Use It">
-            Built for teams <span className="font-bold">that live on the phone.</span>
+            Built for teams <span className="font-bold">that work by text.</span>
           </SectionHeading>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
             {useCases.map((u, i) => {
@@ -351,7 +351,7 @@ export default function SharedSmsPage() {
                 Tasks
               </p>
               <h2 id="tasks-title" data-reveal="lines" className="text-h2">
-                Every follow-up has an owner, <span className="font-bold">so nothing is left unattended.</span>
+                Every follow-up <span className="font-bold">assigned and tracked.</span>
               </h2>
             </div>
             <ul className="grid gap-x-8 gap-y-6 self-end sm:grid-cols-2">
@@ -374,7 +374,7 @@ export default function SharedSmsPage() {
         <div className="container-page">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
             <SectionHeading id="integrations-title" eyebrow="Integrations">
-              Connect the tools <span className="font-bold">your business already runs on.</span>
+              Connect the tools <span className="font-bold">your business already uses.</span>
             </SectionHeading>
             <p data-reveal="fade" className="max-w-[30rem] text-body text-ink/80">
               Sync contacts, calendars and lists. Trigger your other tools.
@@ -406,20 +406,35 @@ export default function SharedSmsPage() {
             ))}
           </ul>
 
-          <div className="mt-6 grid gap-6 rounded-[1.5rem] bg-sand p-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-center lg:p-8">
-            <div>
-              <p className="font-display text-title font-bold">Coming soon</p>
-              <p className="mt-1 text-body-snug text-ink/80">
-                Zapier, Make and n8n already work today through the incoming and outgoing webhooks.
-              </p>
+          <div className="mt-6 rounded-[1.5rem] bg-sand p-6 lg:p-8">
+            <div className="flex flex-col gap-4 border-b border-line pb-6 md:flex-row md:items-center md:justify-between">
+              <div>
+                <p className="font-display text-title font-bold">Coming soon</p>
+                <p className="mt-1 text-body-snug text-ink/75">Available today through webhooks with Zapier, Make and n8n.</p>
+              </div>
+              <ul aria-label="Automation platforms that connect today" className="flex gap-2">
+                {(["zapier", "make", "n8n"] as const).map((b) => (
+                  <li key={b}>
+                    <BrandLogo brand={b} />
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="flex flex-wrap gap-2">
-              {integrationsSoon.map((name) => (
-                <li key={name} className="rounded-full border border-line bg-card px-4 py-2 text-small font-bold text-ink/75">
-                  {name}
-                </li>
+            <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-8">
+              {integrationsSoon.map((g) => (
+                <div key={g.group}>
+                  <p className="font-display text-label font-bold text-subhead">{g.group}</p>
+                  <ul className={`mt-3 grid gap-2.5 sm:grid-cols-2 ${g.items.length > 4 ? "xl:grid-cols-4 lg:grid-cols-2" : "lg:grid-cols-1 xl:grid-cols-2"}`}>
+                    {g.items.map((x) => (
+                      <li key={x.name} className="flex items-center gap-3 rounded-[1rem] border border-line-light bg-card px-3 py-2.5">
+                        {x.brand ? <BrandLogo brand={x.brand} size="sm" /> : <Monogram letter={x.letter!} color={x.color!} size="sm" />}
+                        <span className="text-small font-bold text-ink/85">{x.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -504,18 +519,18 @@ export default function SharedSmsPage() {
         </div>
       </section>
 
-      {/* Also in the portal, and a pointer to texting registration. */}
+      {/* Calls, voicemail and fax: portal features that come with a phone plan. */}
       <section aria-labelledby="portal-title" className="bg-soft-glow py-20 lg:py-28">
         <div className="container-page grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div>
-            <SectionHeading id="portal-title" eyebrow="Also in the Portal">
-              Texts, calls and faxes, <span className="font-bold">all in one place.</span>
+            <SectionHeading id="portal-title" eyebrow="With an Atlantis Phone Plan">
+              Texts, calls and fax <span className="font-bold">in one portal.</span>
             </SectionHeading>
             <p data-reveal="fade" className="mt-4 max-w-[30rem] text-body text-ink/80">
-              10DLC registration is required to text. Yours is included, and we handle the setup.
+              The Shared SMS plan covers texting. Calls, voicemail and fax are added with an Atlantis phone plan.
             </p>
-            <ButtonLink href="/business-sms" variant="outline-brand" data-reveal="fade" className="mt-8 w-full sm:w-auto sm:px-9">
-              About Business Texting
+            <ButtonLink href="/pricing" variant="outline-brand" data-reveal="fade" className="mt-8 w-full sm:w-auto sm:px-9">
+              See Phone Plans
             </ButtonLink>
           </div>
           <ul className="grid content-center gap-4">
@@ -525,7 +540,9 @@ export default function SharedSmsPage() {
                 <li key={p.title} className="flex gap-5 rounded-[1.25rem] border border-line-light bg-card p-6">
                   <Icon size={32} aria-hidden="true" className="shrink-0 text-brand" />
                   <div>
-                    <h3 className="font-display text-title-sm font-bold">{p.title}</h3>
+                    <h3 className="flex flex-wrap items-center gap-3 font-display text-title-sm font-bold">
+                      {p.title} {p.badge && <Badge>{p.badge}</Badge>}
+                    </h3>
                     <p className="mt-1 text-body-snug text-ink/80">{p.body}</p>
                   </div>
                 </li>
@@ -541,7 +558,7 @@ export default function SharedSmsPage() {
           flushTop
           title={
             <>
-              Shared texting <span className="font-bold">questions, answered.</span>
+              Shared SMS <span className="font-bold">questions.</span>
             </>
           }
           items={sharedSmsFaqs}
@@ -552,7 +569,7 @@ export default function SharedSmsPage() {
       <ClosingCta
         title={
           <>
-            Give your team <span className="font-bold">one inbox for every text.</span>
+            One shared inbox <span className="font-bold">for every customer text.</span>
           </>
         }
         image="/images/business-sms-reply-from-laptop-and-phone.jpg"

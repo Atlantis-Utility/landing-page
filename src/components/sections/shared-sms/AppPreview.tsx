@@ -2,12 +2,12 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import {
   AddressBook,
-  ArrowDownLeft,
   At,
   Bell,
   BookOpenText,
   CalendarBlank,
   CaretDown,
+  CaretLeft,
   ChatCircleText,
   Check,
   CheckSquare,
@@ -22,18 +22,15 @@ import {
   PaperPlaneTilt,
   Paperclip,
   Phone,
-  PhoneCall,
-  PhoneX,
-  Printer,
   SquaresFour,
   Tag,
-  Tray,
   Users,
 } from "@phosphor-icons/react/ssr";
 
 // A picture of the Atlantis portal's Messages screen, drawn in HTML and styled
 // with the website's colors: sidebar, top bar, conversation list, conversation
-// and contact details, with the same conversation in the mobile app. People
+// and contact details, with the same conversation in the mobile app. It shows
+// only what the Shared SMS plan includes (calls and fax need a phone plan). People
 // are stock photos with made-up names; numbers use 555-01xx, which is reserved
 // for fiction.
 
@@ -99,11 +96,7 @@ const rows: Row[] = [
   {
     avatar: <Initials label="42" size="lg" />,
     name: "(805) 555-0142",
-    preview: (
-      <>
-        <ArrowDownLeft size={11} className="text-brand" /> Missed your call
-      </>
-    ),
+    preview: "Can you resend the invoice?",
     time: "9:41 AM",
     unread: true,
   },
@@ -174,9 +167,7 @@ export function AppPreview() {
               <Group label="Communications" />
               <ul className="grid gap-0.5">
                 <SideItem icon={<ChatCircleText size={16} />} label="Messages" active badge="12" />
-                <SideItem icon={<Tray size={16} />} label="Inbox" />
                 <SideItem icon={<Lightning size={16} />} label="Workflows" />
-                <SideItem icon={<Printer size={16} />} label="Fax" />
               </ul>
               <Group label="People" />
               <ul className="grid gap-0.5">
@@ -285,9 +276,6 @@ export function AppPreview() {
                   </div>
                   <div className="ml-auto flex items-center">
                     <IconButton>
-                      <Phone size={16} />
-                    </IconButton>
-                    <IconButton>
                       <Check size={16} />
                     </IconButton>
                     <IconButton>
@@ -354,7 +342,7 @@ export function AppPreview() {
                   <Photo who="maria" size="xl" />
                   <p className="mt-3 font-display text-card-title font-bold">Maria Lopez</p>
                   <div className="mt-4 flex gap-2">
-                    {[<Phone key="p" size={16} />, <ChatCircleText key="t" size={16} />, <EnvelopeSimple key="e" size={16} />, <DotsThree key="m" size={18} weight="bold" />].map((icon, i) => (
+                    {[<ChatCircleText key="t" size={16} />, <EnvelopeSimple key="e" size={16} />, <DotsThree key="m" size={18} weight="bold" />].map((icon, i) => (
                       <span key={i} className="flex size-9 items-center justify-center rounded-[0.625rem] bg-sand text-ink/75">
                         {icon}
                       </span>
@@ -369,7 +357,7 @@ export function AppPreview() {
                   <dt className="flex items-center gap-1.5 text-ink/55">
                     <At size={13} /> Email
                   </dt>
-                  <dd className="truncate text-right font-medium">maria@example.com</dd>
+                  <dd className="truncate text-right font-medium">maria.lopez@gmail.com</dd>
                   <dt className="flex items-center gap-1.5 text-ink/55">
                     <Tag size={13} /> Tag
                   </dt>
@@ -401,25 +389,14 @@ export function AppPreview() {
           </span>
         </div>
 
-        {/* Incoming call banner */}
-        <div className="mx-2 mt-1.5 flex items-center gap-1.5 rounded-[1.125rem] bg-night px-2 py-1.5 text-on-dark">
+        {/* App header */}
+        <div className="flex items-center gap-1.5 border-b border-line-light px-3 pt-2 pb-2">
+          <CaretLeft size={11} className="text-brand" />
           <Photo who="maria" size="xs" />
           <div className="min-w-0">
             <p className="truncate font-bold">Maria Lopez</p>
-            <p className="text-[0.5625rem] text-on-dark/60">Main line</p>
+            <p className="text-[0.5625rem] text-ink/55">Main line</p>
           </div>
-          <span className="ml-auto flex size-5 shrink-0 items-center justify-center rounded-full bg-brand">
-            <PhoneX size={10} weight="fill" />
-          </span>
-          <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-status-free">
-            <PhoneCall size={10} weight="fill" />
-          </span>
-        </div>
-
-        {/* Conversation */}
-        <div className="flex items-center gap-1.5 border-b border-line-light px-3 pt-2.5 pb-2">
-          <Photo who="maria" size="xs" />
-          <p className="font-bold">Maria Lopez</p>
         </div>
         <div className="flex flex-1 flex-col justify-end gap-1.5 px-2.5 py-2.5">
           <p className="max-w-[85%] rounded-[0.75rem] rounded-bl-sm bg-sand px-2 py-1.5">Hi! Is my phone install still on for Thursday?</p>
