@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowsLeftRight, CalendarBlank, CheckCircle, Lightning, Lock, Plus, Tag } from "@phosphor-icons/react/ssr";
+import { ArrowRight, ArrowsLeftRight, CalendarBlank, CheckCircle, FileText, Lightning, Lock, Plus, Tag } from "@phosphor-icons/react/ssr";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Photo } from "./AppPreview";
 import { BrandLogo, type Brand } from "./BrandLogos";
@@ -22,7 +22,37 @@ const Pill = ({ children, className = "" }: { children: ReactNode; className?: s
   </span>
 );
 
-const logos: Brand[] = ["hubspot", "google-sheets", "google-contacts", "microsoft-365", "microsoft-teams", "webhook", "whatsapp", "zoho"];
+const logos: { brand: Brand; name: string; status: string }[] = [
+  { brand: "hubspot", name: "HubSpot", status: "Available" },
+  { brand: "google-sheets", name: "Google Sheets", status: "Available" },
+  { brand: "google-contacts", name: "Google Contacts", status: "Available" },
+  { brand: "microsoft-365", name: "Microsoft 365", status: "Available" },
+  { brand: "microsoft-teams", name: "Microsoft Teams", status: "Available" },
+  { brand: "webhook", name: "Webhooks", status: "Zapier, Make, n8n" },
+  { brand: "whatsapp", name: "WhatsApp Business", status: "Early access" },
+  { brand: "zoho", name: "Zoho CRM", status: "Early access" },
+];
+
+// A logo with a tooltip naming it. The top row opens below, the bottom row
+// above, so the tooltip stays inside the card's frame.
+function LogoTip({ brand, name, status, below }: { brand: Brand; name: string; status: string; below: boolean }) {
+  return (
+    <span className="group/tip relative flex">
+      <span className="transition-transform duration-200 group-hover/tip:-translate-y-0.5">
+        <BrandLogo brand={brand} />
+      </span>
+      <span
+        className={`pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 rounded-[0.625rem] bg-night px-2.5 py-1.5 text-center whitespace-nowrap text-on-dark opacity-0 shadow-[0_10px_24px_-8px_rgb(0_0_0/0.5)] transition duration-200 group-hover/tip:opacity-100 ${
+          below ? "top-full mt-2 -translate-y-1 group-hover/tip:translate-y-0" : "bottom-full mb-2 translate-y-1 group-hover/tip:translate-y-0"
+        }`}
+      >
+        <span className={`absolute left-1/2 size-2 -translate-x-1/2 rotate-45 bg-night ${below ? "-top-1" : "-bottom-1"}`} />
+        <span className="relative block text-[0.6875rem] font-bold">{name}</span>
+        <span className={`relative block text-[0.625rem] ${status === "Early access" ? "text-amber" : "text-on-dark/65"}`}>{status}</span>
+      </span>
+    </span>
+  );
+}
 
 const cards: { title: string; body: string; link: { label: string; href: string }; art: ReactNode }[] = [
   {
@@ -115,14 +145,23 @@ const cards: { title: string; body: string; link: { label: string; href: string 
     link: { label: "Templates", href: "#templates" },
     art: (
       <Frame>
-        <div className="flex flex-wrap gap-1.5">
-          <Pill>Reminders</Pill>
-          <Pill>Payment received</Pill>
-          <Pill>Holiday closure</Pill>
+        <div className="grid grid-cols-3 rounded-[0.625rem] bg-card/70 p-0.5 text-center text-[0.625rem] font-bold">
+          {["Appointments", "Billing", "Office and hours"].map((t) => (
+            <span key={t} className={`truncate rounded-[0.5rem] px-1 py-1 ${t === "Office and hours" ? "bg-night text-on-dark" : "text-ink/60"}`}>
+              {t}
+            </span>
+          ))}
         </div>
-        <p className="max-w-[90%] rounded-[0.875rem] rounded-bl-sm bg-card px-3 py-2">
-          Our office is closed Monday for the holiday. We’re back Tuesday at 8:00 AM.
-        </p>
+        <div className="rounded-[0.875rem] bg-card p-3">
+          <div className="flex items-center gap-2">
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-[0.5rem] bg-brand/10 text-brand">
+              <FileText size={13} weight="fill" />
+            </span>
+            <span className="font-bold">Holiday closure</span>
+            <span className="ml-auto rounded-full bg-brand px-2.5 py-1 text-[0.625rem] font-bold whitespace-nowrap text-on-dark">Use template</span>
+          </div>
+          <p className="mt-2 line-clamp-2 text-ink/65">Our office is closed Monday for the holiday. We’re back Tuesday at 8:00 AM.</p>
+        </div>
       </Frame>
     ),
   },
@@ -160,8 +199,8 @@ const cards: { title: string; body: string; link: { label: string; href: string 
     art: (
       <Frame>
         <div className="mx-auto grid grid-cols-4 gap-2">
-          {logos.map((b) => (
-            <BrandLogo key={b} brand={b} />
+          {logos.map((l, i) => (
+            <LogoTip key={l.brand} {...l} below={i < 4} />
           ))}
         </div>
         <Pill className="mx-auto">

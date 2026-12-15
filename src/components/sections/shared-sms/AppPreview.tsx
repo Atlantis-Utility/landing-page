@@ -158,7 +158,7 @@ const IconButton = ({ children }: { children: ReactNode }) => (
 
 export function AppPreview() {
   return (
-    <div aria-hidden="true" className="relative select-none xl:mr-10">
+    <div aria-hidden="true" className="relative select-none xl:mr-10 xl:mb-12">
       <div className="overflow-hidden rounded-[1.25rem] border border-on-dark/10 bg-paper text-[0.8125rem] leading-[1.35] text-ink shadow-[0_50px_100px_-50px_rgb(0_0_0/0.8)]">
         <div className="grid lg:grid-cols-[12rem_minmax(0,1fr)]">
           {/* Sidebar */}
@@ -383,40 +383,65 @@ export function AppPreview() {
         </div>
       </div>
 
-      {/* The same conversation in the mobile app */}
-      <div className="absolute -right-10 -bottom-10 hidden w-[15rem] overflow-hidden rounded-[2.25rem] border-[7px] border-night bg-card text-[0.6875rem] leading-[1.35] text-ink shadow-[0_40px_80px_-30px_rgb(0_0_0/0.75)] xl:block">
-        <div className="m-2 flex items-center gap-2 rounded-[1.25rem] bg-night px-2.5 py-2 text-on-dark">
-          <Photo who="maria" size="sm" />
-          <div className="min-w-0">
-            <p className="font-bold">Maria Lopez</p>
-            <p className="text-[0.625rem] text-on-dark/60">Main line</p>
-          </div>
-          <span className="ml-auto flex size-6 items-center justify-center rounded-full bg-brand">
-            <PhoneX size={12} weight="fill" />
-          </span>
-          <span className="flex size-6 items-center justify-center rounded-full bg-status-free">
-            <PhoneCall size={12} weight="fill" />
+      {/* The same conversation in the mobile app, at real phone proportions (about 9:19.5). */}
+      <div className="absolute -right-8 -bottom-16 hidden aspect-[9/19.5] w-[12.5rem] flex-col overflow-hidden rounded-[2.5rem] border-[7px] border-night bg-card text-[0.625rem] leading-[1.35] text-ink shadow-[0_40px_80px_-30px_rgb(0_0_0/0.75)] ring-1 ring-on-dark/10 xl:flex">
+        {/* Status bar and camera */}
+        <div className="relative flex items-center justify-between px-5 pt-2.5 pb-1 text-[0.5625rem] font-bold">
+          <span>9:41</span>
+          <span className="absolute top-2 left-1/2 h-[1.125rem] w-[4.5rem] -translate-x-1/2 rounded-full bg-night" />
+          <span className="flex items-center gap-1">
+            <span className="flex items-end gap-px">
+              {[3, 5, 7, 9].map((h) => (
+                <span key={h} className="w-[2px] rounded-full bg-ink" style={{ height: h }} />
+              ))}
+            </span>
+            <span className="h-[7px] w-[13px] rounded-[2px] border border-ink/70 p-px">
+              <span className="block h-full w-3/4 rounded-[1px] bg-ink" />
+            </span>
           </span>
         </div>
-        <div className="flex flex-col gap-2 px-3 pt-1 pb-3">
-          <p className="max-w-[85%] rounded-[0.875rem] rounded-bl-sm bg-sand px-2.5 py-1.5">Hi! Is my phone install still on for Thursday?</p>
-          <p className="ml-auto max-w-[85%] rounded-[0.875rem] rounded-br-sm bg-brand px-2.5 py-1.5 text-on-dark">
+
+        {/* Incoming call banner */}
+        <div className="mx-2 mt-1.5 flex items-center gap-1.5 rounded-[1.125rem] bg-night px-2 py-1.5 text-on-dark">
+          <Photo who="maria" size="xs" />
+          <div className="min-w-0">
+            <p className="truncate font-bold">Maria Lopez</p>
+            <p className="text-[0.5625rem] text-on-dark/60">Main line</p>
+          </div>
+          <span className="ml-auto flex size-5 shrink-0 items-center justify-center rounded-full bg-brand">
+            <PhoneX size={10} weight="fill" />
+          </span>
+          <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-status-free">
+            <PhoneCall size={10} weight="fill" />
+          </span>
+        </div>
+
+        {/* Conversation */}
+        <div className="flex items-center gap-1.5 border-b border-line-light px-3 pt-2.5 pb-2">
+          <Photo who="maria" size="xs" />
+          <p className="font-bold">Maria Lopez</p>
+        </div>
+        <div className="flex flex-1 flex-col justify-end gap-1.5 px-2.5 py-2.5">
+          <p className="max-w-[85%] rounded-[0.75rem] rounded-bl-sm bg-sand px-2 py-1.5">Hi! Is my phone install still on for Thursday?</p>
+          <p className="ml-auto max-w-[85%] rounded-[0.75rem] rounded-br-sm bg-brand px-2 py-1.5 text-on-dark">
             Yes, your installation is confirmed for Thursday at 9:00 AM.
           </p>
-          <p className="-mt-1 flex items-center justify-end gap-1 text-[0.5625rem] text-ink/50">
-            <Lock size={8} /> Sent by Sam
+          <p className="-mt-0.5 flex items-center justify-end gap-1 text-[0.5rem] text-ink/50">
+            <Lock size={7} /> Sent by Sam
           </p>
-          <p className="ml-auto max-w-[85%] rounded-[0.875rem] rounded-br-sm bg-brand px-2.5 py-1.5 text-on-dark">
+          <p className="ml-auto max-w-[85%] rounded-[0.75rem] rounded-br-sm bg-brand px-2 py-1.5 text-on-dark">
             I’m your technician, and I’ll bring a spare handset.
           </p>
-          <p className="-mt-1 flex items-center justify-end gap-1 text-[0.5625rem] text-ink/50">
-            <Lock size={8} /> Sent by Jordan
+          <p className="-mt-0.5 flex items-center justify-end gap-1 text-[0.5rem] text-ink/50">
+            <Lock size={7} /> Sent by Jordan
           </p>
-          <p className="max-w-[85%] rounded-[0.875rem] rounded-bl-sm bg-sand px-2.5 py-1.5">Perfect, see you Thursday!</p>
-          <div className="mt-1 flex items-center gap-2 rounded-full border border-line-light px-3 py-1.5 text-ink/45">
-            Reply… <Microphone size={11} className="ml-auto" />
-          </div>
+          <p className="max-w-[85%] rounded-[0.75rem] rounded-bl-sm bg-sand px-2 py-1.5">Perfect, see you Thursday!</p>
         </div>
+        <div className="mx-2.5 flex items-center gap-2 rounded-full border border-line-light px-2.5 py-1.5 text-ink/45">
+          Reply… <Microphone size={10} className="ml-auto" />
+        </div>
+        {/* Home indicator */}
+        <span className="mx-auto mt-2 mb-1.5 h-1 w-16 rounded-full bg-night/85" />
       </div>
     </div>
   );

@@ -3,11 +3,13 @@ import {
   ArrowRight,
   CalendarBlank,
   ChatsCircle,
+  CheckCircle,
   CheckSquare,
   ClockCountdown,
   EyeSlash,
   Gauge,
   HandPalm,
+  Info,
   Image as PhotoIcon,
   MagnifyingGlass,
   Microphone,
@@ -47,8 +49,10 @@ import {
   integrationsSoon,
   repeatOptions,
   safeguards,
-  messagingRates,
-  priceTiles,
+  feeRows,
+  planIncludes,
+  planPrice,
+  pricingNotes,
   sampleBill,
   sharedSmsFaqs,
   taskPoints,
@@ -150,8 +154,7 @@ export default function SharedSmsPage() {
               One inbox, one team, <span className="font-bold">no customer left on read.</span>
             </SectionHeading>
             <p data-reveal="fade" className="max-w-[30rem] text-body text-ink/80">
-              Texts to your business number land in one place. Everyone sees where the conversation left off, so customers
-              get one clear answer instead of three, or none.
+              Shared team texting on your business number. One clear reply, not three.
             </p>
           </div>
 
@@ -186,10 +189,17 @@ export default function SharedSmsPage() {
               <h3 className="mt-2 font-display text-route-title font-bold">
                 Customers hear from your company. Your team knows who replied.
               </h3>
-              <p className="mt-3 text-body-snug text-ink/80">
-                Every text goes out from your company number, with no staff names attached. Inside the inbox, each reply
-                is tracked to the person who sent it, so you always know who handled a conversation.
-              </p>
+              <ul className="mt-4 grid gap-2 text-body-snug text-ink/80">
+                <li className="flex gap-2.5">
+                  <CheckCircle size={18} weight="fill" aria-hidden="true" className="mt-0.5 shrink-0 text-brand" /> Sent from your company number
+                </li>
+                <li className="flex gap-2.5">
+                  <CheckCircle size={18} weight="fill" aria-hidden="true" className="mt-0.5 shrink-0 text-brand" /> No staff names shown to customers
+                </li>
+                <li className="flex gap-2.5">
+                  <CheckCircle size={18} weight="fill" aria-hidden="true" className="mt-0.5 shrink-0 text-brand" /> Every reply tracked to a teammate
+                </li>
+              </ul>
             </div>
             <div className="bg-paper p-6 lg:p-8">
               <p className="flex items-center gap-2 text-small font-bold text-ink/70">
@@ -247,8 +257,7 @@ export default function SharedSmsPage() {
                 WhatsApp in the same inbox <Badge dark>Early access</Badge>
               </p>
               <p className="mt-1 text-body-snug text-on-dark/80">
-                WhatsApp conversations sit beside your texts, with read ticks and approved templates for starting a
-                conversation.
+                WhatsApp chats beside your texts, with read ticks and approved templates.
               </p>
             </div>
           </div>
@@ -263,8 +272,7 @@ export default function SharedSmsPage() {
               Texts that go out on time, <span className="font-bold">without anyone remembering.</span>
             </SectionHeading>
             <p data-reveal="fade" className="mt-4 max-w-[34rem] text-body text-ink/80">
-              Set a text once and let it repeat. Send it to one conversation or a list of numbers, with an optional end
-              date. Times follow Pacific time, daylight saving included.
+              Automated SMS on a schedule, to one customer or a whole list. Pacific time, optional end date.
             </p>
             <ul aria-label="How often a scheduled text can repeat" className="mt-8 flex flex-wrap gap-2">
               {repeatOptions.map((o) => (
@@ -274,8 +282,7 @@ export default function SharedSmsPage() {
               ))}
             </ul>
             <p className="mt-6 max-w-[34rem] text-body-snug text-ink/80">
-              You can see every scheduled text and whether it was sent or not, with the reason, so you always know
-              what went out.
+              Every send logged: sent or not, with the reason.
             </p>
           </div>
           <RunHistory />
@@ -305,8 +312,7 @@ export default function SharedSmsPage() {
               Start from a template, <span className="font-bold">not a blank screen.</span>
             </SectionHeading>
             <p data-reveal="fade" className="max-w-[30rem] text-body text-ink/80">
-              Reminders, billing notices, outage alerts, closures and team reminders are already written. Pick one and
-              schedule it.
+              40+ business SMS templates, ready to send or schedule.
             </p>
           </div>
           <div className="mt-12 lg:mt-16">
@@ -371,7 +377,7 @@ export default function SharedSmsPage() {
               Connect the tools <span className="font-bold">your business already runs on.</span>
             </SectionHeading>
             <p data-reveal="fade" className="max-w-[30rem] text-body text-ink/80">
-              Bring in your contacts, calendars and lists, and tell your other systems when something happens.
+              Sync contacts, calendars and lists. Trigger your other tools.
             </p>
           </div>
 
@@ -421,69 +427,78 @@ export default function SharedSmsPage() {
       {/* Pricing: per user, per campaign, plus usage. */}
       <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-24 pb-20 lg:pb-28">
         <div className="container-page">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-            <SectionHeading id="pricing-title" eyebrow="Pricing">
-              Simple pricing <span className="font-bold">for your whole team.</span>
-            </SectionHeading>
-            <p data-reveal="fade" className="max-w-[30rem] text-body text-ink/80">
-              One shared inbox on a single eligible U.S. business number. Pay per user, per approved campaign, and for
-              the messages you send and receive.
-            </p>
-          </div>
+          <SectionHeading id="pricing-title" eyebrow="Shared SMS Pricing">
+            Per-user pricing <span className="font-bold">for team texting.</span>
+          </SectionHeading>
 
-          <dl className="mt-12 grid overflow-hidden rounded-[1.5rem] bg-gradient-to-r from-brand-from to-brand-to text-on-dark sm:grid-cols-3 lg:mt-16">
-            {priceTiles.map((t) => (
-              <div key={t.label} className="border-on-dark/20 px-7 py-8 not-last:border-b sm:not-last:border-r sm:not-last:border-b-0 lg:px-10 lg:py-10">
-                <dt className="sr-only">{t.label}</dt>
-                <dd>
-                  <span className="block font-display text-stat font-bold">{t.value}</span>
-                  <span className="mt-1 block text-body-sm font-bold">{t.label}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
-            <div>
-              <h3 className="font-display text-route-title font-bold">Messaging and registration</h3>
-              <table className="mt-4 w-full text-left">
-                <tbody>
-                  {messagingRates.map((r) => (
-                    <tr key={r.item} className="border-b border-line">
-                      <th scope="row" className="py-4 pr-4 text-body-snug font-normal">
-                        {r.item}
-                      </th>
-                      <td className="py-4 text-right font-display text-body-sm font-bold whitespace-nowrap text-brand-strong">
-                        {r.price}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="mt-4 text-small text-ink/70">
-                Rates apply to incoming and outgoing messages. Long texts and texts with emojis may count as multiple SMS
-                segments. Contact us for pricing on additional numbers.
+          <div className="mt-12 grid gap-5 lg:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            {/* The plan */}
+            <div className="flex flex-col rounded-[1.5rem] bg-night p-7 text-on-dark lg:p-10">
+              <p className="font-display text-eyebrow text-amber">Shared SMS Inbox</p>
+              <p className="mt-4 flex items-end gap-2">
+                <span className="font-display text-stat font-bold">{planPrice.value}</span>
+                <span className="pb-2 text-body-sm text-on-dark/70">{planPrice.unit}</span>
               </p>
+              <p className="mt-1 text-small text-on-dark/60">+ $10 per campaign / month + SMS and MMS usage</p>
+              <ul className="mt-8 grid gap-3 border-t border-on-dark/15 pt-8">
+                {planIncludes.map((x) => (
+                  <li key={x} className="flex items-center gap-3 text-body-snug">
+                    <CheckCircle size={20} weight="fill" aria-hidden="true" className="shrink-0 text-amber" />
+                    {x}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto pt-10">
+                <ButtonLink href="/contact-us" className="w-full">
+                  Get Started With Shared SMS
+                </ButtonLink>
+              </div>
             </div>
-            <div className="grid content-start gap-4">
-              <div className="rounded-[1.25rem] border-l-4 border-brand bg-brand/8 p-6">
-                <div className="flex items-start justify-between gap-4">
+
+            {/* Usage, fees and a sample bill */}
+            <div className="grid gap-5 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:grid-cols-1 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+              <div className="rounded-[1.5rem] border border-line-light bg-card p-6 lg:p-7">
+                <h3 className="font-display text-title-sm font-bold">Usage and fees</h3>
+                <table className="mt-3 w-full text-left">
+                  <tbody>
+                    {feeRows.map((r) => (
+                      <tr key={r.item} className="border-b border-line-light last:border-b-0">
+                        <th scope="row" className="py-3 pr-4 font-normal">
+                          <span className="block text-body-snug font-bold">{r.item}</span>
+                          <span className="block text-small text-ink/60">{r.detail}</span>
+                        </th>
+                        <td className="py-3 text-right font-display text-body-sm font-bold whitespace-nowrap text-brand-strong">{r.price}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div className="flex flex-col gap-5">
+                <div className="rounded-[1.5rem] bg-sand p-6 lg:p-7">
                   <h3 className="font-display text-title-sm font-bold">{sampleBill.title}</h3>
-                  <p className="font-display text-route-title font-bold text-brand-strong">{sampleBill.total}</p>
+                  <dl className="mt-3 grid gap-2 text-body-snug">
+                    {sampleBill.lines.map((l) => (
+                      <div key={l.item} className="flex justify-between gap-4">
+                        <dt className="text-ink/75">{l.item}</dt>
+                        <dd className="tabular-nums">{l.amount}</dd>
+                      </div>
+                    ))}
+                    <div className="mt-1 flex items-end justify-between gap-4 border-t border-dashed border-line pt-3">
+                      <dt className="font-bold">Total / month</dt>
+                      <dd className="font-display text-route-title font-bold text-brand-strong tabular-nums">{sampleBill.total}</dd>
+                    </div>
+                  </dl>
+                  <p className="mt-1 text-xs text-ink/55">{sampleBill.note}</p>
                 </div>
-                <p className="mt-2 text-body-snug text-ink/80">{sampleBill.breakdown}</p>
+                <ul className="grid gap-2.5 px-1">
+                  {pricingNotes.map((n) => (
+                    <li key={n} className="flex gap-2.5 text-small text-ink/75">
+                      <Info size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-brand" />
+                      {n}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <div className="rounded-[1.25rem] bg-sand p-6">
-                <h3 className="font-display text-title-sm font-bold">What does the campaign fee cover?</h3>
-                <p className="mt-2 text-body-snug text-ink/80">
-                  A 10DLC campaign describes how your business uses a local number for texting. Once approved, each
-                  active campaign costs $10 per month, even if you send no texts. You pay it once per campaign, however
-                  many users share it.
-                </p>
-              </div>
-              <ButtonLink href="/contact-us" className="w-full sm:w-auto sm:px-9">
-                Get Started With Shared SMS
-              </ButtonLink>
             </div>
           </div>
         </div>
@@ -497,8 +512,7 @@ export default function SharedSmsPage() {
               Texts, calls and faxes, <span className="font-bold">all in one place.</span>
             </SectionHeading>
             <p data-reveal="fade" className="mt-4 max-w-[30rem] text-body text-ink/80">
-              Before you text customers, US carriers require your business and number to be registered. Your initial
-              registration and first campaign review are included, and we walk you through it.
+              10DLC registration is required to text. Yours is included, and we handle the setup.
             </p>
             <ButtonLink href="/business-sms" variant="outline-brand" data-reveal="fade" className="mt-8 w-full sm:w-auto sm:px-9">
               About Business Texting

@@ -12,10 +12,10 @@ export const inboxGroups: { title: string; items: Item[] }[] = [
   {
     title: "One inbox",
     items: [
-      { title: "One business number, one inbox", body: "Get a new local number or bring over the one you have. Your whole team reads and replies from one shared inbox, and everyone can see where the conversation left off." },
+      { title: "One business number, one inbox", body: "A new local number or your own, ported in. The whole team replies from one inbox." },
       { title: "Texts, pictures and files", body: "Photos and attachments (MMS) show inside the conversation." },
       { title: "Named group texts", body: "Give a group text a name, and each message shows which person in the group sent it." },
-      { title: "More than one business number?", body: "Text from any of your numbers once each one is registered for business texting (10DLC). Ask us about pricing for extra numbers." },
+      { title: "More than one business number?", body: "Text from any number registered for business texting (10DLC). Extra numbers priced on request." },
     ],
   },
   {
@@ -45,15 +45,15 @@ export const repeatOptions = ["Once", "Daily", "Weekdays", "Weekly", "Monthly"];
 export const safeguards: Item[] = [
   {
     title: "Opt-outs honored automatically",
-    body: "Anyone who texts STOP or UNSUBSCRIBE is never texted again, until they text START.",
+    body: "STOP and UNSUBSCRIBE are honored instantly, until the customer texts START.",
   },
   {
     title: "A daily sending limit",
-    body: "Each business has a daily sending limit, as a safety net against texts going out by mistake.",
+    body: "A safety net against texts going out by mistake.",
   },
   {
     title: "No late texts",
-    body: "If a scheduled text can’t go out within 2 hours of its set time, it won’t be sent late. It’s marked as not sent, so you can see it and follow up.",
+    body: "More than 2 hours late? It isn’t sent. It’s marked “Not sent” so you can follow up.",
   },
 ];
 
@@ -206,23 +206,39 @@ export const sharedSmsFaqs: Faq[] = [
 ];
 
 // Pricing, from the Shared SMS Inbox price sheet (December 2026).
-export const priceTiles = [
-  { value: "$19.99", label: "per user per month" },
-  { value: "$10", label: "per campaign per month" },
-  { value: "+ usage", label: "SMS and MMS" },
+export const planPrice = { value: "$19.99", unit: "per user / month" };
+
+export const planIncludes = [
+  "Shared SMS inbox for your whole team",
+  "One eligible U.S. business number",
+  "10DLC business registration",
+  "First campaign review",
 ];
 
-export const messagingRates = [
-  { item: "Initial business registration and first campaign review", price: "Included" },
-  { item: "SMS text messages", price: "$0.0199 / segment" },
-  { item: "MMS picture and media messages", price: "$0.0399 / message" },
+export const feeRows: { item: string; detail: string; price: string }[] = [
+  { item: "10DLC campaign", detail: "Per approved campaign, billed monthly", price: "$10 / mo" },
+  { item: "SMS", detail: "Per segment, incoming and outgoing", price: "$0.0199" },
+  { item: "MMS", detail: "Per picture or media message", price: "$0.0399" },
+  { item: "Registration and first campaign review", detail: "One time", price: "Included" },
+  { item: "Additional numbers", detail: "Each registered for texting", price: "On request" },
 ];
 
 export const sampleBill = {
+  title: "Sample monthly bill",
+  lines: [
+    { item: "3 users × $19.99", amount: "$59.97" },
+    { item: "1 campaign", amount: "$10.00" },
+    { item: "500 SMS segments", amount: "$9.95" },
+  ],
   total: "$79.92",
-  title: "Sample monthly bill for 3 users",
-  breakdown: "3 users ($59.97) + 1 campaign ($10) + 500 SMS segments ($9.95). Excludes MMS and taxes.",
+  note: "Excludes MMS and taxes.",
 };
+
+export const pricingNotes = [
+  "Campaign fee applies even in months with no texts",
+  "One fee per campaign, shared by every user",
+  "Long texts and emojis can use extra segments",
+];
 
 // How teams use the shared inbox.
 export const useCases: Item[] = [
