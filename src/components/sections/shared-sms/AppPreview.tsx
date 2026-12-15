@@ -8,7 +8,6 @@ import {
   BookOpenText,
   CalendarBlank,
   CaretDown,
-  CaretUpDown,
   ChatCircleText,
   Check,
   CheckSquare,
@@ -225,10 +224,7 @@ export function AppPreview() {
                 <MagnifyingGlass size={14} /> Search pages and tasks…
                 <span className="ml-6 rounded-[0.375rem] border border-line-light px-1.5 text-[0.625rem]">Ctrl K</span>
               </div>
-              <span className="ml-auto flex items-center gap-1.5 rounded-[0.75rem] bg-sand px-3 py-1.5 font-bold md:ml-0">
-                Your company <CaretUpDown size={12} />
-              </span>
-              <span className="relative text-ink/70">
+              <span className="relative ml-auto text-ink/70 md:ml-0">
                 <Bell size={18} />
                 <span className="absolute -top-1 -right-1 size-2 rounded-full bg-brand" />
               </span>
