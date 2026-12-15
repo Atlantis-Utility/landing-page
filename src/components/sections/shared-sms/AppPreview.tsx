@@ -164,7 +164,7 @@ export function AppPreview() {
         <div className="grid lg:grid-cols-[12rem_minmax(0,1fr)]">
           {/* Sidebar */}
           <aside className="hidden flex-col border-r border-line-light bg-card lg:flex">
-            <div className="border-b border-line-light px-4 py-3.5">
+            <div className="flex h-16 flex-col justify-center border-b border-line-light px-4">
               <p className="font-display text-body-sm font-bold">Atlantis Utility</p>
               <p className="text-[0.6875rem] text-ink/55">Portal</p>
             </div>
@@ -215,7 +215,7 @@ export function AppPreview() {
 
           <div className="min-w-0">
             {/* Top bar */}
-            <div className="flex items-center gap-4 border-b border-line-light bg-card px-5 py-3">
+            <div className="flex h-16 items-center gap-4 border-b border-line-light bg-card px-5">
               <p className="hidden text-ink/55 sm:block">
                 Atlantis Utility <span className="px-1">/</span> <span className="font-bold text-ink">Messages</span>
               </p>
@@ -379,8 +379,8 @@ export function AppPreview() {
         </div>
       </div>
 
-      {/* The same conversation in the mobile app, at real phone proportions (about 9:19.5). */}
-      <div data-parallax="6" className="absolute -right-8 -bottom-16 hidden aspect-[9/19.5] w-[12.5rem] flex-col overflow-hidden rounded-[2.5rem] border-[7px] border-night bg-card text-[0.625rem] leading-[1.35] text-ink shadow-[0_40px_80px_-30px_rgb(0_0_0/0.75)] ring-1 ring-on-dark/10 xl:flex">
+      {/* The same conversation in the mobile app, at phone proportions. */}
+      <div data-parallax="6" className="absolute -right-8 -bottom-16 hidden aspect-[9/18] w-[13.75rem] flex-col overflow-hidden rounded-[2.5rem] border-[7px] border-night bg-card text-[0.625rem] leading-[1.35] text-ink shadow-[0_40px_80px_-30px_rgb(0_0_0/0.75)] ring-1 ring-on-dark/10 xl:flex">
         {/* Status bar and camera */}
         <div className="relative flex items-center justify-between px-5 pt-2.5 pb-1 text-[0.5625rem] font-bold">
           <span>9:41</span>

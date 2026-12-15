@@ -207,8 +207,8 @@ export default function SharedSmsPage() {
               </p>
               <div className="mt-4 rounded-[1.25rem] bg-card p-4 shadow-[0_20px_40px_-30px_rgb(0_0_0/0.5)]">
                 <div className="flex items-center gap-2.5 border-b border-line-light pb-3">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-line-light bg-card p-1.5">
-                    <Image src="/images/atlantis-logo.svg" alt="" width={98} height={60} unoptimized className="h-auto w-full" />
+                  <span className="flex h-11 w-16 shrink-0 items-center justify-center rounded-[0.75rem] bg-night px-2">
+                    <Image src="/images/atlantis-logo.svg" alt="" width={98} height={60} unoptimized className="h-8 w-auto" />
                   </span>
                   <span>
                     <span className="block text-small font-bold">Atlantis Utility</span>
@@ -335,7 +335,7 @@ export default function SharedSmsPage() {
             {useCases.map((u, i) => {
               const Icon = useCaseIcons[i];
               return (
-                <li key={u.title} className="rounded-[1.25rem] border border-line-light bg-card p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_40px_-28px_rgb(0_0_0/0.35)]">
+                <li key={u.title} className="rounded-[1.25rem] border border-line-light bg-card p-6 transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-[0_24px_40px_-28px_rgb(0_0_0/0.35)]">
                   <Icon size={30} aria-hidden="true" className="text-brand" />
                   <h3 className="mt-4 font-display text-title-sm font-bold">{u.title}</h3>
                   <p className="mt-1.5 text-body-snug text-ink/80">{u.body}</p>
@@ -389,7 +389,7 @@ export default function SharedSmsPage() {
 
           <ul data-reveal="stagger" className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
             {integrationsNow.map((x) => (
-              <li key={x.name} className="rounded-[1.25rem] border border-line-light bg-card p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_40px_-28px_rgb(0_0_0/0.35)]">
+              <li key={x.name} className="rounded-[1.25rem] border border-line-light bg-card p-6 transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-[0_24px_40px_-28px_rgb(0_0_0/0.35)]">
                 <div className="flex items-center gap-3">
                   <BrandLogo brand={x.brand} />
                   <h3 className="font-display text-title-sm font-bold">{x.name}</h3>

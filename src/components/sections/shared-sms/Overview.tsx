@@ -271,7 +271,7 @@ export function Overview() {
         </SectionHeading>
         <ul data-reveal="stagger" className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
           {cards.map((c) => (
-            <li key={c.title} className="group/card flex flex-col rounded-[1.5rem] border border-line-light bg-card p-4 transition duration-300 hover:-translate-y-1 hover:shadow-[0_30px_50px_-34px_rgb(0_0_0/0.4)]">
+            <li key={c.title} className="group/card flex flex-col rounded-[1.5rem] border border-line-light bg-card p-4 transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-[0_30px_50px_-34px_rgb(0_0_0/0.4)]">
               {c.art}
               <div className="flex flex-1 flex-col px-2 pt-5 pb-2">
                 <h3 className="font-display text-title-sm font-bold">{c.title}</h3>
