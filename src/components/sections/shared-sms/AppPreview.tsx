@@ -119,9 +119,10 @@ const rows: Row[] = [
   { avatar: <Initials label="19" size="lg" />, name: "(805) 555-0119", preview: "Is the office open Saturday?", time: "Dec 9", unread: true },
 ];
 
-function Outgoing({ who, by, time, children }: { who: Person; by: string; time: string; children: ReactNode }) {
+function Outgoing({ who, by, time, delay, children }: { who: Person; by: string; time: string; delay: number; children: ReactNode }) {
+  const e = enter(delay);
   return (
-    <div className="flex items-end justify-end gap-2.5">
+    <div className={`flex items-end justify-end gap-2.5 ${e.className}`} style={e.style}>
       <div className="max-w-[76%] text-right">
         <p className="rounded-[1.125rem] rounded-br-sm bg-brand px-4 py-2.5 text-left text-on-dark">{children}</p>
         <p className="mt-1 inline-flex items-center gap-1 text-[0.6875rem] text-ink/55">
@@ -133,9 +134,10 @@ function Outgoing({ who, by, time, children }: { who: Person; by: string; time: 
   );
 }
 
-function Incoming({ children, time }: { children: ReactNode; time: string }) {
+function Incoming({ children, time, delay }: { children: ReactNode; time: string; delay: number }) {
+  const e = enter(delay);
   return (
-    <div className="flex items-end gap-2.5">
+    <div className={`flex items-end gap-2.5 ${e.className}`} style={e.style}>
       <Photo who="maria" size="md" />
       <div className="max-w-[76%]">
         <p className="rounded-[1.125rem] rounded-bl-sm bg-sand px-4 py-2.5">{children}</p>
@@ -144,6 +146,12 @@ function Incoming({ children, time }: { children: ReactNode; time: string }) {
     </div>
   );
 }
+
+// Hero messages play in one after another once the page loads.
+const enter = (delay: number) => ({
+  className: "motion-safe:animate-[sms-in_0.6s_cubic-bezier(0.22,1,0.36,1)_both]",
+  style: { animationDelay: `${delay}s` },
+});
 
 const IconButton = ({ children }: { children: ReactNode }) => (
   <span className="flex size-8 items-center justify-center rounded-full text-ink/70">{children}</span>
@@ -288,10 +296,10 @@ export function AppPreview() {
                 </div>
 
                 <div className="flex flex-1 flex-col gap-4 px-4 py-5">
-                  <Incoming time="9:58 AM">Hi! Is my phone install still on for Thursday?</Incoming>
+                  <Incoming time="9:58 AM" delay={0.7}>Hi! Is my phone install still on for Thursday?</Incoming>
 
                   {/* Internal note thread: only the team sees it */}
-                  <div className="ml-[2.875rem] max-w-[86%] rounded-[1rem] border border-line-light bg-card p-3 shadow-[0_1px_3px_rgb(0_0_0/0.06)]">
+                  <div {...enter(1.1)} className="ml-[2.875rem] max-w-[86%] rounded-[1rem] border border-line-light bg-card p-3 shadow-[0_1px_3px_rgb(0_0_0/0.06)] motion-safe:animate-[sms-in_0.6s_cubic-bezier(0.22,1,0.36,1)_both]">
                     <p className="flex items-center gap-1.5 text-[0.6875rem] font-bold text-ink/55">
                       <Lock size={11} /> Internal note · only your team sees this
                     </p>
@@ -307,13 +315,13 @@ export function AppPreview() {
                     </div>
                   </div>
 
-                  <Outgoing who="sam" by="Sam" time="10:05 AM">
+                  <Outgoing who="sam" by="Sam" time="10:05 AM" delay={1.5}>
                     Yes, your installation is confirmed for Thursday at 9:00 AM.
                   </Outgoing>
-                  <Outgoing who="jordan" by="Jordan" time="10:12 AM">
+                  <Outgoing who="jordan" by="Jordan" time="10:12 AM" delay={1.9}>
                     I’m your technician, and I’ll bring a spare handset.
                   </Outgoing>
-                  <Incoming time="10:27 AM">Perfect, see you Thursday!</Incoming>
+                  <Incoming time="10:27 AM" delay={2.3}>Perfect, see you Thursday!</Incoming>
                 </div>
 
                 <div className="border-t border-line-light px-4 pt-3 pb-2.5">
@@ -357,7 +365,7 @@ export function AppPreview() {
                   <dt className="flex items-center gap-1.5 text-ink/55">
                     <At size={13} /> Email
                   </dt>
-                  <dd className="truncate text-right font-medium">maria.lopez@gmail.com</dd>
+                  <dd className="truncate text-right font-medium">mlopez@gmail.com</dd>
                   <dt className="flex items-center gap-1.5 text-ink/55">
                     <Tag size={13} /> Tag
                   </dt>
@@ -372,7 +380,7 @@ export function AppPreview() {
       </div>
 
       {/* The same conversation in the mobile app, at real phone proportions (about 9:19.5). */}
-      <div className="absolute -right-8 -bottom-16 hidden aspect-[9/19.5] w-[12.5rem] flex-col overflow-hidden rounded-[2.5rem] border-[7px] border-night bg-card text-[0.625rem] leading-[1.35] text-ink shadow-[0_40px_80px_-30px_rgb(0_0_0/0.75)] ring-1 ring-on-dark/10 xl:flex">
+      <div data-parallax="6" className="absolute -right-8 -bottom-16 hidden aspect-[9/19.5] w-[12.5rem] flex-col overflow-hidden rounded-[2.5rem] border-[7px] border-night bg-card text-[0.625rem] leading-[1.35] text-ink shadow-[0_40px_80px_-30px_rgb(0_0_0/0.75)] ring-1 ring-on-dark/10 xl:flex">
         {/* Status bar and camera */}
         <div className="relative flex items-center justify-between px-5 pt-2.5 pb-1 text-[0.5625rem] font-bold">
           <span>9:41</span>

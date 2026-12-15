@@ -12,19 +12,19 @@ export const inboxGroups: { title: string; items: Item[] }[] = [
   {
     title: "One inbox",
     items: [
-      { title: "One business number, one inbox", body: "A new local number or your own, ported in. The whole team replies from one inbox." },
+      { title: "One business number, one inbox", body: "Use a new local number or your current business number. The whole team replies from one inbox." },
       { title: "Texts, pictures and files", body: "Photos and attachments (MMS) show inside the conversation." },
       { title: "Named group texts", body: "Give a group text a name, and each message shows which person in the group sent it." },
-      { title: "More than one business number?", body: "Text from any number registered for business texting (10DLC). Each additional number is $7.99 per month." },
+      { title: "Additional business numbers", body: "Each additional number is registered through a 10DLC campaign before it can send texts. Once approved, it is $7.99 per month." },
     ],
   },
   {
     title: "Stay organized",
     items: [
-      { title: "Tags", body: "Sort conversations with tags like “billing” or “install”." },
+      { title: "Tags", body: "Organize conversations with standard tags such as Billing, Support and Follow up, or create custom tags." },
       { title: "Search, filters and unread counts", body: "Find any conversation fast." },
-      { title: "Contacts built in", body: "Texts show the customer’s name, and new contacts save straight from a conversation." },
-      { title: "Who can see what", body: "Limit a conversation to the people who need it." },
+      { title: "Contact import and sync", body: "Import your existing contacts and keep them in sync with your connected apps. Incoming texts display the contact’s name." },
+      { title: "Conversation access", body: "Manage which users can access each conversation, or assign it to your team." },
     ],
   },
   {
@@ -196,7 +196,7 @@ export const feeRows: { item: string; detail: string; price: string }[] = [
   { item: "SMS", detail: "Per segment, incoming and outgoing", price: "$0.0199" },
   { item: "MMS", detail: "Per picture or media message", price: "$0.0399" },
   { item: "Registration and first campaign review", detail: "One time", price: "Included" },
-  { item: "Additional number", detail: "Per number, registered for texting", price: "$7.99 / mo" },
+  { item: "Additional number", detail: "After 10DLC campaign approval", price: "$7.99 / mo" },
 ];
 
 export const sampleBill = {

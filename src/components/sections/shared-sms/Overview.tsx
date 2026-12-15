@@ -11,7 +11,7 @@ import { BrandLogo, type Brand } from "./BrandLogos";
 function Frame({ children }: { children: ReactNode }) {
   return (
     <div aria-hidden="true" className="flex h-44 flex-col justify-center gap-2 overflow-hidden rounded-[1rem] bg-sand p-5 text-xs text-ink select-none">
-      {children}
+      <div className="flex flex-col gap-2 transition-transform duration-500 ease-out group-hover/card:scale-[1.03]">{children}</div>
     </div>
   );
 }
@@ -154,7 +154,13 @@ const cards: { title: string; body: string; link: { label: string; href: string 
               <Lightning size={14} weight="fill" />
             </span>
             <span className="font-bold">Appointment reminders</span>
-            <span className="ml-auto rounded-full bg-status-free/12 px-2 py-0.5 text-[0.625rem] font-bold text-status-free">Active</span>
+            <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-status-free/12 px-2 py-0.5 text-[0.625rem] font-bold text-status-free">
+              <span className="relative flex size-1.5">
+                <span className="absolute inset-0 rounded-full bg-status-free motion-safe:animate-ping" />
+                <span className="relative size-1.5 rounded-full bg-status-free" />
+              </span>
+              Active
+            </span>
           </div>
           <div className="mt-2.5 grid grid-cols-5 rounded-[0.5rem] bg-sand p-0.5 text-center text-[0.625rem] font-bold">
             {["Once", "Daily", "Weekdays", "Weekly", "Monthly"].map((o) => (
@@ -219,7 +225,7 @@ const cards: { title: string; body: string; link: { label: string; href: string 
                 <div
                   key={c.title}
                   className={`rounded-[0.5rem] bg-card p-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.06)] ${
-                    c.lifted ? "-rotate-2 ring-1 ring-brand/40 shadow-[0_8px_16px_-6px_rgb(0_0_0/0.25)]" : ""
+                    c.lifted ? "card-float -rotate-2 ring-1 ring-brand/40 shadow-[0_8px_16px_-6px_rgb(0_0_0/0.25)]" : ""
                   }`}
                 >
                   <p className={`truncate text-[0.625rem] font-bold ${c.done ? "text-ink/45 line-through" : ""}`}>{c.title}</p>
@@ -263,9 +269,9 @@ export function Overview() {
         <SectionHeading id="overview-title" eyebrow="Everything in One Place" align="center">
           Business texting, <span className="font-bold">organized.</span>
         </SectionHeading>
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+        <ul data-reveal="stagger" className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
           {cards.map((c) => (
-            <li key={c.title} className="flex flex-col rounded-[1.5rem] border border-line-light bg-card p-4">
+            <li key={c.title} className="group/card flex flex-col rounded-[1.5rem] border border-line-light bg-card p-4 transition duration-300 hover:-translate-y-1 hover:shadow-[0_30px_50px_-34px_rgb(0_0_0/0.4)]">
               {c.art}
               <div className="flex flex-1 flex-col px-2 pt-5 pb-2">
                 <h3 className="font-display text-title-sm font-bold">{c.title}</h3>

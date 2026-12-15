@@ -1,6 +1,6 @@
 import {
   AddressBook,
-  ArrowRight,
+  Hash,
   CalendarBlank,
   ChatsCircle,
   CheckCircle,
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
 };
 
 const inboxIcons = [
-  [ChatsCircle, PhotoIcon, UsersThree, ArrowRight],
+  [ChatsCircle, PhotoIcon, UsersThree, Hash],
   [Tag, MagnifyingGlass, AddressBook, EyeSlash],
   [NotePencil, CheckSquare, CalendarBlank, Microphone],
 ];
@@ -158,7 +158,7 @@ export default function SharedSmsPage() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-px overflow-hidden rounded-[1.5rem] border border-line bg-line lg:mt-16 lg:grid-cols-3">
+          <div data-reveal="fade" className="mt-12 grid gap-px overflow-hidden rounded-[1.5rem] border border-line bg-line lg:mt-16 lg:grid-cols-3">
             {inboxGroups.map((group, g) => (
               <div key={group.title} className="bg-paper p-6 lg:p-8">
                 <p className="font-display text-eyebrow text-subhead">{group.title}</p>
@@ -183,7 +183,7 @@ export default function SharedSmsPage() {
           </div>
 
           {/* One voice outside, full accountability inside. */}
-          <div className="mt-6 grid gap-px overflow-hidden rounded-[1.5rem] border border-line bg-line md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,4fr)]">
+          <div data-reveal="fade" className="mt-6 grid gap-px overflow-hidden rounded-[1.5rem] border border-line bg-line md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,4fr)]">
             <div className="bg-sand p-6 lg:p-8">
               <p className="font-display text-eyebrow text-subhead">One company voice</p>
               <h3 className="mt-2 font-display text-route-title font-bold">
@@ -250,7 +250,7 @@ export default function SharedSmsPage() {
             </div>
           </div>
 
-          <div className="mt-6 flex flex-col gap-4 rounded-[1.5rem] bg-night p-6 text-on-dark sm:flex-row sm:items-center lg:p-8">
+          <div data-reveal="fade" className="mt-6 flex flex-col gap-4 rounded-[1.5rem] bg-night p-6 text-on-dark sm:flex-row sm:items-center lg:p-8">
             <WhatsappLogo size={40} aria-hidden="true" className="shrink-0 text-amber" />
             <div className="min-w-0">
               <p className="flex flex-wrap items-center gap-3 font-display text-title font-bold">
@@ -285,11 +285,13 @@ export default function SharedSmsPage() {
               Every send logged: sent or not, with the reason.
             </p>
           </div>
-          <RunHistory />
+          <div data-reveal="fade">
+            <RunHistory />
+          </div>
         </div>
 
         <div className="container-page mt-14 lg:mt-20">
-          <ul className="grid gap-x-10 sm:grid-cols-3">
+          <ul data-reveal="stagger" className="grid gap-x-10 sm:grid-cols-3">
             {safeguards.map((s, i) => {
               const Icon = safeguardIcons[i];
               return (
@@ -316,7 +318,9 @@ export default function SharedSmsPage() {
             </p>
           </div>
           <div className="mt-12 lg:mt-16">
-            <TemplateTabs />
+            <div data-reveal="fade">
+              <TemplateTabs />
+            </div>
           </div>
         </div>
       </section>
@@ -327,11 +331,11 @@ export default function SharedSmsPage() {
           <SectionHeading id="uses-title" eyebrow="How Teams Use It">
             Built for teams <span className="font-bold">that work by text.</span>
           </SectionHeading>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+          <ul data-reveal="stagger" className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
             {useCases.map((u, i) => {
               const Icon = useCaseIcons[i];
               return (
-                <li key={u.title} className="rounded-[1.25rem] border border-line-light bg-card p-6">
+                <li key={u.title} className="rounded-[1.25rem] border border-line-light bg-card p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_40px_-28px_rgb(0_0_0/0.35)]">
                   <Icon size={30} aria-hidden="true" className="text-brand" />
                   <h3 className="mt-4 font-display text-title-sm font-bold">{u.title}</h3>
                   <p className="mt-1.5 text-body-snug text-ink/80">{u.body}</p>
@@ -354,7 +358,7 @@ export default function SharedSmsPage() {
                 Every follow-up <span className="font-bold">assigned and tracked.</span>
               </h2>
             </div>
-            <ul className="grid gap-x-8 gap-y-6 self-end sm:grid-cols-2">
+            <ul data-reveal="stagger" className="grid gap-x-8 gap-y-6 self-end sm:grid-cols-2">
               {taskPoints.map((t) => (
                 <li key={t.title} className="border-t border-on-dark/20 pt-4">
                   <h3 className="font-display text-card-title font-bold">{t.title}</h3>
@@ -364,7 +368,9 @@ export default function SharedSmsPage() {
             </ul>
           </div>
           <div className="mt-12 lg:mt-16">
-            <TaskBoard />
+            <div data-reveal="fade">
+              <TaskBoard />
+            </div>
           </div>
         </div>
       </section>
@@ -381,9 +387,9 @@ export default function SharedSmsPage() {
             </p>
           </div>
 
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+          <ul data-reveal="stagger" className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
             {integrationsNow.map((x) => (
-              <li key={x.name} className="rounded-[1.25rem] border border-line-light bg-card p-6">
+              <li key={x.name} className="rounded-[1.25rem] border border-line-light bg-card p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_40px_-28px_rgb(0_0_0/0.35)]">
                 <div className="flex items-center gap-3">
                   <BrandLogo brand={x.brand} />
                   <h3 className="font-display text-title-sm font-bold">{x.name}</h3>
@@ -406,7 +412,7 @@ export default function SharedSmsPage() {
             ))}
           </ul>
 
-          <div className="mt-6 rounded-[1.5rem] bg-sand p-6 lg:p-8">
+          <div data-reveal="fade" className="mt-6 rounded-[1.5rem] bg-sand p-6 lg:p-8">
             <div className="flex flex-col gap-4 border-b border-line pb-6 md:flex-row md:items-center md:justify-between">
               <div>
                 <p className="font-display text-title font-bold">Coming soon</p>
@@ -446,7 +452,7 @@ export default function SharedSmsPage() {
             Per-user pricing <span className="font-bold">for team texting.</span>
           </SectionHeading>
 
-          <div className="mt-12 grid gap-5 lg:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div data-reveal="stagger" className="mt-12 grid gap-5 lg:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             {/* The plan */}
             <div className="flex flex-col rounded-[1.5rem] bg-night p-7 text-on-dark lg:p-10">
               <p className="font-display text-eyebrow text-amber">Shared SMS Inbox</p>
@@ -533,7 +539,7 @@ export default function SharedSmsPage() {
               See Phone Plans
             </ButtonLink>
           </div>
-          <ul className="grid content-center gap-4">
+          <ul data-reveal="stagger" className="grid content-center gap-4">
             {alsoInPortal.map((p, i) => {
               const Icon = portalIcons[i];
               return (
