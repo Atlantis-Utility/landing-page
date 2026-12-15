@@ -29,7 +29,7 @@ export const realEstate: IndustryPage = {
       { caller: "“I’m calling about a listing.”", handled: `Ring the listing agent, or a ring group of agents ${planPhrase("Ring groups and hunt groups")}.` },
       { caller: "“I want to sell my home.”", handled: "Give sellers their own menu option for your listing team." },
       { caller: "“Is my agent available?”", handled: "Callers can find any agent by name in the company directory." },
-      { caller: "“I’m a tenant with a maintenance issue.”", handled: "Send property management calls to their own team and voicemail." },
+      { caller: "“I’m a tenant with a maintenance issue.”", handled: "Send property management calls to the property management team." },
       { caller: "“I’m calling on the weekend.”", handled: "Weekend routing sends the call to the agent on duty." },
     ],
   },

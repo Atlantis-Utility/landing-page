@@ -27,7 +27,7 @@ export const nonProfit: IndustryPage = {
     caption: "Common nonprofit calls and how each can be handled",
     items: [
       { caller: "“I’d like to make a donation.”", handled: "Send donation calls to your development team." },
-      { caller: "“I want to volunteer.”", handled: "Give volunteers their own menu option and voicemail." },
+      { caller: "“I want to volunteer.”", handled: "Give volunteers their own menu option that rings your volunteer coordinator." },
       { caller: "“I need help from your services.”", handled: "Route clients to the right program team." },
       { caller: "“When are you open?”", handled: "Share your hours in the greeting." },
       { caller: "“I’m calling for the director.”", handled: "Reach them by direct extension or the directory." },

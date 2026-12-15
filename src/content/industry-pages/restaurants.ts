@@ -28,7 +28,7 @@ export const restaurants: IndustryPage = {
       { caller: "“What time do you open?”", handled: "Share your hours and address in the greeting." },
       { caller: "“Can I book a table?”", handled: "Ring the host stand or a reservations line." },
       { caller: "“I’d like to order takeout.”", handled: "Send order calls to the takeout station." },
-      { caller: "“Do you cater events?”", handled: "Give catering its own menu option and voicemail." },
+      { caller: "“Do you cater events?”", handled: "Give catering its own menu option that rings your catering manager." },
       { caller: "“Can I speak to the manager?”", handled: "Ring the manager’s cell phone through the mobile app." },
     ],
   },
@@ -56,7 +56,7 @@ export const restaurants: IndustryPage = {
       },
       {
         problem: "Catering and event enquiries get lost",
-        fix: "A menu option for catering sends those calls to a voicemail box that goes to email, so the right person follows up.",
+        fix: "A menu option for catering rings your catering manager, and voicemails go to their email so they can follow up.",
         plan: planNote("Voicemail to email"),
         icon: "Voicemail",
       },

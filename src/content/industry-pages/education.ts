@@ -26,7 +26,7 @@ export const education: IndustryPage = {
     bold: "to the right office.",
     caption: "Common school calls and how each can be handled",
     items: [
-      { caller: "“My child will be absent today.”", handled: "Send attendance calls to their own voicemail box." },
+      { caller: "“My child will be absent today.”", handled: "Send attendance calls to the voicemail of the staff member who handles them." },
       { caller: "“I’d like to enroll my child.”", handled: "Route enrollment calls to the registrar." },
       { caller: "“I need to talk to a teacher.”", handled: "Reach them by extension, directory or voicemail." },
       { caller: "“Is school closed today?”", handled: "Play closure and late-start notices in the greeting." },
@@ -39,7 +39,7 @@ export const education: IndustryPage = {
     items: [
       {
         problem: "The front office answers every call",
-        fix: "An auto attendant sends attendance, enrollment and transportation calls to their own people and voicemail boxes.",
+        fix: "An auto attendant sends attendance, enrollment and transportation calls to the staff who handle them, and to their voicemail.",
         plan: planNote("Auto attendant"),
         icon: "Signpost",
       },
@@ -69,7 +69,7 @@ export const education: IndustryPage = {
     items: [
       {
         title: "Elementary and middle schools",
-        body: `Give attendance its own line, and page classrooms from the front office with phone paging ${planPhrase("Phone paging")}.`,
+        body: `Give attendance its own menu option, and page classrooms from the front office with phone paging ${planPhrase("Phone paging")}.`,
         icon: "Student",
       },
       {
@@ -115,7 +115,7 @@ export const education: IndustryPage = {
     {
       question: "Can parents leave an attendance message?",
       answer:
-        "Yes. Give attendance its own menu option that goes to a voicemail box, and send those messages to the office’s email.",
+        "Yes. Give attendance its own menu option that goes to the voicemail of the staff member who handles attendance, and send those messages to email.",
     },
     {
       question: "Can we change the greeting for a closure?",

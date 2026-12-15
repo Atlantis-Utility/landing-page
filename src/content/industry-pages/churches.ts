@@ -57,7 +57,7 @@ export const churches: IndustryPage = {
       },
       {
         problem: "Every ministry shares one number",
-        fix: "Give each ministry its own menu option and voicemail box, with messages sent to the leader’s email.",
+        fix: "Give each ministry its own menu option that rings its leader, with voicemails sent to the leader’s email.",
         plan: planNote(["Custom greetings and menus", "Menu options"], ["Voicemail to email", "voicemail to email"]),
         icon: "UsersThree",
       },
@@ -79,7 +79,7 @@ export const churches: IndustryPage = {
       },
       {
         title: "Church schools and preschools",
-        body: `Give the school its own menu option and a voicemail box for attendance calls, and page classrooms ${planPhrase("Phone paging")}.`,
+        body: `Give the school its own menu option, send attendance calls to the voicemail of the staff member who handles them, and page classrooms ${planPhrase("Phone paging")}.`,
         icon: "Student",
       },
       {

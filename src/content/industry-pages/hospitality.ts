@@ -78,7 +78,7 @@ export const hospitality: IndustryPage = {
       },
       {
         title: "Event venues",
-        body: `Give events and catering their own line and voicemail, and text planners from your business number ${planPhrase("Business texting (SMS/MMS)")}.`,
+        body: `Give events and catering their own menu option that rings your events coordinator, and text planners from your business number ${planPhrase("Business texting (SMS/MMS)")}.`,
         icon: "CalendarCheck",
       },
       {
