@@ -13,13 +13,15 @@ type Props = {
   media?: ReactNode;
   /** In-page links shown along the bottom ("On this page"). */
   contents?: Action[];
+  /** Full-width content under the text, such as a product preview. */
+  below?: ReactNode;
 };
 
 // Inner-page hero: content-height rather than full screen, optionally with
 // actions and an index of the page's sections so visitors can jump to what
 // they came for. Same night ground and intro sequence as the homepage hero,
 // with a smaller title.
-export function PageHero({ title, body, primary, secondary, media, contents }: Props) {
+export function PageHero({ title, body, primary, secondary, media, contents, below }: Props) {
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-night text-on-dark">
       <HeroGlow />
@@ -58,6 +60,8 @@ export function PageHero({ title, body, primary, secondary, media, contents }: P
         </div>
         {media}
         </div>
+
+        {below && <div className="mt-14 lg:mt-20">{below}</div>}
 
         {contents && (
           <nav

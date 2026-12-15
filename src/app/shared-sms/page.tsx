@@ -31,7 +31,9 @@ import { PageShell } from "@/components/layout/PageShell";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FaqSplit } from "@/components/sections/FaqSplit";
 import { PageHero } from "@/components/sections/PageHero";
-import { CallSummaryCard, InboxMock, RunHistory } from "@/components/sections/shared-sms/SharedSmsVisuals";
+import { AppPreview } from "@/components/sections/shared-sms/AppPreview";
+import { Overview } from "@/components/sections/shared-sms/Overview";
+import { CallSummaryCard, RunHistory } from "@/components/sections/shared-sms/SharedSmsVisuals";
 import { TemplateTabs } from "@/components/sections/shared-sms/TemplateTabs";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -134,8 +136,10 @@ export default function SharedSmsPage() {
         body="Your whole team reads and replies to customer texts from one shared inbox on your business number. Customers always hear from your company, and you can see which team member handled each conversation. Then let workflows send the reminders and updates you send every week."
         primary={{ label: "Get a Shared Inbox", href: "/contact-us" }}
         secondary={{ label: "See Pricing", href: "#pricing" }}
-        media={<InboxMock />}
+        below={<AppPreview />}
       />
+
+      <Overview />
 
       {/* The shared inbox: three columns of what the team can do together. */}
       <section id="inbox" aria-labelledby="inbox-title" className="scroll-mt-24 py-20 lg:py-28">

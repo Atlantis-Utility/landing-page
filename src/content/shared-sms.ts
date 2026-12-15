@@ -52,7 +52,7 @@ export const safeguards: Item[] = [
   },
   {
     title: "No late surprises",
-    body: "A run more than two hours late is recorded as missed instead of sent late.",
+    body: "If a scheduled text can’t go out within two hours of its set time, it isn’t sent. It’s logged as missed, so no one gets a reminder after the appointment.",
   },
 ];
 
