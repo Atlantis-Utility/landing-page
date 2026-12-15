@@ -118,7 +118,7 @@ export const integrationsNow: Integration[] = [
 ];
 
 export const integrationsEarly: Integration[] = [
-  { name: "WhatsApp Business", body: "Your own WhatsApp number in the same inbox, through Meta’s official API." },
+  { name: "WhatsApp Business", body: "Your own WhatsApp number in the same inbox as your texts." },
   { name: "Zoho CRM", body: "Brings in your Zoho contacts and leads." },
 ];
 
@@ -179,7 +179,7 @@ export const sharedSmsFaqs: Faq[] = [
   {
     question: "Can we use WhatsApp too?",
     answer:
-      "WhatsApp Business is in early access. It uses your own WhatsApp number through Meta’s official API, and those conversations sit in the same inbox as your texts.",
+      "WhatsApp Business is in early access. It uses your own WhatsApp number, and those conversations sit in the same inbox as your texts.",
   },
   {
     question: "Do we need to register our numbers to text?",
