@@ -15,7 +15,7 @@ export const inboxGroups: { title: string; items: Item[] }[] = [
       { title: "One business number, one inbox", body: "Use a new local number or your current business number. The whole team replies from one inbox." },
       { title: "Texts, pictures and files", body: "Photos and attachments (MMS) show inside the conversation." },
       { title: "Named group texts", body: "Give a group text a name, and each message shows which person in the group sent it." },
-      { title: "Additional business numbers", body: "Each additional number is registered through a 10DLC campaign before it can send texts. Once approved, it is $7.99 per month." },
+      { title: "Additional business numbers", body: "Each additional number is registered through a 10DLC campaign before it can send texts. Once approved, it is a one-time $7.99 per number." },
     ],
   },
   {
@@ -114,7 +114,7 @@ export const integrationsNow: Integration[] = [
   { name: "Google Sheets", brand: "google-sheets", body: "Reads people from a sheet, such as a contact list, billing list or appointment schedule." },
   { name: "Google Contacts", brand: "google-contacts", body: "Syncs each person’s own contacts to their phone." },
   { name: "Microsoft 365", brand: "microsoft-365", body: "Sign in with your work account, and see your Outlook calendar." },
-  { name: "Microsoft Teams", brand: "microsoft-teams", body: "Connect your Microsoft work account and use the portal alongside Teams." },
+  { name: "Microsoft Teams", brand: "microsoft-teams", body: "Make and receive calls, send texts and MMS, and share documents from Microsoft Teams." },
   { name: "Incoming webhook", brand: "webhook", body: "A private address that Zapier, Make, n8n or your CRM can send contacts and events to." },
   { name: "Outgoing webhook", brand: "webhook", body: "Tells your other systems when something happens, such as a scheduled text going out. Every message is signed." },
 ];
@@ -167,7 +167,7 @@ export const sharedSmsFaqs: Faq[] = [
   {
     question: "Do we need an Atlantis phone plan to use it?",
     answer:
-      "No. The Shared SMS plan gives your team texting in the Atlantis portal on its own. Calls, voicemail and fax are available in the same portal with an Atlantis phone plan.",
+      "No. The Shared SMS plan gives your team texting in the Atlantis portal on its own. Calls, voicemail and fax are available in the same portal with an Atlantis phone plan, and Shared SMS can be added to a phone plan at the same price.",
     link: { href: "/pricing", label: "See phone plans" },
   },
   {
@@ -198,7 +198,7 @@ export const feeRows: { item: string; detail: string; price: string }[] = [
   { item: "SMS", detail: "Per segment, incoming and outgoing", price: "$0.0199" },
   { item: "MMS", detail: "Per picture or media message", price: "$0.0399" },
   { item: "Registration and first campaign review", detail: "One time", price: "Included" },
-  { item: "Additional number", detail: "After 10DLC campaign approval", price: "$7.99 / mo" },
+  { item: "Additional number", detail: "One-time, after 10DLC campaign approval", price: "$7.99" },
 ];
 
 export const sampleBill = {
@@ -216,6 +216,7 @@ export const pricingNotes = [
   "Campaign fee applies even in months with no texts",
   "One fee per campaign, shared by every user",
   "Long texts and emojis can use extra segments",
+  "Same price when added to an Atlantis phone plan",
 ];
 
 // Who uses the shared inbox: one line and a sample text per industry or team.
