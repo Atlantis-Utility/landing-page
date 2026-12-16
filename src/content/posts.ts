@@ -244,6 +244,21 @@ const posts: Post[] = [
     body: [],
   },
   {
+    // Long-form guide with its own page layout: src/app/blog/report-voip-calls/page.tsx.
+    slug: "report-voip-calls",
+    title: "How to Report VoIP Scam Calls That Target Your Business",
+    seoTitle: "How to Report VoIP Calls and Scams: A Guide for Businesses",
+    metaDescription:
+      "Getting suspicious calls? Here's how to report VoIP calls and scams, what to save first, how to block them and how to keep your own number trusted.",
+    summary: "Where to report VoIP scam calls, what to save first, how to block them, and how to keep your own business number trusted.",
+    category: "Business VoIP",
+    date: "2026-12-16",
+    image: "/images/blog/report-voip-calls-where-to-report.jpg",
+    alt: "Where a business should report each kind of suspicious VoIP call",
+    position: "object-center",
+    body: [],
+  },
+  {
     // Long-form guide with its own page layout: src/app/blog/voip-services/page.tsx.
     slug: "voip-services",
     title: "How to Pick VoIP Services That Fit Your Business",
