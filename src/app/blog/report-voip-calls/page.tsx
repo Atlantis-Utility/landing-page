@@ -115,11 +115,11 @@ function Figure({ src, alt, children }: { src: string; alt: string; children: Re
 
 // The hero graphic: each kind of call and where to report it.
 const routes = [
-  { what: "A faked company", whatNote: "or government office", WhatIcon: IdentificationBadge, where: "FTC", whereNote: "ReportFraud.ftc.gov", WhereIcon: Bank },
-  { what: "Robocall or faked number", whatNote: "even your own number", WhatIcon: PhoneX, where: "FCC", whereNote: "consumer complaint form", WhereIcon: ShieldWarning },
-  { what: "A scam text", whatNote: "don't tap any links", WhatIcon: ChatCircleText, where: "Forward to 7726", whereNote: "it spells SPAM", WhereIcon: DeviceMobile },
-  { what: "Money or card details shared", whatNote: "this one can't wait", WhatIcon: Money, where: "Your bank first", whereNote: "then the FTC and IC3.gov", WhereIcon: CreditCard, urgent: true },
-  { what: "Any suspicious call", whatNote: "to any business line", WhatIcon: Phone, where: "Your phone provider", whereNote: "call blocking and call logs", WhereIcon: PhoneCall },
+  { what: "Someone faked a company", whatNote: "or a government office", WhatIcon: IdentificationBadge, where: "FTC", whereNote: "ReportFraud.ftc.gov", WhereIcon: Bank },
+  { what: "Robocalls or a faked number", whatNote: "including your own number", WhatIcon: PhoneX, where: "FCC", whereNote: "consumercomplaints.fcc.gov", WhereIcon: ShieldWarning },
+  { what: "A scam text on a mobile phone", whatNote: "don't tap any links", WhatIcon: ChatCircleText, where: "Forward to 7726", whereNote: "it spells SPAM", WhereIcon: DeviceMobile },
+  { what: "Money or card details were shared", whatNote: "this one can't wait", WhatIcon: Money, where: "Your bank first", whereNote: "then the FTC and IC3.gov", WhereIcon: CreditCard, urgent: true },
+  { what: "Any suspicious call", whatNote: "to any of your business lines", WhatIcon: Phone, where: "Your phone provider", whereNote: "call blocking and call logs", WhereIcon: PhoneCall },
 ];
 
 const toc = [
