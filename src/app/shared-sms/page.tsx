@@ -1,5 +1,6 @@
 import {
   AddressBook,
+  ArrowRight,
   Hash,
   CalendarBlank,
   ChatsCircle,
@@ -23,6 +24,7 @@ import {
 } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FaqSplit } from "@/components/sections/FaqSplit";
@@ -31,7 +33,7 @@ import { AppPreview } from "@/components/sections/shared-sms/AppPreview";
 import { IndustryPicker } from "@/components/sections/shared-sms/IndustryPicker";
 import { Overview } from "@/components/sections/shared-sms/Overview";
 import { Photo } from "@/components/sections/shared-sms/AppPreview";
-import { BrandLogo, Monogram } from "@/components/sections/shared-sms/BrandLogos";
+import { BrandLogo, LogoImage } from "@/components/sections/shared-sms/BrandLogos";
 import { RunHistory } from "@/components/sections/shared-sms/SharedSmsVisuals";
 import { TaskBoard } from "@/components/sections/shared-sms/TaskBoard";
 import { TemplateTabs } from "@/components/sections/shared-sms/TemplateTabs";
@@ -81,6 +83,15 @@ const teamReplies = [
   { by: "Sam", who: "sam" as const, time: "9:14 AM", text: "Yes, your installation is confirmed for Thursday at 9:00 AM." },
   { by: "Jordan", who: "jordan" as const, time: "9:20 AM", text: "I’ll be your technician and will bring a spare handset." },
 ];
+const relatedLinks = [
+  { label: "Business SMS", href: "/business-sms" },
+  { label: "Number porting", href: "/number-porting" },
+  { label: "Business phone plans", href: "/pricing" },
+  { label: "Business phone systems", href: "/business-phone-systems" },
+  { label: "Integrations", href: "/integrations" },
+  { label: "What is a VoIP number?", href: "/blog/voip-number" },
+];
+
 const safeguardIcons = [HandPalm, Gauge, ClockCountdown];
 const portalIcons = [Voicemail, Printer];
 
@@ -369,7 +380,10 @@ export default function SharedSmsPage() {
               Connect the tools <span className="font-bold">your business already uses.</span>
             </SectionHeading>
             <p data-reveal="fade" className="max-w-[30rem] text-body text-ink/80">
-              Sync contacts, calendars and lists. Trigger your other tools.
+              Sync contacts, calendars and lists. Trigger your other tools.{" "}
+              <Link href="/integrations" className="font-medium text-brand-strong underline underline-offset-4 hover:no-underline">
+                See all integrations
+              </Link>
             </p>
           </div>
 
@@ -405,9 +419,9 @@ export default function SharedSmsPage() {
                 <p className="mt-1 text-body-snug text-ink/75">Available today through webhooks with Zapier, Make and n8n.</p>
               </div>
               <ul aria-label="Automation platforms that connect today" className="flex gap-2">
-                {(["zapier", "make", "n8n"] as const).map((b) => (
+                {["zapier", "make", "n8n"].map((b) => (
                   <li key={b}>
-                    <BrandLogo brand={b} />
+                    <LogoImage src={`/images/shared-sms/logos/${b}.png`} />
                   </li>
                 ))}
               </ul>
@@ -419,7 +433,7 @@ export default function SharedSmsPage() {
                   <ul className={`mt-3 grid gap-2.5 sm:grid-cols-2 ${g.items.length > 4 ? "xl:grid-cols-4 lg:grid-cols-2" : "lg:grid-cols-1 xl:grid-cols-2"}`}>
                     {g.items.map((x) => (
                       <li key={x.name} className="flex items-center gap-3 rounded-[1rem] border border-line-light bg-card px-3 py-2.5">
-                        {x.brand ? <BrandLogo brand={x.brand} size="sm" /> : <Monogram letter={x.letter!} color={x.color!} size="sm" />}
+                        {x.brand ? <BrandLogo brand={x.brand} size="sm" /> : <LogoImage src={x.logo!} size="sm" />}
                         <span className="text-small font-bold text-ink/85">{x.name}</span>
                       </li>
                     ))}
@@ -543,6 +557,29 @@ export default function SharedSmsPage() {
           </ul>
         </div>
       </section>
+
+      <nav aria-labelledby="related-title" className="pt-20 lg:pt-28">
+        <div className="container-page">
+          <div data-reveal="fade" className="flex flex-col gap-5 border-y border-line-light py-8 lg:flex-row lg:items-center lg:gap-10">
+            <h2 id="related-title" className="shrink-0 font-display text-small font-bold uppercase tracking-[0.08em] text-ink/70">
+              Related
+            </h2>
+            <ul className="flex flex-wrap gap-2.5">
+              {relatedLinks.map((r) => (
+                <li key={r.href}>
+                  <Link
+                    href={r.href}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-line-light bg-card px-4 py-2 text-small font-medium transition-colors hover:border-brand hover:text-brand-strong"
+                  >
+                    {r.label}
+                    <ArrowRight size={13} weight="bold" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </nav>
 
       <div id="faq" className="scroll-mt-24 pt-20 lg:pt-28">
         <FaqSplit

@@ -113,6 +113,14 @@ export const integrations: Integration[] = [
     link: { href: "/business-sms", label: "About business SMS" },
   },
   {
+    title: "Shared SMS inbox",
+    body: "One inbox where your whole team reads and replies to customer texts, with scheduled texts and templates.",
+    category: "Apps and browser",
+    plan: availability("Shared SMS inbox"),
+    icon: "sms",
+    link: { href: "/shared-sms", label: "About the shared inbox" },
+  },
+  {
     title: "SIP trunking",
     body: "Already own a phone system? Connect it to our service and keep the equipment you have.",
     category: "Systems",

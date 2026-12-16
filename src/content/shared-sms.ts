@@ -124,20 +124,21 @@ export const integrationsEarly: Integration[] = [
   { name: "Zoho CRM", brand: "zoho", body: "Brings in your Zoho contacts and leads." },
 ];
 
-// Coming soon, in two groups. Brands without a logo file use a monogram.
-export type SoonItem = { name: string; brand?: Brand; letter?: string; color?: string };
+// Coming soon, in two groups. Logos are each brand's official icon.
+export type SoonItem = { name: string; brand?: Brand; logo?: string };
+const logo = (file: string) => `/images/shared-sms/logos/${file}`;
 export const integrationsSoon: { group: string; items: SoonItem[] }[] = [
   {
     group: "CRM",
     items: [
-      { name: "Salesforce", letter: "S", color: "#00A1E0" },
-      { name: "Pipedrive", letter: "P", color: "#1A7F4B" },
-      { name: "Microsoft Dynamics 365", letter: "D", color: "#002050" },
-      { name: "Freshsales", letter: "F", color: "#F26B21" },
-      { name: "ActiveCampaign", letter: "A", color: "#356AE6" },
-      { name: "Copper", letter: "C", color: "#E8505B" },
-      { name: "GoHighLevel", letter: "H", color: "#188BF6" },
-      { name: "Monday CRM", letter: "M", color: "#FF3D57" },
+      { name: "Salesforce", logo: logo("salesforce.svg") },
+      { name: "Pipedrive", logo: logo("pipedrive.png") },
+      { name: "Microsoft Dynamics 365", logo: logo("dynamics-365.png") },
+      { name: "Freshsales", logo: logo("freshsales.png") },
+      { name: "ActiveCampaign", logo: logo("activecampaign.png") },
+      { name: "Copper", logo: logo("copper.png") },
+      { name: "GoHighLevel", logo: logo("gohighlevel.png") },
+      { name: "Monday CRM", logo: logo("monday.png") },
     ],
   },
   {
@@ -173,6 +174,7 @@ export const sharedSmsFaqs: Faq[] = [
     question: "What is 10DLC registration?",
     answer:
       "10DLC is the system US carriers use to approve business texting from local 10-digit numbers. Your business and your texting use (the campaign) must be registered before you can text customers. Your initial registration and first campaign review are included, and we manage the process.",
+    link: { href: "/blog/voip-number#voip-number-texting", label: "How business texting registration works" },
   },
   {
     question: "Who can we text?",

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { WebhooksLogo } from "@phosphor-icons/react/ssr";
 
 // Logos for the integrations on the Shared SMS page. Brand marks come from
@@ -71,14 +72,12 @@ export function BrandLogo({ brand, size = "md" }: { brand: Brand; size?: "sm" | 
   );
 }
 
-// For brands without a free logo file: the first letter on the brand color.
-export function Monogram({ letter, color, size = "md" }: { letter: string; color: string; size?: "sm" | "md" }) {
-  const box = size === "sm" ? "size-8 rounded-[0.5rem] text-small" : "size-11 rounded-[0.75rem] text-body-sm";
+// Official icons saved from each brand's own website (public/images/shared-sms/logos).
+export function LogoImage({ src, size = "md" }: { src: string; size?: "sm" | "md" }) {
+  const box = size === "sm" ? "size-8 p-1 rounded-[0.5rem]" : "size-11 p-2 rounded-[0.75rem]";
   return (
-    <span className={`flex shrink-0 items-center justify-center border border-line-light bg-card shadow-[0_1px_2px_rgb(0_0_0/0.05)] ${box}`}>
-      <span className="flex size-[70%] items-center justify-center rounded-[0.4rem] font-display font-bold text-on-dark" style={{ background: color }}>
-        {letter}
-      </span>
+    <span className={`flex shrink-0 items-center justify-center overflow-hidden border border-line-light bg-card shadow-[0_1px_2px_rgb(0_0_0/0.05)] ${box}`}>
+      <Image src={src} alt="" width={48} height={48} unoptimized className="size-full rounded-[0.25rem] object-contain" />
     </span>
   );
 }

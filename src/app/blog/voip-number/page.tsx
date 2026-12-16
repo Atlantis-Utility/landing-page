@@ -770,6 +770,11 @@ export default function VoipNumberPost() {
                 </Figure>
 
                 <p>
+                  Atlantis includes the first registration with the <Link href="/shared-sms">Shared SMS Inbox</Link>, so your team can text customers from
+                  your business number once it is approved.
+                </p>
+
+                <p>
                   With Atlantis, <Link href="/business-sms">business texting</Link> is included on Pro and up, you can text from the number customers already
                   call, and we walk you through the carrier registration during setup.
                 </p>

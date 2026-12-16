@@ -11,6 +11,12 @@ import { plans } from "@/content/plans";
 // `standalone` is for a page whose hero already introduces the plans: the
 // visible heading goes (a hidden one keeps the outline in order) and the
 // section brings its own top spacing.
+// Add-ons that have their own page.
+const addOnLinks: Record<string, string> = {
+  "Shared SMS Inbox": "/shared-sms",
+  "AI Agents": "/ai-voice-agents",
+};
+
 export function Plans({ standalone = false }: { standalone?: boolean }) {
   return (
     <section
@@ -106,7 +112,16 @@ export function Plans({ standalone = false }: { standalone?: boolean }) {
                     {plan.addOns.map((addOn) => (
                       <li key={addOn} className={`flex items-start gap-2.5 text-small ${dark ? "text-on-dark/85" : ""}`}>
                         <Plus size={14} weight="bold" aria-hidden="true" className="mt-[0.2rem] shrink-0" />
-                        {addOn}
+                        {addOnLinks[addOn] ? (
+                          <Link
+                            href={addOnLinks[addOn]}
+                            className={`underline underline-offset-4 hover:no-underline ${dark ? "" : "text-brand-strong"}`}
+                          >
+                            {addOn}
+                          </Link>
+                        ) : (
+                          addOn
+                        )}
                       </li>
                     ))}
                   </ul>

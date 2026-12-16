@@ -30,6 +30,7 @@ export const plans: Plan[] = [
       "Call forwarding and transfer",
     ],
     addOns: [
+      "Shared SMS Inbox",
       "AI Agents",
       "Extra Toll-Free Numbers",
       "Fax to Email",
@@ -57,6 +58,7 @@ export const plans: Plan[] = [
       "Presence",
     ],
     addOns: [
+      "Shared SMS Inbox",
       "AI Agents",
       "Extra Toll-Free Numbers",
       "Fax to Email",
@@ -80,6 +82,7 @@ export const plans: Plan[] = [
       "Screen pops",
     ],
     addOns: [
+      "Shared SMS Inbox",
       "AI Agents",
       "Extra Toll-Free Numbers",
       "Fax to Email",
@@ -105,6 +108,7 @@ export const plans: Plan[] = [
       "Bulk user import",
     ],
     addOns: [
+      "Shared SMS Inbox",
       "AI Agents",
       "Extra Toll-Free Numbers",
       "Fax to Email",
@@ -213,6 +217,7 @@ export const compareGroups: CompareGroup[] = [
     rows: [
       { name: "Business texting (SMS/MMS)", description: "Send and receive texts, photos, videos, and files from your business number.", values: ["none", "250 / month", "1,000 / month", "Custom"] },
       { name: "Extra text messages", description: "Add more texts each month if you need them.", values: ["addon", "addon", "addon", "addon"] },
+      { name: "Shared SMS inbox", description: "One team inbox for customer texts, with scheduled texts, templates and tasks. $19.99 per user / month plus usage.", values: ["addon", "addon", "addon", "addon"] },
     ],
   },
   {
