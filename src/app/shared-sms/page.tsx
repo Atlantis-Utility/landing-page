@@ -17,10 +17,6 @@ import {
   Printer,
   Lock,
   Tag,
-  Briefcase,
-  CalendarCheck,
-  FirstAidKit,
-  Megaphone,
   UsersThree,
   Voicemail,
   WhatsappLogo,
@@ -32,6 +28,7 @@ import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FaqSplit } from "@/components/sections/FaqSplit";
 import { PageHero } from "@/components/sections/PageHero";
 import { AppPreview } from "@/components/sections/shared-sms/AppPreview";
+import { IndustryPicker } from "@/components/sections/shared-sms/IndustryPicker";
 import { Overview } from "@/components/sections/shared-sms/Overview";
 import { Photo } from "@/components/sections/shared-sms/AppPreview";
 import { BrandLogo, Monogram } from "@/components/sections/shared-sms/BrandLogos";
@@ -56,7 +53,6 @@ import {
   sampleBill,
   sharedSmsFaqs,
   taskPoints,
-  useCases,
 } from "@/content/shared-sms";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
 import { ogImage } from "@/lib/seo";
@@ -87,7 +83,6 @@ const teamReplies = [
 ];
 const safeguardIcons = [HandPalm, Gauge, ClockCountdown];
 const portalIcons = [Voicemail, Printer];
-const useCaseIcons = [Briefcase, Megaphone, CalendarCheck, FirstAidKit];
 
 function Badge({ children, dark = false }: { children: string; dark?: boolean }) {
   return (
@@ -325,24 +320,15 @@ export default function SharedSmsPage() {
         </div>
       </section>
 
-      {/* Who uses it: four kinds of teams. */}
+      {/* Who it's for: industries and teams, each with a sample text. */}
       <section aria-labelledby="uses-title" className="pb-20 lg:pb-28">
         <div className="container-page">
-          <SectionHeading id="uses-title" eyebrow="How Teams Use It">
-            Built for teams <span className="font-bold">that work by text.</span>
+          <SectionHeading id="uses-title" eyebrow="Who It’s For">
+            Built for how <span className="font-bold">your team works.</span>
           </SectionHeading>
-          <ul data-reveal="stagger" className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
-            {useCases.map((u, i) => {
-              const Icon = useCaseIcons[i];
-              return (
-                <li key={u.title} className="rounded-[1.25rem] border border-line-light bg-card p-6 transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-[0_24px_40px_-28px_rgb(0_0_0/0.35)]">
-                  <Icon size={30} aria-hidden="true" className="text-brand" />
-                  <h3 className="mt-4 font-display text-title-sm font-bold">{u.title}</h3>
-                  <p className="mt-1.5 text-body-snug text-ink/80">{u.body}</p>
-                </li>
-              );
-            })}
-          </ul>
+          <div data-reveal="fade" className="mt-10 lg:mt-14">
+            <IndustryPicker />
+          </div>
         </div>
       </section>
 

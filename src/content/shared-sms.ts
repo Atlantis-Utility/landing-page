@@ -216,10 +216,20 @@ export const pricingNotes = [
   "Long texts and emojis can use extra segments",
 ];
 
-// How teams use the shared inbox.
-export const useCases: Item[] = [
-  { title: "Staffing companies", body: "Coordinate interviews and confirm shift availability." },
-  { title: "Marketing teams", body: "Follow up with leads who agreed to receive texts." },
-  { title: "Appointment setters", body: "Book appointments, send reminders and handle changes." },
-  { title: "Hospitals and doctors’ offices", body: "Schedule, confirm and reschedule patient appointments." },
+// Who uses the shared inbox: one line and a sample text per industry or team.
+export const useCases: { title: string; body: string; sample: string }[] = [
+  { title: "Staffing companies", body: "Coordinate interviews and confirm shift availability.", sample: "Hi Dana, can you cover Saturday’s 7:00 AM shift? Reply YES to confirm." },
+  { title: "Marketing teams", body: "Follow up with leads who have agreed to receive texts.", sample: "Thanks for your interest, Chris. Would a 15-minute call on Tuesday work for you?" },
+  { title: "Appointment setters", body: "Book appointments, send reminders and handle changes.", sample: "Your consultation is booked for Thursday at 2:00 PM. Reply C to confirm or R to reschedule." },
+  { title: "Home services", body: "Confirm visits and send arrival updates.", sample: "Your technician is on the way and should arrive by 10:30 AM." },
+  { title: "Property management", body: "Reach tenants about maintenance, notices and payments.", sample: "Maintenance will visit unit 4B tomorrow between 9:00 and 11:00 AM." },
+  { title: "Law firms", body: "Confirm consultations and request documents.", sample: "A reminder that your consultation is tomorrow at 11:00 AM. Please bring your signed agreement." },
+  { title: "Small businesses", body: "Answer customer questions from one shared number.", sample: "Yes, we’re open until 6:00 PM today, and your order is ready for pickup." },
+  { title: "Healthcare", body: "Schedule, confirm and reschedule patient appointments.", sample: "Reminder: your appointment is Monday at 9:15 AM. Reply C to confirm." },
+  { title: "Startups", body: "Give customers a direct line to your team as you grow.", sample: "Thanks for signing up. Text us here with any questions during setup." },
+  { title: "Education", body: "Send schedule changes and reminders to families.", sample: "Reminder: parent-teacher conferences are Thursday from 3:00 to 6:00 PM." },
+  { title: "Support", body: "Resolve customer issues by text, with the full history in view.", sample: "We’ve reset your account. Please try signing in again and let us know." },
+  { title: "Operations", body: "Coordinate deliveries, crews and schedule changes.", sample: "Today’s Oak Street delivery has moved to 2:00 PM. Please confirm." },
+  { title: "Sales teams", body: "Follow up on quotes and keep deals moving.", sample: "Hi Daniel, the updated quote is in your inbox. Happy to review it whenever suits you." },
+  { title: "Franchises", body: "Give each location’s team a shared inbox with consistent messaging.", sample: "Thanks for visiting our Ventura location. Your next service is due in March." },
 ];
