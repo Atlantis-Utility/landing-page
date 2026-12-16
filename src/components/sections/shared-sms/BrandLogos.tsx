@@ -63,7 +63,7 @@ const marks: Record<Brand, () => ReactNode> = {
 };
 
 export function BrandLogo({ brand, size = "md" }: { brand: Brand; size?: "sm" | "md" | "lg" }) {
-  const box = { sm: "size-8 p-1.5 rounded-[0.5rem]", md: "size-11 p-2.5 rounded-[0.75rem]", lg: "size-12 p-2.5 rounded-[0.875rem]" }[size];
+  const box = { sm: "size-8 p-1 rounded-[0.5rem]", md: "size-11 p-2.5 rounded-[0.75rem]", lg: "size-12 p-2.5 rounded-[0.875rem]" }[size];
   const Logo = marks[brand];
   return (
     <span className={`flex shrink-0 items-center justify-center border border-line-light bg-card shadow-[0_1px_2px_rgb(0_0_0/0.05)] ${box}`}>

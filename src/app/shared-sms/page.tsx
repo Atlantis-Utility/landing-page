@@ -86,10 +86,10 @@ const teamReplies = [
 const relatedLinks = [
   { label: "Business SMS", href: "/business-sms" },
   { label: "Number porting", href: "/number-porting" },
-  { label: "Business phone plans", href: "/pricing" },
-  { label: "Business phone systems", href: "/business-phone-systems" },
+  { label: "Phone plans", href: "/pricing" },
+  { label: "Phone systems", href: "/business-phone-systems" },
   { label: "Integrations", href: "/integrations" },
-  { label: "What is a VoIP number?", href: "/blog/voip-number" },
+  { label: "VoIP numbers guide", href: "/blog/voip-number" },
 ];
 
 const safeguardIcons = [HandPalm, Gauge, ClockCountdown];
@@ -426,13 +426,13 @@ export default function SharedSmsPage() {
                 ))}
               </ul>
             </div>
-            <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-8">
+            <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-8 xl:grid-cols-[minmax(0,4.3fr)_minmax(0,2fr)]">
               {integrationsSoon.map((g) => (
                 <div key={g.group}>
                   <p className="font-display text-label font-bold text-subhead">{g.group}</p>
                   <ul className={`mt-3 grid gap-2.5 sm:grid-cols-2 ${g.items.length > 4 ? "xl:grid-cols-4 lg:grid-cols-2" : "lg:grid-cols-1 xl:grid-cols-2"}`}>
                     {g.items.map((x) => (
-                      <li key={x.name} className="flex items-center gap-3 rounded-[1rem] border border-line-light bg-card px-3 py-2.5">
+                      <li key={x.name} className="flex min-h-[4.25rem] items-center gap-3 rounded-[1rem] border border-line-light bg-card px-3 py-2.5">
                         {x.brand ? <BrandLogo brand={x.brand} size="sm" /> : <LogoImage src={x.logo!} size="sm" />}
                         <span className="text-small font-bold text-ink/85">{x.name}</span>
                       </li>
@@ -560,16 +560,16 @@ export default function SharedSmsPage() {
 
       <nav aria-labelledby="related-title" className="pt-20 lg:pt-28">
         <div className="container-page">
-          <div data-reveal="fade" className="flex flex-col gap-5 border-y border-line-light py-8 lg:flex-row lg:items-center lg:gap-10">
+          <div data-reveal="fade" className="flex flex-col gap-5 border-y border-line-light py-6 lg:flex-row lg:items-center lg:gap-8">
             <h2 id="related-title" className="shrink-0 font-display text-small font-bold uppercase tracking-[0.08em] text-ink/70">
               Related
             </h2>
-            <ul className="flex flex-wrap gap-2.5">
+            <ul className="flex flex-wrap gap-2 xl:flex-nowrap">
               {relatedLinks.map((r) => (
                 <li key={r.href}>
                   <Link
                     href={r.href}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-line-light bg-card px-4 py-2 text-small font-medium transition-colors hover:border-brand hover:text-brand-strong"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line-light bg-card px-4 py-2 text-small font-medium transition-colors hover:border-brand hover:text-brand-strong"
                   >
                     {r.label}
                     <ArrowRight size={13} weight="bold" aria-hidden="true" />
