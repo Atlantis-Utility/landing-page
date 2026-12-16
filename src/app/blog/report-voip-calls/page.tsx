@@ -1,3 +1,17 @@
+import {
+  ArrowRight,
+  Bank,
+  ChatCircleText,
+  CreditCard,
+  DeviceMobile,
+  IdentificationBadge,
+  Money,
+  Phone,
+  PhoneCall,
+  PhoneX,
+  ShieldCheck,
+  ShieldWarning,
+} from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -98,6 +112,15 @@ function Figure({ src, alt, children }: { src: string; alt: string; children: Re
     </figure>
   );
 }
+
+// The hero graphic: each kind of call and where to report it.
+const routes = [
+  { what: "Someone faked a company", whatNote: "or a government office", WhatIcon: IdentificationBadge, where: "FTC", whereNote: "ReportFraud.ftc.gov", WhereIcon: Bank },
+  { what: "Robocalls or a faked number", whatNote: "including your own number", WhatIcon: PhoneX, where: "FCC", whereNote: "consumercomplaints.fcc.gov", WhereIcon: ShieldWarning },
+  { what: "A scam text on a mobile phone", whatNote: "don't tap any links", WhatIcon: ChatCircleText, where: "Forward to 7726", whereNote: "it spells SPAM", WhereIcon: DeviceMobile },
+  { what: "Money or card details were shared", whatNote: "this one can't wait", WhatIcon: Money, where: "Your bank first", whereNote: "then the FTC and IC3.gov", WhereIcon: CreditCard, urgent: true },
+  { what: "Any suspicious call", whatNote: "to any of your business lines", WhatIcon: Phone, where: "Your phone provider", whereNote: "call blocking and call logs", WhereIcon: PhoneCall },
+];
 
 const toc = [
   { id: "where-to-report", label: "Where to report it" },
@@ -477,16 +500,46 @@ export default function ReportVoipCallsPost() {
                   </a>
                 </div>
               </div>
-              <div className="hero-img">
-                <Image
-                  src="/images/blog/report-voip-calls-where-to-report.webp"
-                  alt="Where to report a VoIP scam call: the FTC, the FCC, 7726 for texts, your bank and your phone provider"
-                  width={1600}
-                  height={900}
-                  priority
-                  unoptimized
-                />
-              </div>
+              <figure className="route" aria-labelledby="route-title">
+                <p className="route-eyebrow">
+                  <ShieldCheck size={15} weight="bold" aria-hidden="true" />
+                  How to report VoIP scam calls
+                </p>
+                <p id="route-title" className="route-title">
+                  Pick what happened. <span>Send it to the right place.</span>
+                </p>
+                <div className="route-head" aria-hidden="true">
+                  <span>What happened</span>
+                  <span>Where it goes</span>
+                </div>
+                <ul className="route-list">
+                  {routes.map(({ what, whatNote, WhatIcon, where, whereNote, WhereIcon, urgent }) => (
+                    <li key={what} className={urgent ? "urgent" : undefined}>
+                      <div className="route-what">
+                        <span className="route-ic">
+                          <WhatIcon size={17} weight="bold" aria-hidden="true" />
+                        </span>
+                        <span>
+                          <b>{what}</b>
+                          <small>{whatNote}</small>
+                        </span>
+                      </div>
+                      <span className="route-arrow" aria-hidden="true">
+                        <ArrowRight size={14} weight="bold" />
+                      </span>
+                      <div className="route-where">
+                        <span className="route-ic">
+                          <WhereIcon size={17} weight="bold" aria-hidden="true" />
+                        </span>
+                        <span>
+                          <b>{where}</b>
+                          <small>{whereNote}</small>
+                        </span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </figure>
             </div>
           </div>
         </section>
