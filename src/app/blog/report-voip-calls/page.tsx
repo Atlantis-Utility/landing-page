@@ -810,7 +810,7 @@ export default function ReportVoipCallsPost() {
 
                 <h3>1. Tell your phone provider</h3>
                 <p>Your phone provider can block numbers, look for patterns across your lines and pass reports along to other carriers.</p>
-                <p>No provider can stop every scam call, but they can usually cut down a lot of them.</p>
+                <p>No provider can stop every scam call, but blocking and screening can often reduce them.</p>
                 <p>Send them the number, the date and time, and which of your lines it hit.</p>
                 <p>If you&apos;re with Atlantis, call us at {business.phone.display} or use the template below.</p>
                 <p>
@@ -1338,6 +1338,12 @@ export default function ReportVoipCallsPost() {
                   FTC, <Ext href={src.ftcReport}>ReportFraud.ftc.gov</Ext>
                 </li>
                 <li>
+                  FTC, <Ext href={src.ftcImposter}>Imposter scam losses in 2025</Ext>
+                </li>
+                <li>
+                  YouMail, <Ext href={src.youmail}>Robocall Index, 2025 totals</Ext>
+                </li>
+                <li>
                   FTC, <Ext href={src.ftcBlock}>How to block unwanted calls</Ext>
                 </li>
                 <li>
@@ -1410,7 +1416,7 @@ export default function ReportVoipCallsPost() {
                 <p>
                   Tell us what&apos;s getting through to your phones today.
                   <br />
-                  We&apos;ll show you how to block it and keep your own number trusted.
+                  We&apos;ll walk you through the blocking and caller ID options that fit your lines.
                 </p>
               </div>
               <div className="ctas">
