@@ -320,15 +320,15 @@ export default function SharedSmsPage() {
         </div>
       </section>
 
-      {/* Who it's for: industries and teams, each with a sample text. */}
+      {/* How teams use it: industry cards, each with a sample text. */}
       <section aria-labelledby="uses-title" className="pb-20 lg:pb-28">
         <div className="container-page">
-          <SectionHeading id="uses-title" eyebrow="Who It’s For">
-            Built for how <span className="font-bold">your team works.</span>
+          <SectionHeading id="uses-title" eyebrow="How Teams Use It">
+            Built for teams <span className="font-bold">that work by text.</span>
           </SectionHeading>
-          <div data-reveal="fade" className="mt-10 lg:mt-14">
-            <IndustryPicker />
-          </div>
+        </div>
+        <div data-reveal="fade" className="mt-10 lg:mt-14">
+          <IndustryPicker />
         </div>
       </section>
 

@@ -121,3 +121,10 @@
   0%, 100% { transform: translateY(0) rotate(-2deg); }
   50% { transform: translateY(-3px) rotate(-3deg); }
 }
+
+/* Shared SMS: industry cards drift sideways in a loop (the list is rendered
+   twice, so moving by half its width lands back at the start). */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
