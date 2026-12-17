@@ -24,6 +24,7 @@ import {
   getCounty,
   listJoin,
   locationPath,
+  locationsPath,
   placeName,
 } from "@/content/locations";
 import { absoluteUrl, breadcrumbSchema, webPageSchema } from "@/lib/schema";
@@ -224,13 +225,7 @@ function CityPage({ city }: { city: City }) {
           <div data-reveal="fade" className="mt-10">
             <PlaceChips slugs={city.nearby} />
           </div>
-          <p data-reveal="fade" className="mt-6 text-body-snug text-ink/80">
-            See every area we serve in{" "}
-            <Link href={locationPath(county.slug)} className="font-medium text-brand-strong underline underline-offset-4 hover:no-underline">
-              {county.name}
-            </Link>
-            .
-          </p>
+          <OtherAreas currentCity={city.slug} county={county} />
         </div>
       </section>
 
@@ -301,6 +296,7 @@ function CountyPage({ county }: { county: County }) {
           <div data-reveal="fade" className="mt-10">
             <PlaceChips slugs={here.map((c) => c.slug)} />
           </div>
+          <OtherAreas county={county} />
         </div>
       </section>
 
@@ -328,5 +324,54 @@ function CountyPage({ county }: { county: County }) {
         }
       />
     </PageShell>
+  );
+}
+
+// Links across the service-area pages: the rest of this county, then the other counties.
+function OtherAreas({ county, currentCity }: { county: County; currentCity?: string }) {
+  const sameCounty = currentCity ? citiesIn(county.slug).filter((c) => c.slug !== currentCity) : [];
+  const others = counties.filter((c) => c.slug !== county.slug);
+  const link = "font-medium text-brand-strong underline underline-offset-4 hover:no-underline";
+  return (
+    <div data-reveal="fade" className="mt-10 grid gap-6 border-t border-line-light pt-8 lg:grid-cols-2 lg:gap-12">
+      {currentCity && (
+        <div>
+          <h3 className="font-display text-title-sm font-bold">
+            More of{" "}
+            <Link href={locationPath(county.slug)} className={link}>
+              {county.name}
+            </Link>
+          </h3>
+          {sameCounty.length > 0 && (
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-body-snug">
+              {sameCounty.map((c) => (
+                <li key={c.slug}>
+                  <Link href={locationPath(c.slug)} className={link}>
+                    {c.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+      <div>
+        <h3 className="font-display text-title-sm font-bold">Other counties we serve</h3>
+        <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-body-snug">
+          {others.map((c) => (
+            <li key={c.slug}>
+              <Link href={locationPath(c.slug)} className={link}>
+                {c.name}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link href={locationsPath} className={link}>
+              All service areas
+            </Link>
+          </li>
+        </ul>
+      </div>
+    </div>
   );
 }
