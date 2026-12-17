@@ -26,7 +26,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ComponentType } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { type City, getCity, locationPath, type NeedIcon, placeName } from "@/content/locations";
+import { type City, getCity, listJoin, locationPath, type NeedIcon, placeName } from "@/content/locations";
 import { isLive } from "@/lib/pages";
 
 type IconType = ComponentType<{ size?: number; weight?: "bold" | "fill" | "regular"; className?: string; "aria-hidden"?: boolean }>;
@@ -271,24 +271,25 @@ export function LocationHeroMedia({ city, countyName }: { city: City; countyName
   );
 }
 
-// A strip of quick facts under the hero.
+// Four plain facts under the hero: what we do here, where, support and price.
 export function LocationStats({ city }: { city: City }) {
-  const stats = [
-    { value: "1984", label: "Business phone roots since" },
-    { value: city.areaCodes.length > 2 ? `${city.areaCodes.length} codes` : city.areaCodes.join(" / "), label: `Local ${city.name} numbers` },
-    { value: "$19.99", label: "Plans from, per user / month" },
-    { value: "On-site", label: "Install, cabling and cameras" },
+  const nearby = city.nearby.slice(0, 3).map(placeName);
+  const facts = [
+    { label: "On-site service", text: `Phone installation, network cabling and security cameras at your ${city.name} location.` },
+    { label: "Coverage", text: `${city.name}, ${listJoin(nearby)} and the rest of the area.` },
+    { label: "Support", text: "Our Ventura team, Monday to Friday, 8am to 5pm Pacific." },
+    { label: "Pricing", text: "Plans from $19.99 per user per month, quoted up front." },
   ];
   return (
-    <section aria-label={`Atlantis in ${city.name} at a glance`} className="border-b border-line-light">
-      <ul data-reveal="stagger" className="container-page grid grid-cols-2 gap-y-8 py-10 lg:grid-cols-4">
-        {stats.map((s) => (
-          <li key={s.label} className="border-line-light px-2 lg:border-l lg:px-8 lg:first:border-l-0 lg:first:pl-0">
-            <p className="font-display text-stat font-bold text-ink tabular-nums">{s.value}</p>
-            <p className="mt-1 text-small text-ink/65">{s.label}</p>
-          </li>
+    <section aria-label={`Atlantis in ${city.name}`} className="border-b border-line-light">
+      <dl data-reveal="stagger" className="container-page grid gap-6 py-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+        {facts.map((f) => (
+          <div key={f.label} className="border-line-light lg:border-l lg:px-8 lg:first:border-l-0 lg:first:pl-0">
+            <dt className="font-display text-small font-bold uppercase tracking-[0.08em] text-brand-strong">{f.label}</dt>
+            <dd className="mt-2 text-body-snug text-ink/85">{f.text}</dd>
+          </div>
         ))}
-      </ul>
+      </dl>
     </section>
   );
 }
