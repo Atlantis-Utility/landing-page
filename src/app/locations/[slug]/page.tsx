@@ -8,7 +8,11 @@ import { PageHero } from "@/components/sections/PageHero";
 import {
   CheckList,
   IndustryChips,
+  LocationHeroMedia,
+  LocationNeeds,
+  LocationOfferings,
   LocationServices,
+  LocationStats,
   LocationSteps,
   PlaceChips,
 } from "@/components/sections/locations/LocationSections";
@@ -44,7 +48,16 @@ function cityText(city: City) {
   const codes = listJoin(city.areaCodes);
   const title = `Business Phone Systems in ${city.name}, CA | Atlantis`;
   const description = `Business phone systems, VoIP, cabling and security cameras for ${city.name} businesses, installed on-site by Atlantis. Keep your ${codes} number. Plans from $19.99/user.`;
-  return { county, codes, title, description };
+  const keywords = [
+    `business phone systems ${city.name}`,
+    `VoIP phone service ${city.name}`,
+    `business phone installation ${city.name} CA`,
+    `hosted PBX ${city.name}`,
+    `network cabling ${city.name}`,
+    `security cameras ${city.name}`,
+    `${county.name} business phone provider`,
+  ];
+  return { county, codes, title, description, keywords };
 }
 
 function countyText(county: County) {
@@ -59,10 +72,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const county = getCounty(slug);
   if (!city && !county) notFound();
   const { title, description } = city ? cityText(city) : countyText(county!);
+  const keywords = city ? cityText(city).keywords : undefined;
   const path = locationPath(slug);
   return {
     title: { absolute: title },
     description,
+    keywords,
     alternates: { canonical: path },
     openGraph: { url: path, title, description, images: [ogImage] },
     twitter: { title, description, images: [ogImage.url] },
@@ -89,6 +104,10 @@ function cityFaqs(city: City, countyName: string, codes: string): Faq[] {
       question: `How much does a business phone system cost in ${city.name}?`,
       answer: `Plans start at $19.99 per user per month and are the same in every area we serve. We quote any phones, cabling and installation up front, before anything is scheduled.`,
       link: { href: "/pricing", label: "See plans and pricing" },
+    },
+    {
+      question: `What do ${city.name} businesses usually need from a phone system?`,
+      answer: `It depends on the business, but we often hear about ${city.needs.map((n) => n.title.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")}. We'll recommend a setup that fits how your team works.`,
     },
     {
       question: "What happens to our calls if the internet goes down?",
@@ -176,16 +195,18 @@ function CityPage({ city }: { city: City }) {
             Business Phone Systems in <span className="font-bold">{city.name}, CA</span>
           </>
         }
-        body={`Phone systems, VoIP, network cabling and security cameras for ${city.name} businesses, installed on-site by our team from Ventura.`}
+        body={`VoIP phone service, business phone installation, network cabling and security cameras for ${city.name} businesses, installed on-site by our team from Ventura.`}
         primary={{ label: "Get a Quote", href: "/contact-us" }}
         secondary={{ label: "Our Services", href: "#services" }}
+        media={<LocationHeroMedia city={city} countyName={county.name} />}
       />
+      <LocationStats city={city} />
 
       <section aria-labelledby="local-title" className="py-20 lg:py-28">
         <div className="container-page grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
           <div>
             <SectionHeading id="local-title" eyebrow={`${city.name}, ${county.name}`}>
-              Phone service for <span className="font-bold">{city.name} businesses.</span>
+              Business phone service for <span className="font-bold">{city.name} businesses.</span>
             </SectionHeading>
             <p data-reveal="fade" className="mt-5 max-w-[38rem] text-body">
               {city.intro}
@@ -214,7 +235,9 @@ function CityPage({ city }: { city: City }) {
         </div>
       </section>
 
+      <LocationNeeds city={city} />
       <LocationServices place={city.name} />
+      <LocationOfferings place={city.name} />
       <LocationSteps place={city.name} />
 
       <section aria-labelledby="nearby-title" className="py-20 lg:py-28">

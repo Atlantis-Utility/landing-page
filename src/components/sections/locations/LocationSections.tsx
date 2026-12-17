@@ -1,8 +1,20 @@
 import {
   ArrowRight,
   Buildings,
+  ChatsCircle,
   CheckCircle,
+  DeviceMobile,
+  Globe,
   MapPin,
+  Megaphone,
+  MicrosoftTeamsLogo,
+  PlugsConnected,
+  Queue,
+  Record,
+  ShieldCheck,
+  TreeStructure,
+  TrendUp,
+  UsersThree,
   NetworkSlash,
   Phone,
   PhoneTransfer,
@@ -10,10 +22,11 @@ import {
   ShareNetwork,
   Wrench,
 } from "@phosphor-icons/react/ssr";
+import Image from "next/image";
 import Link from "next/link";
 import type { ComponentType } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { type City, getCity, locationPath, placeName } from "@/content/locations";
+import { type City, getCity, locationPath, type NeedIcon, placeName } from "@/content/locations";
 import { isLive } from "@/lib/pages";
 
 type IconType = ComponentType<{ size?: number; weight?: "bold" | "fill" | "regular"; className?: string; "aria-hidden"?: boolean }>;
@@ -200,3 +213,191 @@ export function CheckList({ items }: { items: string[] }) {
 }
 
 export type { City };
+
+// ── City page visuals ───────────────────────────────────────────────────────
+
+const needIcons: Record<NeedIcon, IconType> = {
+  people: UsersThree,
+  mobile: DeviceMobile,
+  menu: TreeStructure,
+  paging: Megaphone,
+  camera: SecurityCamera,
+  cable: ShareNetwork,
+  record: Record,
+  teams: MicrosoftTeamsLogo,
+  text: ChatsCircle,
+  queue: Queue,
+  globe: Globe,
+  shield: ShieldCheck,
+  plug: PlugsConnected,
+  scale: TrendUp,
+};
+
+// Hero photo with a floating card: where this is, local area codes, on-site badge.
+export function LocationHeroMedia({ city, countyName }: { city: City; countyName: string }) {
+  return (
+    <div data-parallax="4" className="relative">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] shadow-[0_40px_80px_-40px_rgb(0_0_0/0.8)]">
+        <Image src={city.image.src} alt={city.image.alt} fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/70 via-night/10 to-transparent" />
+        <div className="absolute inset-x-5 bottom-5 flex flex-wrap gap-2">
+          {city.knownFor.slice(0, 3).map((k) => (
+            <span key={k} className="rounded-full bg-night/60 px-3 py-1.5 text-small font-medium text-on-dark backdrop-blur-sm">
+              {k}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="absolute -top-5 -left-4 hidden rounded-[1.25rem] bg-card p-4 pr-6 text-ink shadow-[0_24px_48px_-24px_rgb(0_0_0/0.6)] sm:flex sm:items-center sm:gap-3 lg:-left-8">
+        <span className="flex size-11 items-center justify-center rounded-full bg-brand-gradient text-paper">
+          <MapPin size={22} weight="fill" aria-hidden />
+        </span>
+        <span>
+          <b className="block font-display text-title-sm">{city.name}, CA</b>
+          <span className="block text-small text-ink/65">
+            {countyName} · {city.areaCodes.slice(0, 3).join(", ")}
+            {city.areaCodes.length > 3 ? "…" : ""}
+          </span>
+        </span>
+      </div>
+      <div className="absolute -right-3 -bottom-5 hidden items-center gap-2.5 rounded-full bg-card px-4 py-2.5 text-small font-bold text-ink shadow-[0_20px_40px_-20px_rgb(0_0_0/0.6)] sm:flex lg:-right-6">
+        <span className="relative flex size-2.5">
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-status-free opacity-60 motion-reduce:hidden" />
+          <span className="relative inline-flex size-2.5 rounded-full bg-status-free" />
+        </span>
+        On-site installs in {city.name}
+      </div>
+    </div>
+  );
+}
+
+// A strip of quick facts under the hero.
+export function LocationStats({ city }: { city: City }) {
+  const stats = [
+    { value: "1984", label: "Business phone roots since" },
+    { value: city.areaCodes.length > 2 ? `${city.areaCodes.length} codes` : city.areaCodes.join(" / "), label: `Local ${city.name} numbers` },
+    { value: "$19.99", label: "Plans from, per user / month" },
+    { value: "On-site", label: "Install, cabling and cameras" },
+  ];
+  return (
+    <section aria-label={`Atlantis in ${city.name} at a glance`} className="border-b border-line-light">
+      <ul data-reveal="stagger" className="container-page grid grid-cols-2 gap-y-8 py-10 lg:grid-cols-4">
+        {stats.map((s) => (
+          <li key={s.label} className="border-line-light px-2 lg:border-l lg:px-8 lg:first:border-l-0 lg:first:pl-0">
+            <p className="font-display text-stat font-bold text-ink tabular-nums">{s.value}</p>
+            <p className="mt-1 text-small text-ink/65">{s.label}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+// What local businesses need most: one large card and two smaller ones.
+export function LocationNeeds({ city }: { city: City }) {
+  const [first, ...rest] = city.needs;
+  const FirstIcon = needIcons[first.icon];
+  return (
+    <section aria-labelledby="needs-title" className="py-20 lg:py-28">
+      <div className="container-page">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+          <SectionHeading id="needs-title" eyebrow={`What ${city.name} businesses need`}>
+            Built around how <span className="font-bold">{city.name} works.</span>
+          </SectionHeading>
+          <ul data-reveal="fade" className="flex flex-wrap gap-2 lg:max-w-[30rem] lg:justify-end">
+            {city.knownFor.map((k) => (
+              <li key={k} className="rounded-full border border-line-light bg-card px-3.5 py-1.5 text-small font-medium text-ink/80">
+                {k}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div data-reveal="stagger" className="mt-12 grid gap-5 lg:mt-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+          <article className="relative flex flex-col justify-end overflow-hidden rounded-[1.5rem] bg-night p-8 text-on-dark lg:row-span-2 lg:min-h-[24rem] lg:p-10">
+            <div aria-hidden className="absolute -top-24 -right-24 size-72 rounded-full bg-brand/30 blur-3xl" />
+            <span className="relative flex size-14 items-center justify-center rounded-[1rem] bg-brand-gradient text-paper">
+              <FirstIcon size={28} weight="bold" aria-hidden />
+            </span>
+            <h3 className="relative mt-8 font-display text-route-title font-bold">{first.title}</h3>
+            <p className="relative mt-3 max-w-[32rem] text-body text-on-dark/80">{first.body}</p>
+          </article>
+          {rest.map((n) => {
+            const Icon = needIcons[n.icon];
+            return (
+              <article key={n.title} className="flex gap-5 rounded-[1.5rem] border border-line-light bg-card p-7">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-[0.875rem] bg-brand/10 text-brand-strong">
+                  <Icon size={24} weight="bold" aria-hidden />
+                </span>
+                <div>
+                  <h3 className="font-display text-title-sm font-bold">{n.title}</h3>
+                  <p className="mt-2 text-body-snug text-ink/80">{n.body}</p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Keyword-rich list of everything available in the area, linking live pages.
+const offerings = [
+  { label: "VoIP phone systems", href: "/business-voip" },
+  { label: "Hosted PBX", href: "/hosted-voip-pbx" },
+  { label: "SIP trunking", href: "/sip-trunking" },
+  { label: "Unified communications (UCaaS)", href: "/ucaas" },
+  { label: "Business phone numbers and porting", href: "/number-porting" },
+  { label: "Business texting (SMS)", href: "/business-sms" },
+  { label: "Shared SMS inbox", href: "/shared-sms" },
+  { label: "AI receptionist", href: "/ai-voice-agents/ai-receptionist" },
+  { label: "Copper line (POTS) replacement", href: "/pots-line-replacement" },
+  { label: "Network cabling", href: "/network-cabling" },
+  { label: "Security camera systems", href: "/security-systems" },
+  { label: "Managed IT services", href: "/it-services/managed-it-services" },
+];
+
+export function LocationOfferings({ place }: { place: string }) {
+  return (
+    <section aria-labelledby="offerings-title" className="relative overflow-hidden bg-night py-20 text-on-dark lg:py-28">
+      <div aria-hidden className="absolute -bottom-40 -left-40 size-[28rem] rounded-full bg-brand/20 blur-3xl" />
+      <div className="container-page relative grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div>
+          <p data-reveal="fade" className="font-display text-eyebrow text-amber">
+            Business phone service in {place}
+          </p>
+          <h2 id="offerings-title" data-reveal="lines" className="text-h2">
+            Everything your {place} office needs, <span className="font-bold">from one provider.</span>
+          </h2>
+          <p data-reveal="fade" className="mt-5 text-body text-on-dark/75">
+            Business phone installation, VoIP service and IT support in {place}: one team, one bill and one number to call.
+          </p>
+        </div>
+        <ul data-reveal="stagger" className="grid gap-x-8 gap-y-1 sm:grid-cols-2">
+          {offerings.map((o) => {
+            const live = isLive(o.href);
+            const content = (
+              <>
+                <CheckCircle size={18} weight="fill" aria-hidden className="shrink-0 text-amber" />
+                <span>
+                  {o.label} <span className="sr-only">in {place}</span>
+                </span>
+              </>
+            );
+            return (
+              <li key={o.label} className="border-b border-on-dark/10">
+                {live ? (
+                  <Link href={o.href} className="flex items-center gap-3 py-3.5 text-body-snug transition-colors hover:text-amber">
+                    {content}
+                  </Link>
+                ) : (
+                  <span className="flex items-center gap-3 py-3.5 text-body-snug">{content}</span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
