@@ -1,13 +1,15 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { getCity, getCounty } from "@/content/locations";
 import { getProduct } from "@/content/products";
 
-// Product pages stream, so a missing phone can't set a 404 status from the
-// page itself. Unknown slugs are sent to a path with no route, which Next
-// answers with the not-found page and a real 404.
+// Product and location pages stream, so a missing slug can't set a 404 status
+// from the page itself. Unknown slugs are sent to a path with no route, which
+// Next answers with the not-found page and a real 404.
 export function proxy(request: NextRequest) {
-  const slug = request.nextUrl.pathname.split("/")[2];
-  if (slug && getProduct(slug)) return NextResponse.next();
-  return NextResponse.rewrite(new URL("/products/missing/not-found", request.url));
+  const [, section, slug] = request.nextUrl.pathname.split("/");
+  const known = section === "products" ? !!getProduct(slug) : !!(getCity(slug) || getCounty(slug));
+  if (slug && known) return NextResponse.next();
+  return NextResponse.rewrite(new URL(`/${section}/missing/not-found`, request.url));
 }
 
-export const config = { matcher: "/products/:slug" };
+export const config = { matcher: ["/products/:slug", "/locations/:slug"] };

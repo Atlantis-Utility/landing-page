@@ -201,6 +201,7 @@ export const footerNav = [
     title: "Who We Help",
     links: [
       { label: "Industries We Serve", href: "/industries" },
+      { label: "Areas We Serve", href: "/locations" },
       { label: "Solutions by Business Type", href: "/solutions" },
     ],
   },

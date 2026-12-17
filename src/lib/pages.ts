@@ -1,3 +1,5 @@
+import { locationPages } from "../content/locations";
+
 // Every public page on the site, from the approved sitemap. `parent` records
 // where a page sits in the sitemap; `label` is the shorter name used in menus.
 
@@ -82,12 +84,15 @@ export const pages = [
 
 export type PagePath = (typeof pages)[number]["path"];
 
-const byPath = new Map<string, Page>(pages.map((p) => [p.path, p]));
+// Service-area pages are generated from src/content/locations.ts.
+const allPages: readonly Page[] = [...pages, ...locationPages];
+
+const byPath = new Map<string, Page>(allPages.map((p) => [p.path, p]));
 
 export const getPage = (path: string) => byPath.get(path);
 
 // Pages that are built and indexable.
-export const livePages = (pages as readonly Page[]).filter((p) => !p.draft);
+export const livePages = allPages.filter((p) => !p.draft);
 
 // Home, then each parent up the sitemap, then the page itself.
 export function pageTrail(path: string): Page[] {
@@ -123,4 +128,10 @@ export const isNavGroup = (entry: NavGroup | NavPlainLink): entry is NavGroup =>
 export const navLabel = (link: NavLink) => {
   const page = getPage(link.path)!;
   return link.label ?? page.label ?? page.title;
+};
+
+// True when the page exists and is built (not a draft).
+export const isLive = (path: string) => {
+  const page = getPage(path);
+  return !!page && !page.draft;
 };
