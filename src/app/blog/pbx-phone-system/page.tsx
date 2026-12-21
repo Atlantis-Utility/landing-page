@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { PageShell } from "@/components/layout/PageShell";
 import { postMetadata } from "@/components/layout/PostPage";
-import { ceo } from "@/components/sections/about/AboutLeader";
 import { getPost, postPath } from "@/content/posts";
 import { absoluteUrl, breadcrumbSchema } from "@/lib/schema";
 import { business, site } from "@/lib/site";
@@ -33,7 +32,12 @@ const src = {
   fccMltsFaq: "https://www.fcc.gov/file/18441/download",
   forerunner:
     "https://www.prnewswire.com/news-releases/forerunner-technologies-completes-acquisition-of-necs-on-premise-unified-communications-business-in-the-americas-302388064.html",
+  necExit: "https://nojitter.com/ucaas/nec-exits-premises-based-uc",
+  intermedia: "https://www.intermedia.com/press-release/intermedia-signs-definitive-agreement-to-assume-nec-univerge-blue-business",
   avayaIpOffice: "https://www.avaya.com/en/products/ip-office/",
+  avayaFocus: "https://www.nojitter.com/customer-experience/big-news-from-avaya-with-some-bigger-questions",
+  avayaEos: "https://support.avaya.com/css/public/documents/101090703",
+  nortelBankruptcy: "https://www.industryweek.com/finance/software-systems/article/21952836/nortel-files-for-bankruptcy-in-us-canada",
   avayaNortel:
     "https://www.globenewswire.com/news-release/2009/12/18/1448742/0/en/Avaya-Completes-Acquisition-of-Nortel-Enterprise-Solutions.html",
   csac: "https://www.counties.org/?p=11954",
@@ -348,7 +352,6 @@ export default function PbxPhoneSystemPost() {
   const post = getPost(slug)!;
   const path = postPath(post);
   const url = absoluteUrl(path);
-  const ceoId = `${absoluteUrl("/about-us")}#ceo`;
 
   return (
     <PageShell
@@ -395,17 +398,6 @@ export default function PbxPhoneSystemPost() {
           name: post.title,
           isPartOf: { "@id": `${site.url}/#website` },
           breadcrumb: { "@id": `${url}#breadcrumb` },
-          reviewedBy: { "@id": ceoId },
-          lastReviewed: published,
-        },
-        {
-          "@type": "Person",
-          "@id": ceoId,
-          name: ceo.name,
-          jobTitle: ceo.role,
-          description: "Nearly thirty years of technology experience, with a background in developing large systems and solving complex business challenges.",
-          url: `${absoluteUrl("/about-us")}#leadership`,
-          worksFor: { "@id": `${site.url}/#organization` },
         },
         breadcrumbSchema("/blog", { name: post.title, path }),
         {
@@ -441,16 +433,7 @@ export default function PbxPhoneSystemPost() {
                   </span>
                   <span>21 min read</span>
                   <span>By the Atlantis team</span>
-                  <span className="rv">
-                    <Icon>
-                      <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
-                      <path d="m16 9-5.5 5.5L8 12" />
-                    </Icon>
-                    Reviewed by{" "}
-                    <Link href="/about-us#leadership">
-                      {ceo.name}, {ceo.role}
-                    </Link>
-                  </span>
+                  {/* "Reviewed by" byline and reviewedBy schema removed until Baljinder Singh has reviewed this post. */}
                 </div>
                 <div className="ctas">
                   <Link className="btn btn-grad" href="/contact-us">
@@ -823,20 +806,23 @@ export default function PbxPhoneSystemPost() {
                 <p>Some of the best-known names in business phone systems have changed how they sell and support on-site systems.</p>
                 <ul className="ul">
                   <li>
-                    <strong>NEC</strong> announced in 2024 that it was leaving the on-site phone system business outside Japan, and new sales of systems like
-                    the SV9100 and SL2100 ended at the end of that year. In February 2025, Forerunner Technologies{" "}
-                    <Ext href={src.forerunner}>completed its purchase of NEC&apos;s on-site business in the Americas</Ext> and said it will continue
-                    supporting and developing those products. Separately, NEC&apos;s UNIVERGE BLUE cloud phone business in North America was handed over to
-                    Intermedia in 2024.
+                    <strong>NEC</strong>{" "}
+                    <Ext href={src.necExit}>announced in April 2024 that it was leaving the on-site phone system business outside Japan</Ext>. In February
+                    2025, Forerunner Technologies <Ext href={src.forerunner}>completed its purchase of NEC&apos;s on-site business in the Americas</Ext>{" "}
+                    and said NEC had committed to software assurance and licensing for those systems through 2030. Separately, Intermedia{" "}
+                    <Ext href={src.intermedia}>took over NEC&apos;s UNIVERGE BLUE cloud phone business in North America</Ext> in 2024.
                   </li>
                   <li>
-                    <strong>Avaya</strong> has shifted its focus toward very large enterprise customers and has ended sales of some IP Office components. But{" "}
+                    <strong>Avaya</strong>&apos;s CEO said in 2024 that the company is{" "}
+                    <Ext href={src.avayaFocus}>focused on its large global enterprise customers</Ext>, and Avaya has{" "}
+                    <Ext href={src.avayaEos}>ended sales of older IP Office releases</Ext>. But{" "}
                     <Ext href={src.avayaIpOffice}>IP Office is still offered for small and midsize businesses</Ext>, so not every Avaya system is at the end
                     of its life.
                   </li>
                   <li>
-                    <strong>Nortel</strong> went into bankruptcy protection in 2009, and Avaya <Ext href={src.avayaNortel}>bought its enterprise business</Ext>{" "}
-                    later that year. Some Nortel systems are still running in offices today, often kept going with used parts.
+                    <strong>Nortel</strong> <Ext href={src.nortelBankruptcy}>filed for bankruptcy protection in January 2009</Ext>, and Avaya{" "}
+                    <Ext href={src.avayaNortel}>bought its enterprise business</Ext> later that year. Some offices still run Nortel systems, which usually
+                    depend on used or refurbished parts.
                   </li>
                 </ul>
                 <p>If you have one of these systems, don&apos;t panic and don&apos;t assume.</p>
@@ -855,7 +841,9 @@ export default function PbxPhoneSystemPost() {
                   In May 2026, AT&amp;T applied to stop offering certain copper-based residential and business phone services in parts of the state{" "}
                   <Ext href={src.csac}>on or after June 1, 2027</Ext>.
                 </p>
-                <p>AT&amp;T estimated about 184,000 residential and 15,000 business customers could be affected.</p>
+                <p>
+                  AT&amp;T estimated about <Ext href={src.cpucWireCenters}>184,000 residential and 15,000 business customers</Ext> could be affected.
+                </p>
                 <p>
                   The FCC <Ext href={src.fccAttCa}>said the applications would be deemed granted on June 29, 2026</Ext> unless it acted.
                 </p>
@@ -1224,7 +1212,20 @@ export default function PbxPhoneSystemPost() {
                   </Ext>
                 </li>
                 <li>
-                  Avaya, <Ext href={src.avayaIpOffice}>IP Office</Ext>
+                  No Jitter, <Ext href={src.necExit}>NEC exits premises-based UC (April 19, 2024)</Ext>
+                </li>
+                <li>
+                  Intermedia, <Ext href={src.intermedia}>Intermedia signs definitive agreement to assume NEC UNIVERGE BLUE business (September 24, 2024)</Ext>
+                </li>
+                <li>
+                  Avaya, <Ext href={src.avayaIpOffice}>IP Office</Ext>; Avaya,{" "}
+                  <Ext href={src.avayaEos}>End of sale notice for IP Office R11.1.2 and earlier (effective August 12, 2024)</Ext>
+                </li>
+                <li>
+                  No Jitter, <Ext href={src.avayaFocus}>Big news from Avaya, with some bigger questions (July 16, 2024)</Ext>
+                </li>
+                <li>
+                  IndustryWeek, <Ext href={src.nortelBankruptcy}>Nortel files for bankruptcy in U.S., Canada (January 14, 2009)</Ext>
                 </li>
                 <li>
                   GlobeNewswire, <Ext href={src.avayaNortel}>Avaya completes acquisition of Nortel Enterprise Solutions (December 18, 2009)</Ext>

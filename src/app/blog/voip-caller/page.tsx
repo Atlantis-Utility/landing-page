@@ -40,6 +40,17 @@ const src = {
   hiyaRegistration: "https://hiya.com/products/registration",
   callTransparency: "https://calltransparency.com/",
   fedReg: "https://www.federalregister.gov/documents/2025/12/05/2025-22063/advanced-methods-to-target-and-eliminate-robocalls",
+  attCallerName: "https://www.att.com/support/article/wireless/KM1002271",
+  attActiveArmor: "https://www.att.com/wireless/what-is-activearmor-security/",
+  attActiveArmorAdvanced: "https://www.att.com/support/article/wireless/KM1252916",
+  tmobileScamShield: "https://www.t-mobile.com/scamshield",
+  tmobileRedress: "https://www.t-mobile.com/responsibility/consumer-info/additional-info/call-blocking-redress",
+  verizonCallFilter: "https://www.verizon.com/support/call-filter-faqs/",
+  twilioCnam: "https://www.twilio.com/docs/api/errors/11009",
+  attBranded: "https://newsroom.transunion.com/att-and-transunion-launch-the-industrys-first-in-network-branded-call-display-with-logos/",
+  tmobileBcid: "https://transnexus.com/blog/2025/branded-calling-new-business-opportunity/",
+  verizonBcid:
+    "https://www.accessnewswire.com/newsroom/en/telecommunications/numeracle-expands-branded-calling-reach-as-verizon-goes-live-in-the-bcid-ecosyst-1097700",
 };
 
 function Ext({ href, children }: { href: string; children: ReactNode }) {
@@ -143,11 +154,15 @@ const toc = [
   { id: "how-atlantis-helps", label: "How Atlantis can help" },
 ];
 
-const labels: { see: string; means: string; todo: string }[] = [
+const labels: { see: string; means: ReactNode; todo: string }[] = [
   { see: '"VoIP Caller"', means: "An internet-based number with no name available to your phone", todo: "If you're not expecting a call, let it go to voicemail" },
   {
     see: '"Wireless Caller"',
-    means: 'A mobile number with no name available. AT&T says its prepaid lines always show "Wireless Caller"',
+    means: (
+      <>
+        A mobile number with no name available. AT&amp;T says its prepaid lines <Ext href={src.attCallerName}>always show &quot;Wireless Caller&quot;</Ext>
+      </>
+    ),
     todo: "Same as above",
   },
   { see: "A city and state", means: "Where the number was first assigned, not where the caller is", todo: "Don't treat the location as proof of anything" },
@@ -192,15 +207,32 @@ const parts: { part: string; does: string; doesnt: string }[] = [
 const carriers: { has: string; feature: ReactNode; means: string }[] = [
   {
     has: "A T-Mobile phone",
-    feature: "Caller ID is free for all T-Mobile customers, but it may need to be turned on in the T-Mobile app",
+    feature: (
+      <>
+        <Ext href={src.tmobileScamShield}>Caller ID is free for T-Mobile customers</Ext> with a compatible phone, but it may need to be turned on, for
+        example in the T-Life app
+      </>
+    ),
     means: "Your name can show if it's on file and the customer has caller ID on",
   },
   {
     has: "A Verizon phone",
-    feature: "Caller Name ID is part of Call Filter Plus, a paid upgrade. The free Call Filter focuses on spam",
+    feature: (
+      <>
+        Caller ID is <Ext href={src.verizonCallFilter}>part of Call Filter Plus</Ext>, a paid upgrade. The free Call Filter focuses on spam
+      </>
+    ),
     means: "Many customers may see only your number",
   },
-  { has: "An AT&T phone", feature: "Caller ID by name is part of ActiveArmor Advanced, a paid upgrade", means: "Many customers may see only your number" },
+  {
+    has: "An AT&T phone",
+    feature: (
+      <>
+        Caller ID by name is <Ext href={src.attActiveArmorAdvanced}>part of ActiveArmor Advanced</Ext>, a paid upgrade
+      </>
+    ),
+    means: "Many customers may see only your number",
+  },
   {
     has: "An Android phone with Google's Phone app",
     feature: (
@@ -431,10 +463,10 @@ const faqs: { q: string; a: ReactNode[]; ld: string }[] = [
     q: "Why does my business name show on some phones but not others?",
     a: [
       "Each carrier and phone handles caller names differently.",
-      "T-Mobile includes caller ID for free, while Verizon and AT&T include caller names in paid upgrades.",
+      "T-Mobile offers caller ID for free, while Verizon and AT&T include caller names in paid upgrades.",
       "Android phones may use Google's caller ID, and a saved contact shows on any phone.",
     ],
-    ld: "Each carrier and phone handles caller names differently. T-Mobile includes caller ID for free, while Verizon and AT&T include caller names in paid upgrades. Android phones may use Google's caller ID, and a saved contact shows on any phone.",
+    ld: "Each carrier and phone handles caller names differently. T-Mobile offers caller ID for free, while Verizon and AT&T include caller names in paid upgrades. Android phones may use Google's caller ID, and a saved contact shows on any phone.",
   },
   {
     q: "Does using VoIP make my business look like spam?",
@@ -656,7 +688,7 @@ export default function VoipCallerPost() {
                   options.
                 </p>
                 <p>Scammers use VoIP as well, because it&apos;s cheap and works from anywhere.</p>
-                <p>But so do hospitals, schools, banks and millions of small businesses.</p>
+                <p>But so do hospitals, schools, banks and many small businesses.</p>
 
                 {/* 02 */}
                 <h2 id="why-phone-says-voip-caller">
@@ -778,7 +810,9 @@ export default function VoipCallerPost() {
                     and turn on spam filtering.
                   </li>
                   <li>
-                    <strong>Your carrier&apos;s free tools:</strong> T-Mobile, Verizon and AT&amp;T each offer free spam call blocking through their own apps.
+                    <strong>Your carrier&apos;s free tools:</strong> <Ext href={src.tmobileScamShield}>T-Mobile</Ext>,{" "}
+                    <Ext href={src.verizonCallFilter}>Verizon</Ext> and <Ext href={src.attActiveArmor}>AT&amp;T</Ext> each offer free spam call blocking
+                    for their wireless customers, managed through their own apps.
                   </li>
                   <li>
                     <strong>Report scams and robocalls:</strong> scams go to the FTC at <Ext href={src.ftcReport}>ReportFraud.ftc.gov</Ext>, and robocalls or
@@ -977,7 +1011,9 @@ export default function VoipCallerPost() {
                 <p>You usually can&apos;t do this from your own phone.</p>
                 <p>In the US, the rules are strict:</p>
                 <ul className="ul">
-                  <li>It can be no more than 15 characters, including spaces, and should start with a letter.</li>
+                  <li>
+                    It can be <Ext href={src.twilioCnam}>no more than 15 characters</Ext>, including spaces, and should start with a letter.
+                  </li>
                   <li>It usually shows in capital letters.</li>
                   <li>
                     Letters, numbers and spaces are safest.
@@ -989,7 +1025,7 @@ export default function VoipCallerPost() {
                   <li>
                     Updates take time.
                     <br />
-                    Some providers quote a few days, and AT&amp;T says up to 72 hours for its own lines.
+                    AT&amp;T, for example, says an updated name <Ext href={src.attCallerName}>can take up to 72 hours to show</Ext> for its own lines.
                     <br />
                     Some phones keep showing an old name until they refresh.
                   </li>
@@ -1045,7 +1081,8 @@ export default function VoipCallerPost() {
                     <Ext href={src.hiyaRegistration}>Hiya</Ext> offers free registration for business numbers.
                   </li>
                   <li>
-                    <Ext href={src.callTransparency}>Call Transparency</Ext> is the free registry T-Mobile points businesses to.
+                    <Ext href={src.callTransparency}>Call Transparency</Ext> is the free registry{" "}
+                    <Ext href={src.tmobileRedress}>T-Mobile points businesses to</Ext>.
                   </li>
                 </ul>
                 <p>Registration helps, but it doesn&apos;t guarantee a label disappears.</p>
@@ -1063,8 +1100,18 @@ export default function VoipCallerPost() {
                   a plain caller name.
                 </p>
                 <p>It&apos;s still growing.</p>
-                <p>T-Mobile has shown branded calls since October 2024, and Verizon joined in November 2025.</p>
-                <p>AT&amp;T support is newer, with a private beta that began in November 2026.</p>
+                <p>Each carrier has rolled it out at a different time, and not always through the same program.</p>
+                <p>
+                  AT&amp;T and TransUnion <Ext href={src.attBranded}>launched branded call display with logos in January 2024</Ext>.
+                </p>
+                <p>
+                  T-Mobile has displayed calls from the industry&apos;s Branded Calling ID program{" "}
+                  <Ext href={src.tmobileBcid}>since October 2024</Ext>, and Verizon{" "}
+                  <Ext href={src.verizonBcid}>joined that program in November 2025</Ext>.
+                </p>
+                <p>
+                  So a branded call that shows on one carrier may not show on another, depending on which service your business uses.
+                </p>
                 <p>Branded calling only works on cell phones, not landlines, and on iPhones some parts, like the call reason, may not show yet.</p>
                 <p>It usually costs extra and takes some setup, including verifying your business.</p>
                 <p>
@@ -1076,8 +1123,8 @@ export default function VoipCallerPost() {
                   In October 2025, the FCC proposed requiring phone companies to <Ext href={src.fedReg}>show a verified caller name</Ext> on calls that pass
                   the strongest authentication check.
                 </p>
-                <p>As of December 2026, it&apos;s still a proposal, not a final rule.</p>
-                <HowToCheck>call a supported T-Mobile or Verizon phone and see whether your logo or verified name shows.</HowToCheck>
+                <p>A proposal isn&apos;t a final rule, so check the FCC&apos;s latest action before planning around it.</p>
+                <HowToCheck>call a supported cell phone on each carrier your branded calling service covers, and see whether your logo or verified name shows.</HowToCheck>
 
                 <h3 className="sh" id="step-6">
                   <span>6</span>Let customers know you&apos;re calling
@@ -1113,7 +1160,9 @@ export default function VoipCallerPost() {
                   When your number is in their phone, they see your name on any carrier, and screening features like Screen Unknown Callers don&apos;t apply to
                   contacts.
                 </p>
-                <p>AT&amp;T notes that a caller ID name doesn&apos;t override a name saved in the phone.</p>
+                <p>
+                  AT&amp;T notes that a caller ID name <Ext href={src.attCallerName}>doesn&apos;t override a name saved in the phone</Ext>.
+                </p>
                 <p>Make it easy.</p>
                 <p>Add a line like &quot;Save our number: (805) 555-0142&quot; to your email signature, invoices, appointment reminders and welcome emails.</p>
                 <p>Many businesses also attach a contact card file that customers can save with one tap.</p>
@@ -1399,6 +1448,26 @@ export default function VoipCallerPost() {
                 <li>
                   <Ext href={src.freeCallerRegistry}>Free Caller Registry</Ext>; Hiya, <Ext href={src.hiyaRegistration}>Number registration</Ext>;{" "}
                   <Ext href={src.callTransparency}>Call Transparency</Ext>
+                </li>
+                <li>
+                  AT&amp;T, <Ext href={src.attCallerName}>Change your display name for Caller ID</Ext>; AT&amp;T,{" "}
+                  <Ext href={src.attActiveArmor}>What is AT&amp;T ActiveArmor</Ext>; AT&amp;T,{" "}
+                  <Ext href={src.attActiveArmorAdvanced}>Learn about ActiveArmor Advanced</Ext>
+                </li>
+                <li>
+                  T-Mobile, <Ext href={src.tmobileScamShield}>Scam Shield</Ext>; T-Mobile,{" "}
+                  <Ext href={src.tmobileRedress}>Call blocking redress</Ext>
+                </li>
+                <li>
+                  Verizon, <Ext href={src.verizonCallFilter}>Call Filter FAQs</Ext>
+                </li>
+                <li>
+                  Twilio, <Ext href={src.twilioCnam}>CNAM display name requirements (error 11009)</Ext>
+                </li>
+                <li>
+                  TransUnion, <Ext href={src.attBranded}>AT&amp;T and TransUnion launch in-network branded call display with logos</Ext> (January 30,
+                  2024); TransNexus, <Ext href={src.tmobileBcid}>Branded calling: a new business opportunity</Ext> (2025); Numeracle,{" "}
+                  <Ext href={src.verizonBcid}>Verizon goes live in the BCID ecosystem</Ext> (November 6, 2025)
                 </li>
               </ol>
               <p className="disc">
