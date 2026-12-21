@@ -6,6 +6,7 @@ import { IndustryIndex } from "@/components/sections/industries/IndustryIndex";
 import { PageHero } from "@/components/sections/PageHero";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { industries, industryAnchor, industryPlaceholderImage } from "@/content/industries";
+import { getIndustryPage } from "@/content/industry-pages";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
 import { ogImage } from "@/lib/seo";
 
@@ -55,7 +56,8 @@ export default function IndustriesPage() {
       <div className="container-page divide-y divide-line-light py-20 lg:py-28">
         {industries.map((industry, i) => {
           const id = industryAnchor(industry.href);
-          const image = industry.image ?? industryPlaceholderImage;
+          // The same photo the industry's own page opens with.
+          const image = getIndustryPage(industry.href.split("/").pop() ?? "")?.photo ?? industryPlaceholderImage;
           return (
             <section
               key={industry.href}

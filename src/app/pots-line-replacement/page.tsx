@@ -162,7 +162,7 @@ export default function PotsLineReplacementPage() {
         ctaLabel="Ask About My Copper Lines"
       />
 
-      <ClosingCta image="/images/pots-shop-owner-smiling-wide.jpg" imagePosition="object-[30%_30%]" />
+      <ClosingCta image="/images/pots-shop-owner-smiling-wide.jpg" imageAlt="Smiling shop owner standing in their store" imagePosition="object-[30%_30%]" />
     </PageShell>
   );
 }

@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 import { ogImage } from "@/lib/seo";
 
 const path = "/about-us";
-const title = "About Atlantis | Business Phone Team Since 1984";
+const title = "About Atlantis | Serving Businesses Since 1984";
 const description =
   "Meet Atlantis Utility, a business phone team with roots going back to 1984, led by CEO Baljinder Singh: VoIP, cloud phone systems and the network behind them.";
 
@@ -50,7 +50,7 @@ export default function AboutPage() {
       <AboutIntro />
       <AboutLeader />
       <AboutServices />
-      <ClosingCta image="/images/about-cafe-owner-answering-business-call.jpg" imagePosition="object-[55%_30%]" />
+      <ClosingCta image="/images/about-cafe-owner-answering-business-call.jpg" imageAlt="Café owner answering a business call at the counter" imagePosition="object-[55%_30%]" />
     </PageShell>
   );
 }

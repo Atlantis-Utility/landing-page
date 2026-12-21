@@ -161,7 +161,7 @@ export default function AiReceptionistPage() {
         ctaLabel="Ask About the AI Receptionist"
       />
 
-      <ClosingCta image="/images/ai-receptionist-woman-checking-calls-on-phone-wide.jpg" imagePosition="object-[75%_30%]" />
+      <ClosingCta image="/images/ai-receptionist-woman-checking-calls-on-phone-wide.jpg" imageAlt="Woman checking calls on her phone" imagePosition="object-[75%_30%]" />
     </PageShell>
   );
 }

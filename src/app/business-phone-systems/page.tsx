@@ -122,7 +122,7 @@ export default function BusinessPhoneSystemsPage() {
         <Implementation />
         <Reviews />
         <Faq flushTop />
-        <ClosingCta image="/images/business-phone-woman-on-mobile-call-wide.jpg" imagePosition="object-[65%_30%]" />
+        <ClosingCta image="/images/business-phone-woman-on-mobile-call-wide.jpg" imageAlt="Woman taking a business call on her mobile phone" imagePosition="object-[65%_30%]" />
       </main>
       <SiteFooter />
       <JsonLd

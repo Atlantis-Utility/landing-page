@@ -36,6 +36,7 @@ export default function FeaturesPage() {
       <ClosingCta
         eyebrow="Talk to Our Team"
         image="/images/features-team-laughing-at-laptop-wide.jpg"
+        imageAlt="Team laughing together around a laptop"
         imagePosition="object-[35%_30%]"
         title={
           <>

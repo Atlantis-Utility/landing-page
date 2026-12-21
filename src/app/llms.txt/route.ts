@@ -33,7 +33,7 @@ Atlantis configures business phone systems to each customer's specifications, sh
 - Phone: ${business.phone.display}
 - Email: ${business.email}
 - Address: ${business.address.street}, ${business.address.city}, ${business.address.region} ${business.address.postalCode}
-- Hours: ${business.hoursSummary} (Pacific Time)
+- Hours: ${business.hoursSummary}
 - Contact page: ${url("/contact-us")}
 
 ## Plans

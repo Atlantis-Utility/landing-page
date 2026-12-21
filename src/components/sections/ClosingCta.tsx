@@ -1,4 +1,3 @@
-import { Camera } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -6,68 +5,61 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 type Props = {
   eyebrow?: string;
   title?: ReactNode;
-  /** `null` shows a plain black band with no photo. */
+  /** Line under the heading; pass null for none. */
+  subline?: string | null;
+  /** Background photo (decorative). `null` or a placeholder shows a plain black band. */
   image?: string | null;
+  /** Describes the photo; leave empty only if it adds nothing. */
+  imageAlt?: string;
   /** Tailwind object-position class, for photos whose subject isn't centered. */
   imagePosition?: string;
 };
 
 export function ClosingCta({
-  eyebrow = "Your Next Business Connection Starts Here.",
+  eyebrow,
   title = (
     <>
-      Ready to make your next connection <span className="font-bold">with Atlantis.</span>
+      Talk to <span className="font-bold">Atlantis</span>
     </>
   ),
-  image = "/images/placeholder-photo.svg",
+  subline = "Tell us how your business takes calls and we’ll put together a quote.",
+  image = null,
+  imageAlt = "",
   imagePosition = "object-center",
 }: Props) {
-  // Placeholder photos show as a visible striped banner with dark text and no
-  // scrim, so it's obvious which banner still needs its real photo.
-  const placeholder = image?.includes("placeholder") ?? false;
-  const src = placeholder ? "/images/placeholder-banner.svg" : image;
+  // A placeholder photo is treated as no photo: the band shows plain.
+  const src = image && !image.includes("placeholder") ? image : null;
   return (
     <section aria-labelledby="cta-title" className="relative isolate overflow-hidden bg-night">
-      {image && (
+      {src && (
         <>
           <div className="absolute inset-0 -z-10">
-            <Image
-              src={src as string}
-              alt=""
-              fill
-              unoptimized
-              className={`object-cover ${placeholder ? "object-top" : imagePosition}`}
-            />
+            <Image src={src} alt={imageAlt} fill unoptimized className={`object-cover ${imagePosition}`} />
           </div>
           {/* Even scrim keeps white text legible on bright photos; fade grounds the button */}
-          {!placeholder && (
-            <>
-              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-night/45" />
-              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-night/0 to-night" />
-            </>
-          )}
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-night/45" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-night/0 to-night" />
         </>
       )}
 
       <div
-        className={`container-page flex flex-col items-center text-center ${placeholder ? "text-ink" : "text-on-dark"} ${
-          image
-            ? "min-h-[30rem] justify-end pt-32 pb-[5.875rem] lg:h-[35.4375rem]"
-            : "justify-center py-20 lg:py-28"
+        className={`container-page flex flex-col items-center text-center text-on-dark ${
+          src ? "min-h-[30rem] justify-end pt-32 pb-[5.875rem] lg:h-[35.4375rem]" : "justify-center py-20 lg:py-28"
         }`}
       >
-        {placeholder && (
-          <p className="mb-10 inline-flex items-center gap-2.5 rounded-full border-2 border-dashed border-brand-strong bg-card px-5 py-2.5 text-small font-bold text-ink">
-            <Camera size={20} aria-hidden="true" className="text-brand-strong" />
-            Photo needed: banner background
+        {eyebrow && (
+          <p data-reveal="fade" className="mb-2.5 font-display text-eyebrow leading-5 tracking-[-0.02em]">
+            {eyebrow}
           </p>
         )}
-        <p data-reveal="fade" className="font-display text-eyebrow leading-5 tracking-[-0.02em]">
-          {eyebrow}
-        </p>
-        <h2 id="cta-title" data-reveal="lines" className="mt-2.5 max-w-[42.75rem] text-cta">
+        <h2 id="cta-title" data-reveal="lines" className="max-w-[42.75rem] text-cta">
           {title}
         </h2>
+        {subline && (
+          <p data-reveal="fade" className="mt-4 max-w-[36rem] text-body">
+            {subline}
+          </p>
+        )}
         <ButtonLink href="/contact-us" data-reveal="fade" className="mt-8 w-full sm:w-[18.875rem]">
           Get in Touch with Sales
         </ButtonLink>

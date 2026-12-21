@@ -1,7 +1,6 @@
 import {
   EnvelopeSimple,
   FacebookLogo,
-  GoogleLogo,
   InstagramLogo,
   LinkedinLogo,
   MapPin,
@@ -19,7 +18,6 @@ const socialIcons = {
   instagram: InstagramLogo,
   linkedin: LinkedinLogo,
   youtube: YoutubeLogo,
-  google: GoogleLogo,
 } as const;
 
 const linkStyle =
@@ -84,7 +82,7 @@ export function SiteFooter() {
           <address className="not-italic">
             <ul className="mt-8 space-y-5 text-body-sm">
               <ContactRow icon={<MapPin size={18} weight="regular" />}>
-                <span className="block font-bold">{business.legalName}</span>
+                <span className="block font-bold">{business.legalName}</span>{" "}
                 <a
                   href={address.mapUrl}
                   target="_blank"

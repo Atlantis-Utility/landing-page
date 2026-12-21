@@ -178,7 +178,7 @@ export default function AiSupportAgentPage() {
         ctaLabel="Ask About the AI Support Agent"
       />
 
-      <ClosingCta image="/images/ai-support-robot-on-desk-wide.jpg" imagePosition="object-[50%_30%]" />
+      <ClosingCta image="/images/ai-support-robot-on-desk-wide.jpg" imageAlt="Small robot figure on an office desk" imagePosition="object-[50%_30%]" />
     </PageShell>
   );
 }

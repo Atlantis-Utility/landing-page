@@ -21,7 +21,7 @@ export const pages = [
   { path: "/hosted-voip-pbx", title: "Hosted VoIP PBX", label: "Hosted PBX", parent: "/business-phone-systems" },
   { path: "/ucaas", title: "UCaaS (Unified Communications)", label: "UCaaS", parent: "/business-phone-systems" },
   { path: "/sip-trunking", title: "SIP Trunking", parent: "/business-phone-systems" },
-  { path: "/pots-line-replacement", title: "POTS Line Replacement", label: "POTS Replacement", parent: "/business-phone-systems" },
+  { path: "/pots-line-replacement", title: "POTS Line Replacement", label: "POTS Line Replacement", parent: "/business-phone-systems" },
   { path: "/number-porting", title: "Number Porting", parent: "/business-phone-systems" },
 
   // Features and AI
@@ -43,32 +43,31 @@ export const pages = [
   // Industries
   { path: "/industries", title: "Industries Overview", label: "All Industries" },
   { path: "/industries/healthcare", title: "Healthcare", parent: "/industries" },
-  { path: "/industries/professional-services", title: "Professional Services", parent: "/industries", draft: true },
-  { path: "/industries/real-estate", title: "Real Estate", parent: "/industries", draft: true },
-  { path: "/industries/construction", title: "Construction", parent: "/industries", draft: true },
-  { path: "/industries/manufacturing-warehousing", title: "Manufacturing & Warehousing", parent: "/industries", draft: true },
-  { path: "/industries/hospitality", title: "Hospitality", parent: "/industries", draft: true },
-  { path: "/industries/retail", title: "Retail", parent: "/industries", draft: true },
-  { path: "/industries/government", title: "Government", parent: "/industries", draft: true },
-  { path: "/industries/education", title: "Education", parent: "/industries", draft: true },
-  { path: "/industries/call-centers", title: "Call Centers", parent: "/industries", draft: true },
-  { path: "/industries/restaurants", title: "Restaurants", parent: "/industries", draft: true },
-  { path: "/industries/non-profit", title: "Non Profit", parent: "/industries", draft: true },
-  { path: "/industries/ad-agencies", title: "Ad Agencies", parent: "/industries", draft: true },
-  { path: "/industries/franchises", title: "Franchises", parent: "/industries", draft: true },
-  { path: "/industries/auto-shops", title: "Auto Shops", parent: "/industries", draft: true },
-  { path: "/industries/tech-companies", title: "Tech Companies", parent: "/industries", draft: true },
-  { path: "/industries/startups", title: "Startups", parent: "/industries", draft: true },
-  { path: "/industries/financial-services", title: "Financial Services", parent: "/industries", draft: true },
-  { path: "/industries/churches", title: "Churches", parent: "/industries", draft: true },
+  { path: "/industries/professional-services", title: "Professional Services", parent: "/industries" },
+  { path: "/industries/real-estate", title: "Real Estate", parent: "/industries" },
+  { path: "/industries/construction", title: "Construction", parent: "/industries" },
+  { path: "/industries/manufacturing-warehousing", title: "Manufacturing & Warehousing", parent: "/industries" },
+  { path: "/industries/hospitality", title: "Hospitality", parent: "/industries" },
+  { path: "/industries/retail", title: "Retail", parent: "/industries" },
+  { path: "/industries/government", title: "Government", parent: "/industries" },
+  { path: "/industries/education", title: "Education", parent: "/industries" },
+  { path: "/industries/call-centers", title: "Call Centers", parent: "/industries" },
+  { path: "/industries/restaurants", title: "Restaurants", parent: "/industries" },
+  { path: "/industries/non-profit", title: "Nonprofit", parent: "/industries" },
+  { path: "/industries/ad-agencies", title: "Ad Agencies", parent: "/industries" },
+  { path: "/industries/franchises", title: "Franchises", parent: "/industries" },
+  { path: "/industries/auto-shops", title: "Auto Shops", parent: "/industries" },
+  { path: "/industries/tech-companies", title: "Tech Companies", parent: "/industries" },
+  { path: "/industries/startups", title: "Startups", parent: "/industries" },
+  { path: "/industries/financial-services", title: "Financial Services", parent: "/industries" },
+  { path: "/industries/churches", title: "Churches", parent: "/industries" },
 
   // IT services
-  { path: "/it-services", title: "IT Services Overview", draft: true },
-  { path: "/it-services/managed-it-services", title: "Managed IT Services", parent: "/it-services", draft: true },
-  { path: "/it-services/network-security", title: "Network Security", parent: "/it-services", draft: true },
-  { path: "/network-cabling", title: "Network Cabling", parent: "/it-services", draft: true },
-  { path: "/security-systems", title: "Security Camera Systems", parent: "/it-services", draft: true },
-  { path: "/it-services/custom-software-development", title: "Custom Software & AI Development", parent: "/it-services", draft: true },
+  { path: "/it-services/managed-it-services", title: "Managed IT Services" },
+  { path: "/it-services/network-security", title: "Network Security" },
+  { path: "/network-cabling", title: "Network Cabling" },
+  { path: "/security-systems", title: "Security Camera Systems" },
+  { path: "/it-services/custom-software-development", title: "Custom Software & AI Development" },
 
   // Company
   { path: "/about-us", title: "About Us" },
@@ -117,6 +116,8 @@ export type NavGroup = {
   image: { src: string; alt: string };
   /** Columns for the group's links in the mega menu (default 1). */
   columns?: 1 | 2;
+  /** Show the shared "Get Started" column beside the links (default true). */
+  quickLinks?: boolean;
   links: NavLink[];
 };
 

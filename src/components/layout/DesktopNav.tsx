@@ -118,8 +118,9 @@ export function DesktopNav() {
           // The group's overview page is always the first link in the list, and
           // the card opens on its preview, even when the page is also a quick link.
           const [overview] = group.links;
+          const quickLinks = group.quickLinks === false ? [] : menuQuickLinks;
           const links = group.links.filter(
-            (l) => l === overview || !menuQuickLinks.some((q) => q.path === l.path),
+            (l) => l === overview || !quickLinks.some((q) => q.path === l.path),
           );
           const count = group.columns ?? 1;
           const perColumn = Math.ceil(links.length / count);
@@ -128,7 +129,7 @@ export function DesktopNav() {
           );
           // Every photo the card can show, stacked so a hover crossfades.
           const imageOf = (l: NavLink) => l.image ?? menuPreviews[l.path]?.image ?? group.image.src;
-          const photos = [...new Set([group.image.src, ...group.links.map(imageOf), ...menuQuickLinks.map(imageOf)])];
+          const photos = [...new Set([group.image.src, ...group.links.map(imageOf), ...quickLinks.map(imageOf)])];
           const active = isOpen ? preview : null;
           const card = active
             ? {
@@ -183,7 +184,11 @@ export function DesktopNav() {
                   isOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
                 }`}
               >
-                <div className={`container-page grid gap-10 py-10 ${count === 2 ? "grid-cols-4" : "grid-cols-3"}`}>
+                {/* The photo card is a third of the width in every menu; without the
+                    Get Started column, the links take the other two thirds. */}
+                <div
+                  className={`container-page grid gap-10 py-10 ${count === 2 && quickLinks.length ? "grid-cols-4" : "grid-cols-3"}`}
+                >
                   <Link
                     href={card.href}
                     aria-current={pathname === card.href ? "page" : undefined}
@@ -210,9 +215,9 @@ export function DesktopNav() {
                     />
                     {/* Re-keyed per preview so the text eases in each time it changes. */}
                     <span key={card.href} className="flex flex-col motion-safe:animate-[sms-in_0.4s_cubic-bezier(0.22,1,0.36,1)_both]">
-                      <span className="font-display text-title-lg font-bold">{card.title}</span>
+                      <span className="font-display text-title-lg font-bold">{card.title}</span>{" "}
                       <span className="mt-2 text-body-sm text-on-dark/85">{card.body}</span>
-                    </span>
+                    </span>{" "}
                     <span className="mt-4 inline-flex items-center gap-2 font-display text-label font-bold text-amber">
                       {card.cta}
                       <svg
@@ -227,7 +232,7 @@ export function DesktopNav() {
                     </span>
                   </Link>
 
-                  <div className={`border-l border-line pl-6 ${count === 2 ? "col-span-2" : ""}`}>
+                  <div className={`border-l border-line pl-6 ${count === 2 || !quickLinks.length ? "col-span-2" : ""}`}>
                     <p id={`${panelId}-main`} className={headingClass}>
                       {group.heading ?? group.label}
                     </p>
@@ -240,15 +245,17 @@ export function DesktopNav() {
                     </div>
                   </div>
 
-                  <div className="border-l border-line pl-6">
-                    <p id={`${panelId}-quick`} className={headingClass}>
-                      {menuQuickHeading}
-                    </p>
-                    <ul aria-labelledby={`${panelId}-quick`}>
-                      {/* The menu's own overview is already first in its list. */}
-                      {menuQuickLinks.filter((q) => q.path !== overview.path).map(renderLink)}
-                    </ul>
-                  </div>
+                  {quickLinks.length > 0 && (
+                    <div className="border-l border-line pl-6">
+                      <p id={`${panelId}-quick`} className={headingClass}>
+                        {menuQuickHeading}
+                      </p>
+                      <ul aria-labelledby={`${panelId}-quick`}>
+                        {/* The menu's own overview is already first in its list. */}
+                        {quickLinks.filter((q) => q.path !== overview.path).map(renderLink)}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               </div>
             </li>
