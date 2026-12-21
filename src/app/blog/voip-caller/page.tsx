@@ -569,7 +569,7 @@ export default function VoipCallerPost() {
               </div>
               <div className="hero-img">
                 <Image
-                  src="/images/blog/voip-caller-incoming-call.webp"
+                  src="/images/blog/voip-caller-incoming-call.jpg"
                   alt='A hand holding a phone with an incoming call labeled "VoIP Caller"'
                   width={1600}
                   height={900}

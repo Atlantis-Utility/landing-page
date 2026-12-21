@@ -504,7 +504,7 @@ export default function MultiLinePhoneSystemPost() {
               </div>
               <div className="hero-img">
                 <Image
-                  src="/images/blog/multi-line-phone-system-next-caller.webp"
+                  src="/images/blog/multi-line-phone-system-next-caller.jpg"
                   alt="A team member on a call at his desk while line 2 rings, asking who answers the next caller"
                   width={1600}
                   height={900}

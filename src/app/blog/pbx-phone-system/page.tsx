@@ -464,7 +464,7 @@ export default function PbxPhoneSystemPost() {
               </div>
               <div className="hero-img">
                 <Image
-                  src="/images/blog/pbx-phone-system-keep-or-replace.webp"
+                  src="/images/blog/pbx-phone-system-keep-or-replace.jpg"
                   alt="A technician working on a business phone system rack, with two choices: keep it if it is supported and reliable, or replace it if it is holding you back"
                   width={1600}
                   height={900}
