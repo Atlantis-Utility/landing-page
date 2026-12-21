@@ -220,11 +220,10 @@ export const footerNav = [
   {
     title: "Company",
     links: [
-      { label: "About Atlantis", href: "/about-us" },
-      { label: "Our History", href: "/about-us#our-history" },
-      { label: "Customer Reviews", href: "/reviews" },
-      { label: "Google Reviews", href: "https://share.google/m7GhQaNt6yLIyA8cb" },
-      { label: "Blog & Resources", href: "/blog" },
+      { label: "About Us", href: "/about-us" },
+      { label: "Reviews", href: "/reviews" },
+      { label: "FAQ", href: "/faq" },
+      { label: "Blog & Guides", href: "/blog" },
       { label: "Contact Us", href: "/contact-us" },
     ],
   },
