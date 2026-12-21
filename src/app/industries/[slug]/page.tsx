@@ -80,6 +80,7 @@ export default async function IndustryPageRoute({ params }: Props) {
         body={page.hero.body}
         primary={{ label: "Talk to Atlantis", href: "/contact-us" }}
         secondary={{ label: "See Plans and Pricing", href: "/pricing" }}
+        wide
       />
       <CallerRoutes calls={page.calls} photo={page.photo} />
       <PhoneProblems problems={page.problems} />
