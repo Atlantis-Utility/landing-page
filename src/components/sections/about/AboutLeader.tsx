@@ -10,7 +10,7 @@ export const ceo = {
 // bio, in the client's words.
 export function AboutLeader() {
   return (
-    <section aria-labelledby="leader-title" className="relative isolate overflow-hidden bg-soft-glow py-20 text-ink lg:py-32">
+    <section id="leadership" aria-labelledby="leader-title" className="relative isolate overflow-hidden bg-soft-glow py-20 text-ink lg:py-32">
       <div className="container-page grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
         <div
           data-reveal="wipe"

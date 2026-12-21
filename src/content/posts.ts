@@ -244,6 +244,51 @@ const posts: Post[] = [
     body: [],
   },
   {
+    // Long-form guide with its own page layout: src/app/blog/multi-line-phone-system/page.tsx.
+    slug: "multi-line-phone-system",
+    title: "How a Multi Line Phone System Helps Your Team Handle More Calls",
+    seoTitle: "Multi Line Phone System: How It Works & What You Need",
+    metaDescription:
+      "Learn how a multi line phone system handles several calls at once, what callers hear when your team is busy, and how to test your own phone system.",
+    summary: "How a multi line phone system handles several calls at once, what callers hear when you're busy, and how to test yours.",
+    category: "Phone Systems",
+    date: "2026-12-21",
+    image: "/images/blog/multi-line-phone-system-next-caller.jpg",
+    alt: "A team member on a call at his desk while line 2 rings, asking who answers the next caller",
+    position: "object-center",
+    body: [],
+  },
+  {
+    // Long-form guide with its own page layout: src/app/blog/pbx-phone-system/page.tsx.
+    slug: "pbx-phone-system",
+    title: "How a PBX Phone System Works and Which Type Fits Your Business",
+    seoTitle: "PBX Phone System: How It Works and Which Type Fits",
+    metaDescription:
+      "Learn how a PBX phone system works, compare your options, and find out whether to keep, upgrade or replace the business phone system you have now.",
+    summary: "How a PBX phone system works, the four types compared, and whether to keep, upgrade or replace the one you have.",
+    category: "Phone Systems",
+    date: "2026-12-21",
+    image: "/images/blog/pbx-phone-system-keep-or-replace.jpg",
+    alt: "A technician working on a business phone system rack, weighing whether to keep or replace it",
+    position: "object-center",
+    body: [],
+  },
+  {
+    // Long-form guide with its own page layout: src/app/blog/voip-caller/page.tsx.
+    slug: "voip-caller",
+    title: "What Is a VoIP Caller? What It Means and How to Get Customers to Pick Up",
+    seoTitle: "What Is a VoIP Caller? Meaning, Safety & Caller ID",
+    metaDescription:
+      "What does \"VoIP Caller\" mean? Learn whether to answer, why the label appears, and how businesses can fix their caller ID and get more calls answered.",
+    summary: "What \"VoIP caller\" on your screen means, whether to answer, and how to get your own business calls picked up.",
+    category: "Business VoIP",
+    date: "2026-12-21",
+    image: "/images/blog/voip-caller-incoming-call.jpg",
+    alt: "A hand holding a phone with an incoming call labeled VoIP Caller",
+    position: "object-center",
+    body: [],
+  },
+  {
     // Long-form guide with its own page layout: src/app/blog/report-voip-calls/page.tsx.
     slug: "report-voip-calls",
     title: "How to Report VoIP Scam Calls That Target Your Business",

@@ -401,14 +401,11 @@ const faqs = [
   },
 ];
 
-// The original fourth card pointed at /blog/voip-caller, which isn't live yet,
-// so the VoIP phone guide stands in for it.
-// TODO swap the voip-phone card back to /blog/voip-caller when that post is live.
 const related = [
   { href: "/blog/voip-number", k: "Business VoIP", title: "What Is a VoIP Number? How It Works and Why Businesses Use One", body: "How VoIP numbers work, texting, costs and keeping your number when you switch." },
   { href: "/blog/voip-services", k: "Business VoIP", title: "How to Pick VoIP Services That Fit Your Business", body: "What's included, what to check and how to compare quotes fairly." },
   { href: "/blog/real-cost-of-missed-business-calls", k: "Customer Experience", title: "The Real Cost of Missed Business Calls", body: "What unanswered calls cost a small business, and simple ways to fix it." },
-  { href: "/blog/voip-phone", k: "Business VoIP", title: "How a VoIP Phone Keeps Your Business Reachable Anywhere", body: "What a VoIP phone is, how it works and which kind your team needs." },
+  { href: "/blog/voip-caller", k: "Business VoIP", title: "What Is a VoIP Caller and How to Get Customers to Pick Up", body: "What \"VoIP caller\" on your screen means, and how to get your own calls answered." },
 ];
 
 export default function ReportVoipCallsPost() {
@@ -1139,8 +1136,8 @@ export default function ReportVoipCallsPost() {
                 <p>A call can pass the check and still be a scam.</p>
                 <p>Want customers to pick up when you call?</p>
                 <p>
-                  Our guide to {/* TODO link /blog/voip-caller when live */}what a VoIP caller is and how to get customers to answer goes deeper on caller
-                  ID.
+                  Our guide to <Link href="/blog/voip-caller">what a VoIP caller is and how to get customers to answer</Link> goes deeper on
+                  caller ID.
                 </p>
 
                 {/* 12 */}
