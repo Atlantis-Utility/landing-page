@@ -151,7 +151,7 @@ const labels: { see: string; means: string; todo: string }[] = [
     todo: "Same as above",
   },
   { see: "A city and state", means: "Where the number was first assigned, not where the caller is", todo: "Don't treat the location as proof of anything" },
-  { see: "Just the number", means: "Your carrier or phone doesn't show names, or found none", todo: "Normal on many cell phones" },
+  { see: "Just the number", means: "Your carrier or phone doesn't show names, or couldn't find one", todo: "Normal on many cell phones" },
   {
     see: '"Unknown" or "No Caller ID"',
     means: "The caller hid their number, or the number didn't come through",
@@ -540,7 +540,7 @@ export default function VoipCallerPost() {
                   What Is a VoIP Caller? <b>What It Means and How to Get Customers to Pick Up</b>
                 </h1>
                 <p className="hero-lede">
-                  What the label on your screen means, whether to answer, and how to make sure customers know it&apos;s you when your business calls.
+                  What the label on your screen means, whether to answer, and how to help customers know it&apos;s you when your business calls.
                 </p>
                 <div className="meta">
                   <span className="cat">{post.category}</span>
@@ -588,7 +588,7 @@ export default function VoipCallerPost() {
               <Toc items={toc} />
 
               <article className="col art">
-                <p className="lead">If your phone just rang and the screen said &quot;VoIP Caller,&quot; it doesn&apos;t mean someone is trying to scam you.</p>
+                <p className="lead">If your phone just rang and the screen said &quot;VoIP Caller,&quot; it doesn&apos;t necessarily mean someone is trying to scam you.</p>
                 <p>It could be your doctor&apos;s office, a delivery company, your child&apos;s school or a business returning your call.</p>
                 <p>
                   <strong>So, what is a VoIP caller?</strong>
@@ -611,7 +611,7 @@ export default function VoipCallerPost() {
                   If the caller says they&apos;re from your bank or another company and asks for money, codes or account details, hang up and call that company
                   back on a number you already trust.
                 </p>
-                <p>There&apos;s another side to this that matters if you run a business...</p>
+                <p>There&apos;s another side to this that matters if you run a business.</p>
                 <p>What if your customers see &quot;VoIP Caller&quot; when you call them?</p>
                 <p>
                   You might be confirming an appointment or following up on a quote, while the person on the other end thinks you&apos;re just another unwanted
@@ -720,7 +720,7 @@ export default function VoipCallerPost() {
                 <ul className="ul">
                   <li>They want payment by gift card, wire transfer, payment app or crypto.</li>
                   <li>They ask for a login code, password or full card number.</li>
-                  <li>They rush you, threaten you, or say something bad happens today if you don&apos;t act.</li>
+                  <li>They rush you, threaten you, or say something bad will happen today if you don&apos;t act.</li>
                   <li>They say they&apos;re from your bank, the IRS or a utility, and the call came out of the blue.</li>
                 </ul>
                 <p>
@@ -748,7 +748,7 @@ export default function VoipCallerPost() {
                 <p>So a voicemail isn&apos;t proof either way.</p>
                 <p>If the message asks you to call back, use a number you already trust rather than the one in the message.</p>
                 <p>Even when you answer an expected call, check any unusual request before acting on it.</p>
-                <p>A real company won&apos;t mind if you hang up and call them back.</p>
+                <p>A real company shouldn&apos;t mind if you hang up and call them back.</p>
 
                 {/* 05 */}
                 <h2 id="check-block-or-report">
@@ -828,7 +828,7 @@ export default function VoipCallerPost() {
                   <br />
                   <strong>Each one does something different, and fixing one doesn&apos;t fix the others.</strong>
                 </p>
-                <p>This is where most business owners get stuck.</p>
+                <p>This is where many business owners get stuck.</p>
                 <p>They set a caller ID name, nothing changes on some phones, and they assume it didn&apos;t work.</p>
                 <p>Usually, a different part is the problem.</p>
                 <div className="tbl">
@@ -931,7 +931,7 @@ export default function VoipCallerPost() {
                 <p>Two takeaways.</p>
                 <p>A caller ID name helps, but on its own it won&apos;t reach many cell phones.</p>
                 <p>
-                  And because Google&apos;s free caller ID leans on business listings, the number on your Google Business Profile matters more than most owners
+                  And because Google&apos;s free caller ID leans on business listings, the number on your Google Business Profile matters more than many owners
                   realize.
                 </p>
 
@@ -1077,7 +1077,7 @@ export default function VoipCallerPost() {
                   the strongest authentication check.
                 </p>
                 <p>As of December 2026, it&apos;s still a proposal, not a final rule.</p>
-                <HowToCheck>branded calls should show your logo or verified name on supported T-Mobile and Verizon phones.</HowToCheck>
+                <HowToCheck>call a supported T-Mobile or Verizon phone and see whether your logo or verified name shows.</HowToCheck>
 
                 <h3 className="sh" id="step-6">
                   <span>6</span>Let customers know you&apos;re calling
@@ -1319,11 +1319,11 @@ export default function VoipCallerPost() {
                   <p>Atlantis Utility is a business phone company based in Ventura, California, serving businesses across the United States.</p>
                   <p>
                     Every Atlantis plan includes caller ID with name, call blocking, fraud detection, call logs, call detail records and the mobile app, so your
-                    team calls from your business number wherever they work.
+                    team can call from your business number wherever they work.
                   </p>
                   <p>Pro plans and up add dynamic caller ID, business texting, ring groups and call recording.</p>
                   <p>
-                    And with <Link href="/number-porting">number porting</Link>, you can keep the numbers your customers already know when you switch.
+                    And with <Link href="/number-porting">number porting</Link>, you can usually keep the numbers your customers already know when you switch.
                   </p>
                   <p>Not sure what your customers see?</p>
                   <p>Start with the worksheet above.</p>
@@ -1421,7 +1421,7 @@ export default function VoipCallerPost() {
                   Tell us what your customers see when you call today.
                   <br />
                   {/* Softened from "and keep your numbers trusted": spam labels come from third parties we don't control. */}
-                  We&apos;ll help you fix your caller ID and work to keep your numbers trusted.
+                  We&apos;ll help you improve your caller ID and work to keep your numbers trusted.
                 </p>
               </div>
               <div className="ctas">

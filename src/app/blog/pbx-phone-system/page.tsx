@@ -135,7 +135,7 @@ const types = [
   },
   {
     name: "Hosted PBX",
-    where: "The provider runs call control in its data center. You keep phones or apps, a network and an internet connection",
+    where: "The provider runs call control in its data center. You provide phones or apps, a network and an internet connection",
     fit: "Teams work from more than one place, you're adding locations, or you don't want to maintain a system",
     watch: "Calls depend on your internet connection, so plan for outages",
   },
@@ -254,7 +254,7 @@ const faqs = [
     q: "Is a PBX phone system still used today?",
     a: [
       "Yes.",
-      "Most businesses with more than a couple of phones use a PBX of some kind.",
+      "Many businesses with more than a couple of phones use a PBX of some kind.",
       "What's changed is where it lives.",
       "Many now use a hosted PBX instead of a cabinet on site.",
     ],
@@ -270,8 +270,8 @@ const faqs = [
   {
     q: "Does a small business need a PBX?",
     a: [
-      "If more than one person answers calls, you'll benefit from what a PBX does: one main number, extensions, transfers, menus and shared voicemail.",
-      "A hosted PBX gives a small business all of that without buying a system.",
+      "If more than one person answers calls, you'll likely benefit from what a PBX does: one main number, extensions, transfers, menus and shared voicemail.",
+      "A hosted PBX gives a small business all of that without buying and maintaining an on-site system.",
     ],
   },
   {
@@ -620,13 +620,13 @@ export default function PbxPhoneSystemPost() {
 
                 <h3 id="lines-vs-extensions">Do you need a separate phone line for every employee?</h3>
                 <p>Not necessarily.</p>
-                <p>Three things get mixed up a lot:</p>
+                <p>Three things often get mixed up:</p>
                 <ul className="ul">
                   <li>
                     <strong>Phone numbers</strong> are what customers dial. You might have one main number, or a direct number for some people.
                   </li>
                   <li>
-                    <strong>Extensions</strong> are internal. Every person or desk can have one, and they cost nothing in outside lines.
+                    <strong>Extensions</strong> are internal. Every person or desk can have one, and they don&apos;t use up outside lines.
                   </li>
                   <li>
                     <strong>Simultaneous calls</strong> (sometimes called lines, channels or call paths) are how many outside calls can happen at the same
@@ -688,12 +688,12 @@ export default function PbxPhoneSystemPost() {
                 <p>A few more words that come up a lot:</p>
                 <ul className="ul">
                   <li>
-                    <strong>VoIP</strong> is the technology that carries voice over the internet. A hosted PBX uses VoIP, and so does an IP PBX. Our guide to{" "}
-                    {/* TODO link /blog/what-is-voip when live */}what VoIP is explains it in plain English.
+                    <strong>VoIP</strong> is the technology that carries voice over the internet. A hosted PBX uses VoIP, and so does an IP PBX. Our upcoming guide to{" "}
+                    {/* TODO link /blog/what-is-voip when live */}what VoIP is will explain it in plain English.
                   </li>
                   <li>
                     <strong>Hosted PBX:</strong> at Atlantis, we describe a hosted PBX as a complete business phone system that runs in the cloud instead of
-                    on equipment in your office. It handles everything a traditional PBX does, including extensions, menus, transfers and call routing.
+                    on equipment in your office. It handles the core jobs of a traditional PBX, including extensions, menus, transfers and call routing.
                     You&apos;ll also hear it called a cloud PBX or virtual PBX.
                   </li>
                   <li>
@@ -705,7 +705,7 @@ export default function PbxPhoneSystemPost() {
                   </li>
                 </ul>
                 <p>
-                  For a deeper comparison of a system you own against a hosted one, see our upcoming guide to{" "}
+                  A deeper comparison of a system you own against a hosted one will be in our upcoming guide to{" "}
                   {/* TODO link /blog/on-premise-pbx when live */}on-site PBX vs cloud.
                 </p>
 
@@ -714,10 +714,10 @@ export default function PbxPhoneSystemPost() {
                   <span className="n">04</span>PBX Features That Actually Matter for a Small Business
                 </h2>
                 <p className="answer">
-                  <strong>Most PBX systems list dozens of features.</strong>
+                  <strong>Many PBX systems list dozens of features.</strong>
                 </p>
                 <p>
-                  <strong>For most small businesses, a handful do the real work, and each one solves a specific problem.</strong>
+                  <strong>For many small businesses, a handful do the real work, and each one solves a specific problem.</strong>
                 </p>
                 <div className="tbl">
                   <table>
@@ -802,7 +802,7 @@ export default function PbxPhoneSystemPost() {
                   </li>
                   <li>
                     <strong>Hosted PBX:</strong> the provider runs the central system. You still need working phones or apps, a reliable internet connection,
-                    and someone who handles day-to-day changes like adding a new starter.
+                    and someone who handles day-to-day changes like adding a new employee.
                   </li>
                   <li>
                     <strong>Existing PBX with SIP trunks:</strong> the provider handles the lines, but the PBX is still yours to maintain.
@@ -817,7 +817,7 @@ export default function PbxPhoneSystemPost() {
                 <p className="answer">
                   <strong>Older PBX systems don&apos;t stop working on a set date.</strong>
                 </p>
-                <p>But three changes are making some of them harder to keep, and they&apos;re all happening at once.</p>
+                <p>But three changes are making some of them harder to keep, and they&apos;re happening around the same time.</p>
 
                 <h3 id="manufacturer-support">1. Changes to manufacturer support</h3>
                 <p>Some of the best-known names in business phone systems have changed how they sell and support on-site systems.</p>
@@ -844,7 +844,7 @@ export default function PbxPhoneSystemPost() {
                 <p>
                   Our upcoming guides to {/* TODO link /blog/nec-phone-systems when live */}NEC,{" "}
                   {/* TODO link /blog/nortel-phone-systems when live */}Nortel and {/* TODO link /blog/avaya-business-phone-system when live */}Avaya
-                  systems cover each brand in detail.
+                  systems will cover each brand in detail.
                 </p>
 
                 <h3 id="copper-retirement">2. Copper phone lines are being retired</h3>
@@ -857,7 +857,7 @@ export default function PbxPhoneSystemPost() {
                 </p>
                 <p>AT&amp;T estimated about 184,000 residential and 15,000 business customers could be affected.</p>
                 <p>
-                  The FCC <Ext href={src.fccAttCa}>said the applications would be deemed granted on June 29, 2026</Ext> unless it acted, and they were.
+                  The FCC <Ext href={src.fccAttCa}>said the applications would be deemed granted on June 29, 2026</Ext> unless it acted.
                 </p>
                 <p>
                   The California Public Utilities Commission has <Ext href={src.cpucReview}>asked the FCC to review that decision</Ext> and publishes{" "}
@@ -877,7 +877,7 @@ export default function PbxPhoneSystemPost() {
 
                 <h3 id="911-rules">3. Federal 911 rules for multi-line phone systems</h3>
                 <p>If someone in your office needs emergency help, they should be able to dial 911 without first dialing 9 or any other number.</p>
-                <p>Two federal laws cover this for phone systems with multiple lines, which includes almost every PBX.</p>
+                <p>Two federal laws cover this for phone systems with multiple lines, which includes most PBX systems.</p>
                 <ul className="ul">
                   <li>
                     <strong>Kari&apos;s Law</strong> requires covered systems to allow <Ext href={src.fccMlts}>direct 911 dialing and send a notification</Ext>{" "}
@@ -895,7 +895,7 @@ export default function PbxPhoneSystemPost() {
                 <p>Ask your provider which federal, state and local requirements apply to your business.</p>
                 <p>
                   The FCC&apos;s <Ext href={src.fccMltsFaq}>frequently asked questions</Ext> explain who is responsible, and our upcoming guide to{" "}
-                  {/* TODO link /blog/voip-911 when live */}VoIP 911 covers the setup.
+                  {/* TODO link /blog/voip-911 when live */}VoIP 911 will cover the setup.
                 </p>
                 <div className="warn" role="note">
                   <span className="lbl">
@@ -911,7 +911,7 @@ export default function PbxPhoneSystemPost() {
                   <span className="n">07</span>Before You Replace a PBX, Find Every Line
                 </h2>
                 <p className="answer">
-                  <strong>The most common mistake when replacing a PBX is moving the phones and forgetting the other things that use the phone lines.</strong>
+                  <strong>A common mistake when replacing a PBX is moving the phones and forgetting the other things that use the phone lines.</strong>
                 </p>
                 <p>Desk phones are easy to count.</p>
                 <p>The devices that quietly dial out once a month are not.</p>
@@ -939,8 +939,8 @@ export default function PbxPhoneSystemPost() {
                   the monitoring arrangement, and verified by the right contractor before the old service is disconnected.
                 </p>
                 <p>
-                  Our {/* TODO link /blog/analog-telephone-adapter when live */}analog telephone adapter guide explains how older devices can keep working on a
-                  modern system.
+                  Our upcoming {/* TODO link /blog/analog-telephone-adapter when live */}analog telephone adapter guide will explain how older devices can keep
+                  working on a modern system.
                 </p>
                 <div className="icta">
                   <div>
@@ -998,7 +998,7 @@ export default function PbxPhoneSystemPost() {
                     <div>
                       <b>Check the network.</b>
                       <p>VoIP calls need a stable internet connection, a router that handles voice well and, often, network switches that power the phones.</p>
-                      <p>Our upcoming guide to {/* TODO link /blog/voip-routers when live */}VoIP routers covers what to look for.</p>
+                      <p>Our upcoming guide to {/* TODO link /blog/voip-routers when live */}VoIP routers will cover what to look for.</p>
                     </div>
                   </li>
                   <li className="step">
@@ -1038,7 +1038,7 @@ export default function PbxPhoneSystemPost() {
                   <p>Don&apos;t cancel your old phone service or numbers until the transfer is coordinated and the new setup is verified.</p>
                 </div>
                 <p>
-                  Atlantis follows four stages on every <Link href="/hosted-voip-pbx">hosted PBX</Link> move: review, configure, ship and go live.
+                  Atlantis follows four stages on a <Link href="/hosted-voip-pbx">hosted PBX</Link> move: review, configure, ship and go live.
                 </p>
                 <p>We build the menus, ring groups and hours, test each phone and route before shipping, and the phones arrive set up and ready.</p>
                 <p>
@@ -1068,7 +1068,7 @@ export default function PbxPhoneSystemPost() {
                   <span className="n">10</span>Questions to Ask Any PBX Provider
                 </h2>
                 <p className="answer">
-                  <strong>These questions will tell you quickly whether a provider has done this before.</strong>
+                  <strong>These questions can quickly show whether a provider has done this before.</strong>
                 </p>
                 <Tick items={providerQuestions} />
                 <p>
@@ -1083,7 +1083,7 @@ export default function PbxPhoneSystemPost() {
                 <p className="answer">
                   <strong>Use this worksheet to record everything connected to your phone system before you change anything.</strong>
                 </p>
-                <p>It&apos;s the same information we ask for at the start of every switch, so filling it in also makes any quote faster and more accurate.</p>
+                <p>It&apos;s the same information we ask for at the start of a switch, so filling it in can also make a quote faster and more accurate.</p>
                 <Figure
                   src="/images/blog/pbx-phone-system-inventory-worksheet.webp"
                   alt="The printable Phone System Inventory Worksheet on a desk next to an office phone"
@@ -1249,7 +1249,7 @@ export default function PbxPhoneSystemPost() {
               <p className="disc">
                 Published {publishedLabel}. Manufacturer support, carrier plans and 911 rules change, so check the linked sources and your own provider for
                 the latest. Nothing here is legal advice. Spotted an error? Tell us at <a href={`mailto:${business.email}`}>{business.email}</a> and
-                we&apos;ll fix it.
+                we&apos;ll look into it.
               </p>
             </div>
           </div>

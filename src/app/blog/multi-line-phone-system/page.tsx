@@ -158,7 +158,7 @@ const lineKinds: Row[] = [
 
 const callerGets: Row[] = [
   ["A busy signal", "Like the business is closed or doesn't want the call. Some won't try again", "Rarely a good choice for a business number"],
-  ["Ringing with no answer", "Like nobody is there", "Never on its own. Set a time limit and a next step"],
+  ["Ringing with no answer", "Like nobody is there", "Not on its own. Set a time limit and a next step"],
   ["The next free phone (ring group or hunt group)", "Their call is picked up by whoever is free", "Several people can handle the same kinds of calls"],
   ["A queue with a message", "They know they're waiting and that someone will answer", "Calls come in bursts and callers will wait a short time"],
   ["A phone menu (auto attendant)", "They choose where to go and reach the right person faster", "Different people handle sales, service, billing or locations"],
@@ -209,7 +209,7 @@ const teamFeatures: Row[] = [
   ],
   ["Call park", 'Put a call "in a parking spot" so someone at another phone can pick it up', "Pro and up"],
   ["Call pickup", "Answer a coworker's ringing phone from your own desk", "Pro and up"],
-  ["Intercom and paging", "Speak to a desk phone directly, or make an announcement across phones", "Pro and up"],
+  ["Intercom and paging", "Speak to a desk phone directly, or make an announcement across phones", "Intercom and phone paging Pro and up; overhead paging is an add-on"],
   ["Call queues", "Hold callers in line, with a message, until someone is free", "Premium and up"],
   ["Mobile and desktop apps", "Answer the business number on a cell phone or laptop, away from the desk", "Mobile app on every plan, desktop app from Pro"],
   ["Key system emulation", "Line buttons that work like a traditional key system, for teams used to them", "Enterprise"],
@@ -279,7 +279,7 @@ const faqs: FaqItem[] = [
     ],
   },
   {
-    q: "Does buying a four-line phone give me four phone lines?",
+    q: "Does buying a 4-line phone give me four phone lines?",
     a: [
       "Not necessarily.",
       'A phone\'s "lines" describe what the handset can do.',
@@ -312,7 +312,7 @@ const faqs: FaqItem[] = [
     a: [
       "Not exactly.",
       '"Multi-line" describes the ability to handle several calls at once.',
-      "A PBX is one kind of system that does it, and today it's the most common kind.",
+      "A PBX is one kind of system that does it, and today it's a common one.",
     ],
     more: (
       <>
@@ -539,7 +539,7 @@ export default function MultiLinePhoneSystemPost() {
                 <div className="quick" role="note">
                   <span className="tag">The short version</span>
                   <ol className="qsteps">
-                    <li>A multi-line phone system lets your business take more than one call at once and share those calls across a team.</li>
+                    <li>A multi line phone system lets your business take more than one call at once and share those calls across a team.</li>
                     <li>
                       A phone number, an extension, a call path and a button on a desk phone are four different things. Find out which one you&apos;re short of
                       before you buy anything.
@@ -570,7 +570,7 @@ export default function MultiLinePhoneSystemPost() {
                 </p>
                 <p>That&apos;s why federal 911 rules for business phone systems use the same term, which we cover below.</p>
                 <p>
-                  <strong>Multi-line phone system vs PBX:</strong> &quot;multi-line&quot; describes what the system can do, which is handle several calls at
+                  <strong>Multi line phone system vs PBX:</strong> &quot;multi-line&quot; describes what the system can do, which is to handle several calls at
                   once.
                 </p>
                 <p>At Atlantis, we define a PBX as the system that runs your business calls: extensions, menus, transfers and call routing.</p>
@@ -586,7 +586,7 @@ export default function MultiLinePhoneSystemPost() {
                 <p className="answer">
                   <strong>When someone says &quot;line&quot;, they could mean a phone number, an extension, a call path or a button on a desk phone.</strong>
                 </p>
-                <p>These are four different things, and mixing them up is one of the most common reasons businesses buy the wrong fix.</p>
+                <p>These are four different things, and mixing them up is a common reason businesses buy the wrong fix.</p>
                 <Figure
                   src="/images/blog/multi-line-phone-system-four-kinds-of-line.webp"
                   alt="Four things people call a line: a phone number customers dial, an extension inside the office, a call path for calls at the same time, and a line key on a desk phone"
@@ -645,7 +645,7 @@ export default function MultiLinePhoneSystemPost() {
                 <p>Each outside line had its own button and its own connection, so adding a line meant new wiring and sometimes new phones.</p>
 
                 <h3 id="now">Now: shared capacity and call routing</h3>
-                <p>Today most multi-line systems are a PBX, either equipment at your office or a hosted system in the cloud.</p>
+                <p>Today many multi-line systems are a PBX, either equipment at your office or a hosted system in the cloud.</p>
                 <p>Calls arrive over SIP trunks, the internet or phone company lines, and the system decides where each one goes.</p>
                 <p>
                   Here&apos;s what can happen when three customers call your main number at the same moment, in a setup with enough capacity, two people free
@@ -655,7 +655,7 @@ export default function MultiLinePhoneSystemPost() {
                   <li className="step">
                     <div>
                       <b>All three calls reach your main number.</b>
-                      <p>The system checks it has room for three outside calls at once.</p>
+                      <p>The system checks that it has room for three outside calls at once.</p>
                     </div>
                   </li>
                   <li className="step">
@@ -751,8 +751,8 @@ export default function MultiLinePhoneSystemPost() {
                 <p>They don&apos;t need three phone numbers.</p>
                 <p>They need a system that can take all three calls and give each caller a sensible next step.</p>
                 <p>
-                  Atlantis also offers an AI receptionist as an add-on for businesses that want overflow calls answered, as long as it&apos;s set up for what
-                  that business actually needs.
+                  Atlantis also offers an AI receptionist as an add-on for businesses that want overflow calls answered. It works best when it&apos;s set up
+                  for what that business actually needs.
                 </p>
                 <p>
                   See how Atlantis sets up phones for different <Link href="/industries">industries</Link>, and our upcoming guide to{" "}
@@ -796,7 +796,7 @@ export default function MultiLinePhoneSystemPost() {
                 </p>
                 <p>
                   For step-by-step help using these features at the desk, see our upcoming guide on{" "}
-                  {/* TODO link /blog/how-to-operate-a-multi-line-phone-system when live */}how to operate a multi-line phone system.
+                  {/* TODO link /blog/how-to-operate-a-multi-line-phone-system when live */}how to operate a multi line phone system.
                 </p>
 
                 {/* 07 */}
@@ -830,7 +830,7 @@ export default function MultiLinePhoneSystemPost() {
                   <li className="step">
                     <div>
                       <b>Check your call logs.</b>
-                      <p>Most systems show call history, so you can see when several calls overlapped.</p>
+                      <p>Many systems show call history, so you can see when several calls overlapped.</p>
                     </div>
                   </li>
                   <li className="step">
@@ -1011,7 +1011,7 @@ export default function MultiLinePhoneSystemPost() {
 
                 {/* 11 */}
                 <h2 id="911">
-                  <span className="n">11</span>911 and Multi-Line Phone Systems
+                  <span className="n">11</span>911 and Multi Line Phone Systems
                 </h2>
                 <p className="answer">
                   <strong>When you choose or upgrade a business phone system in the US, ask how it handles emergency calls.</strong>
@@ -1034,7 +1034,7 @@ export default function MultiLinePhoneSystemPost() {
                   </li>
                 </ul>
                 <p>
-                  These requirements generally apply to systems made, sold, leased or installed after <Ext href={src.cfr917}>February 16, 2020</Ext>.
+                  Direct dialing and notification generally apply to systems made, sold, leased or installed after <Ext href={src.cfr917}>February 16, 2020</Ext>. The location rules came later, in January 2021 for fixed phones and January 2022 for phones that can move.
                 </p>
                 <p>Ask your provider how they apply to your system, including staff who work remotely or move between locations.</p>
                 <p>
@@ -1063,7 +1063,7 @@ export default function MultiLinePhoneSystemPost() {
                 </ul>
                 <p>
                   If you&apos;re a small business getting ready to buy, our upcoming guides to{" "}
-                  {/* TODO link /blog/multi-line-phone-systems-small-business when live */}the multi-line phone systems small business teams actually need,{" "}
+                  {/* TODO link /blog/multi-line-phone-systems-small-business when live */}the multi line phone systems small business teams actually need,{" "}
                   {/* TODO link /blog/2-line-phone-system when live */}whether a 2-line phone system is enough and{" "}
                   {/* TODO link /blog/small-office-phone-systems when live */}small office phone systems go into plans and phones.
                 </p>
@@ -1093,8 +1093,8 @@ export default function MultiLinePhoneSystemPost() {
                   <p>You need to know where your calls go and what happens when your team is busy.</p>
                   <p>Atlantis Utility is based in Ventura, California, and our roots in business phone systems go back to 1984.</p>
                   <p>
-                    We set up <Link href="/business-phone-systems">multi-line business phone systems</Link> around how your team actually works, build your
-                    menus, ring groups and queues, and test every phone and call route before anything ships.
+                    We set up <Link href="/business-phone-systems">multi line business phone systems</Link> around how your team actually works, build your
+                    menus, ring groups and queues, and set up and test your phones before they ship.
                   </p>
                   <p>We support businesses across the United States.</p>
                   <p>
@@ -1121,7 +1121,7 @@ export default function MultiLinePhoneSystemPost() {
             <div className="rel-h">
               <div>
                 <span className="eyebrow">Keep reading</span>
-                <h2 id="pbx-rel">More guides for handling every call</h2>
+                <h2 id="pbx-rel">More guides on handling business calls</h2>
               </div>
               <Link className="btn btn-ink" href="/blog">
                 All guides
@@ -1178,7 +1178,7 @@ export default function MultiLinePhoneSystemPost() {
             <div className="final-in">
               <div>
                 <h2 id="pbx-final">
-                  Want every caller to reach someone? <b>Start with what they hear today.</b>
+                  Want more callers to reach someone? <b>Start with what they hear today.</b>
                 </h2>
                 <p>
                   Run the free Rush Hour Call Test, then talk to us about what you found.

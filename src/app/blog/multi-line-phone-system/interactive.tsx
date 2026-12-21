@@ -140,13 +140,13 @@ const BUSY: Record<BusyV, { title: string; body: string; checks: string[] }> = {
   },
   unsure: {
     title: "Start with a quick test",
-    body: "You can find out in about ten minutes.",
+    body: "You can find out in about ten to fifteen minutes.",
     checks: ["Run the Rush Hour Call Test below with a few coworkers"],
   },
 };
 
 const AFTER: Record<AfterV, string> = {
-  greet: "After hours looks good. Check the greeting still has the right hours and next step.",
+  greet: "After hours looks good. Check that the greeting still has the right hours and next step.",
   vm: "After hours, check the greeting tells callers your hours and when they will hear back, and that someone owns the voicemail box.",
   ring: "After hours, set a closing greeting with your hours and a next step, so callers are not left ringing.",
   unsure: "After hours, make an agreed test call after closing to hear what callers get.",
@@ -260,7 +260,7 @@ export function NextCaller() {
 const counters = [
   { id: "e-in", label: "Incoming calls being answered", note: "At the same moment, during your busiest hour", start: 2 },
   { id: "e-out", label: "Outgoing calls", note: "Callbacks, confirmations and other calls your team makes", start: 1 },
-  { id: "e-q", label: "Callers waiting in a queue", note: "On most systems, they still use a call path", start: 2 },
+  { id: "e-q", label: "Callers waiting in a queue", note: "On many systems, they still use a call path", start: 2 },
   { id: "e-fw", label: "Calls forwarded to cell phones", note: "Each one can use two call paths, one in and one out", start: 0 },
 ] as const;
 
@@ -363,7 +363,7 @@ export function Estimator() {
         <div className="tool-foot">
           <small>
             An educational estimate only. Conferences, held calls and different services can use capacity differently. Confirm the number with your
-            provider. Bandwidth uses about 100 Kbps each way per call.
+            provider. Bandwidth assumes about 100 Kbps each way per call.
           </small>
           <Link className="btn btn-grad" href="/contact-us">
             Check it with our team
