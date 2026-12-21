@@ -15,8 +15,8 @@ export const managedIt = {
     body: "Your phones, computers and Wi-Fi all depend on the same network. Atlantis looks after it day to day, so when something stops working you make one call to a team that has your setup documented.",
   },
   photo: {
-    src: "/images/managed-it-technician-walking-owner-through-network.jpg",
-    alt: "IT technician walking a business owner through the equipment in their network rack",
+    src: "/images/about-team-reviewing-network-server-room.jpg",
+    alt: "IT technician and a business owner reviewing their network beside the server racks",
   },
   banner: { src: "/images/managed-it-team-reviewing-network-on-laptop-wide.jpg", alt: "IT team reviewing a network diagram on a laptop", position: "object-[70%_40%]" },
 
