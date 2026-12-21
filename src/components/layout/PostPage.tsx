@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { BlogServices } from "@/components/sections/BlogServices";
 import { ContactCard } from "@/components/sections/ContactCard";
 import { PageHero } from "@/components/sections/PageHero";
 import { PostCard } from "@/components/sections/PostCard";
@@ -45,13 +46,13 @@ function renderBlock(block: Block, i: number) {
   switch (block.type) {
     case "h2":
       return (
-        <h2 key={i} className="mt-12 font-display text-title-lg font-bold text-ink first:mt-0">
+        <h2 key={i} data-reveal="lines" className="mt-12 font-display text-title-lg font-bold text-ink first:mt-0">
           {block.text}
         </h2>
       );
     case "ul":
       return (
-        <ul key={i} className="mt-4 space-y-2 pl-6 marker:text-brand list-disc">
+        <ul key={i} data-reveal="fade" className="mt-4 space-y-2 pl-6 marker:text-brand list-disc">
           {block.items.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -126,10 +127,12 @@ export function PostPage({ slug }: { slug: string }) {
           <div className="mt-8 border-t border-line pt-8">{post.body.map(renderBlock)}</div>
         </article>
 
-        <aside aria-label="Contact Atlantis" className="lg:sticky lg:top-28 lg:self-start">
+        <aside data-reveal="fade" aria-label="Contact Atlantis" className="lg:sticky lg:top-28 lg:self-start">
           <ContactCard title="Talk to an Atlantis specialist" />
         </aside>
       </div>
+
+      <BlogServices slug={post.slug} />
 
       <section aria-labelledby="related-title" className="bg-sand py-20 lg:py-24">
         <div className="container-page">

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { BlogServices } from "@/components/sections/BlogServices";
 import { PageShell } from "@/components/layout/PageShell";
 import { postMetadata } from "@/components/layout/PostPage";
 import { getPost, postPath } from "@/content/posts";
@@ -87,7 +88,7 @@ const CheckCircle = () => (
 
 function Figure({ src, alt, children }: { src: string; alt: string; children: ReactNode }) {
   return (
-    <figure>
+    <figure data-reveal="fade">
       <Image src={src} alt={alt} width={1600} height={900} unoptimized />
       <figcaption>{children}</figcaption>
     </figure>
@@ -433,7 +434,6 @@ export default function PbxPhoneSystemPost() {
                   </span>
                   <span>21 min read</span>
                   <span>By the Atlantis team</span>
-                  {/* "Reviewed by" byline and reviewedBy schema removed until Baljinder Singh has reviewed this post. */}
                 </div>
                 <div className="ctas">
                   <Link className="btn btn-grad" href="/contact-us">
@@ -445,7 +445,7 @@ export default function PbxPhoneSystemPost() {
                   </a>
                 </div>
               </div>
-              <div className="hero-img">
+              <div data-intro className="hero-img">
                 <Image
                   src="/images/blog/pbx-phone-system-keep-or-replace.jpg"
                   alt="A technician working on a business phone system rack, with two choices: keep it if it is supported and reliable, or replace it if it is holding you back"
@@ -489,7 +489,7 @@ export default function PbxPhoneSystemPost() {
                 <p>It&apos;s &quot;can the one we have still do what we need?&quot;</p>
                 <p>This guide will help you answer that.</p>
 
-                <div className="quick" role="note">
+                <div data-reveal="fade" className="quick" role="note">
                   <span className="tag">The short version</span>
                   <ol className="qsteps">
                     <li>A PBX gives your team extensions, menus, transfers and voicemail on shared outside lines.</li>
@@ -501,7 +501,7 @@ export default function PbxPhoneSystemPost() {
                 </div>
 
                 {/* 01 */}
-                <h2 id="what-is-a-pbx-phone-system">
+                <h2 data-reveal="lines" id="what-is-a-pbx-phone-system">
                   <span className="n">01</span>What Is a PBX Phone System?
                 </h2>
                 <p className="answer">
@@ -524,7 +524,7 @@ export default function PbxPhoneSystemPost() {
                 <p>If you&apos;ve called a company, heard &quot;press 2 for service,&quot; and been put through to someone&apos;s desk, you&apos;ve used their PBX.</p>
 
                 {/* 02 */}
-                <h2 id="how-a-pbx-works">
+                <h2 data-reveal="lines" id="how-a-pbx-works">
                   <span className="n">02</span>How a PBX Phone System Works
                 </h2>
                 <p className="answer">
@@ -629,7 +629,7 @@ export default function PbxPhoneSystemPost() {
                 </p>
 
                 {/* 03 */}
-                <h2 id="types-of-pbx">
+                <h2 data-reveal="lines" id="types-of-pbx">
                   <span className="n">03</span>The Four Types of PBX Phone Systems
                 </h2>
                 <p className="answer">
@@ -645,7 +645,7 @@ export default function PbxPhoneSystemPost() {
                 >
                   Four arrangements, one job: getting every call to the right person.
                 </Figure>
-                <div className="tbl">
+                <div data-reveal="fade" className="tbl">
                   <table>
                     <caption className="sr">The four types of PBX phone systems compared</caption>
                     <thead>
@@ -693,7 +693,7 @@ export default function PbxPhoneSystemPost() {
                 </p>
 
                 {/* 04 */}
-                <h2 id="pbx-features">
+                <h2 data-reveal="lines" id="pbx-features">
                   <span className="n">04</span>PBX Features That Actually Matter for a Small Business
                 </h2>
                 <p className="answer">
@@ -702,7 +702,7 @@ export default function PbxPhoneSystemPost() {
                 <p>
                   <strong>For many small businesses, a handful do the real work, and each one solves a specific problem.</strong>
                 </p>
-                <div className="tbl">
+                <div data-reveal="fade" className="tbl">
                   <table>
                     <caption className="sr">PBX features and the problem each one solves</caption>
                     <thead>
@@ -732,7 +732,7 @@ export default function PbxPhoneSystemPost() {
                 <p>If nobody can answer clearly, the features don&apos;t matter yet.</p>
 
                 {/* 05 */}
-                <h2 id="which-pbx-fits">
+                <h2 data-reveal="lines" id="which-pbx-fits">
                   <span className="n">05</span>Which Type of PBX Fits Your Business?
                 </h2>
                 <p className="answer">
@@ -741,7 +741,7 @@ export default function PbxPhoneSystemPost() {
                 <p>If your current system is supported, reliable and can connect to suitable lines, keeping it may make sense.</p>
                 <p>If it&apos;s struggling, losing support or holding your team back, a hosted PBX is often the simpler next step.</p>
                 <p>Start with the situation that sounds most like yours:</p>
-                <div className="tbl">
+                <div data-reveal="fade" className="tbl">
                   <table>
                     <caption className="sr">Which type of PBX fits which situation</caption>
                     <thead>
@@ -794,7 +794,7 @@ export default function PbxPhoneSystemPost() {
                 <p>Before choosing, ask any provider to spell out exactly what they manage and what stays with you.</p>
 
                 {/* 06 */}
-                <h2 id="three-changes">
+                <h2 data-reveal="lines" id="three-changes">
                   <span className="n">06</span>Three Changes Making Businesses Rethink Their Phone Systems
                 </h2>
                 <p className="answer">
@@ -895,7 +895,7 @@ export default function PbxPhoneSystemPost() {
                 </div>
 
                 {/* 07 */}
-                <h2 id="find-every-line">
+                <h2 data-reveal="lines" id="find-every-line">
                   <span className="n">07</span>Before You Replace a PBX, Find Every Line
                 </h2>
                 <p className="answer">
@@ -941,7 +941,7 @@ export default function PbxPhoneSystemPost() {
                 </div>
 
                 {/* 08 */}
-                <h2 id="how-to-switch">
+                <h2 data-reveal="lines" id="how-to-switch">
                   <span className="n">08</span>How to Switch From an Old PBX With Less Disruption
                 </h2>
                 <p className="answer">
@@ -1035,7 +1035,7 @@ export default function PbxPhoneSystemPost() {
                 </p>
 
                 {/* 09 */}
-                <h2 id="security-and-admin">
+                <h2 data-reveal="lines" id="security-and-admin">
                   <span className="n">09</span>Security and Admin: What Still Needs Looking After
                 </h2>
                 <p className="answer">
@@ -1052,7 +1052,7 @@ export default function PbxPhoneSystemPost() {
                 </p>
 
                 {/* 10 */}
-                <h2 id="questions-to-ask">
+                <h2 data-reveal="lines" id="questions-to-ask">
                   <span className="n">10</span>Questions to Ask Any PBX Provider
                 </h2>
                 <p className="answer">
@@ -1065,7 +1065,7 @@ export default function PbxPhoneSystemPost() {
                 </p>
 
                 {/* 11 */}
-                <h2 id="inventory-worksheet">
+                <h2 data-reveal="lines" id="inventory-worksheet">
                   <span className="n">11</span>Free Printable: Phone System Inventory Worksheet
                 </h2>
                 <p className="answer">
@@ -1078,7 +1078,7 @@ export default function PbxPhoneSystemPost() {
                 >
                   Two pages: your system on the first, every line on the second.
                 </Figure>
-                <div className="tbl">
+                <div data-reveal="fade" className="tbl">
                   <table>
                     <caption className="sr">What the inventory worksheet covers</caption>
                     <thead>
@@ -1101,7 +1101,7 @@ export default function PbxPhoneSystemPost() {
                   It also has a line-by-line check: each number, what it connects to, who is responsible, and a box to tick once the replacement has been
                   verified.
                 </p>
-                <div className="dl">
+                <div data-reveal="fade" className="dl">
                   <div>
                     <b>
                       <Icon>
@@ -1125,17 +1125,17 @@ export default function PbxPhoneSystemPost() {
                 <p>Please don&apos;t send passwords or full account numbers to anyone by email when you share it.</p>
 
                 {/* FAQ */}
-                <h2 id="faq">
+                <h2 data-reveal="lines" id="faq">
                   <span className="n">12</span>Frequently Asked Questions
                 </h2>
                 <Faq items={faqs} />
 
                 {/* 13 */}
-                <div className="help">
-                  <h2 id="how-atlantis-helps">
+                <div data-reveal="fade" className="help">
+                  <h2 data-reveal="lines" id="how-atlantis-helps">
                     <span className="n">13</span>Thinking About Replacing Your PBX?
                   </h2>
-                  <div className="proof">
+                  <div data-reveal="fade" className="proof">
                     <div>
                       <b>1984</b>
                       <span>Our business phone roots go back to</span>
@@ -1174,18 +1174,19 @@ export default function PbxPhoneSystemPost() {
         </section>
 
         {/* Related + sources */}
+        <BlogServices slug={slug} />
         <section className="rel-sec" aria-labelledby="pbx-rel">
           <div className="wrap">
             <div className="rel-h">
               <div>
                 <span className="eyebrow">Keep reading</span>
-                <h2 id="pbx-rel">More guides for your phone system</h2>
+                <h2 data-reveal="lines" id="pbx-rel">More guides for your phone system</h2>
               </div>
               <Link className="btn btn-ink" href="/blog">
                 All guides
               </Link>
             </div>
-            <div className="rel">
+            <div data-reveal="fade" className="rel">
               {related.map((r) => (
                 <Link key={r.href} className="rc" href={r.href}>
                   <span className="k">{r.k}</span>
@@ -1197,7 +1198,7 @@ export default function PbxPhoneSystemPost() {
             </div>
 
             <div className="refs">
-              <h2>Sources</h2>
+              <h2 data-reveal="lines">Sources</h2>
               <ol>
                 <li>
                   FCC, <Ext href={src.fccMlts}>Multi-line telephone systems: Kari&apos;s Law and RAY BAUM&apos;S Act 911 requirements</Ext>
@@ -1259,9 +1260,9 @@ export default function PbxPhoneSystemPost() {
         {/* Final call to action */}
         <section className="final" aria-labelledby="pbx-final">
           <div className="wrap">
-            <div className="final-in">
+            <div data-reveal="fade" className="final-in">
               <div>
-                <h2 id="pbx-final">
+                <h2 data-reveal="lines" id="pbx-final">
                   Not sure what to do with your phone system? <b>Start with what you have.</b>
                 </h2>
                 <p>

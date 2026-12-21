@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { BlogServices } from "@/components/sections/BlogServices";
 import { PageShell } from "@/components/layout/PageShell";
 import { postMetadata } from "@/components/layout/PostPage";
 import { getPost, postPath } from "@/content/posts";
@@ -328,7 +329,7 @@ export default function VoipServicesPost() {
                   </a>
                 </div>
               </div>
-              <div className="hero-img">
+              <div data-intro className="hero-img">
                 <Image
                   src="/images/blog/voip-services-business-owner-comparing-providers.webp"
                   alt="Business owner on a call comparing what each VoIP service plan includes"
@@ -371,7 +372,7 @@ export default function VoipServicesPost() {
                 <p>This guide helps you spot those differences before you sign.</p>
                 <p>We&apos;ll cover what VoIP services include, the main types, what to check, the questions to ask every provider and how to compare quotes fairly.</p>
 
-                <div className="quick" role="note">
+                <div data-reveal="fade" className="quick" role="note">
                   <span className="tag">The short version</span>
                   <p>
                     <strong>VoIP services are phone services that run over the internet instead of copper phone lines.</strong>
@@ -384,7 +385,7 @@ export default function VoipServicesPost() {
                 </div>
 
                 {/* 01 */}
-                <h2 id="what-are-voip-services">
+                <h2 data-reveal="lines" id="what-are-voip-services">
                   <span className="n">01</span>What Are VoIP Services?
                 </h2>
                 <p className="answer">
@@ -410,7 +411,7 @@ export default function VoipServicesPost() {
                 </p>
 
                 {/* 02 */}
-                <h2 id="what-voip-services-include">
+                <h2 data-reveal="lines" id="what-voip-services-include">
                   <span className="n">02</span>What Do VoIP Services for Business Include?
                 </h2>
                 <p className="answer">
@@ -421,7 +422,7 @@ export default function VoipServicesPost() {
                 </p>
                 <p>Here&apos;s what you&apos;ll usually see, and what to check on each one:</p>
 
-                <div className="tbl">
+                <div data-reveal="fade" className="tbl">
                   <table>
                     <thead>
                       <tr>
@@ -458,7 +459,7 @@ export default function VoipServicesPost() {
                 </div>
 
                 {/* 03 */}
-                <h2 id="types-of-voip-services">
+                <h2 data-reveal="lines" id="types-of-voip-services">
                   <span className="n">03</span>What Types of VoIP Services Are There?
                 </h2>
                 <p className="answer">
@@ -537,7 +538,7 @@ export default function VoipServicesPost() {
                 </p>
 
                 {/* 04 */}
-                <h2 id="voip-services-for-small-business">
+                <h2 data-reveal="lines" id="voip-services-for-small-business">
                   <span className="n">04</span>VoIP Services for Small Business: Start With Your Own Needs
                 </h2>
                 <p className="answer">
@@ -567,7 +568,7 @@ export default function VoipServicesPost() {
                 </p>
 
                 {/* 05 */}
-                <h2 id="what-to-look-for">
+                <h2 data-reveal="lines" id="what-to-look-for">
                   <span className="n">05</span>What to Look For in VoIP Services: 9 Things to Check
                 </h2>
                 <p>These are the checks that separate a VoIP service you&apos;ll be happy with from one you&apos;ll be trying to leave in a year.</p>
@@ -623,7 +624,7 @@ export default function VoipServicesPost() {
                   demo.
                 </p>
 
-                <figure>
+                <figure data-reveal="fade">
                   <Image
                     src="/images/blog/voip-services-calls-forwarded-to-cell.webp"
                     alt="Small business owner answering a business call on her cell while the office internet is down"
@@ -723,7 +724,7 @@ export default function VoipServicesPost() {
                 </p>
 
                 {/* 06 */}
-                <h2 id="questions-to-ask">
+                <h2 data-reveal="lines" id="questions-to-ask">
                   <span className="n">06</span>Questions to Ask Any VoIP Provider Before You Sign
                 </h2>
                 <p>Keep this list open on your next sales call. A provider worth working with will answer every one without hesitating.</p>
@@ -740,7 +741,7 @@ export default function VoipServicesPost() {
                 </div>
 
                 {/* 07 */}
-                <h2 id="compare-quotes">
+                <h2 data-reveal="lines" id="compare-quotes">
                   <span className="n">07</span>How to Compare VoIP Service Quotes Fairly
                 </h2>
                 <p className="answer">
@@ -748,7 +749,7 @@ export default function VoipServicesPost() {
                   to see which one really fits.
                 </p>
 
-                <figure>
+                <figure data-reveal="fade">
                   <Image
                     src="/images/blog/voip-services-comparing-quotes-side-by-side.webp"
                     alt="Two business owners comparing VoIP service quotes side by side"
@@ -779,7 +780,7 @@ export default function VoipServicesPost() {
                 </p>
 
                 {/* 08 */}
-                <h2 id="not-the-right-fit">
+                <h2 data-reveal="lines" id="not-the-right-fit">
                   <span className="n">08</span>Signs Your Current VoIP Service Isn&apos;t the Right Fit
                 </h2>
                 <p>Already on VoIP but not happy with it? You&apos;re not stuck. Here are a few signs it&apos;s time to look around:</p>
@@ -802,15 +803,15 @@ export default function VoipServicesPost() {
                 </p>
 
                 {/* 09 */}
-                <div className="help">
-                  <h2 id="how-atlantis-helps">
+                <div data-reveal="fade" className="help">
+                  <h2 data-reveal="lines" id="how-atlantis-helps">
                     <span className="n">09</span>How Atlantis Utility Can Help
                   </h2>
                   <p>
                     We&apos;ve been in business communications <Link href="/about-us">since 1984</Link>, and we&apos;ve worked with more than 1,000 businesses
                     across the US.
                   </p>
-                  <div className="proof">
+                  <div data-reveal="fade" className="proof">
                     <div>
                       <b>1984</b>
                       <span>In business communications since</span>
@@ -865,7 +866,7 @@ export default function VoipServicesPost() {
                 </div>
 
                 {/* FAQ */}
-                <h2 id="faq">
+                <h2 data-reveal="lines" id="faq">
                   <span className="n">10</span>Frequently Asked Questions
                 </h2>
                 <Faq items={faqs} />
@@ -875,18 +876,19 @@ export default function VoipServicesPost() {
         </section>
 
         {/* Related + sources */}
+        <BlogServices slug={slug} />
         <section className="rel-sec" aria-labelledby="avs-rel">
           <div className="wrap">
             <div className="rel-h">
               <div>
                 <span className="eyebrow">Keep reading</span>
-                <h2 id="avs-rel">More guides for your phones</h2>
+                <h2 data-reveal="lines" id="avs-rel">More guides for your phones</h2>
               </div>
               <Link className="btn btn-ink" href="/blog">
                 All guides
               </Link>
             </div>
-            <div className="rel">
+            <div data-reveal="fade" className="rel">
               {related.map((r) => (
                 <Link key={r.href} className="rc" href={r.href}>
                   <span className="k">{r.k}</span>
@@ -898,7 +900,7 @@ export default function VoipServicesPost() {
             </div>
 
             <div className="refs">
-              <h2>Sources</h2>
+              <h2 data-reveal="lines">Sources</h2>
               <ol>
                 <li>
                   Federal Communications Commission. <em>VoIP and 911 Service</em>. <Ext href={fcc.voip911}>fcc.gov</Ext>
@@ -929,9 +931,9 @@ export default function VoipServicesPost() {
         {/* Final call to action */}
         <section className="final" aria-labelledby="avs-final">
           <div className="wrap">
-            <div className="final-in">
+            <div data-reveal="fade" className="final-in">
               <div>
-                <h2 id="avs-final">
+                <h2 data-reveal="lines" id="avs-final">
                   Ready to compare? <b>Let&apos;s find the VoIP service that fits.</b>
                 </h2>
                 <p>

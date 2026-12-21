@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { BlogServices } from "@/components/sections/BlogServices";
 import { PageShell } from "@/components/layout/PageShell";
 import { postMetadata } from "@/components/layout/PostPage";
 import { getPost, postPath } from "@/content/posts";
@@ -21,8 +22,6 @@ export const metadata = postMetadata(slug);
 
 const published = "2026-12-21";
 const publishedLabel = "December 21, 2026";
-// The date Baljinder Singh reviewed the post. Leave it when the post is republished.
-const lastReviewed = "2026-12-18";
 const heroImage = "/images/blog/multi-line-phone-system-next-caller.jpg";
 
 const tel = `tel:${business.phone.tel}`;
@@ -78,7 +77,7 @@ const CheckCircle = () => (
 
 function Figure({ src, alt, children }: { src: string; alt: string; children: ReactNode }) {
   return (
-    <figure>
+    <figure data-reveal="fade">
       <Image src={src} alt={alt} width={1600} height={900} unoptimized />
       <figcaption>{children}</figcaption>
     </figure>
@@ -90,7 +89,7 @@ function Figure({ src, alt, children }: { src: string; alt: string; children: Re
 type Row = [string, ReactNode, ReactNode];
 function Table({ caption, labels, rows }: { caption: string; labels: [string, string, string]; rows: Row[] }) {
   return (
-    <div className="tbl">
+    <div data-reveal="fade" className="tbl">
       <table>
         <caption className="sr">{caption}</caption>
         <thead>
@@ -394,7 +393,6 @@ export default function MultiLinePhoneSystemPost() {
   const path = postPath(post);
   const url = absoluteUrl(path);
   const description = post.metaDescription ?? post.summary;
-  const ceoId = `${site.url}/about-us#ceo`;
 
   return (
     <PageShell
@@ -437,18 +435,6 @@ export default function MultiLinePhoneSystemPost() {
         {
           ...webPageSchema("WebPage", path, post.title, description),
           breadcrumb: { "@id": `${url}#breadcrumb` },
-          reviewedBy: { "@id": ceoId },
-          lastReviewed,
-        },
-        {
-          "@type": "Person",
-          "@id": ceoId,
-          name: "Baljinder Singh",
-          jobTitle: "CEO",
-          description:
-            "Nearly thirty years of technology experience, with a background in developing large systems and solving complex business challenges.",
-          url: absoluteUrl("/about-us#leadership"),
-          worksFor: { "@id": `${site.url}/#organization` },
         },
         breadcrumbSchema("/blog", { name: post.title, path }),
         {
@@ -484,13 +470,6 @@ export default function MultiLinePhoneSystemPost() {
                   </span>
                   <span>21 min read</span>
                   <span>By the Atlantis team</span>
-                  <span className="rv">
-                    <Icon>
-                      <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
-                      <path d="m16 9-5.5 5.5L8 12" />
-                    </Icon>
-                    Reviewed by <Link href="/about-us#leadership">Baljinder Singh, CEO</Link>
-                  </span>
                 </div>
                 <div className="ctas">
                   <Link className="btn btn-grad" href="/contact-us">
@@ -502,7 +481,7 @@ export default function MultiLinePhoneSystemPost() {
                   </a>
                 </div>
               </div>
-              <div className="hero-img">
+              <div data-intro className="hero-img">
                 <Image
                   src="/images/blog/multi-line-phone-system-next-caller.jpg"
                   alt="A team member on a call at his desk while line 2 rings, asking who answers the next caller"
@@ -536,7 +515,7 @@ export default function MultiLinePhoneSystemPost() {
                   your team is busy, and how to test your own phones before your next busy morning.
                 </p>
 
-                <div className="quick" role="note">
+                <div data-reveal="fade" className="quick" role="note">
                   <span className="tag">The short version</span>
                   <ol className="qsteps">
                     <li>A multi line phone system lets your business take more than one call at once and share those calls across a team.</li>
@@ -551,7 +530,7 @@ export default function MultiLinePhoneSystemPost() {
                 </div>
 
                 {/* 01 */}
-                <h2 id="what-is-a-multi-line-phone-system">
+                <h2 data-reveal="lines" id="what-is-a-multi-line-phone-system">
                   <span className="n">01</span>What Is a Multi Line Phone System?
                 </h2>
                 <p className="answer">
@@ -580,7 +559,7 @@ export default function MultiLinePhoneSystemPost() {
                 </p>
 
                 {/* 02 */}
-                <h2 id="what-line-means">
+                <h2 data-reveal="lines" id="what-line-means">
                   <span className="n">02</span>What Does &quot;Line&quot; Actually Mean?
                 </h2>
                 <p className="answer">
@@ -628,7 +607,7 @@ export default function MultiLinePhoneSystemPost() {
                 </p>
 
                 {/* 03 */}
-                <h2 id="how-it-works">
+                <h2 data-reveal="lines" id="how-it-works">
                   <span className="n">03</span>How a Multi Line Phone System Works
                 </h2>
                 <p className="answer">
@@ -703,7 +682,7 @@ export default function MultiLinePhoneSystemPost() {
                 </ul>
 
                 {/* 04 */}
-                <h2 id="next-caller">
+                <h2 data-reveal="lines" id="next-caller">
                   <span className="n">04</span>What Happens to the Caller Who Can&apos;t Get Through?
                 </h2>
                 <p className="answer">
@@ -734,7 +713,7 @@ export default function MultiLinePhoneSystemPost() {
                 </p>
 
                 {/* 05 */}
-                <h2 id="real-businesses">
+                <h2 data-reveal="lines" id="real-businesses">
                   <span className="n">05</span>What a Multi Line Phone System Looks Like in Real Businesses
                 </h2>
                 <p className="answer">
@@ -760,7 +739,7 @@ export default function MultiLinePhoneSystemPost() {
                 </p>
 
                 {/* 06 */}
-                <h2 id="team-features">
+                <h2 data-reveal="lines" id="team-features">
                   <span className="n">06</span>Features That Help a Team Share Calls
                 </h2>
                 <p className="answer">
@@ -800,7 +779,7 @@ export default function MultiLinePhoneSystemPost() {
                 </p>
 
                 {/* 07 */}
-                <h2 id="calls-at-once">
+                <h2 data-reveal="lines" id="calls-at-once">
                   <span className="n">07</span>How Many Calls at Once Do You Need?
                 </h2>
                 <p className="answer">
@@ -867,7 +846,7 @@ export default function MultiLinePhoneSystemPost() {
                 </p>
 
                 {/* 08 */}
-                <h2 id="busy-signals">
+                <h2 data-reveal="lines" id="busy-signals">
                   <span className="n">08</span>Why Are Callers Still Getting Busy Signals?
                 </h2>
                 <p className="answer">
@@ -893,7 +872,7 @@ export default function MultiLinePhoneSystemPost() {
                 </p>
 
                 {/* 09 */}
-                <h2 id="rush-hour-call-test">
+                <h2 data-reveal="lines" id="rush-hour-call-test">
                   <span className="n">09</span>The Rush Hour Call Test: Hear What Your Callers Hear
                 </h2>
                 <p className="answer">
@@ -912,7 +891,7 @@ export default function MultiLinePhoneSystemPost() {
                 <Figure src="/images/blog/multi-line-phone-system-rush-hour-call-test.webp" alt="The printable Rush Hour Call Test on an office desk">
                   One page: seven tests, what should happen, what did, and who fixes it.
                 </Figure>
-                <div className="dl" id="call-test-download">
+                <div data-reveal="fade" className="dl" id="call-test-download">
                   <div>
                     <b>
                       <Icon>
@@ -956,7 +935,7 @@ export default function MultiLinePhoneSystemPost() {
                 </div>
 
                 {/* 10 */}
-                <h2 id="traditional-vs-cloud">
+                <h2 data-reveal="lines" id="traditional-vs-cloud">
                   <span className="n">10</span>Traditional vs Cloud Multi Line Phone Systems
                 </h2>
                 <p className="answer">
@@ -965,7 +944,7 @@ export default function MultiLinePhoneSystemPost() {
                   </strong>
                 </p>
                 <p>The differences are where the system lives, who looks after it and how easily it grows.</p>
-                <div className="tbl">
+                <div data-reveal="fade" className="tbl">
                   <table>
                     <caption className="sr">Traditional key system vs PBX at your office vs hosted system</caption>
                     <thead>
@@ -1010,7 +989,7 @@ export default function MultiLinePhoneSystemPost() {
                 </p>
 
                 {/* 11 */}
-                <h2 id="911">
+                <h2 data-reveal="lines" id="911">
                   <span className="n">11</span>911 and Multi Line Phone Systems
                 </h2>
                 <p className="answer">
@@ -1050,7 +1029,7 @@ export default function MultiLinePhoneSystemPost() {
                 </div>
 
                 {/* 12 */}
-                <h2 id="questions-to-ask">
+                <h2 data-reveal="lines" id="questions-to-ask">
                   <span className="n">12</span>Questions to Ask Before You Choose a Multi Line Phone System
                 </h2>
                 <ul className="tick">
@@ -1069,17 +1048,17 @@ export default function MultiLinePhoneSystemPost() {
                 </p>
 
                 {/* FAQ */}
-                <h2 id="faq">
+                <h2 data-reveal="lines" id="faq">
                   <span className="n">13</span>Frequently Asked Questions
                 </h2>
                 <Faq items={faqs} />
 
                 {/* 14 */}
-                <div className="help">
-                  <h2 id="how-atlantis-helps">
+                <div data-reveal="fade" className="help">
+                  <h2 data-reveal="lines" id="how-atlantis-helps">
                     <span className="n">14</span>Is Your Phone System Making It Hard for Customers to Reach You?
                   </h2>
-                  <div className="proof">
+                  <div data-reveal="fade" className="proof">
                     <div>
                       <b>1984</b>
                       <span>Our business phone roots go back to</span>
@@ -1116,18 +1095,19 @@ export default function MultiLinePhoneSystemPost() {
         </section>
 
         {/* Related + sources */}
+        <BlogServices slug={slug} />
         <section className="rel-sec" aria-labelledby="pbx-rel">
           <div className="wrap">
             <div className="rel-h">
               <div>
                 <span className="eyebrow">Keep reading</span>
-                <h2 id="pbx-rel">More guides on handling business calls</h2>
+                <h2 data-reveal="lines" id="pbx-rel">More guides on handling business calls</h2>
               </div>
               <Link className="btn btn-ink" href="/blog">
                 All guides
               </Link>
             </div>
-            <div className="rel">
+            <div data-reveal="fade" className="rel">
               {related.map((r) => (
                 <Link key={r.href} className="rc" href={r.href}>
                   <span className="k">{r.k}</span>
@@ -1139,7 +1119,7 @@ export default function MultiLinePhoneSystemPost() {
             </div>
 
             <div className="refs">
-              <h2>Sources</h2>
+              <h2 data-reveal="lines">Sources</h2>
               <ol>
                 <li>
                   Cornell Legal Information Institute, <Ext href={src.cfr93}>47 CFR 9.3, Definitions, including &quot;multi-line telephone system&quot;</Ext>
@@ -1175,9 +1155,9 @@ export default function MultiLinePhoneSystemPost() {
         {/* Final call to action */}
         <section className="final" aria-labelledby="pbx-final">
           <div className="wrap">
-            <div className="final-in">
+            <div data-reveal="fade" className="final-in">
               <div>
-                <h2 id="pbx-final">
+                <h2 data-reveal="lines" id="pbx-final">
                   Want more callers to reach someone? <b>Start with what they hear today.</b>
                 </h2>
                 <p>

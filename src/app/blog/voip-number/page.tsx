@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { BlogServices } from "@/components/sections/BlogServices";
 import { PageShell } from "@/components/layout/PageShell";
 import { postMetadata } from "@/components/layout/PostPage";
 import { getPost, postPath } from "@/content/posts";
@@ -80,7 +81,7 @@ const WarnIcon = () => (
 
 function Figure({ src, alt, children }: { src: string; alt: string; children: ReactNode }) {
   return (
-    <figure>
+    <figure data-reveal="fade">
       <Image src={src} alt={alt} width={1600} height={900} unoptimized />
       <figcaption>{children}</figcaption>
     </figure>
@@ -251,7 +252,7 @@ export default function VoipNumberPost() {
                   </a>
                 </div>
               </div>
-              <div className="hero-img">
+              <div data-intro className="hero-img">
                 <Image
                   src="/images/blog/voip-number-one-number-rings-every-device.webp"
                   alt="One VoIP number ringing on a desk phone, a cell phone app and a laptop at the same time"
@@ -303,7 +304,7 @@ export default function VoipNumberPost() {
                   number you already have.
                 </p>
 
-                <div className="quick" role="note">
+                <div data-reveal="fade" className="quick" role="note">
                   <span className="tag">What is a VoIP number, in short?</span>
                   <p>A normal phone number that works over the internet.</p>
                   <p>Callers don&apos;t need anything special to reach it.</p>
@@ -313,7 +314,7 @@ export default function VoipNumberPost() {
                 </div>
 
                 {/* 01 */}
-                <h2 id="what-is-a-voip-number">
+                <h2 data-reveal="lines" id="what-is-a-voip-number">
                   <span className="n">01</span>What Is a VoIP Number?
                 </h2>
                 <p className="answer">
@@ -343,7 +344,7 @@ export default function VoipNumberPost() {
                 </p>
 
                 {/* 02 */}
-                <h2 id="what-does-a-voip-number-look-like">
+                <h2 data-reveal="lines" id="what-does-a-voip-number-look-like">
                   <span className="n">02</span>What Does a VoIP Number Look Like?
                 </h2>
                 <p className="answer">
@@ -359,7 +360,7 @@ export default function VoipNumberPost() {
                   belong to a real business.
                 </p>
 
-                <div className="tbl">
+                <div data-reveal="fade" className="tbl">
                   <table>
                     <thead>
                       <tr>
@@ -394,7 +395,7 @@ export default function VoipNumberPost() {
                 <p>Its own example of a vanity number is 1-800-FLOWERS.</p>
 
                 {/* 03 */}
-                <h2 id="how-does-a-voip-number-work">
+                <h2 data-reveal="lines" id="how-does-a-voip-number-work">
                   <span className="n">03</span>How Does a VoIP Number Work?
                 </h2>
                 <p className="answer">
@@ -447,7 +448,7 @@ export default function VoipNumberPost() {
                 </div>
 
                 {/* 04 */}
-                <h2 id="why-does-my-number-show-up-as-voip">
+                <h2 data-reveal="lines" id="why-does-my-number-show-up-as-voip">
                   <span className="n">04</span>Why Does My Number Show Up as VoIP?
                 </h2>
                 <p className="answer">
@@ -489,7 +490,7 @@ export default function VoipNumberPost() {
                 </p>
 
                 {/* 05 */}
-                <h2 id="fixed-vs-non-fixed-voip-numbers">
+                <h2 data-reveal="lines" id="fixed-vs-non-fixed-voip-numbers">
                   <span className="n">05</span>Fixed vs. Non-Fixed VoIP Numbers
                 </h2>
                 <p className="answer">
@@ -501,7 +502,7 @@ export default function VoipNumberPost() {
                   Google Voice as an example of non-fixed VoIP.
                 </p>
 
-                <div className="tbl">
+                <div data-reveal="fade" className="tbl">
                   <table className="first-blank">
                     <thead>
                       <tr>
@@ -535,7 +536,7 @@ export default function VoipNumberPost() {
                 <p>That usually means a number from a mobile carrier, the kind tied to a SIM card, which some sites trust more when they send security codes.</p>
 
                 {/* 06 */}
-                <h2 id="voip-vs-landline-vs-cell">
+                <h2 data-reveal="lines" id="voip-vs-landline-vs-cell">
                   <span className="n">06</span>VoIP Number vs. Landline vs. Cell Phone Number
                 </h2>
                 <p className="answer">
@@ -544,7 +545,7 @@ export default function VoipNumberPost() {
                   <strong>The differences are in how each one connects, where it can ring and what you can do with it.</strong>
                 </p>
 
-                <div className="tbl">
+                <div data-reveal="fade" className="tbl">
                   <table className="first-blank">
                     <thead>
                       <tr>
@@ -585,7 +586,7 @@ export default function VoipNumberPost() {
                 </p>
 
                 {/* 07 */}
-                <h2 id="what-is-a-voip-number-used-for">
+                <h2 data-reveal="lines" id="what-is-a-voip-number-used-for">
                   <span className="n">07</span>What Is a VoIP Number Used For?
                 </h2>
                 <p className="answer">
@@ -644,7 +645,7 @@ export default function VoipNumberPost() {
                 </p>
 
                 {/* 08 */}
-                <h2 id="how-many-phone-numbers">
+                <h2 data-reveal="lines" id="how-many-phone-numbers">
                   <span className="n">08</span>How Many Phone Numbers Does Your Business Really Need?
                 </h2>
                 <p className="answer">
@@ -658,7 +659,7 @@ export default function VoipNumberPost() {
 
                 <p>Four words get mixed up a lot when you compare providers, so here&apos;s what each one means:</p>
 
-                <div className="tbl">
+                <div data-reveal="fade" className="tbl">
                   <table>
                     <thead>
                       <tr>
@@ -714,7 +715,7 @@ export default function VoipNumberPost() {
                 </p>
 
                 {/* 09 */}
-                <h2 id="voip-number-texting">
+                <h2 data-reveal="lines" id="voip-number-texting">
                   <span className="n">09</span>Can a VoIP Number Send and Receive Texts?
                 </h2>
                 <p className="answer">
@@ -780,7 +781,7 @@ export default function VoipNumberPost() {
                 </p>
 
                 {/* 10 */}
-                <h2 id="banks-and-apps-reject-voip-numbers">
+                <h2 data-reveal="lines" id="banks-and-apps-reject-voip-numbers">
                   <span className="n">10</span>Why Do Some Banks and Apps Reject VoIP Numbers?
                 </h2>
                 <p className="answer">
@@ -807,7 +808,7 @@ export default function VoipNumberPost() {
                 </p>
 
                 {/* 11 */}
-                <h2 id="voip-number-scammer">
+                <h2 data-reveal="lines" id="voip-number-scammer">
                   <span className="n">11</span>What Is a VoIP Number Scammer, and Should You Worry?
                 </h2>
                 <p className="answer">
@@ -860,7 +861,7 @@ export default function VoipNumberPost() {
                 <p>That&apos;s a separate problem with its own fixes, and we&apos;ll cover it in its own guide.</p>
 
                 {/* 12 */}
-                <h2 id="internet-or-power-outage">
+                <h2 data-reveal="lines" id="internet-or-power-outage">
                   <span className="n">12</span>What Happens to a VoIP Number if the Internet or Power Goes Out?
                 </h2>
                 <p className="answer">
@@ -897,7 +898,7 @@ export default function VoipNumberPost() {
                 </div>
 
                 {/* 13 */}
-                <h2 id="keep-your-business-number">
+                <h2 data-reveal="lines" id="keep-your-business-number">
                   <span className="n">13</span>Can You Keep Your Existing Business Number?
                 </h2>
                 <p className="answer">
@@ -954,7 +955,7 @@ export default function VoipNumberPost() {
                 </div>
 
                 {/* 14 */}
-                <h2 id="voip-number-911">
+                <h2 data-reveal="lines" id="voip-number-911">
                   <span className="n">14</span>Do VoIP Numbers Work With 911?
                 </h2>
                 <p className="answer">
@@ -987,7 +988,7 @@ export default function VoipNumberPost() {
                 </p>
 
                 {/* 15 */}
-                <h2 id="voip-number-cost">
+                <h2 data-reveal="lines" id="voip-number-cost">
                   <span className="n">15</span>How Much Does a VoIP Number Cost?
                 </h2>
                 <p className="answer">
@@ -1058,7 +1059,7 @@ export default function VoipNumberPost() {
                 <p>We&apos;d still rather talk with you first, because the right setup depends on how your calls actually come in.</p>
 
                 {/* 16 */}
-                <h2 id="planning-checklist">
+                <h2 data-reveal="lines" id="planning-checklist">
                   <span className="n">16</span>Business Phone Number Planning Checklist
                 </h2>
                 <p className="answer">
@@ -1077,7 +1078,7 @@ export default function VoipNumberPost() {
                 <Checklist pdf={checklistPdf} />
 
                 {/* 17 */}
-                <h2 id="get-a-voip-number">
+                <h2 data-reveal="lines" id="get-a-voip-number">
                   <span className="n">17</span>How to Get a VoIP Number for Your Business
                 </h2>
                 <p className="answer">
@@ -1107,11 +1108,11 @@ export default function VoipNumberPost() {
                 </p>
 
                 {/* 18 */}
-                <div className="help">
-                  <h2 id="how-atlantis-helps">
+                <div data-reveal="fade" className="help">
+                  <h2 data-reveal="lines" id="how-atlantis-helps">
                     <span className="n">18</span>How Atlantis Utility Can Help
                   </h2>
-                  <div className="proof">
+                  <div data-reveal="fade" className="proof">
                     <div>
                       <b>1984</b>
                       <span>Our business phone roots go back to</span>
@@ -1177,7 +1178,7 @@ export default function VoipNumberPost() {
                 </div>
 
                 {/* FAQ */}
-                <h2 id="faq">
+                <h2 data-reveal="lines" id="faq">
                   <span className="n">19</span>Frequently Asked Questions
                 </h2>
                 <Faq items={faqs} />
@@ -1187,18 +1188,19 @@ export default function VoipNumberPost() {
         </section>
 
         {/* Related + sources */}
+        <BlogServices slug={slug} />
         <section className="rel-sec" aria-labelledby="avn-rel">
           <div className="wrap">
             <div className="rel-h">
               <div>
                 <span className="eyebrow">Keep reading</span>
-                <h2 id="avn-rel">More guides for your phones</h2>
+                <h2 data-reveal="lines" id="avn-rel">More guides for your phones</h2>
               </div>
               <Link className="btn btn-ink" href="/blog">
                 All guides
               </Link>
             </div>
-            <div className="rel">
+            <div data-reveal="fade" className="rel">
               {related.map((r) => (
                 <Link key={r.href} className="rc" href={r.href}>
                   <span className="k">{r.k}</span>
@@ -1210,7 +1212,7 @@ export default function VoipNumberPost() {
             </div>
 
             <div className="refs">
-              <h2>Sources</h2>
+              <h2 data-reveal="lines">Sources</h2>
               <ol>
                 <li>
                   FCC. <em>Voice Telephone Services: Status as of December 31, 2024</em> (released February 2026).{" "}
@@ -1271,9 +1273,9 @@ export default function VoipNumberPost() {
         {/* Final call to action */}
         <section className="final" aria-labelledby="avn-final">
           <div className="wrap">
-            <div className="final-in">
+            <div data-reveal="fade" className="final-in">
               <div>
-                <h2 id="avn-final">
+                <h2 data-reveal="lines" id="avn-final">
                   Keep your number. <b>Answer it anywhere.</b>
                 </h2>
                 <p>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { BlogServices } from "@/components/sections/BlogServices";
 import { PageShell } from "@/components/layout/PageShell";
 import { postMetadata } from "@/components/layout/PostPage";
 import { getPost, postPath } from "@/content/posts";
@@ -166,7 +167,7 @@ export default function VoipPhonePost() {
                   </a>
                 </div>
               </div>
-              <div className="hero-img">
+              <div data-intro className="hero-img">
                 <Image
                   src="/images/blog/voip-phone-receptionist-answering-desk-call.webp"
                   alt="Receptionist answering a VoIP phone at a busy front desk"
@@ -209,7 +210,7 @@ export default function VoipPhonePost() {
                   before you switch.
                 </p>
 
-                <div className="quick" role="note">
+                <div data-reveal="fade" className="quick" role="note">
                   <span className="tag">The short version</span>
                   <p>
                     <strong>A VoIP phone is a phone that makes calls over the internet instead of an old copper phone line.</strong>
@@ -222,7 +223,7 @@ export default function VoipPhonePost() {
                 </div>
 
                 {/* 01 */}
-                <h2 id="what-is-a-voip-phone">
+                <h2 data-reveal="lines" id="what-is-a-voip-phone">
                   <span className="n">01</span>What Is a VoIP Phone?
                 </h2>
                 <p className="answer">
@@ -240,7 +241,7 @@ export default function VoipPhonePost() {
                 <p>And for your staff? It&apos;s still a phone. They lift the handset, dial and talk. Nobody needs a tech degree to use one.</p>
 
                 {/* 02 */}
-                <h2 id="how-does-a-voip-phone-work">
+                <h2 data-reveal="lines" id="how-does-a-voip-phone-work">
                   <span className="n">02</span>How Does a VoIP Phone Work?
                 </h2>
                 <p className="answer">
@@ -248,7 +249,7 @@ export default function VoipPhonePost() {
                 </p>
                 <p>Here&apos;s what happens in the second or so after you dial:</p>
 
-                <figure className="flow" aria-labelledby="avp-flow-t">
+                <figure data-reveal="fade" className="flow" aria-labelledby="avp-flow-t">
                   <div className="flow-h">
                     <b id="avp-flow-t">One VoIP call, start to finish</b>
                     <span>It all happens in about a second.</span>
@@ -308,7 +309,7 @@ export default function VoipPhonePost() {
                 </p>
 
                 {/* 03 */}
-                <h2 id="types-of-voip-phones">
+                <h2 data-reveal="lines" id="types-of-voip-phones">
                   <span className="n">03</span>What Kinds of VoIP Phones Are There?
                 </h2>
                 <p className="answer">There are three main types of VoIP phone device. Most businesses end up using a mix of them, and that&apos;s completely normal.</p>
@@ -390,7 +391,7 @@ export default function VoipPhonePost() {
                 </p>
 
                 {/* 04 */}
-                <h2 id="does-voip-require-a-special-phone">
+                <h2 data-reveal="lines" id="does-voip-require-a-special-phone">
                   <span className="n">04</span>Does VoIP Require a Special Phone?
                 </h2>
                 <p className="answer">
@@ -414,7 +415,7 @@ export default function VoipPhonePost() {
                 <PhonePlanner />
 
                 {/* 05 */}
-                <h2 id="use-existing-phone-with-voip">
+                <h2 data-reveal="lines" id="use-existing-phone-with-voip">
                   <span className="n">05</span>Can I Use My Existing Phone With VoIP?
                 </h2>
                 <p className="answer">
@@ -461,7 +462,7 @@ export default function VoipPhonePost() {
                 </p>
 
                 {/* 06 */}
-                <h2 id="reachable-anywhere">
+                <h2 data-reveal="lines" id="reachable-anywhere">
                   <span className="n">06</span>How a VoIP Phone Keeps Your Business Reachable Anywhere
                 </h2>
                 <p>This is where VoIP really earns its keep.</p>
@@ -486,7 +487,7 @@ export default function VoipPhonePost() {
                 </div>
                 <p className="stat-src">Source: Gallup, August 2026.</p>
 
-                <figure>
+                <figure data-reveal="fade">
                   <Image
                     src="/images/blog/voip-phone-app-manager-taking-call-at-home.webp"
                     alt="Manager taking a business call on a VoIP phone app at home"
@@ -596,7 +597,7 @@ export default function VoipPhonePost() {
                 </div>
 
                 {/* 07 */}
-                <h2 id="keep-your-phone-number">
+                <h2 data-reveal="lines" id="keep-your-phone-number">
                   <span className="n">07</span>Can I Keep My Phone Number With VoIP?
                 </h2>
                 <p className="answer">
@@ -633,7 +634,7 @@ export default function VoipPhonePost() {
                 </div>
 
                 {/* 08 */}
-                <h2 id="what-voip-needs">
+                <h2 data-reveal="lines" id="what-voip-needs">
                   <span className="n">08</span>What Does a VoIP Phone Need to Work Well?
                 </h2>
                 <p className="answer">
@@ -674,7 +675,7 @@ export default function VoipPhonePost() {
                 </p>
 
                 {/* 09 */}
-                <h2 id="voip-911">
+                <h2 data-reveal="lines" id="voip-911">
                   <span className="n">09</span>VoIP Phones and 911: Please Don&apos;t Skip This
                 </h2>
                 <p>Nobody enjoys reading about laws. But this one is about your team&apos;s safety, so it&apos;s worth two minutes.</p>
@@ -722,7 +723,7 @@ export default function VoipPhonePost() {
                 </p>
 
                 {/* 10 */}
-                <h2 id="ready-for-voip">
+                <h2 data-reveal="lines" id="ready-for-voip">
                   <span className="n">10</span>Is Your Business Ready for VoIP Phones?
                 </h2>
                 <p className="answer">A few signs it might be time:</p>
@@ -752,7 +753,7 @@ export default function VoipPhonePost() {
                 </p>
 
                 {/* 11 */}
-                <h2 id="switch-to-voip">
+                <h2 data-reveal="lines" id="switch-to-voip">
                   <span className="n">11</span>How to Switch to VoIP Phones Without Missing a Call
                 </h2>
                 <p className="answer">Switching sounds stressful. It doesn&apos;t have to be. Do it in the right order and your customers won&apos;t even notice.</p>
@@ -779,7 +780,7 @@ export default function VoipPhonePost() {
                   ))}
                 </ol>
 
-                <figure>
+                <figure data-reveal="fade">
                   <Image
                     src="/images/blog/voip-phone-desk-phone-poe-one-cable.webp"
                     alt="Yealink IP desk phone connected to a PoE network switch by a single cable"
@@ -796,15 +797,15 @@ export default function VoipPhonePost() {
                 </p>
 
                 {/* 12 */}
-                <div className="help">
-                  <h2 id="how-atlantis-helps">
+                <div data-reveal="fade" className="help">
+                  <h2 data-reveal="lines" id="how-atlantis-helps">
                     <span className="n">12</span>How Atlantis Utility Can Help
                   </h2>
                   <p>
                     We&apos;ve been in business communications <Link href="/about-us">since 1984</Link>, and we&apos;ve worked with more than 1,000 businesses
                     across the US.
                   </p>
-                  <div className="proof">
+                  <div data-reveal="fade" className="proof">
                     <div>
                       <b>1984</b>
                       <span>In business communications since</span>
@@ -841,7 +842,7 @@ export default function VoipPhonePost() {
                 </div>
 
                 {/* FAQ */}
-                <h2 id="faq">
+                <h2 data-reveal="lines" id="faq">
                   <span className="n">13</span>Frequently Asked Questions
                 </h2>
                 <Faq items={faqs} />
@@ -851,18 +852,19 @@ export default function VoipPhonePost() {
         </section>
 
         {/* Related + sources */}
+        <BlogServices slug={slug} />
         <section className="rel-sec" aria-labelledby="avp-rel">
           <div className="wrap">
             <div className="rel-h">
               <div>
                 <span className="eyebrow">Keep reading</span>
-                <h2 id="avp-rel">More guides for your phones</h2>
+                <h2 data-reveal="lines" id="avp-rel">More guides for your phones</h2>
               </div>
               <Link className="btn btn-ink" href="/blog">
                 All guides
               </Link>
             </div>
-            <div className="rel">
+            <div data-reveal="fade" className="rel">
               {related.map((r) => (
                 <Link key={r.href} className="rc" href={r.href}>
                   <span className="k">{r.k}</span>
@@ -874,7 +876,7 @@ export default function VoipPhonePost() {
             </div>
 
             <div className="refs">
-              <h2>Sources</h2>
+              <h2 data-reveal="lines">Sources</h2>
               <ol>
                 <li>
                   Federal Communications Commission. <em>Voice Over Internet Protocol (VoIP)</em>. <Ext href={fcc.voip}>fcc.gov</Ext>
@@ -912,9 +914,9 @@ export default function VoipPhonePost() {
         {/* Final call to action */}
         <section className="final" aria-labelledby="avp-final">
           <div className="wrap">
-            <div className="final-in">
+            <div data-reveal="fade" className="final-in">
               <div>
-                <h2 id="avp-final">
+                <h2 data-reveal="lines" id="avp-final">
                   Ready to talk it through? <b>Let&apos;s keep your business reachable.</b>
                 </h2>
                 <p>Tell us what&apos;s working and what isn&apos;t. We&apos;ll help you pick the VoIP phones and features that fit how your team actually works.</p>

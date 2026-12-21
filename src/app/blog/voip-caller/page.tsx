@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { BlogServices } from "@/components/sections/BlogServices";
 import { PageShell } from "@/components/layout/PageShell";
 import { postMetadata } from "@/components/layout/PostPage";
 import { getPost, postPath } from "@/content/posts";
@@ -94,7 +95,7 @@ const MobileIcon = () => (
 
 function Figure({ src, alt, children }: { src: string; alt: string; children: ReactNode }) {
   return (
-    <figure>
+    <figure data-reveal="fade">
       <Image src={src} alt={alt} width={1600} height={900} unoptimized />
       <figcaption>{children}</figcaption>
     </figure>
@@ -117,7 +118,7 @@ function HowToCheck({ children }: { children: ReactNode }) {
 // rows and are copied as one paragraph.
 function Script({ label, icon, lines, id }: { label: string; icon: ReactNode; lines: string[]; id: string }) {
   return (
-    <div className="say" role="note">
+    <div data-reveal="fade" className="say" role="note">
       <div className="say-top">
         <span className="lbl">
           {icon}
@@ -491,7 +492,6 @@ export default function VoipCallerPost() {
   const path = postPath(post);
   const url = absoluteUrl(path);
   const description = post.metaDescription ?? post.summary;
-  const reviewer = `${site.url}/about-us#ceo`;
 
   return (
     <PageShell
@@ -535,17 +535,6 @@ export default function VoipCallerPost() {
         {
           ...webPageSchema("WebPage", path, post.title, description),
           breadcrumb: { "@id": `${url}#breadcrumb` },
-          reviewedBy: { "@id": reviewer },
-          lastReviewed: published,
-        },
-        {
-          "@type": "Person",
-          "@id": reviewer,
-          name: "Baljinder Singh",
-          jobTitle: "CEO",
-          description: "Nearly thirty years of technology experience, with a background in developing large systems and solving complex business challenges.",
-          url: absoluteUrl("/about-us#leadership"),
-          worksFor: { "@id": `${site.url}/#organization` },
         },
         breadcrumbSchema("/blog", { name: post.title, path }),
         {
@@ -581,13 +570,6 @@ export default function VoipCallerPost() {
                   </span>
                   <span>20 min read</span>
                   <span>By the Atlantis team</span>
-                  <span className="rv">
-                    <Icon>
-                      <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
-                      <path d="m16 9-5.5 5.5L8 12" />
-                    </Icon>
-                    Reviewed by <Link href="/about-us#leadership">Baljinder Singh, CEO</Link>
-                  </span>
                 </div>
                 <div className="ctas">
                   <Link className="btn btn-grad" href="/contact-us">
@@ -599,7 +581,7 @@ export default function VoipCallerPost() {
                   </a>
                 </div>
               </div>
-              <div className="hero-img">
+              <div data-intro className="hero-img">
                 <Image
                   src="/images/blog/voip-caller-incoming-call.jpg"
                   alt='A hand holding a phone with an incoming call labeled "VoIP Caller"'
@@ -651,7 +633,7 @@ export default function VoipCallerPost() {
                 </p>
                 <p>Below, we&apos;ll explain why that happens, what different phones actually show, and how to make your business calls easier to recognize.</p>
 
-                <div className="quick" role="note">
+                <div data-reveal="fade" className="quick" role="note">
                   <span className="tag">The short version</span>
                   <ol className="qsteps">
                     <li>&quot;VoIP Caller&quot; describes the type of number, not the person calling.</li>
@@ -662,7 +644,7 @@ export default function VoipCallerPost() {
                 </div>
 
                 {/* 01 */}
-                <h2 id="what-is-a-voip-caller">
+                <h2 data-reveal="lines" id="what-is-a-voip-caller">
                   <span className="n">01</span>What Is a VoIP Caller?
                 </h2>
                 <p className="answer">
@@ -691,7 +673,7 @@ export default function VoipCallerPost() {
                 <p>But so do hospitals, schools, banks and many small businesses.</p>
 
                 {/* 02 */}
-                <h2 id="why-phone-says-voip-caller">
+                <h2 data-reveal="lines" id="why-phone-says-voip-caller">
                   <span className="n">02</span>Why Does My Phone Say &quot;VoIP Caller&quot;?
                 </h2>
                 <p className="answer">
@@ -710,7 +692,7 @@ export default function VoipCallerPost() {
                 <p>On top of that, apps and phone settings can add their own labels.</p>
                 <p>That&apos;s why the same call can show a business name on one phone and &quot;VoIP Caller&quot; on another.</p>
                 <p>Here&apos;s what the most common labels usually mean:</p>
-                <div className="tbl">
+                <div data-reveal="fade" className="tbl">
                   <table>
                     <thead>
                       <tr>
@@ -732,7 +714,7 @@ export default function VoipCallerPost() {
                 </div>
 
                 {/* 03 */}
-                <h2 id="is-a-voip-caller-a-scammer">
+                <h2 data-reveal="lines" id="is-a-voip-caller-a-scammer">
                   <span className="n">03</span>Is a VoIP Caller a Scammer?
                 </h2>
                 <p className="answer">
@@ -762,7 +744,7 @@ export default function VoipCallerPost() {
                 <p>Even a call with a verified checkmark can be a scam, because the check confirms the number, not the person&apos;s intentions.</p>
 
                 {/* 04 */}
-                <h2 id="should-you-answer">
+                <h2 data-reveal="lines" id="should-you-answer">
                   <span className="n">04</span>Should You Answer a VoIP Call?
                 </h2>
                 <p className="answer">
@@ -783,7 +765,7 @@ export default function VoipCallerPost() {
                 <p>A real company shouldn&apos;t mind if you hang up and call them back.</p>
 
                 {/* 05 */}
-                <h2 id="check-block-or-report">
+                <h2 data-reveal="lines" id="check-block-or-report">
                   <span className="n">05</span>How to Check, Block or Report a VoIP Number
                 </h2>
                 <p className="answer">
@@ -828,7 +810,7 @@ export default function VoipCallerPost() {
                 </p>
 
                 {/* 06 */}
-                <h2 id="business-shows-as-voip-caller">
+                <h2 data-reveal="lines" id="business-shows-as-voip-caller">
                   <span className="n">06</span>Why Your Business Might Show Up as &quot;VoIP Caller&quot;
                 </h2>
                 <p className="answer">
@@ -854,7 +836,7 @@ export default function VoipCallerPost() {
                 </p>
 
                 {/* 07 */}
-                <h2 id="how-caller-id-works">
+                <h2 data-reveal="lines" id="how-caller-id-works">
                   <span className="n">07</span>How Caller ID Really Works: Five Separate Parts
                 </h2>
                 <p className="answer">
@@ -865,7 +847,7 @@ export default function VoipCallerPost() {
                 <p>This is where many business owners get stuck.</p>
                 <p>They set a caller ID name, nothing changes on some phones, and they assume it didn&apos;t work.</p>
                 <p>Usually, a different part is the problem.</p>
-                <div className="tbl">
+                <div data-reveal="fade" className="tbl">
                   <table>
                     <thead>
                       <tr>
@@ -922,7 +904,7 @@ export default function VoipCallerPost() {
                 </ul>
 
                 {/* 08 */}
-                <h2 id="what-customers-see">
+                <h2 data-reveal="lines" id="what-customers-see">
                   <span className="n">08</span>What Your Customers See on Each Carrier and Phone
                 </h2>
                 <p className="answer">
@@ -931,7 +913,7 @@ export default function VoipCallerPost() {
                   <strong>It depends on your customer&apos;s carrier, phone and settings.</strong>
                 </p>
                 <p>Here&apos;s what each of the big US carriers and phone makers offers, based on their own documentation:</p>
-                <div className="tbl">
+                <div data-reveal="fade" className="tbl">
                   <table>
                     <thead>
                       <tr>
@@ -970,7 +952,7 @@ export default function VoipCallerPost() {
                 </p>
 
                 {/* 09 */}
-                <h2 id="get-customers-to-pick-up">
+                <h2 data-reveal="lines" id="get-customers-to-pick-up">
                   <span className="n">09</span>How to Get Customers to Pick Up: 10 Steps
                 </h2>
                 <p className="answer">
@@ -1031,7 +1013,7 @@ export default function VoipCallerPost() {
                   </li>
                 </ul>
                 <p>Here&apos;s how a few made-up business names fit the limit:</p>
-                <div className="tbl">
+                <div data-reveal="fade" className="tbl">
                   <table>
                     <thead>
                       <tr>
@@ -1211,7 +1193,7 @@ export default function VoipCallerPost() {
                 <HowToCheck>call your own main number after hours and at a busy time, and see what a customer would get.</HowToCheck>
 
                 {/* 10 */}
-                <h2 id="fix-your-caller-id">
+                <h2 data-reveal="lines" id="fix-your-caller-id">
                   <span className="n">10</span>Fix Your Caller ID: Common Problems and What to Check
                 </h2>
                 <p className="answer">
@@ -1230,7 +1212,7 @@ export default function VoipCallerPost() {
                 />
 
                 <p className="tbl-note">Here are all seven problems side by side:</p>
-                <div className="tbl">
+                <div data-reveal="fade" className="tbl">
                   <table>
                     <thead>
                       <tr>
@@ -1254,7 +1236,7 @@ export default function VoipCallerPost() {
                 <p>The worksheet below helps you find out, and our team is happy to look at your setup with you.</p>
 
                 {/* 11 */}
-                <h2 id="measure-answer-rate">
+                <h2 data-reveal="lines" id="measure-answer-rate">
                   <span className="n">11</span>How to Tell If It&apos;s Working: Measure Your Answer Rate
                 </h2>
                 <p className="answer">
@@ -1280,7 +1262,7 @@ export default function VoipCallerPost() {
                 </ul>
 
                 {/* 12 */}
-                <h2 id="testing-worksheet">
+                <h2 data-reveal="lines" id="testing-worksheet">
                   <span className="n">12</span>Free Printable: Business Caller ID Testing Worksheet
                 </h2>
                 <p className="answer">
@@ -1319,7 +1301,7 @@ export default function VoipCallerPost() {
                   </li>
                 </ul>
                 <p>Test again every few months, and after any change to your numbers, provider or phone system.</p>
-                <div className="dl">
+                <div data-reveal="fade" className="dl">
                   <div>
                     <b>
                       <Icon>
@@ -1342,17 +1324,17 @@ export default function VoipCallerPost() {
                 </div>
 
                 {/* FAQ */}
-                <h2 id="faq">
+                <h2 data-reveal="lines" id="faq">
                   <span className="n">13</span>Frequently Asked Questions
                 </h2>
                 <Faq items={faqs} />
 
                 {/* 14 */}
-                <div className="help">
-                  <h2 id="how-atlantis-helps">
+                <div data-reveal="fade" className="help">
+                  <h2 data-reveal="lines" id="how-atlantis-helps">
                     <span className="n">14</span>Want Customers to Recognize You When You Call?
                   </h2>
-                  <div className="proof">
+                  <div data-reveal="fade" className="proof">
                     <div>
                       <b>1984</b>
                       <span>Our business phone roots go back to</span>
@@ -1400,18 +1382,19 @@ export default function VoipCallerPost() {
         </section>
 
         {/* Related + sources */}
+        <BlogServices slug={slug} />
         <section className="rel-sec" aria-labelledby="vc-rel">
           <div className="wrap">
             <div className="rel-h">
               <div>
                 <span className="eyebrow">Keep reading</span>
-                <h2 id="vc-rel">More guides for your phones</h2>
+                <h2 data-reveal="lines" id="vc-rel">More guides for your phones</h2>
               </div>
               <Link className="btn btn-ink" href="/blog" style={{ minHeight: 46, fontSize: 15 }}>
                 All guides
               </Link>
             </div>
-            <div className="rel">
+            <div data-reveal="fade" className="rel">
               {related.map((r) => (
                 <Link key={r.href} className="rc" href={r.href}>
                   <span className="k">{r.k}</span>
@@ -1423,7 +1406,7 @@ export default function VoipCallerPost() {
             </div>
 
             <div className="refs">
-              <h2>Sources</h2>
+              <h2 data-reveal="lines">Sources</h2>
               <ol>
                 <li>
                   Hiya, <Ext href={src.hiya}>Eroding trust is crippling the voice channel</Ext> (State of the Call 2026: 12,000+ consumers in six countries
@@ -1481,9 +1464,9 @@ export default function VoipCallerPost() {
         {/* Final call to action */}
         <section className="final" aria-labelledby="vc-final">
           <div className="wrap">
-            <div className="final-in">
+            <div data-reveal="fade" className="final-in">
               <div>
-                <h2 id="vc-final">
+                <h2 data-reveal="lines" id="vc-final">
                   When you call, <b>let customers know it&apos;s you.</b>
                 </h2>
                 <p>

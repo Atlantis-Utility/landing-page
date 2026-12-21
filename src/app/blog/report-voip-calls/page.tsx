@@ -15,6 +15,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { BlogServices } from "@/components/sections/BlogServices";
 import { PageShell } from "@/components/layout/PageShell";
 import { postMetadata } from "@/components/layout/PostPage";
 import { getPost, postPath } from "@/content/posts";
@@ -106,7 +107,7 @@ const CheckCircle = () => (
 
 function Figure({ src, alt, children }: { src: string; alt: string; children: ReactNode }) {
   return (
-    <figure>
+    <figure data-reveal="fade">
       <Image src={src} alt={alt} width={1600} height={900} unoptimized />
       <figcaption>{children}</figcaption>
     </figure>
@@ -497,7 +498,7 @@ export default function ReportVoipCallsPost() {
                   </a>
                 </div>
               </div>
-              <figure className="route" aria-labelledby="route-title">
+              <figure data-reveal="fade" className="route" aria-labelledby="route-title">
                 <p className="route-eyebrow">
                   <ShieldCheck size={15} weight="bold" aria-hidden="true" />
                   How to report VoIP scam calls
@@ -579,7 +580,7 @@ export default function ReportVoipCallsPost() {
                   number from being mistaken for spam.
                 </p>
 
-                <div className="quick" role="note">
+                <div data-reveal="fade" className="quick" role="note">
                   <span className="tag">The short version</span>
                   <ol className="qsteps">
                     <li>Hang up and don&apos;t press any buttons.</li>
@@ -591,7 +592,7 @@ export default function ReportVoipCallsPost() {
                 </div>
 
                 {/* 01 */}
-                <h2 id="where-to-report">
+                <h2 data-reveal="lines" id="where-to-report">
                   <span className="n">01</span>Where to Report VoIP Scam Calls: Pick What Happened
                 </h2>
                 <p className="answer">
@@ -603,7 +604,7 @@ export default function ReportVoipCallsPost() {
                 <Finder items={situations} />
 
                 <p className="tbl-note">Here are all eight situations side by side:</p>
-                <div className="tbl">
+                <div data-reveal="fade" className="tbl">
                   <table>
                     <thead>
                       <tr>
@@ -625,7 +626,7 @@ export default function ReportVoipCallsPost() {
                 </div>
 
                 {/* 02 */}
-                <h2 id="why-voip-scam-calls">
+                <h2 data-reveal="lines" id="why-voip-scam-calls">
                   <span className="n">02</span>Why So Many Scam Calls Come From VoIP Numbers
                 </h2>
                 <p className="answer">
@@ -656,7 +657,7 @@ export default function ReportVoipCallsPost() {
                 <p>Businesses get their share, and the scripts below are the ones that show up on business lines most.</p>
 
                 {/* 03 */}
-                <h2 id="common-scam-calls">
+                <h2 data-reveal="lines" id="common-scam-calls">
                   <span className="n">03</span>Common VoIP Scam Calls That Target Businesses
                 </h2>
                 <p className="answer">
@@ -668,7 +669,7 @@ export default function ReportVoipCallsPost() {
                   The FTC keeps a guide to <Ext href={src.ftcSmallBiz}>scams that target small businesses</Ext>.
                 </p>
                 <p>These are the ones that most often show up on a business phone:</p>
-                <div className="tbl">
+                <div data-reveal="fade" className="tbl">
                   <table>
                     <thead>
                       <tr>
@@ -696,7 +697,7 @@ export default function ReportVoipCallsPost() {
                 <p>Hang up and call back on a number you already know, like the one on a real bill or on the back of your card.</p>
 
                 {/* 04 */}
-                <h2 id="during-the-call">
+                <h2 data-reveal="lines" id="during-the-call">
                   <span className="n">04</span>What to Do (and Say) During a Suspicious Call
                 </h2>
                 <p className="answer">
@@ -745,7 +746,7 @@ export default function ReportVoipCallsPost() {
                   </li>
                 </ol>
                 <p>Here&apos;s a line any front desk person can use:</p>
-                <div className="say" role="note">
+                <div data-reveal="fade" className="say" role="note">
                   <span className="lbl">
                     <Icon>
                       <path d="M14 14a2 2 0 0 0 2-2V8h-2" />
@@ -773,7 +774,7 @@ export default function ReportVoipCallsPost() {
                 </Figure>
 
                 {/* 05 */}
-                <h2 id="what-to-write-down">
+                <h2 data-reveal="lines" id="what-to-write-down">
                   <span className="n">05</span>What to Write Down Before You Report
                 </h2>
                 <p className="answer">
@@ -798,7 +799,7 @@ export default function ReportVoipCallsPost() {
                 </p>
 
                 {/* 06 */}
-                <h2 id="how-to-report-voip-calls">
+                <h2 data-reveal="lines" id="how-to-report-voip-calls">
                   <span className="n">06</span>How to Report VoIP Calls, Step by Step
                 </h2>
                 <p className="answer">
@@ -892,7 +893,7 @@ export default function ReportVoipCallsPost() {
                 <p>Your real bank, utility or supplier will want to hear about it too.</p>
 
                 {/* 07 */}
-                <h2 id="provider-report-template">
+                <h2 data-reveal="lines" id="provider-report-template">
                   <span className="n">07</span>Copy-and-Paste Report for Your Phone Provider
                 </h2>
                 <p className="answer">
@@ -917,7 +918,7 @@ export default function ReportVoipCallsPost() {
                 <p>Your provider will never need them for this.</p>
 
                 {/* 08 */}
-                <h2 id="after-you-report">
+                <h2 data-reveal="lines" id="after-you-report">
                   <span className="n">08</span>What Happens After You Report VoIP Calls?
                 </h2>
                 <p className="answer">
@@ -951,7 +952,7 @@ export default function ReportVoipCallsPost() {
                 <p>But reports from lots of businesses are how the people behind them get found.</p>
 
                 {/* 09 */}
-                <h2 id="can-voip-calls-be-traced">
+                <h2 data-reveal="lines" id="can-voip-calls-be-traced">
                   <span className="n">09</span>Can VoIP Calls Be Traced?
                 </h2>
                 <p className="answer">
@@ -991,7 +992,7 @@ export default function ReportVoipCallsPost() {
                 <p>Ask yours before you need it.</p>
 
                 {/* 10 */}
-                <h2 id="someone-using-your-number">
+                <h2 data-reveal="lines" id="someone-using-your-number">
                   <span className="n">10</span>What If Someone Is Using Your Business Number?
                 </h2>
                 <p className="answer">
@@ -1045,7 +1046,7 @@ export default function ReportVoipCallsPost() {
                 <p>A business showing its main number when staff call from their cell phones is normal and legal.</p>
 
                 {/* 11 */}
-                <h2 id="number-showing-as-spam">
+                <h2 data-reveal="lines" id="number-showing-as-spam">
                   <span className="n">11</span>Why Is My Business Number Showing Up as Spam?
                 </h2>
                 <p className="answer">
@@ -1141,7 +1142,7 @@ export default function ReportVoipCallsPost() {
                 </p>
 
                 {/* 12 */}
-                <h2 id="cut-down-scam-calls">
+                <h2 data-reveal="lines" id="cut-down-scam-calls">
                   <span className="n">12</span>How to Cut Down Scam Calls Without Blocking Real Customers
                 </h2>
                 <p className="answer">
@@ -1202,7 +1203,7 @@ export default function ReportVoipCallsPost() {
                 </p>
 
                 {/* 13 */}
-                <h2 id="incident-report">
+                <h2 data-reveal="lines" id="incident-report">
                   <span className="n">13</span>Free Printable: Suspicious Call Incident Report
                 </h2>
                 <p className="answer">
@@ -1255,17 +1256,17 @@ export default function ReportVoipCallsPost() {
                 </div>
 
                 {/* FAQ */}
-                <h2 id="faq">
+                <h2 data-reveal="lines" id="faq">
                   <span className="n">14</span>Frequently Asked Questions
                 </h2>
                 <Faq items={faqs} />
 
                 {/* 15 */}
-                <div className="help">
-                  <h2 id="how-atlantis-helps">
+                <div data-reveal="fade" className="help">
+                  <h2 data-reveal="lines" id="how-atlantis-helps">
                     <span className="n">15</span>Need Help With Calls That Keep Getting Through?
                   </h2>
-                  <div className="proof">
+                  <div data-reveal="fade" className="proof">
                     <div>
                       <b>1984</b>
                       <span>Our business phone roots go back to</span>
@@ -1306,18 +1307,19 @@ export default function ReportVoipCallsPost() {
         </section>
 
         {/* Related + sources */}
+        <BlogServices slug={slug} />
         <section className="rel-sec" aria-labelledby="arc-rel">
           <div className="wrap">
             <div className="rel-h">
               <div>
                 <span className="eyebrow">Keep reading</span>
-                <h2 id="arc-rel">More guides for your phones</h2>
+                <h2 data-reveal="lines" id="arc-rel">More guides for your phones</h2>
               </div>
               <Link className="btn btn-ink" href="/blog">
                 All guides
               </Link>
             </div>
-            <div className="rel">
+            <div data-reveal="fade" className="rel">
               {related.map((r) => (
                 <Link key={r.href} className="rc" href={r.href}>
                   <span className="k">{r.k}</span>
@@ -1329,7 +1331,7 @@ export default function ReportVoipCallsPost() {
             </div>
 
             <div className="refs">
-              <h2>Sources</h2>
+              <h2 data-reveal="lines">Sources</h2>
               <ol>
                 <li>
                   FTC, <Ext href={src.ftcReport}>ReportFraud.ftc.gov</Ext>
@@ -1405,9 +1407,9 @@ export default function ReportVoipCallsPost() {
         {/* Final call to action */}
         <section className="final" aria-labelledby="arc-final">
           <div className="wrap">
-            <div className="final-in">
+            <div data-reveal="fade" className="final-in">
               <div>
-                <h2 id="arc-final">
+                <h2 data-reveal="lines" id="arc-final">
                   Fewer scam calls. <b>More real customers.</b>
                 </h2>
                 <p>

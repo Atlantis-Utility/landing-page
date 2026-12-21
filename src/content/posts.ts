@@ -182,8 +182,8 @@ const posts: Post[] = [
     summary: "A step-by-step look at a planned changeover, from proposal to go-live.",
     category: "Switching",
     date: "2026-08-12",
-    image: "/images/placeholder-photo.svg",
-    alt: "Atlantis team planning a business phone system changeover",
+    image: "/images/network-cabling-technician-organizing-rack-wide.jpg",
+    alt: "A technician organizing a network rack during a business phone system changeover",
     position: "object-center",
     body: [
       {
