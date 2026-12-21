@@ -27,6 +27,7 @@ const nextConfig: NextConfig = {
     return [
       // Old product URLs, kept working after the catalog moved to one page per phone.
       { source: "/products/yealink-cordless", destination: "/products/yealink-w73p", permanent: true },
+      { source: "/it-services", destination: "/it-services/managed-it-services", permanent: true },
       // The old WordPress site's pages and posts.
       ...legacyRedirects,
     ];

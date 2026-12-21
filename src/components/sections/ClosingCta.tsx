@@ -6,8 +6,12 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 type Props = {
   eyebrow?: string;
   title?: ReactNode;
+  /** Optional line under the heading. */
+  subline?: string | null;
   /** `null` shows a plain black band with no photo. */
   image?: string | null;
+  /** Describes the photo; leave empty when it's decorative. */
+  imageAlt?: string;
   /** Tailwind object-position class, for photos whose subject isn't centered. */
   imagePosition?: string;
 };
@@ -19,7 +23,9 @@ export function ClosingCta({
       Ready to make your next connection <span className="font-bold">with Atlantis.</span>
     </>
   ),
+  subline = null,
   image = "/images/placeholder-photo.svg",
+  imageAlt = "",
   imagePosition = "object-center",
 }: Props) {
   // Placeholder photos show as a visible striped banner with dark text and no
@@ -33,7 +39,7 @@ export function ClosingCta({
           <div className="absolute inset-0 -z-10">
             <Image
               src={src as string}
-              alt=""
+              alt={placeholder ? "" : imageAlt}
               fill
               unoptimized
               className={`object-cover ${placeholder ? "object-top" : imagePosition}`}
@@ -68,6 +74,11 @@ export function ClosingCta({
         <h2 id="cta-title" data-reveal="lines" className="mt-2.5 max-w-[42.75rem] text-cta">
           {title}
         </h2>
+        {subline && (
+          <p data-reveal="fade" className="mt-4 max-w-[36rem] text-body">
+            {subline}
+          </p>
+        )}
         <ButtonLink href="/contact-us" data-reveal="fade" className="mt-8 w-full sm:w-[18.875rem]">
           Get in Touch with Sales
         </ButtonLink>

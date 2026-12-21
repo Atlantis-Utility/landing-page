@@ -1,3 +1,6 @@
+import { itServicePages, managedIt } from "@/content/it-services";
+import { customSoftware } from "@/components/sections/custom-software/content";
+import { securitySystems } from "@/components/sections/security-systems/content";
 import type { NavGroup, NavLink, NavPlainLink, PagePath } from "./pages";
 
 export const site = {
@@ -49,6 +52,18 @@ export const mainNav: (NavGroup | NavPlainLink)[] = [
   },
   { label: "Products", path: "/products" },
   {
+    label: "IT Services",
+    description: "Managed IT, networks, cabling and security from the same Atlantis team.",
+    image: { src: managedIt.photo.src, alt: "" },
+    links: [
+      { path: "/it-services/managed-it-services" },
+      { path: "/it-services/network-security" },
+      { path: "/network-cabling" },
+      { path: "/security-systems" },
+      { path: "/it-services/custom-software-development" },
+    ],
+  },
+  {
     label: "Company",
     description: "A business telecom team since 1984.",
     image: { src: "/images/placeholder-photo.svg", alt: "" },
@@ -62,8 +77,8 @@ export const mainNav: (NavGroup | NavPlainLink)[] = [
   },
 ];
 
-// Hidden from the header for now. To show them again, move each group back
-// into `mainNav` (Industries after Products, then IT Services).
+// Hidden from the header for now. To show it again, move the group back
+// into `mainNav` (Industries after Products).
 export const hiddenNav: NavGroup[] = [
   {
     label: "Industries",
@@ -93,19 +108,6 @@ export const hiddenNav: NavGroup[] = [
       { path: "/industries/churches", image: "/images/placeholder-photo.svg" },
     ],
   },
-  {
-    label: "IT Services",
-    description: "Managed IT, networks, cabling and security from the same Atlantis team.",
-    image: { src: "/images/placeholder-photo.svg", alt: "" },
-    links: [
-      { path: "/it-services" },
-      { path: "/it-services/managed-it-services" },
-      { path: "/it-services/network-security" },
-      { path: "/network-cabling" },
-      { path: "/security-systems" },
-      { path: "/it-services/custom-software-development" },
-    ],
-  },
 ];
 
 // What the mega menu card shows while a link is hovered or focused: a line
@@ -133,6 +135,10 @@ export const menuPreviews: Partial<Record<PagePath, { description: string; image
   "/reviews": { description: "What businesses say about working with Atlantis.", image: "/images/reviews-five-star-rating-on-phone.jpg" },
   "/faq": { description: "Straight answers about pricing, switching, equipment and support.", image: "/images/faq-light-bulb-on-orange.jpg" },
   "/blog": { description: "Guides on phone systems, copper retirement and missed calls.", image: "/images/blog-desk-notebook-coffee-on-orange.jpg" },
+  // Each IT service page: its one-line summary and the photo from its page.
+  ...Object.fromEntries(
+    [...itServicePages, securitySystems, customSoftware].map((p) => [p.path, { description: p.summary, image: p.photo.src }]),
+  ),
 };
 
 // Shown in their own column in every mega menu. A group that also lists one

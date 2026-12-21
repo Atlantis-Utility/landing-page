@@ -10,7 +10,7 @@ const phoneLinks = [
 ];
 
 const networkLinks = [
-  { label: "IT services", href: "/it-services" },
+  { label: "Managed IT", href: "/it-services/managed-it-services" },
   { label: "Routers, switches and Wi-Fi", href: "/it-services/managed-it-services" },
   { label: "Structured cabling", href: "/network-cabling" },
 ];

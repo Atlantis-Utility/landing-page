@@ -61,12 +61,11 @@ export const pages = [
   { path: "/industries/churches", title: "Churches", parent: "/industries", draft: true },
 
   // IT services
-  { path: "/it-services", title: "IT Services Overview", draft: true },
-  { path: "/it-services/managed-it-services", title: "Managed IT Services", parent: "/it-services", draft: true },
-  { path: "/it-services/network-security", title: "Network Security", parent: "/it-services", draft: true },
-  { path: "/network-cabling", title: "Network Cabling", parent: "/it-services", draft: true },
-  { path: "/security-systems", title: "Security Camera Systems", parent: "/it-services", draft: true },
-  { path: "/it-services/custom-software-development", title: "Custom Software & AI Development", parent: "/it-services", draft: true },
+  { path: "/it-services/managed-it-services", title: "Managed IT Services" },
+  { path: "/it-services/network-security", title: "Network Security" },
+  { path: "/network-cabling", title: "Network Cabling" },
+  { path: "/security-systems", title: "Security Camera Systems" },
+  { path: "/it-services/custom-software-development", title: "Custom Software & AI Development" },
 
   // Company
   { path: "/about-us", title: "About Us" },
