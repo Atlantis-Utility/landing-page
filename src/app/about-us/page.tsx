@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/PageShell";
-import { AboutLeader, ceo } from "@/components/sections/about/AboutLeader";
-import { AboutServices } from "@/components/sections/about/AboutServices";
+import { AboutMotto, AboutPromises, AboutVoices } from "@/components/sections/about/AboutCulture";
 import { AboutIntro } from "@/components/sections/about/AboutIntro";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { PageHero } from "@/components/sections/PageHero";
-import { absoluteUrl, webPageSchema } from "@/lib/schema";
+import { webPageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 import { ogImage } from "@/lib/seo";
 
 const path = "/about-us";
-const title = "About Atlantis | Serving Businesses Since 1984";
+const title = "About Atlantis | Real People, Real Answers Since 1984";
 const description =
-  "Meet Atlantis Utility, a business phone team with roots going back to 1984, led by CEO Baljinder Singh: VoIP, cloud phone systems and the network behind them.";
+  "Atlantis Utility has kept businesses connected since 1984. Meet the culture behind it: we pick up, explain things plainly, answer emergencies after hours and treat your business like our own.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -22,17 +21,7 @@ export const metadata: Metadata = {
   twitter: { title, description, images: [ogImage.url] },
 };
 
-const schema = [
-  webPageSchema("AboutPage", path, title, description),
-  {
-    "@type": "Person",
-    "@id": `${absoluteUrl(path)}#ceo`,
-    name: ceo.name,
-    jobTitle: ceo.role,
-    image: absoluteUrl(ceo.photo),
-    worksFor: { "@id": `${site.url}/#organization` },
-  },
-];
+const schema = [webPageSchema("AboutPage", path, title, description)];
 
 export default function AboutPage() {
   return (
@@ -40,16 +29,17 @@ export default function AboutPage() {
       <PageHero
         title={
           <>
-            A business phone team <span className="font-bold">since {site.foundingYear}.</span>
+            Serving businesses <span className="font-bold">since {site.foundingYear}.</span>
           </>
         }
-        body="From the desk phones of 1984 to today’s VoIP and cloud systems, Atlantis Utility keeps businesses connected, with the network behind their phones covered too."
+        body="For four decades we’ve kept businesses connected. Here’s the culture behind it: how we work, how we treat our clients and what you can count on from our team."
         primary={{ label: "Talk to Our Team", href: "/contact-us" }}
         secondary={{ label: "Read Our Reviews", href: "/reviews" }}
       />
+      <AboutMotto />
+      <AboutPromises />
       <AboutIntro />
-      <AboutLeader />
-      <AboutServices />
+      <AboutVoices />
       <ClosingCta image="/images/about-cafe-owner-answering-business-call.jpg" imageAlt="Café owner answering a business call at the counter" imagePosition="object-[55%_30%]" />
     </PageShell>
   );
