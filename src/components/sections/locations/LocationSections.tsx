@@ -259,54 +259,6 @@ export function LocationStats({ city }: { city: City }) {
 // What local businesses need most. Three designs, so neighbouring city pages
 // don't look alike: a feature card with two smaller cards, numbered rows, or
 // a dark band of three columns.
-export function LocationNeeds({ city, variant = 0 }: { city: City; variant?: number }) {
-  if (variant === 1) return <NeedsRows city={city} />;
-  if (variant === 2) return <NeedsBand city={city} />;
-  const [first, ...rest] = city.needs;
-  const FirstIcon = needIcons[first.icon];
-  return (
-    <section aria-labelledby="needs-title" className="py-20 lg:py-28">
-      <div className="container-page">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-          <SectionHeading id="needs-title" eyebrow={`What ${city.name} businesses need`}>
-            Built around how <span className="font-bold">{city.name} works.</span>
-          </SectionHeading>
-          <ul data-reveal="fade" className="flex flex-wrap gap-2 lg:max-w-[30rem] lg:justify-end">
-            {city.knownFor.map((k) => (
-              <li key={k} className="rounded-full border border-line-light bg-card px-3.5 py-1.5 text-small font-medium text-ink/80">
-                {k}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div data-reveal="stagger" className="mt-12 grid gap-5 lg:mt-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-          <article className="relative flex flex-col justify-end overflow-hidden rounded-[1.5rem] bg-night p-8 text-on-dark lg:row-span-2 lg:min-h-[24rem] lg:p-10">
-            <div aria-hidden className="absolute -top-24 -right-24 size-72 rounded-full bg-brand/30 blur-3xl" />
-            <span className="relative flex size-14 items-center justify-center rounded-[1rem] bg-brand-gradient text-paper">
-              <FirstIcon size={28} weight="bold" aria-hidden />
-            </span>
-            <h3 className="relative mt-8 font-display text-route-title font-bold">{first.title}</h3>
-            <p className="relative mt-3 max-w-[32rem] text-body text-on-dark/80">{first.body}</p>
-          </article>
-          {rest.map((n) => {
-            const Icon = needIcons[n.icon];
-            return (
-              <article key={n.title} className="flex gap-5 rounded-[1.5rem] border border-line-light bg-card p-7">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-[0.875rem] bg-brand/10 text-brand-strong">
-                  <Icon size={24} weight="bold" aria-hidden />
-                </span>
-                <div>
-                  <h3 className="font-display text-title-sm font-bold">{n.title}</h3>
-                  <p className="mt-2 text-body-snug text-ink/80">{n.body}</p>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 // Keyword-rich list of everything available in the area, linking live pages.
 const offerings = [
@@ -369,36 +321,77 @@ export function LocationOfferings({ place }: { place: string }) {
   );
 }
 
+// Local pain points and how Atlantis fixes them. Three light layouts so the
+// section never looks like the dark photo hero above it.
+export function LocationNeeds({ city, variant = 0 }: { city: City; variant?: number }) {
+  if (variant === 1) return <NeedsRows city={city} />;
+  if (variant === 2) return <NeedsCompare city={city} />;
+  return (
+    <section aria-labelledby="needs-title" className="bg-sand py-20 lg:py-28">
+      <div className="container-page">
+        <SectionHeading id="needs-title" eyebrow={`Sound familiar, ${city.name}?`}>
+          The phone problems {city.name} businesses run into, <span className="font-bold">and how we fix them.</span>
+        </SectionHeading>
+        <ul data-reveal="stagger" className="mt-12 grid gap-5 lg:mt-16 lg:grid-cols-3">
+          {city.needs.map((n) => {
+            const Icon = needIcons[n.icon];
+            return (
+              <li key={n.title} className="flex flex-col overflow-hidden rounded-[1.5rem] border border-line-light bg-card">
+                <div className="flex-1 p-7 lg:p-8">
+                  <span className="flex size-12 items-center justify-center rounded-[0.875rem] bg-brand/10 text-brand-strong">
+                    <Icon size={24} weight="bold" aria-hidden />
+                  </span>
+                  <h3 className="mt-6 font-display text-title-lg font-bold">{n.title}</h3>
+                  <p className="mt-3 text-body-snug text-ink/70">{n.pain}</p>
+                </div>
+                <div className="border-t border-line-light bg-brand/5 p-7 lg:px-8">
+                  <p className="flex items-center gap-2 font-display text-small font-bold text-brand-strong">
+                    <CheckCircle size={18} weight="fill" aria-hidden /> How we fix it
+                  </p>
+                  <p className="mt-2 text-body-snug text-ink/85">{n.fix}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 function NeedsRows({ city }: { city: City }) {
   return (
     <section aria-labelledby="needs-title" className="py-20 lg:py-28">
-      <div className="container-page grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-20">
+      <div className="container-page grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
         <div className="lg:sticky lg:top-32 lg:self-start">
-          <SectionHeading id="needs-title" eyebrow={`What ${city.name} businesses need`}>
-            Built around how <span className="font-bold">{city.name} works.</span>
+          <SectionHeading id="needs-title" eyebrow={`Sound familiar, ${city.name}?`}>
+            What slows {city.name} businesses down, <span className="font-bold">and how we fix it.</span>
           </SectionHeading>
-          <ul data-reveal="fade" className="mt-8 grid gap-2.5">
-            {city.knownFor.map((k) => (
-              <li key={k} className="flex items-center gap-2.5 text-body-snug text-ink/75">
-                <span className="size-1.5 rounded-full bg-brand" />
-                {k}
-              </li>
-            ))}
-          </ul>
+          <p data-reveal="fade" className="mt-6 max-w-[26rem] text-body text-ink/70">
+            Common phone headaches for businesses in {city.name}, each with a straightforward fix.
+          </p>
         </div>
         <ol data-reveal="fade" className="divide-y divide-line-light border-y border-line-light">
           {city.needs.map((n, i) => {
             const Icon = needIcons[n.icon];
             return (
-              <li key={n.title} className="grid gap-4 py-8 sm:grid-cols-[4rem_minmax(0,1fr)_auto] sm:items-start sm:gap-8">
-                <span className="font-display text-stat font-bold tabular-nums text-brand/80">{String(i + 1).padStart(2, "0")}</span>
-                <div>
+              <li key={n.title} className="py-9">
+                <div className="flex items-center gap-4">
+                  <span className="font-display text-stat font-bold tabular-nums text-brand/70">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="font-display text-title-lg font-bold">{n.title}</h3>
-                  <p className="mt-2 max-w-[36rem] text-body text-ink/75">{n.body}</p>
                 </div>
-                <span className="hidden size-12 items-center justify-center rounded-full bg-brand/10 text-brand-strong sm:flex">
-                  <Icon size={24} weight="bold" aria-hidden />
-                </span>
+                <div className="mt-5 grid gap-4 sm:grid-cols-2 sm:gap-6">
+                  <p className="rounded-[1rem] bg-sand p-5 text-body-snug text-ink/75">
+                    <span className="mb-1.5 block font-display text-small font-bold text-ink/55">The problem</span>
+                    {n.pain}
+                  </p>
+                  <p className="rounded-[1rem] border border-brand/25 bg-brand/5 p-5 text-body-snug text-ink/85">
+                    <span className="mb-1.5 flex items-center gap-1.5 font-display text-small font-bold text-brand-strong">
+                      <Icon size={16} weight="bold" aria-hidden /> The fix
+                    </span>
+                    {n.fix}
+                  </p>
+                </div>
               </li>
             );
           })}
@@ -408,38 +401,48 @@ function NeedsRows({ city }: { city: City }) {
   );
 }
 
-function NeedsBand({ city }: { city: City }) {
+function NeedsCompare({ city }: { city: City }) {
   return (
-    <section aria-labelledby="needs-title" className="relative overflow-hidden bg-night py-20 text-on-dark lg:py-28">
-      <div aria-hidden className="absolute -top-40 -right-40 size-[30rem] rounded-full bg-brand/25 blur-3xl" />
-      <div className="container-page relative">
-        <p data-reveal="fade" className="font-display text-eyebrow text-amber">
-          What {city.name} businesses need
-        </p>
-        <h2 id="needs-title" data-reveal="lines" className="mt-3 max-w-[44rem] text-h2">
-          Built around how <span className="font-bold">{city.name} works.</span>
-        </h2>
-        <ul data-reveal="fade" className="mt-12 grid gap-px overflow-hidden rounded-[1.5rem] bg-on-dark/10 lg:mt-16 lg:grid-cols-3">
-          {city.needs.map((n) => {
-            const Icon = needIcons[n.icon];
-            return (
-              <li key={n.title} className="flex flex-col bg-night/90 p-8 lg:p-10">
-                <span className="flex size-12 items-center justify-center rounded-[0.875rem] bg-brand-gradient text-paper">
-                  <Icon size={24} weight="bold" aria-hidden />
-                </span>
-                <h3 className="mt-6 font-display text-title-lg font-bold">{n.title}</h3>
-                <p className="mt-3 text-body-snug text-on-dark/75">{n.body}</p>
-              </li>
-            );
-          })}
-        </ul>
-        <ul data-reveal="fade" className="mt-8 flex flex-wrap gap-2">
-          {city.knownFor.map((k) => (
-            <li key={k} className="rounded-full border border-on-dark/15 px-3.5 py-1.5 text-small text-on-dark/75">
-              {k}
-            </li>
-          ))}
-        </ul>
+    <section aria-labelledby="needs-title" className="py-20 lg:py-28">
+      <div className="container-page">
+        <div className="mx-auto max-w-[44rem] text-center">
+          <p data-reveal="fade" className="font-display text-eyebrow text-brand-strong">
+            Sound familiar, {city.name}?
+          </p>
+          <h2 id="needs-title" data-reveal="lines" className="mt-3 text-h2">
+            Before and after <span className="font-bold">Atlantis.</span>
+          </h2>
+          <p data-reveal="fade" className="mt-5 text-body text-ink/70">
+            Common day-to-day phone headaches in {city.name}, next to how we solve them.
+          </p>
+        </div>
+        <div data-reveal="fade" className="mt-12 overflow-hidden rounded-[1.5rem] border border-line-light lg:mt-16">
+          <div aria-hidden className="hidden grid-cols-[minmax(0,1fr)_3rem_minmax(0,1fr)] bg-sand px-8 py-4 font-display text-small font-bold md:grid">
+            <span className="text-ink/60">What&rsquo;s happening now</span>
+            <span />
+            <span className="text-brand-strong">With Atlantis</span>
+          </div>
+          <ul className="divide-y divide-line-light">
+            {city.needs.map((n) => {
+              const Icon = needIcons[n.icon];
+              return (
+                <li key={n.title} className="grid gap-4 bg-card px-6 py-7 md:grid-cols-[minmax(0,1fr)_3rem_minmax(0,1fr)] md:items-center md:px-8">
+                  <div>
+                    <h3 className="font-display text-title-sm font-bold">{n.title}</h3>
+                    <p className="mt-2 text-body-snug text-ink/70">{n.pain}</p>
+                  </div>
+                  <span className="flex size-10 items-center justify-center rounded-full bg-brand-gradient text-paper md:mx-auto">
+                    <ArrowRight size={18} weight="bold" aria-hidden className="rotate-90 md:rotate-0" />
+                  </span>
+                  <p className="flex gap-3 text-body-snug text-ink/85">
+                    <Icon size={22} weight="bold" aria-hidden className="mt-0.5 shrink-0 text-brand-strong" />
+                    {n.fix}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
     </section>
   );

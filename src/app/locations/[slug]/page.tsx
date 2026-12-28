@@ -262,7 +262,7 @@ function CityPage({ city }: { city: City }) {
       <>
         {introText}
         <LocationNeeds city={city} />
-        <IndustryCards page={city.slug} slugs={city.industries} place={city.name} tone="sand" />
+        <IndustryCards page={city.slug} slugs={city.industries} place={city.name} />
         <LocationOfferings place={city.name} />
         <LocationSteps place={city.name} />
         <NearbyCards city={city}>{other}</NearbyCards>

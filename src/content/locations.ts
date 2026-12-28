@@ -54,7 +54,8 @@ export type City = {
 
 export type NeedIcon = "people" | "mobile" | "menu" | "paging" | "camera" | "cable" | "record" | "teams" | "text" | "queue" | "globe" | "shield" | "plug" | "scale";
 
-export type Need = { title: string; body: string; icon: NeedIcon };
+/** A local problem (in the customer's words) and how Atlantis solves it. */
+export type Need = { title: string; pain: string; fix: string; icon: NeedIcon };
 
 export const locationsPath = "/locations";
 export const locationPath = (slug: string) => `${locationsPath}/${slug}`;
@@ -138,9 +139,9 @@ export const cities: City[] = [
     industries: ["healthcare", "restaurants", "professional-services", "real-estate"],
     knownFor: ["Downtown Main Street", "Ventura Harbor", "Medical offices", "Restaurants and tourism"],
     needs: [
-      { icon: "queue", title: "Handling busy weekends", body: "Restaurants and shops near the beach get call spikes on weekends and in summer. A phone menu and ring groups (Pro and up) spread calls across staff so fewer go to voicemail." },
-      { icon: "people", title: "Calls that reach the right person", body: "Medical and professional offices route patients and clients to scheduling, billing or a specific person, with direct extensions on every plan." },
-      { icon: "mobile", title: "Answering away from the desk", body: "Owners who split time between the shop and the office answer the business line on the mobile app, showing the business number." },
+      { icon: "queue", title: "Weekend rushes", pain: "Summer weekends near the harbor and downtown bring a wave of calls, and the phone rings out while staff are busy with the customers in front of them.", fix: "A phone menu and ring groups (Pro and up) spread calls across your team, so fewer callers end up in voicemail." },
+      { icon: "people", title: "Callers bounced around", pain: "Patients and clients call the main line, get transferred twice and still don't reach the person they need.", fix: "Direct extensions on every plan and a phone menu send each caller to scheduling, billing or a specific person the first time." },
+      { icon: "mobile", title: "Missed calls when you step out", pain: "You split the day between the shop and the office, and the business line only rings on a desk phone nobody is sitting at.", fix: "The mobile app rings the business line on your cell and shows your business number when you call back." },
     ],
     image: { src: "/images/restaurant-dining-room-guests-wide.jpg", alt: "Guests dining at a busy restaurant, the kind of local business Atlantis serves in Ventura" },
     districts: ["Downtown and Main Street", "Ventura Harbor", "Midtown medical offices", "Ventura Auto Center", "Eastside business parks"],
@@ -160,9 +161,9 @@ export const cities: City[] = [
     industries: ["manufacturing-warehousing", "restaurants", "retail", "construction"],
     knownFor: ["Agriculture", "Port of Hueneme logistics", "Warehousing and distribution", "Retail and restaurants"],
     needs: [
-      { icon: "mobile", title: "Teams in the field", body: "Growers, distributors and service crews take business calls on the mobile app, so customers reach them in the field or on the road." },
-      { icon: "paging", title: "Warehouse and yard coverage", body: "Overhead paging (add-on) and cordless phones help staff on a warehouse floor or loading dock hear and answer calls." },
-      { icon: "menu", title: "English and Spanish phone menus", body: "Record your phone menu greeting in English and Spanish, so callers can choose the language that suits them." },
+      { icon: "mobile", title: "Customers can't reach the field", pain: "Growers, distributors and service crews spend the day in fields and on the road, so calls to the office go unanswered.", fix: "The mobile app puts the business line on each crew lead's phone, so calls reach them wherever the work is." },
+      { icon: "paging", title: "Calls lost on the warehouse floor", pain: "A phone rings in the office while the person it's for is out on the loading dock and never hears it.", fix: "Cordless phones and overhead paging (add-on) let warehouse and yard staff hear calls and pick them up." },
+      { icon: "menu", title: "Callers who prefer Spanish", pain: "Spanish-speaking callers hang up when the greeting is English only.", fix: "Record your phone menu in English and Spanish, so callers can choose the language that suits them." },
     ],
     image: { src: "/images/warehouse-manager-scanning-inventory-wide.jpg", alt: "Warehouse manager scanning inventory, typical of Oxnard logistics businesses" },
     districts: ["Port of Hueneme area", "Downtown Oxnard", "The Collection at RiverPark", "Oxnard Airport area", "Industrial areas along Rice Avenue"],
@@ -182,9 +183,9 @@ export const cities: City[] = [
     industries: ["manufacturing-warehousing", "professional-services", "retail", "tech-companies"],
     knownFor: ["Business parks along the 101", "Camarillo Airport area", "Light manufacturing", "Retail and outlets"],
     needs: [
-      { icon: "menu", title: "One number, several departments", body: "An auto attendant sends callers to sales, service or shipping, so the front desk isn't the bottleneck." },
-      { icon: "cable", title: "Cabling for new suites", body: "Moving into a new business park suite? We run network cabling for phones, computers and Wi-Fi before move-in day." },
-      { icon: "paging", title: "Office and shop floor together", body: "Desk phones up front, cordless phones and paging (add-on) on the shop floor, all on one system." },
+      { icon: "menu", title: "Every call lands on the front desk", pain: "Calls for sales, service and shipping all hit the front desk, and the line backs up while they transfer each one.", fix: "An auto attendant sends callers straight to the right department, so the front desk isn't the bottleneck." },
+      { icon: "cable", title: "A new suite and three vendors", pain: "The lease starts Monday, but the phones, computers and Wi-Fi still need cabling, and every vendor is waiting on another.", fix: "We run the network cabling and set up the phones together before move-in day, with one team to call." },
+      { icon: "paging", title: "A shop floor nobody can reach", pain: "The office has desk phones, the shop floor has nothing, and calls for the shop go unanswered.", fix: "Desk phones up front, cordless phones and paging (add-on) on the floor, all on one system." },
     ],
     image: { src: "/images/tech-team-open-office-wide.jpg", alt: "Team working in an open office, like the business parks in Camarillo" },
     districts: ["Camarillo Airport business district", "Business parks along the 101", "Camarillo Premium Outlets", "Old Town Camarillo"],
@@ -204,9 +205,9 @@ export const cities: City[] = [
     industries: ["healthcare", "financial-services", "professional-services", "tech-companies"],
     knownFor: ["Biotech and life sciences", "Medical offices", "Financial and professional services", "Conejo Valley corporate campuses"],
     needs: [
-      { icon: "record", title: "Professional call handling", body: "Call recording (Pro and up) and call queues (Premium and up) help client-facing teams keep track of what was said and who's waiting." },
-      { icon: "people", title: "Patients reaching the right desk", body: "Medical practices route scheduling, billing and referrals separately, so patients aren't bounced around." },
-      { icon: "shield", title: "A secure office network", body: "Network security and managed IT from the same team that runs your phones." },
+      { icon: "record", title: "“What did we promise on that call?”", pain: "Client-facing teams lose track of what was said on the phone and who is still waiting for a callback.", fix: "Call recording (Pro and up) and call queues (Premium and up) help your team keep track of conversations and who's waiting." },
+      { icon: "people", title: "Patients passed from desk to desk", pain: "Patients calling about scheduling, billing or referrals get transferred around before they reach the right desk.", fix: "A phone menu routes each type of call to its own desk or group, so patients reach the right person sooner." },
+      { icon: "shield", title: "Phones and network from different vendors", pain: "When something breaks, the phone company blames the network and the IT vendor blames the phones.", fix: "Network security and managed IT come from the same team that runs your phones, so there's one call to make." },
     ],
     image: { src: "/images/clinic-doctor-and-nurse-in-hallway-wide.jpg", alt: "Doctor and nurse in a clinic hallway, like the medical offices in Thousand Oaks" },
     districts: ["Rancho Conejo business area", "Thousand Oaks Boulevard", "The Oaks and Janss Marketplace", "Conejo Valley corporate campuses"],
@@ -226,9 +227,9 @@ export const cities: City[] = [
     industries: ["construction", "healthcare", "retail", "auto-shops"],
     knownFor: ["Business and industrial parks", "Contractors and trades", "Medical offices", "Neighborhood retail"],
     needs: [
-      { icon: "mobile", title: "Calls that follow the crew", body: "Contractors take office calls on the mobile app at job sites, and simultaneous ring (Pro and up) rings desk and cell together." },
-      { icon: "camera", title: "Cameras for shops and yards", body: "Security cameras for storefronts, shops and equipment yards, with viewing on your phone." },
-      { icon: "menu", title: "After-hours routing", body: "Business hours routing sends evening calls to voicemail or an on-call phone, automatically." },
+      { icon: "mobile", title: "Office calls that miss the crew", pain: "Contractors are on job sites all day, and calls to the office line sit in voicemail until someone gets back.", fix: "The mobile app and simultaneous ring (Pro and up) ring the desk and the crew's cell at the same time." },
+      { icon: "camera", title: "Shops and yards nobody is watching", pain: "Equipment yards and shops sit empty after hours, and you only find out about a problem the next morning.", fix: "Security cameras for storefronts, shops and yards, with viewing from your phone." },
+      { icon: "menu", title: "Evening calls with nowhere to go", pain: "Calls after closing ring an empty office, and the urgent ones wait until morning.", fix: "Business hours routing sends after-hours calls to voicemail or an on-call phone automatically." },
     ],
     image: { src: "/images/construction-crew-reviewing-plans-on-site-wide.jpg", alt: "Construction crew reviewing plans on site, like the contractors in Simi Valley" },
     districts: ["West End industrial area", "Simi Valley Town Center", "Los Angeles Avenue retail", "Tapo Canyon business parks"],
@@ -250,9 +251,9 @@ export const cities: City[] = [
     industries: ["hospitality", "restaurants", "real-estate", "professional-services"],
     knownFor: ["State Street shops and dining", "Hotels and hospitality", "Wine tasting rooms", "Professional offices"],
     needs: [
-      { icon: "queue", title: "Peak-season call volume", body: "Hotels and restaurants get far more calls in busy season. Call queues (Premium and up) hold callers in line instead of sending them to voicemail." },
-      { icon: "text", title: "Texting guests", body: "Confirm reservations and answer quick questions by text from your business number with the Shared SMS Inbox (add-on)." },
-      { icon: "camera", title: "Cameras for front desks and entrances", body: "Security cameras placed for lobbies, entrances and storerooms, viewable from your phone." },
+      { icon: "queue", title: "Busy-season call overload", pain: "In peak season, hotels and restaurants get more calls than the front desk can answer, and guests hit voicemail.", fix: "Call queues (Premium and up) hold callers in line with a message instead of sending them to voicemail." },
+      { icon: "text", title: "Guests who'd rather text", pain: "Guests want to confirm a reservation or ask a quick question without waiting on hold.", fix: "Text guests from your business number with the Shared SMS Inbox (add-on), and the whole team sees the conversation." },
+      { icon: "camera", title: "Blind spots at the entrance", pain: "Lobbies, entrances and storerooms are busy, and nobody can keep an eye on all of them.", fix: "Security cameras placed for lobbies, entrances and storerooms, viewable from your phone." },
     ],
     image: { src: "/images/hotel-front-desk-guest-wide.jpg", alt: "Guest checking in at a hotel front desk, typical of Santa Barbara hospitality" },
     districts: ["State Street and downtown", "The Funk Zone", "Upper State Street offices", "Santa Barbara Harbor and waterfront"],
@@ -272,9 +273,9 @@ export const cities: City[] = [
     industries: ["manufacturing-warehousing", "healthcare", "retail", "auto-shops"],
     knownFor: ["Agriculture and food processing", "Healthcare", "Retail corridor", "Valley-wide service businesses"],
     needs: [
-      { icon: "globe", title: "Several sites on one system", body: "Packing houses, offices and field sites share one phone system, and staff transfer calls between locations on every plan." },
-      { icon: "plug", title: "Replacing old copper lines", body: "Older buildings often still run alarms, fax or elevator phones on copper lines. We move them over before those lines are retired." },
-      { icon: "menu", title: "English and Spanish phone menus", body: "Record your phone menu greeting in English and Spanish, so callers can choose the language that suits them." },
+      { icon: "globe", title: "Sites that can't reach each other", pain: "Packing houses, offices and field sites each have their own phones, and passing a caller along means giving out another number.", fix: "One phone system for every site, and staff transfer calls between locations on every plan." },
+      { icon: "plug", title: "Copper lines on borrowed time", pain: "Alarms, fax machines and elevator phones in older buildings still run on copper lines that carriers are retiring.", fix: "We plan the move for alarms, fax and elevator phones before those copper lines are retired." },
+      { icon: "menu", title: "An English-only greeting", pain: "Many callers prefer Spanish, and an English-only greeting loses them before they reach anyone.", fix: "Record your phone menu in English and Spanish, so callers can choose the language that suits them." },
     ],
     image: { src: "/images/boutique-owner-with-clothing-rack-wide.jpg", alt: "Shop owner with a clothing rack, like the retailers in Santa Maria" },
     districts: ["Broadway corridor", "Santa Maria Town Center", "Santa Maria Airport business park", "Agricultural and packing areas"],
@@ -294,9 +295,9 @@ export const cities: City[] = [
     industries: ["tech-companies", "startups", "professional-services", "education"],
     knownFor: ["Tech companies", "Research near UC Santa Barbara", "Business parks near the airport", "Startups"],
     needs: [
-      { icon: "scale", title: "Adding people as you grow", body: "Add or remove users and numbers as the team changes, without new hardware for remote staff." },
-      { icon: "teams", title: "Working in the tools you use", body: "Microsoft Teams (Enterprise) and CRM integrations (Premium and up) keep calls in the apps your team already lives in." },
-      { icon: "shield", title: "Network security and cabling", body: "Secure networks, Wi-Fi and cabling for labs and offices, from the same team that runs your phones." },
+      { icon: "scale", title: "Phones that can't keep up with hiring", pain: "The team grows fast, and every new hire means a new desk phone, a new line and a wait.", fix: "Add or remove users and numbers as the team changes, with no new hardware needed for remote staff." },
+      { icon: "teams", title: "Calls that live outside your tools", pain: "Your team works in Microsoft Teams and the CRM, but calls happen somewhere else and never get logged.", fix: "Microsoft Teams (Enterprise) and CRM integrations (Premium and up) bring calls into the apps your team already uses." },
+      { icon: "shield", title: "A network built one fix at a time", pain: "Wi-Fi, cabling and security were added piece by piece, and nobody owns the whole picture.", fix: "Secure networks, Wi-Fi and cabling for labs and offices, from the same team that runs your phones." },
     ],
     image: { src: "/images/startup-team-coworking-space-wide.jpg", alt: "Startup team in a coworking space, like the tech companies in Goleta" },
     districts: ["Business parks along Hollister Avenue", "Areas near Santa Barbara Airport", "Old Town Goleta", "Camino Real Marketplace"],
@@ -318,9 +319,9 @@ export const cities: City[] = [
     industries: ["professional-services", "healthcare", "restaurants", "tech-companies"],
     knownFor: ["Entertainment and media", "Professional services", "Healthcare", "Restaurants and retail"],
     needs: [
-      { icon: "globe", title: "Several locations, one system", body: "Offices in Downtown, the Westside and the Valley share one phone system, with extensions and transfers between locations on every plan." },
-      { icon: "menu", title: "Local numbers in every area code", body: "Keep or add numbers in 213, 323, 310, 424, 818 and 747, so each location has a local number customers recognize." },
-      { icon: "mobile", title: "Hybrid and remote teams", body: "Staff answer the business line from the office, home or the road with the mobile app and web phone (Pro and up)." },
+      { icon: "globe", title: "Offices that work like separate companies", pain: "Downtown, the Westside and the Valley each run their own phones, and sending a caller across town means a brand-new call.", fix: "One phone system for every office, with extensions and transfers between locations on every plan." },
+      { icon: "menu", title: "A number that looks out of town", pain: "Customers in the Valley see a 213 number and wonder whether you're really local to them.", fix: "Local numbers in 213, 323, 310, 424, 818 and 747, so each location shows a number customers recognize." },
+      { icon: "mobile", title: "A hybrid team on an office-only line", pain: "Half the team works from home and half is on the road, but the main number only rings in the office.", fix: "The mobile app and web phone (Pro and up) let staff answer the business line from the office, home or the road." },
     ],
     image: { src: "/images/professional-team-meeting-wide.jpg", alt: "Professional team in a meeting, like the offices across Los Angeles" },
     districts: ["Downtown LA", "Hollywood", "Mid-Wilshire", "The Westside", "The San Fernando Valley"],
@@ -340,9 +341,9 @@ export const cities: City[] = [
     industries: ["real-estate", "hospitality", "restaurants", "professional-services"],
     knownFor: ["Real estate", "Hospitality and dining", "Boutique and home-based businesses", "The coast along PCH"],
     needs: [
-      { icon: "mobile", title: "Answering from anywhere", body: "Agents and owners answer the business number on the mobile app at showings, on PCH or at home." },
-      { icon: "plug", title: "Calls during outages", body: "If the office loses power or internet, calls can forward to a cell phone on every plan, so clients still get through." },
-      { icon: "text", title: "Texting clients", body: "Send showing times and confirmations by text from your business number with the Shared SMS Inbox (add-on)." },
+      { icon: "mobile", title: "Calls missed at showings", pain: "Agents spend the day at showings and on PCH, and calls to the office go unanswered.", fix: "The mobile app rings the business number on each agent's phone, wherever they are." },
+      { icon: "plug", title: "Outages that cut you off", pain: "A power or internet outage can leave the office phones silent right when clients are calling.", fix: "Calls can forward to a cell phone on every plan if the office loses power or internet." },
+      { icon: "text", title: "Clients waiting on a reply", pain: "Clients want showing times and confirmations by text, not a voicemail.", fix: "Text clients from your business number with the Shared SMS Inbox (add-on)." },
     ],
     image: { src: "/images/realtor-showing-couple-new-home-wide.jpg", alt: "Realtor showing a couple a new home, like the real estate offices in Malibu" },
     districts: ["Malibu Civic Center", "Cross Creek", "Point Dume", "Along Pacific Coast Highway"],
