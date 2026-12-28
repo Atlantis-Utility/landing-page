@@ -205,7 +205,7 @@ export const cities: City[] = [
     industries: ["healthcare", "financial-services", "professional-services", "tech-companies"],
     knownFor: ["Biotech and life sciences", "Medical offices", "Financial and professional services", "Conejo Valley corporate campuses"],
     needs: [
-      { icon: "record", title: "“What did we promise on that call?”", pain: "Client-facing teams lose track of what was said on the phone and who is still waiting for a callback.", fix: "Call recording (Pro and up) and call queues (Premium and up) help your team keep track of conversations and who's waiting." },
+      { icon: "record", title: "Losing track of client calls", pain: "Client-facing teams lose track of what was said on the phone and who is still waiting for a callback.", fix: "Call recording (Pro and up) and call queues (Premium and up) help your team keep track of conversations and who's waiting." },
       { icon: "people", title: "Patients passed from desk to desk", pain: "Patients calling about scheduling, billing or referrals get transferred around before they reach the right desk.", fix: "A phone menu routes each type of call to its own desk or group, so patients reach the right person sooner." },
       { icon: "shield", title: "Phones and network from different vendors", pain: "When something breaks, the phone company blames the network and the IT vendor blames the phones.", fix: "Network security and managed IT come from the same team that runs your phones, so there's one call to make." },
     ],

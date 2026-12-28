@@ -93,8 +93,8 @@ function cityFaqs(city: City, countyName: string, codes: string): Faq[] {
       answer: `Yes. Our technicians come to your ${city.name} location to install and test your phones, run network cabling and set up security cameras. We're based in Ventura and serve businesses across ${countyName}.`,
     },
     {
-      question: `Can we move our ${codes} phone number to Atlantis?`,
-      answer: `It depends on the number and your current carrier. We check whether each number can be transferred, including main lines, direct numbers, toll-free and fax numbers, and if it can, we coordinate the date with you. If you need a new local ${city.areaCodes[0]} number, we can set that up too.`,
+      question: `Can we keep our ${codes} phone number?`,
+      answer: `Yes. You keep your current numbers, including main lines, direct numbers, toll-free and fax numbers. We handle the transfer and coordinate the date with you. If you need a new local ${city.areaCodes[0]} number, we can set that up too.`,
       link: { href: "/number-porting", label: "How number porting works" },
     },
     {
@@ -108,7 +108,7 @@ function cityFaqs(city: City, countyName: string, codes: string): Faq[] {
     },
     {
       question: `What do ${city.name} businesses usually need from a phone system?`,
-      answer: `It depends on the business, but we often hear about ${city.needs.map((n) => n.title.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")}. We'll recommend a setup that fits how your team works.`,
+      answer: `It depends on the business. Common ones in ${city.name} include ${city.needs.map((n) => n.title.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")}. We'll recommend a setup that fits how your team works.`,
     },
     {
       question: "What happens to our calls if the internet goes down?",
@@ -125,9 +125,9 @@ function countyFaqs(county: County, places: string[]): Faq[] {
       answer: `Yes. Our technicians install phones, run cabling and set up cameras on-site across ${county.name}${places.length ? `, including ${listJoin(places.slice(0, 6))}` : ""}.`,
     },
     {
-      question: `Can we move our ${listJoin(county.areaCodes)} numbers to Atlantis?`,
+      question: `Can we keep our ${listJoin(county.areaCodes)} numbers?`,
       answer:
-        "It depends on the number and your current carrier. We check whether each number can be transferred and, if it can, coordinate the date with you. We can also set up new local numbers.",
+        "Yes. You keep your current numbers when you switch to Atlantis. We handle the transfer and coordinate the date with you. We can also set up new local numbers.",
       link: { href: "/number-porting", label: "How number porting works" },
     },
     {
@@ -190,7 +190,7 @@ function CityPage({ city }: { city: City }) {
       eyebrow={eyebrow}
       facts={[
         { label: "On-site", text: `Installs, cabling and cameras at your ${city.name} location.` },
-        { label: "Local numbers", text: `New local ${codes} numbers, or we check whether yours can transfer.` },
+        { label: "Local numbers", text: `Keep your current number, or get a new local ${codes} number.` },
         { label: "Known for", text: listJoin(city.knownFor.slice(0, 3)) + "." },
       ]}
     />
@@ -209,7 +209,7 @@ function CityPage({ city }: { city: City }) {
           </div>
           <p data-reveal="fade" className="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-l-2 border-brand pl-4 text-body-snug text-ink/80">
             <span className="font-display font-bold text-ink">Local numbers: {city.areaCodes.join(", ")}</span>
-            New local {codes} numbers for {city.name}, or we check whether your current number can be transferred.
+            Keep your current number, or get a new local {codes} number for {city.name}.
           </p>
         </div>
         <div data-reveal="fade" className="self-start">
@@ -356,7 +356,7 @@ function CountyPage({ county }: { county: County }) {
         eyebrow={`${county.name}, California`}
         facts={[
           { label: "Our office", text: "Based in Ventura, with technicians across the county." },
-          { label: "Local numbers", text: `New local ${listJoin(county.areaCodes)} numbers, or we check whether yours can transfer.` },
+          { label: "Local numbers", text: `Keep your current numbers, or get new local ${listJoin(county.areaCodes)} numbers.` },
           { label: "On-site", text: "Phones, cabling, cameras and managed IT." },
         ]}
       />
@@ -380,7 +380,7 @@ function CountyPage({ county }: { county: County }) {
             <div className="absolute inset-x-5 bottom-5 rounded-[1rem] bg-card/95 p-5 backdrop-blur-sm">
               <p className="font-display text-small font-bold uppercase tracking-[0.08em] text-brand-strong">Local numbers</p>
               <p className="mt-1 font-display text-title-lg font-bold tabular-nums">{county.areaCodes.join(" · ")}</p>
-              <p className="mt-1 text-small text-ink/70">New local numbers, or we check whether yours can transfer.</p>
+              <p className="mt-1 text-small text-ink/70">Keep your current numbers, or get new local ones.</p>
             </div>
           </div>
         </div>

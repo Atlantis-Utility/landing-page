@@ -87,7 +87,7 @@ export function LocalIntroPhoto({ city, image, codes }: { city: City; image: Cit
           <div data-reveal="fade" className="mt-6 space-y-5 text-body text-ink/80">
             <p>{city.intro}</p>
             <p>{city.profile}</p>
-            <p>We can set up new local {codes} numbers for {city.name}, or check whether your current number can be transferred.</p>
+            <p>Keep your current number when you switch, or get a new local {codes} number for {city.name}.</p>
           </div>
           <p data-reveal="fade" className="mt-8 font-display text-small font-bold uppercase tracking-[0.08em] text-ink/55">
             Where we work in {city.name}

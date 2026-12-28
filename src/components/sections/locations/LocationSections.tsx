@@ -39,7 +39,7 @@ const services: { title: string; body: (place: string) => string; href: string; 
   },
   {
     title: "Number porting",
-    body: () => "We check whether your current numbers can be transferred and, if they can, handle the timing.",
+    body: () => "You keep your current numbers. We handle the transfer and the timing.",
     href: "/number-porting",
     Icon: PhoneTransfer,
   },

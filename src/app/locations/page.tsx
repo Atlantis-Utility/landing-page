@@ -50,8 +50,8 @@ const faqs: Faq[] = [
     answer: "Yes. Every location joins the same system, so staff dial extensions and transfer calls between sites, and each office can have its own local number.",
   },
   {
-    question: "Can we move our current phone numbers to Atlantis?",
-    answer: `Most business numbers can be transferred, but it depends on the number and your current carrier. We check each one, including ${listJoin(areaCodes.slice(0, 5))} numbers, and if a number can move we coordinate the date with you.`,
+    question: "Can we keep our current phone numbers?",
+    answer: `Yes. You keep your current business numbers, including ${listJoin(areaCodes.slice(0, 5))} numbers, when you switch to Atlantis. We handle the transfer and coordinate the date with you.`,
     link: { href: "/number-porting", label: "How number porting works" },
   },
 ];
