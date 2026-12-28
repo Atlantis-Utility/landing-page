@@ -25,7 +25,7 @@ import {
 import Link from "next/link";
 import type { ComponentType } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { type City, getCity, listJoin, locationPath, type NeedIcon, placeName } from "@/content/locations";
+import { type City, getCity, listJoin, locationPath, nearbyPages, type NeedIcon, placeName } from "@/content/locations";
 import { isLive } from "@/lib/pages";
 
 type IconType = ComponentType<{ size?: number; weight?: "bold" | "fill" | "regular"; className?: string; "aria-hidden"?: boolean }>;
@@ -235,7 +235,7 @@ const needIcons: Record<NeedIcon, IconType> = {
 // Hero photo with a floating card: where this is, local area codes, on-site badge.
 // Four plain facts under the hero: what we do here, where, support and price.
 export function LocationStats({ city }: { city: City }) {
-  const nearby = city.nearby.slice(0, 3).map(placeName);
+  const nearby = nearbyPages(city).slice(0, 3).map(placeName);
   const facts = [
     { label: "On-site service", text: `Phone installation, network cabling and security cameras at your ${city.name} location.` },
     { label: "Coverage", text: `${city.name}, ${listJoin(nearby)} and the rest of the area.` },

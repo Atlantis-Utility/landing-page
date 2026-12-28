@@ -81,7 +81,7 @@ export const counties: County[] = [
       { name: "Camarillo and the Las Posas area", blurb: "Business parks, the airport district and farmland.", places: ["camarillo", "somis", "santa-rosa-valley"] },
       { name: "Conejo Valley", blurb: "Corporate campuses, biotech and professional offices.", places: ["thousand-oaks", "newbury-park", "westlake", "oak-park", "lake-sherwood", "casa-conejo"] },
       { name: "Simi Valley and Moorpark", blurb: "Industrial parks, contractors and neighborhood retail.", places: ["simi-valley", "moorpark", "bell-canyon", "santa-susana"] },
-      { name: "Ojai Valley", blurb: "Small businesses, hospitality and wellness.", places: ["ojai", "oak-view", "meiners-oaks", "mira-monte"] },
+      { name: "Ojai Valley", blurb: "Small businesses, hospitality and wellness.", places: ["ojai", "oak-view", "meiners-oaks", "mira-monte", "casitas-springs"] },
       { name: "Santa Clara River Valley", blurb: "Agriculture, packing houses and small towns.", places: ["santa-paula", "fillmore", "piru"] },
     ],
     industries: ["manufacturing-warehousing", "healthcare", "professional-services", "construction", "restaurants", "retail"],
@@ -100,10 +100,10 @@ export const counties: County[] = [
     regions: [
       { name: "South Coast", blurb: "Hospitality, dining, professional offices and the waterfront.", places: ["santa-barbara", "montecito", "summerland", "carpinteria", "mission-canyon", "toro-canyon", "hope-ranch"] },
       { name: "Goleta and Isla Vista", blurb: "Tech companies, research and business parks.", places: ["goleta", "isla-vista"] },
-      { name: "Santa Ynez Valley", blurb: "Wine country, tasting rooms and small towns.", places: ["solvang", "buellton", "santa-ynez", "los-olivos", "ballard", "los-alamos"] },
+      { name: "Santa Ynez Valley", blurb: "Wine country, tasting rooms and small towns.", places: ["solvang", "buellton", "santa-ynez", "los-olivos", "ballard", "los-alamos", "lake-cachuma"] },
       { name: "Lompoc Valley", blurb: "Aerospace, agriculture and local services.", places: ["lompoc", "vandenberg-village", "mission-hills"] },
-      { name: "Santa Maria Valley", blurb: "Agriculture, food processing and a growing retail corridor.", places: ["santa-maria", "orcutt", "guadalupe"] },
-      { name: "Cuyama Valley", blurb: "Farming communities in the county’s far northeast.", places: ["new-cuyama", "cuyama"] },
+      { name: "Santa Maria Valley", blurb: "Agriculture, food processing and a growing retail corridor.", places: ["santa-maria", "orcutt", "guadalupe", "casmalia"] },
+      { name: "Cuyama Valley", blurb: "Farming communities in the county’s far northeast.", places: ["new-cuyama", "cuyama", "ventucopa"] },
     ],
     industries: ["hospitality", "restaurants", "tech-companies", "healthcare", "real-estate", "manufacturing-warehousing"],
     cta: { src: "/images/hosted-pbx-agent-on-headset-call-wide.jpg", alt: "A team member answering a call on a headset" },
@@ -119,16 +119,16 @@ export const counties: County[] = [
       "Many businesses here run more than one location, across more than one area code. We put every site on one phone system, with local numbers customers recognize and calls that transfer between offices.",
     ],
     regions: [
-      { name: "Downtown and Central LA", blurb: "Offices, studios, garment and food businesses at the city’s core.", places: ["los-angeles", "west-hollywood", "vernon", "commerce", "huntington-park", "maywood", "bell", "cudahy", "bell-gardens"] },
-      { name: "Westside and the coast", blurb: "Media, tech, professional offices and coastal businesses.", places: ["malibu", "santa-monica", "culver-city", "beverly-hills", "inglewood"] },
-      { name: "San Fernando Valley and the Verdugos", blurb: "Studios, medical offices and small businesses.", places: ["burbank", "glendale", "la-canada-flintridge", "san-fernando", "calabasas", "hidden-hills", "agoura-hills", "westlake-village"] },
-      { name: "West San Gabriel Valley", blurb: "Healthcare, retail, restaurants and family-run businesses.", places: ["pasadena", "south-pasadena", "san-marino", "alhambra", "monterey-park", "san-gabriel", "rosemead", "temple-city", "arcadia", "sierra-madre", "el-monte", "south-el-monte"] },
-      { name: "Foothills and East San Gabriel Valley", blurb: "Distribution, light industry, colleges and retail.", places: ["monrovia", "bradbury", "duarte", "irwindale", "azusa", "glendora", "baldwin-park", "west-covina", "covina", "la-puente", "industry", "walnut", "diamond-bar", "san-dimas", "la-verne", "claremont", "pomona"] },
-      { name: "South Bay", blurb: "Aerospace, logistics, offices and beach-town retail.", places: ["el-segundo", "manhattan-beach", "hermosa-beach", "redondo-beach", "torrance", "hawthorne", "lawndale", "gardena", "lomita", "carson"] },
-      { name: "Palos Verdes and Catalina", blurb: "Home offices, small businesses and island hospitality.", places: ["palos-verdes-estates", "rancho-palos-verdes", "rolling-hills", "rolling-hills-estates", "avalon"] },
-      { name: "Long Beach and the Gateway Cities", blurb: "The port, manufacturing, distribution and retail.", places: ["long-beach", "signal-hill", "lakewood", "bellflower", "paramount", "compton", "lynwood", "south-gate", "downey", "norwalk", "cerritos", "artesia", "hawaiian-gardens"] },
-      { name: "Whittier and the southeast", blurb: "Industrial parks, healthcare and neighborhood retail.", places: ["whittier", "pico-rivera", "montebello", "santa-fe-springs", "la-mirada", "la-habra-heights"] },
-      { name: "Santa Clarita and Antelope Valley", blurb: "Growing business parks and aerospace.", places: ["santa-clarita", "lancaster", "palmdale"] },
+      { name: "Downtown and Central LA", blurb: "Offices, studios, garment and food businesses at the city’s core.", places: ["los-angeles", "west-hollywood", "vernon", "commerce", "huntington-park", "maywood", "bell", "cudahy", "bell-gardens", "fairfax", "hollywood", "atwater-village", "eagle-rock", "highland-park", "east-los-angeles"] },
+      { name: "Westside and the coast", blurb: "Media, tech, professional offices and coastal businesses.", places: ["malibu", "santa-monica", "culver-city", "beverly-hills", "inglewood", "brentwood", "century-city", "mar-vista", "marina-del-rey", "pacific-palisades", "playa-del-rey", "venice", "westchester", "westwood", "ladera-heights", "topanga"] },
+      { name: "San Fernando Valley and the Verdugos", blurb: "Studios, medical offices and small businesses.", places: ["burbank", "glendale", "la-canada-flintridge", "san-fernando", "calabasas", "hidden-hills", "agoura-hills", "westlake-village", "north-hollywood", "studio-city", "toluca-lake", "sun-valley", "pacoima", "sylmar", "granada-hills", "tujunga", "la-crescenta-montrose", "west-hills", "woodland-hills"] },
+      { name: "West San Gabriel Valley", blurb: "Healthcare, retail, restaurants and family-run businesses.", places: ["pasadena", "south-pasadena", "san-marino", "alhambra", "monterey-park", "san-gabriel", "rosemead", "temple-city", "arcadia", "sierra-madre", "el-monte", "south-el-monte", "east-san-gabriel", "altadena"] },
+      { name: "Foothills and East San Gabriel Valley", blurb: "Distribution, light industry, colleges and retail.", places: ["monrovia", "bradbury", "duarte", "irwindale", "azusa", "glendora", "baldwin-park", "west-covina", "covina", "la-puente", "industry", "walnut", "diamond-bar", "san-dimas", "la-verne", "claremont", "pomona", "hacienda-heights", "rowland-heights", "charter-oak", "valinda", "west-puente-valley"] },
+      { name: "South Bay", blurb: "Aerospace, logistics, offices and beach-town retail.", places: ["el-segundo", "manhattan-beach", "hermosa-beach", "redondo-beach", "torrance", "hawthorne", "lawndale", "gardena", "lomita", "carson", "lennox", "harbor-city", "harbor-gateway", "san-pedro", "wilmington"] },
+      { name: "Palos Verdes and Catalina", blurb: "Home offices, small businesses and island hospitality.", places: ["palos-verdes-estates", "rancho-palos-verdes", "rolling-hills", "rolling-hills-estates", "avalon", "two-harbors"] },
+      { name: "Long Beach and the Gateway Cities", blurb: "The port, manufacturing, distribution and retail.", places: ["long-beach", "signal-hill", "lakewood", "bellflower", "paramount", "compton", "lynwood", "south-gate", "downey", "norwalk", "cerritos", "artesia", "hawaiian-gardens", "walnut-park", "willowbrook", "rancho-dominguez"] },
+      { name: "Whittier and the southeast", blurb: "Industrial parks, healthcare and neighborhood retail.", places: ["whittier", "pico-rivera", "montebello", "santa-fe-springs", "la-mirada", "la-habra-heights", "south-whittier"] },
+      { name: "Santa Clarita and Antelope Valley", blurb: "Growing business parks and aerospace.", places: ["santa-clarita", "lancaster", "palmdale", "valencia", "newhall", "canyon-country", "stevenson-ranch", "castaic", "val-verde", "acton", "quartz-hill", "littlerock", "lake-los-angeles"] },
     ],
     industries: ["professional-services", "healthcare", "tech-companies", "restaurants", "retail", "real-estate"],
     cta: { src: "/images/ucaas-video-meeting-on-laptop-wide.jpg", alt: "A colleague joining a video meeting on a laptop" },
@@ -504,6 +504,8 @@ export const placeNames: Record<string, string> = {
 export const getCounty = (slug: string) => counties.find((c) => c.slug === slug);
 export const getCity = (slug: string) => cities.find((c) => c.slug === slug);
 export const citiesIn = (county: CountySlug) => cities.filter((c) => c.county === county);
+/** Nearby places that have their own page (the only ones shown as cards). */
+export const nearbyPages = (city: City) => city.nearby.filter((slug) => cities.some((c) => c.slug === slug));
 export const placeName = (slug: string) => getCity(slug)?.name ?? placeNames[slug] ?? slug;
 
 // Entries for the site's page list (src/lib/pages.ts): breadcrumbs, sitemap, llms.txt.

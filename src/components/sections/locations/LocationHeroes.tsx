@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { nearbyPhoto, type Photo } from "@/content/location-photos";
-import { type City, type County, getCity, locationPath, placeName } from "@/content/locations";
+import { type City, type County, getCity, locationPath, nearbyPages, placeName } from "@/content/locations";
 
 // Hero designs for the service-area pages. Each city has a `layout` (0-4) and
 // each county its own hero, so pages next to each other don't look alike.
@@ -152,7 +152,7 @@ export function NearbyCards({ city, tone = "light", children }: { city: City; to
           </p>
         </div>
         <ul data-reveal="fade" className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
-          {city.nearby.map((slug) => {
+          {nearbyPages(city).map((slug) => {
             const page = getCity(slug);
             const photo = nearbyPhoto(city, slug);
             const inner = (
@@ -197,7 +197,7 @@ export function NearbyCards({ city, tone = "light", children }: { city: City; to
 }
 
 function NearbyCredits({ city }: { city: City }) {
-  const credited = city.nearby.map((slug) => ({ slug, photo: nearbyPhoto(city, slug) })).filter((x) => x.photo?.credit);
+  const credited = nearbyPages(city).map((slug) => ({ slug, photo: nearbyPhoto(city, slug) })).filter((x) => x.photo?.credit);
   if (!credited.length) return null;
   return (
     <div className="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-ink/50">

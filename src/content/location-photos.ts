@@ -14,7 +14,7 @@
 
 import { isLive } from "../lib/pages";
 import { getIndustryPage, industryPath } from "./industry-pages";
-import { type City, type County, type Photo, cities, counties } from "./locations";
+import { type City, type County, type Photo, cities, counties, nearbyPages } from "./locations";
 import { placePhotos } from "./place-photos";
 
 export type { Photo };
@@ -154,7 +154,7 @@ function buildPlan(): Plan {
   // A photo of the place itself comes first, then an unused business photo.
   const free = pool.filter((src) => !used.has(key(src)));
   for (const city of cities) {
-    for (const slug of city.nearby) {
+    for (const slug of nearbyPages(city)) {
       const own = (placePhotos[slug] ?? []).find((ph) => !used.has(key(ph.src)));
       const src = own ? undefined : free.shift();
       const ph = own ?? (src ? { src, alt: "" } : null);

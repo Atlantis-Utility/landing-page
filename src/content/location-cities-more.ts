@@ -7059,5 +7059,3491 @@ export const moreCities: City[] = [
     ],
     "profile": "Whittier's medical, education and professional offices need calls routed well and networks that fit older buildings. We handle both, and staff can answer from anywhere.",
     "layout": 0
-  }
+  },
+  {
+    "slug": "brentwood",
+    "name": "Brentwood",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "310",
+      "424"
+    ],
+    "intro": "Brentwood is a Westside Los Angeles neighborhood where medical and therapy practices, attorneys, financial advisors and neighborhood restaurants line San Vicente and Sunset Boulevards.",
+    "nearby": [
+      "pacific-palisades",
+      "westwood",
+      "santa-monica",
+      "west-los-angeles",
+      "bel-air"
+    ],
+    "industries": [
+      "professional-services",
+      "healthcare",
+      "financial-services",
+      "restaurants"
+    ],
+    "knownFor": [
+      "San Vicente Boulevard",
+      "Brentwood Country Mart",
+      "The Getty Center",
+      "Medical and therapy practices"
+    ],
+    "needs": [
+      {
+        "icon": "shield",
+        "title": "Patient calls that have to stay private",
+        "pain": "Therapists and small medical practices along San Vicente share suites and Wi-Fi, and nobody is quite sure who else is on the office network.",
+        "fix": "We set up managed IT and network security that separates staff, guest and phone traffic, so a shared suite stops being a shared network."
+      },
+      {
+        "icon": "people",
+        "title": "A solo practice with no receptionist",
+        "pain": "Many Brentwood practitioners work alone and can't pick up during a session, so new client calls go to a generic voicemail.",
+        "fix": "A custom greeting and phone menu on every plan set expectations, and voicemail transcription (Pro and up) lets you read messages between appointments."
+      },
+      {
+        "icon": "mobile",
+        "title": "Clients who only have your cell",
+        "pain": "Advisors and consultants who split time between home and a Brentwood office hand out their personal cell, and it rings at dinner.",
+        "fix": "The mobile app on every plan puts your business number on your cell, with business hours routing to send after-hours calls to voicemail."
+      }
+    ],
+    "districts": [
+      "San Vicente Boulevard",
+      "Brentwood Village on Barrington Avenue",
+      "Sunset Boulevard corridor",
+      "Brentwood Country Mart"
+    ],
+    "profile": "Brentwood businesses are often small practices that depend on discretion. We set up phones and networks that keep client calls private and reachable on the go.",
+    "layout": 1
+  },
+  {
+    "slug": "century-city",
+    "name": "Century City",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "310",
+      "424"
+    ],
+    "intro": "Century City is a Westside business district of high-rise office towers along Avenue of the Stars and Century Park East, home to law firms, financial firms, entertainment companies and Westfield Century City.",
+    "nearby": [
+      "beverly-hills",
+      "westwood",
+      "west-los-angeles",
+      "cheviot-hills",
+      "rancho-park"
+    ],
+    "industries": [
+      "professional-services",
+      "financial-services",
+      "real-estate",
+      "retail"
+    ],
+    "knownFor": [
+      "High-rise office towers",
+      "Law and financial firms",
+      "Entertainment business offices",
+      "Westfield Century City"
+    ],
+    "needs": [
+      {
+        "icon": "cable",
+        "title": "A tower suite that needs a full build-out",
+        "pain": "Firms moving into or reconfiguring a tower floor need new data drops, a wiring closet and phones ready before move-in day.",
+        "fix": "We plan and install the network cabling, label every run and set up phones so the office works the day staff arrive."
+      },
+      {
+        "icon": "queue",
+        "title": "Partners whose lines ring through the floor",
+        "pain": "Assistants cover several partners at once and can't tell who is on a call or ready for a transfer.",
+        "fix": "Presence and busy lamp field (Pro and up) show who is on the phone, and shared lines (Pro and up) let an assistant answer for a partner."
+      },
+      {
+        "icon": "record",
+        "title": "Client calls that need a compliance record",
+        "pain": "Financial and legal teams may need to show what was said on a client call when a question comes up later.",
+        "fix": "Call recording (Pro and up) keeps a record of the call, with call notes and dispositions (Premium and up) for follow-up."
+      }
+    ],
+    "districts": [
+      "Avenue of the Stars",
+      "Century Park East",
+      "Constellation Boulevard",
+      "Westfield Century City"
+    ],
+    "profile": "Century City firms work from tower offices with a lot riding on each call. We wire the suite, set up the phones and give teams the tools to cover and record calls.",
+    "layout": 2
+  },
+  {
+    "slug": "fairfax",
+    "name": "Fairfax",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "323",
+      "213"
+    ],
+    "intro": "The Fairfax District in Los Angeles mixes long-running delis and bakeries with streetwear shops on Fairfax Avenue, plus the busy retail around the Original Farmers Market and The Grove.",
+    "nearby": [
+      "hollywood",
+      "west-hollywood",
+      "beverly-hills",
+      "mid-wilshire",
+      "hancock-park",
+      "miracle-mile"
+    ],
+    "industries": [
+      "retail",
+      "restaurants",
+      "professional-services"
+    ],
+    "knownFor": [
+      "Original Farmers Market",
+      "The Grove",
+      "Fairfax Avenue shops",
+      "Long-running delis and bakeries"
+    ],
+    "needs": [
+      {
+        "icon": "queue",
+        "title": "Release day lines that flood the phone",
+        "pain": "When a shop on Fairfax Avenue has a drop, the line is out the door and the phone rings nonstop with the same questions about sizes and timing.",
+        "fix": "An auto attendant on every plan answers the common questions with a recorded message, and call queues (Premium and up) hold the rest in order."
+      },
+      {
+        "icon": "camera",
+        "title": "Crowds you can't watch from the counter",
+        "pain": "Busy sidewalks and packed stores make it hard to see the door, the stockroom and the register at once.",
+        "fix": "We install security cameras with views of the entrance, register and back door that you can check from your phone."
+      },
+      {
+        "icon": "menu",
+        "title": "A family deli with one phone at the register",
+        "pain": "Catering orders, pickup calls and questions all hit the same phone the cashier is using during the lunch rush.",
+        "fix": "A phone menu on every plan splits catering from pickups, and ring groups (Pro and up) ring the right people in back."
+      }
+    ],
+    "districts": [
+      "Fairfax Avenue",
+      "The Original Farmers Market",
+      "The Grove",
+      "Beverly Boulevard"
+    ],
+    "profile": "Fairfax businesses deal with crowds, from lunch rushes to release days. We set up phones that sort calls and cameras that watch the floor.",
+    "layout": 3
+  },
+  {
+    "slug": "hollywood",
+    "name": "Hollywood",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "323",
+      "213"
+    ],
+    "intro": "Hollywood is a Los Angeles neighborhood built on entertainment, with studios, post-production houses, talent and media offices, hotels, nightlife and the tourist traffic of Hollywood Boulevard.",
+    "nearby": [
+      "los-feliz",
+      "east-hollywood",
+      "west-hollywood",
+      "fairfax",
+      "silver-lake",
+      "studio-city"
+    ],
+    "industries": [
+      "ad-agencies",
+      "hospitality",
+      "restaurants",
+      "startups"
+    ],
+    "knownFor": [
+      "Studios and post-production",
+      "Hollywood Walk of Fame",
+      "Hotels and nightlife",
+      "Media and talent offices"
+    ],
+    "needs": [
+      {
+        "icon": "globe",
+        "title": "A production schedule that won't stay at the office",
+        "pain": "Producers and coordinators move between stages, locations and edit rooms, and calls to the office number pile up while they are away.",
+        "fix": "Simultaneous ring (Pro and up) rings the desk and cell together, and the desktop app (Pro and up) takes calls on a laptop from any set."
+      },
+      {
+        "icon": "cable",
+        "title": "Edit rooms starved for bandwidth",
+        "pain": "Post houses push large files between edit suites, and older wiring in converted buildings slows everyone down.",
+        "fix": "We run new network cabling to each room and set up the network so video traffic and phone calls don't step on each other."
+      },
+      {
+        "icon": "text",
+        "title": "Guests texting from the lobby",
+        "pain": "Boutique hotels and venues near Hollywood Boulevard hear from guests who text about late check-in, parking or the guest list.",
+        "fix": "Business texting from your main number (Pro and up), or a Shared SMS Inbox (add-on) so the whole front desk sees the thread."
+      }
+    ],
+    "districts": [
+      "Hollywood Boulevard",
+      "Sunset and Vine",
+      "Cahuenga Boulevard",
+      "Santa Monica Boulevard studio area"
+    ],
+    "profile": "Hollywood businesses run on tight schedules and people who are rarely at a desk. We set up phones that follow the team and networks built for heavy media work.",
+    "layout": 4
+  },
+  {
+    "slug": "mar-vista",
+    "name": "Mar Vista",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "310",
+      "424"
+    ],
+    "intro": "Mar Vista is a Westside Los Angeles neighborhood of small businesses along Venice Boulevard, from cafes and studios to design firms and home-based consultants.",
+    "nearby": [
+      "venice",
+      "palms",
+      "culver-city",
+      "del-rey",
+      "santa-monica",
+      "west-los-angeles"
+    ],
+    "industries": [
+      "startups",
+      "professional-services",
+      "restaurants",
+      "retail"
+    ],
+    "knownFor": [
+      "Venice Boulevard shops",
+      "Mar Vista Farmers Market",
+      "Home-based studios",
+      "Small design and creative firms"
+    ],
+    "needs": [
+      {
+        "icon": "people",
+        "title": "A small firm split between home and a shared space",
+        "pain": "Teams work some days from home and others from a coworking desk, and callers can't tell who to ask for.",
+        "fix": "Direct extensions and a company directory on every plan, with the mobile app, give each person one number wherever they work."
+      },
+      {
+        "icon": "teams",
+        "title": "Meetings in one app, calls in another",
+        "pain": "Small creative firms run on video calls but still keep a separate phone number for clients and vendors.",
+        "fix": "Videoconferencing and the desktop app (Pro and up) put calls and meetings in one place, on your business number."
+      },
+      {
+        "icon": "plug",
+        "title": "Home internet that drops the call",
+        "pain": "When the home connection hiccups, client calls cut out and callers hear nothing.",
+        "fix": "Forward calls during outages, on every plan, sends calls to your cell automatically if your desk phone goes offline."
+      }
+    ],
+    "districts": [
+      "Venice Boulevard",
+      "Grand View Boulevard",
+      "Mar Vista Farmers Market area",
+      "Centinela Avenue"
+    ],
+    "profile": "Mar Vista businesses tend to be small and flexible. We set up a business number that works from home, a shared desk or a phone.",
+    "layout": 0
+  },
+  {
+    "slug": "marina-del-rey",
+    "name": "Marina del Rey",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "310",
+      "424"
+    ],
+    "intro": "Marina del Rey is an unincorporated community built around a large small-craft harbor, with boat charters, yacht clubs, waterfront hotels and restaurants along Admiralty Way.",
+    "nearby": [
+      "venice",
+      "playa-del-rey",
+      "playa-vista",
+      "del-rey",
+      "culver-city",
+      "santa-monica"
+    ],
+    "industries": [
+      "hospitality",
+      "restaurants",
+      "real-estate"
+    ],
+    "knownFor": [
+      "Small-craft harbor",
+      "Boat charters and yacht clubs",
+      "Waterfront hotels",
+      "Fisherman's Village"
+    ],
+    "needs": [
+      {
+        "icon": "mobile",
+        "title": "Charter calls that come in while you're on the water",
+        "pain": "Charter captains and boat services are out on the harbor when customers call to book, and missed calls go to the next operator.",
+        "fix": "The mobile app on every plan rings your business line on your phone, and voicemail to email sends any message you miss."
+      },
+      {
+        "icon": "menu",
+        "title": "Booking questions after the dock office closes",
+        "pain": "Visitors planning a harbor cruise or a slip rental call in the evening with questions about times, rates and parking.",
+        "fix": "Business hours routing and a custom after-hours greeting on every plan answer the common questions, and an AI receptionist (add-on) can take booking requests."
+      },
+      {
+        "icon": "people",
+        "title": "Leasing offices answering for a dozen buildings",
+        "pain": "Apartment and slip leasing offices around the marina field calls from prospects and residents for many properties at once.",
+        "fix": "Ring groups (Pro and up) spread calls across the leasing team, with a phone menu on every plan to separate residents from new leads."
+      }
+    ],
+    "districts": [
+      "Admiralty Way",
+      "Fisherman's Village",
+      "Mindanao Way",
+      "Via Marina"
+    ],
+    "profile": "Marina del Rey businesses work on and around the water. We set up phones that follow owners onto the boat and help busy leasing offices keep up.",
+    "layout": 1
+  },
+  {
+    "slug": "pacific-palisades",
+    "name": "Pacific Palisades",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "310",
+      "424"
+    ],
+    "intro": "Pacific Palisades is a Westside Los Angeles community between the mountains and the ocean, where the 2025 Palisades Fire hit hard and businesses, builders and residents are working through the rebuild.",
+    "nearby": [
+      "brentwood",
+      "santa-monica",
+      "topanga",
+      "malibu",
+      "west-los-angeles"
+    ],
+    "industries": [
+      "construction",
+      "real-estate",
+      "professional-services",
+      "retail"
+    ],
+    "knownFor": [
+      "Palisades Village",
+      "Rebuilding after the 2025 fire",
+      "Sunset Boulevard to the coast",
+      "Builders, architects and agents"
+    ],
+    "needs": [
+      {
+        "icon": "globe",
+        "title": "Running a business from a temporary address",
+        "pain": "Shops and offices displaced by the fire are working from temporary spaces or home, and customers still call the old number.",
+        "fix": "You keep your current number when you switch, and the mobile app on every plan rings it wherever you are working now."
+      },
+      {
+        "icon": "mobile",
+        "title": "Builders juggling many lots at once",
+        "pain": "Contractors and architects working on the rebuild are on job sites all day, and homeowners call the office for updates.",
+        "fix": "Simultaneous ring (Pro and up) rings the office and the project manager's cell together, so homeowner calls reach someone on site."
+      },
+      {
+        "icon": "cable",
+        "title": "Reopening with a brand new network",
+        "pain": "Businesses reopening in a rebuilt or new space need phones, Wi-Fi, data drops and cameras put in from scratch.",
+        "fix": "We plan and install network cabling, Wi-Fi, phones and security cameras together, so the space is ready when you reopen."
+      }
+    ],
+    "districts": [
+      "Palisades Village",
+      "Sunset Boulevard",
+      "Swarthmore Avenue",
+      "Via de la Paz"
+    ],
+    "profile": "Pacific Palisades businesses are rebuilding and reopening. We help them keep their numbers, stay reachable from anywhere and set up new spaces from the ground up.",
+    "layout": 2
+  },
+  {
+    "slug": "playa-del-rey",
+    "name": "Playa del Rey",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "310",
+      "424"
+    ],
+    "intro": "Playa del Rey is a small beach neighborhood of Los Angeles near LAX and the Ballona Wetlands, with neighborhood bars and restaurants on Culver Boulevard and many home-based professionals.",
+    "nearby": [
+      "westchester",
+      "marina-del-rey",
+      "playa-vista",
+      "el-segundo",
+      "venice"
+    ],
+    "industries": [
+      "restaurants",
+      "professional-services",
+      "real-estate"
+    ],
+    "knownFor": [
+      "Beach neighborhood",
+      "Ballona Wetlands",
+      "Culver Boulevard restaurants",
+      "Near LAX"
+    ],
+    "needs": [
+      {
+        "icon": "scale",
+        "title": "A one-person line that needs a second phone",
+        "pain": "A solo firm that takes on a partner or assistant finds the single business line still rings only one phone.",
+        "fix": "Ring groups (Pro and up) ring both of you at once, and you can add users and extensions as you grow without changing your number."
+      },
+      {
+        "icon": "text",
+        "title": "Regulars who text for a table",
+        "pain": "Neighborhood spots on Culver Boulevard hear from regulars who text about a table or takeout instead of calling.",
+        "fix": "Business texting from your restaurant number (Pro and up) lets the host answer from a phone or computer."
+      },
+      {
+        "icon": "record",
+        "title": "Consultants who need to remember the details",
+        "pain": "Independent consultants working from home in Playa del Rey take a lot of client calls and lose details between meetings.",
+        "fix": "Voicemail transcription and call recording (Pro and up) keep a written and recorded trail of client conversations."
+      }
+    ],
+    "districts": [
+      "Culver Boulevard",
+      "Pershing Drive",
+      "Vista del Mar",
+      "Ballona Wetlands area"
+    ],
+    "profile": "Playa del Rey businesses are small and close-knit. We set up phones that sound professional and keep track of what customers asked for.",
+    "layout": 3
+  },
+  {
+    "slug": "venice",
+    "name": "Venice",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "310",
+      "424"
+    ],
+    "intro": "Venice is a beachside Los Angeles neighborhood known for Abbot Kinney Boulevard shops, the Ocean Front Walk, creative studios and tech and media offices.",
+    "nearby": [
+      "santa-monica",
+      "mar-vista",
+      "marina-del-rey",
+      "del-rey",
+      "culver-city",
+      "playa-vista"
+    ],
+    "industries": [
+      "retail",
+      "restaurants",
+      "startups",
+      "ad-agencies"
+    ],
+    "knownFor": [
+      "Abbot Kinney Boulevard",
+      "Venice Beach Boardwalk",
+      "Venice Canals",
+      "Creative and tech studios"
+    ],
+    "needs": [
+      {
+        "icon": "camera",
+        "title": "A boardwalk storefront after hours",
+        "pain": "Shops on the Ocean Front Walk see heavy foot traffic all day and want to know what happens at the door once they close.",
+        "fix": "We install security cameras on the storefront, register and back entrance that you can view from your phone."
+      },
+      {
+        "icon": "people",
+        "title": "Studios with a front desk nobody sits at",
+        "pain": "Creative studios in converted buildings don't have a receptionist, so calls ring an empty desk while everyone works in back.",
+        "fix": "Ring groups (Pro and up) ring the right people at once, and an auto attendant on every plan sends callers to the person they need."
+      },
+      {
+        "icon": "teams",
+        "title": "A tech team that lives in its laptops",
+        "pain": "Small tech and media teams in Venice work from laptops and rarely touch a desk phone.",
+        "fix": "The desktop app and web phone (Pro and up) make and take business calls from a laptop, and Microsoft Teams calling is available (Enterprise)."
+      }
+    ],
+    "districts": [
+      "Abbot Kinney Boulevard",
+      "Ocean Front Walk",
+      "Main Street",
+      "Rose Avenue"
+    ],
+    "profile": "Venice businesses range from boardwalk shops to tech studios. We set up cameras for storefronts and phones that work from a laptop as well as a desk.",
+    "layout": 4
+  },
+  {
+    "slug": "westchester",
+    "name": "Westchester",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "310",
+      "424"
+    ],
+    "intro": "Westchester is a Los Angeles neighborhood next to LAX, with airport hotels and parking operators along Century Boulevard, Loyola Marymount University, and the shops of the Westchester Triangle.",
+    "nearby": [
+      "playa-del-rey",
+      "inglewood",
+      "el-segundo",
+      "ladera-heights",
+      "lennox",
+      "playa-vista"
+    ],
+    "industries": [
+      "hospitality",
+      "education",
+      "manufacturing-warehousing",
+      "restaurants"
+    ],
+    "knownFor": [
+      "Next to LAX",
+      "Loyola Marymount University",
+      "Airport hotels",
+      "Sepulveda Boulevard shops"
+    ],
+    "needs": [
+      {
+        "icon": "paging",
+        "title": "Staff spread across a hotel and a lot",
+        "pain": "Airport hotels and parking operators have staff at shuttles, desks and lots, and a call at the front desk can't reach them.",
+        "fix": "Intercom and phone paging (Pro and up) reach staff on their phones, and overhead paging (add-on) covers the lot and back of house."
+      },
+      {
+        "icon": "queue",
+        "title": "Travelers calling about shuttles and pickups",
+        "pain": "Hotels and parking businesses get a steady stream of calls about shuttle times and reservations, often all at once after flights land.",
+        "fix": "Call queues and queue messages (Premium and up) hold callers in order and answer common questions while they wait."
+      },
+      {
+        "icon": "plug",
+        "title": "Air cargo offices on old lines",
+        "pain": "Freight and cargo businesses near the airport still have fax and alarm lines on aging copper that keep getting more expensive.",
+        "fix": "We replace old copper (POTS) lines with modern service and set up fax to email (add-on), and you keep your current numbers."
+      }
+    ],
+    "districts": [
+      "Century Boulevard",
+      "Sepulveda Boulevard",
+      "Westchester Triangle",
+      "Loyola Marymount University area"
+    ],
+    "profile": "Westchester businesses run on airport traffic. We set up phones that handle surges of calls and reach staff spread across large properties.",
+    "layout": 0
+  },
+  {
+    "slug": "westwood",
+    "name": "Westwood",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "310",
+      "424"
+    ],
+    "intro": "Westwood is home to UCLA and Westwood Village, with medical offices near Ronald Reagan UCLA Medical Center, the Wilshire Boulevard office corridor, and restaurants serving students and staff.",
+    "nearby": [
+      "brentwood",
+      "century-city",
+      "bel-air",
+      "beverly-hills",
+      "west-los-angeles",
+      "sawtelle"
+    ],
+    "industries": [
+      "education",
+      "healthcare",
+      "professional-services",
+      "restaurants"
+    ],
+    "knownFor": [
+      "UCLA",
+      "Westwood Village",
+      "Wilshire Boulevard high-rises",
+      "Medical offices"
+    ],
+    "needs": [
+      {
+        "icon": "menu",
+        "title": "Specialists sharing one front desk",
+        "pain": "Medical groups near the UCLA campus have several specialists behind one main number, and callers get passed around before reaching the right office.",
+        "fix": "A phone menu on every plan sends callers to the right specialty, and department management (Premium and up) keeps each team's calls organized."
+      },
+      {
+        "icon": "text",
+        "title": "Students who rarely answer the phone",
+        "pain": "Tutoring centers, housing offices and student-focused businesses can't reach students who ignore calls from unknown numbers.",
+        "fix": "Business texting from your number (Pro and up) lets staff reach students the way they actually reply."
+      },
+      {
+        "icon": "people",
+        "title": "Desks shared by rotating staff",
+        "pain": "Offices with part-time and rotating staff share desks, and each person needs their own extension wherever they sit.",
+        "fix": "Hot desking (Premium and up) lets staff log in to any phone with their own extension and settings."
+      }
+    ],
+    "districts": [
+      "Westwood Village",
+      "Wilshire Boulevard corridor",
+      "Westwood Boulevard",
+      "Medical offices near UCLA"
+    ],
+    "profile": "Westwood businesses serve students, patients and professionals. We set up phones that route callers to the right desk and reach people the way they prefer.",
+    "layout": 1
+  },
+  {
+    "slug": "ladera-heights",
+    "name": "Ladera Heights",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "310",
+      "424",
+      "323"
+    ],
+    "intro": "Ladera Heights is an unincorporated community between Culver City and Inglewood, mostly residential, with the Ladera Center shops on La Tijera Boulevard and many home-based professionals.",
+    "nearby": [
+      "view-park-windsor-hills",
+      "inglewood",
+      "westchester",
+      "culver-city",
+      "baldwin-hills"
+    ],
+    "industries": [
+      "professional-services",
+      "retail",
+      "healthcare"
+    ],
+    "knownFor": [
+      "Ladera Center",
+      "La Tijera Boulevard",
+      "Home-based professionals",
+      "Near Kenneth Hahn State Recreation Area"
+    ],
+    "needs": [
+      {
+        "icon": "people",
+        "title": "Sounding like a firm from a home office",
+        "pain": "Consultants and practitioners working from home want callers to hear a professional greeting, not a personal voicemail.",
+        "fix": "An auto attendant and custom greetings on every plan give a home office a professional front door."
+      },
+      {
+        "icon": "shield",
+        "title": "Client files on a home network",
+        "pain": "Home-based accountants and advisors keep client records on the same Wi-Fi as the family's devices.",
+        "fix": "We set up managed IT and network security that keeps your work devices separate from the rest of the house."
+      },
+      {
+        "icon": "scale",
+        "title": "Moving from home into a first office",
+        "pain": "Professionals who outgrow the home office and move into a space near Ladera Center want to keep the number clients already have.",
+        "fix": "You keep your current number when you switch, and the same system moves with you from home to an office, with direct extensions as you add staff on every plan."
+      }
+    ],
+    "districts": [
+      "Ladera Center",
+      "La Tijera Boulevard",
+      "Slauson Avenue",
+      "La Cienega Boulevard"
+    ],
+    "profile": "Ladera Heights businesses are often small practices run from home or a nearby office. We help them sound professional and keep client data protected.",
+    "layout": 2
+  },
+  {
+    "slug": "lennox",
+    "name": "Lennox",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "310",
+      "424"
+    ],
+    "intro": "Lennox is a small unincorporated community just east of LAX, with family-owned restaurants, markets, auto shops and small businesses along Hawthorne Boulevard and Lennox Boulevard.",
+    "nearby": [
+      "inglewood",
+      "hawthorne",
+      "westchester",
+      "del-aire",
+      "el-segundo"
+    ],
+    "industries": [
+      "restaurants",
+      "retail",
+      "auto-shops"
+    ],
+    "knownFor": [
+      "Family-owned businesses",
+      "Hawthorne Boulevard",
+      "Next to LAX",
+      "Restaurants and markets"
+    ],
+    "needs": [
+      {
+        "icon": "people",
+        "title": "Jet noise and a phone you can't hear",
+        "pain": "With planes passing low overhead, staff in small shops near the airport struggle to hear callers on old handsets.",
+        "fix": "We install clear HD desk phones and headsets, and voicemail to email on every plan lets you replay a message you couldn't hear."
+      },
+      {
+        "icon": "menu",
+        "title": "Customers asking for Spanish",
+        "pain": "Many customers in Lennox prefer to talk in Spanish, and a greeting only in English sends some of them away.",
+        "fix": "A custom greeting and phone menu on every plan can offer English and Spanish options up front."
+      },
+      {
+        "icon": "plug",
+        "title": "Paying for landlines at the corner store",
+        "pain": "Small markets and shops still pay for copper landlines for the phone, fax and alarm, and the bills keep going up.",
+        "fix": "We replace old copper (POTS) lines with modern service, and you keep your current numbers."
+      }
+    ],
+    "districts": [
+      "Hawthorne Boulevard",
+      "Lennox Boulevard",
+      "Inglewood Avenue",
+      "111th Street"
+    ],
+    "profile": "Lennox businesses are mostly small and family-run. We set up simple, affordable phones that work in two languages and replace aging lines.",
+    "layout": 3
+  },
+  {
+    "slug": "topanga",
+    "name": "Topanga",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "310",
+      "424"
+    ],
+    "intro": "Topanga is a small unincorporated canyon community in the Santa Monica Mountains, home to artists, writers, small shops and cafes along Topanga Canyon Boulevard, and many people who run a business from home.",
+    "nearby": [
+      "pacific-palisades",
+      "malibu",
+      "woodland-hills",
+      "calabasas",
+      "brentwood"
+    ],
+    "industries": [
+      "professional-services",
+      "retail",
+      "restaurants"
+    ],
+    "knownFor": [
+      "Santa Monica Mountains",
+      "Topanga State Park",
+      "Artists and home studios",
+      "Topanga Canyon Boulevard"
+    ],
+    "needs": [
+      {
+        "icon": "globe",
+        "title": "Cell service that fades in the canyon",
+        "pain": "Cell signal is patchy in much of the canyon, so a business that runs on a personal cell misses calls at home.",
+        "fix": "Your business line rings a desk phone or the desktop app (Pro and up) over your home internet, and the mobile app on every plan picks up once you are back in range."
+      },
+      {
+        "icon": "plug",
+        "title": "Evacuations and power shutoffs",
+        "pain": "Fire season can bring power shutoffs or a quick evacuation, and the business phone goes dark with the house.",
+        "fix": "Forward calls during outages, on every plan, sends calls to your cell or another number if your phones go offline."
+      },
+      {
+        "icon": "menu",
+        "title": "One person running the whole studio",
+        "pain": "Artists and small shop owners in Topanga handle sales, commissions and questions on their own and can't stop for each call.",
+        "fix": "An auto attendant and voicemail to email on every plan answer common questions and send each message to your inbox."
+      }
+    ],
+    "districts": [
+      "Topanga Canyon Boulevard",
+      "Old Topanga Canyon Road",
+      "Topanga village shops",
+      "Fernwood"
+    ],
+    "profile": "Topanga businesses are small and often run from home in the hills. We set up a business line that works over your internet and keeps ringing when the power or signal does not.",
+    "layout": 4
+  },
+  {
+    "slug": "atwater-village",
+    "name": "Atwater Village",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "323",
+      "213"
+    ],
+    "intro": "Atwater Village is a Los Angeles neighborhood along the LA River next to Glendale, with independent shops, restaurants, studios and small creative firms along Glendale Boulevard.",
+    "nearby": [
+      "glendale",
+      "silver-lake",
+      "los-feliz",
+      "glassell-park",
+      "eagle-rock",
+      "burbank"
+    ],
+    "industries": [
+      "restaurants",
+      "retail",
+      "ad-agencies"
+    ],
+    "knownFor": [
+      "Glendale Boulevard shops",
+      "The LA River",
+      "Independent restaurants",
+      "Creative studios"
+    ],
+    "needs": [
+      {
+        "icon": "cable",
+        "title": "Older storefronts with no network inside",
+        "pain": "Small shops and studios on Glendale Boulevard occupy older buildings with a single phone jack and a router in the corner.",
+        "fix": "We run network cabling and set up Wi-Fi so registers, cameras, computers and phones each have a solid connection."
+      },
+      {
+        "icon": "record",
+        "title": "Client feedback that gets lost on the phone",
+        "pain": "Small design and production firms take client changes by phone and later argue about what was agreed.",
+        "fix": "Call recording (Pro and up) keeps a copy of the conversation to check later, and voicemail transcription (Pro and up) turns messages into text."
+      },
+      {
+        "icon": "queue",
+        "title": "Takeout calls during the dinner rush",
+        "pain": "Neighborhood restaurants get a wave of takeout calls on weekend evenings while the host is seating tables.",
+        "fix": "Call queues (Premium and up) hold callers in order, and a phone menu on every plan can point them to online ordering."
+      }
+    ],
+    "districts": [
+      "Glendale Boulevard",
+      "Los Feliz Boulevard",
+      "LA River area",
+      "Fletcher Drive"
+    ],
+    "profile": "Atwater Village businesses are small, independent and creative. We wire older storefronts and set up phones that keep a record of what clients asked for.",
+    "layout": 0
+  },
+  {
+    "slug": "eagle-rock",
+    "name": "Eagle Rock",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "323",
+      "213"
+    ],
+    "intro": "Eagle Rock is a Northeast Los Angeles neighborhood home to Occidental College, with restaurants, shops and small offices along Colorado Boulevard.",
+    "nearby": [
+      "highland-park",
+      "glendale",
+      "pasadena",
+      "glassell-park",
+      "south-pasadena",
+      "atwater-village"
+    ],
+    "industries": [
+      "education",
+      "restaurants",
+      "retail",
+      "professional-services"
+    ],
+    "knownFor": [
+      "Occidental College",
+      "Colorado Boulevard",
+      "The Eagle Rock landmark",
+      "Independent shops and cafes"
+    ],
+    "needs": [
+      {
+        "icon": "people",
+        "title": "A small office that sounds like a single desk",
+        "pain": "Insurance agents, accountants and therapists along Colorado Boulevard share a small office, and all callers land on the same line.",
+        "fix": "Direct extensions and a company directory on every plan let callers reach each person, with an auto attendant greeting at the front."
+      },
+      {
+        "icon": "mobile",
+        "title": "Tutors and coaches between sessions",
+        "pain": "Tutoring centers and coaches near campus move between lessons and can't stop to answer each call.",
+        "fix": "The mobile app on every plan rings the business line on your cell, and business texting (Pro and up) lets parents confirm by text."
+      },
+      {
+        "icon": "shield",
+        "title": "Office computers nobody looks after",
+        "pain": "Small offices on Colorado Boulevard rely on a handful of computers and a consumer router that nobody updates.",
+        "fix": "Managed IT and network security keep the office network patched, monitored and backed up."
+      }
+    ],
+    "districts": [
+      "Colorado Boulevard",
+      "Eagle Rock Boulevard",
+      "Occidental College area",
+      "York Boulevard"
+    ],
+    "profile": "Eagle Rock businesses are mostly small offices and shops. We set up phones that give each person a number and look after the office network.",
+    "layout": 1
+  },
+  {
+    "slug": "highland-park",
+    "name": "Highland Park",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "323",
+      "213"
+    ],
+    "intro": "Highland Park is a Northeast Los Angeles neighborhood with a historic district, Metro rail access, and a busy mix of restaurants, bars, shops and studios along Figueroa Street and York Boulevard.",
+    "nearby": [
+      "eagle-rock",
+      "garvanza",
+      "mount-washington",
+      "south-pasadena",
+      "glassell-park",
+      "pasadena"
+    ],
+    "industries": [
+      "restaurants",
+      "retail",
+      "startups",
+      "ad-agencies"
+    ],
+    "knownFor": [
+      "Figueroa Street",
+      "York Boulevard",
+      "Historic craftsman district",
+      "Metro rail station"
+    ],
+    "needs": [
+      {
+        "icon": "people",
+        "title": "A shared studio building with one number",
+        "pain": "Designers, photographers and small firms share converted buildings off Figueroa, and callers don't know who to ask for.",
+        "fix": "An auto attendant with a company directory and direct extensions on every plan lets callers reach each business or person."
+      },
+      {
+        "icon": "camera",
+        "title": "Late nights on Figueroa",
+        "pain": "Bars and restaurants stay open late, and owners want to see what happens at the door and the register after they leave.",
+        "fix": "We install security cameras inside and out that you can check from your phone, with recordings to review later."
+      },
+      {
+        "icon": "menu",
+        "title": "Callers who want a choice of language",
+        "pain": "Longtime Spanish-speaking residents and newer customers call the same shops, and an English-only greeting leaves some of them guessing.",
+        "fix": "A custom greeting and phone menu on every plan can offer English and Spanish options."
+      }
+    ],
+    "districts": [
+      "North Figueroa Street",
+      "York Boulevard",
+      "Avenue 50",
+      "Highland Park station area"
+    ],
+    "profile": "Highland Park businesses mix longtime family shops and new studios and restaurants. We set up phones in two languages and cameras for late-night spots.",
+    "layout": 2
+  },
+  {
+    "slug": "east-los-angeles",
+    "name": "East Los Angeles",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "323",
+      "213"
+    ],
+    "intro": "East Los Angeles is a large unincorporated community east of Boyle Heights, home to East Los Angeles College and a busy commercial strip of family-owned shops, restaurants and services along Whittier Boulevard.",
+    "nearby": [
+      "boyle-heights",
+      "monterey-park",
+      "commerce",
+      "montebello",
+      "city-terrace",
+      "alhambra"
+    ],
+    "industries": [
+      "retail",
+      "restaurants",
+      "auto-shops",
+      "healthcare"
+    ],
+    "knownFor": [
+      "Whittier Boulevard",
+      "East Los Angeles College",
+      "Family-owned businesses",
+      "Latino culture and murals"
+    ],
+    "needs": [
+      {
+        "icon": "people",
+        "title": "Clinics where the front desk does everything",
+        "pain": "Community clinics and dental offices take appointment, billing and pharmacy calls on one line, and patients wait while staff juggle them.",
+        "fix": "A phone menu on every plan sorts calls by reason, and ring groups (Pro and up) send them to the staff who handle each one."
+      },
+      {
+        "icon": "text",
+        "title": "Customers who'd rather confirm by text",
+        "pain": "Shops and service businesses on Whittier Boulevard lose time calling customers back about orders and pickups.",
+        "fix": "Business texting from your number (Pro and up) lets staff confirm pickups and appointments in English or Spanish."
+      },
+      {
+        "icon": "plug",
+        "title": "Old lines in older storefronts",
+        "pain": "Many Whittier Boulevard storefronts still pay for copper phone, fax and alarm lines that are getting more expensive to keep.",
+        "fix": "We replace old copper (POTS) lines with modern service, and you keep your current numbers."
+      }
+    ],
+    "districts": [
+      "Whittier Boulevard",
+      "Cesar E. Chavez Avenue",
+      "Atlantic Boulevard",
+      "East Los Angeles College area"
+    ],
+    "profile": "East Los Angeles businesses are often family-run and bilingual. We set up affordable phones that sort calls, text customers and replace costly old lines.",
+    "layout": 3
+  },
+  {
+    "slug": "walnut-park",
+    "name": "Walnut Park",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "323",
+      "213"
+    ],
+    "intro": "Walnut Park is a small unincorporated community between Huntington Park and South Gate, mostly residential, with small shops, restaurants and service businesses along Florence Avenue.",
+    "nearby": [
+      "huntington-park",
+      "south-gate",
+      "cudahy",
+      "bell",
+      "florence-graham"
+    ],
+    "industries": [
+      "retail",
+      "restaurants",
+      "auto-shops"
+    ],
+    "knownFor": [
+      "Florence Avenue",
+      "Small family businesses",
+      "Residential neighborhood",
+      "Near Pacific Boulevard shopping"
+    ],
+    "needs": [
+      {
+        "icon": "mobile",
+        "title": "Owners who work the counter and the phone",
+        "pain": "Many Walnut Park businesses are run by the owner and a family member, and calls go unanswered while they are with customers.",
+        "fix": "The mobile app on every plan lets either of you answer the business line, and voicemail to email catches anything you miss."
+      },
+      {
+        "icon": "scale",
+        "title": "A bill for features you don't need",
+        "pain": "Small shops pay for a phone package with extras they don't use and still lack basics like a greeting.",
+        "fix": "Our Basic plan includes a main number, an auto attendant and voicemail to email, and you keep your current number."
+      },
+      {
+        "icon": "camera",
+        "title": "Small shops with no view of the back door",
+        "pain": "Shop owners can't see the back entrance or the register from the front counter.",
+        "fix": "We install a small set of security cameras you can check from your phone."
+      }
+    ],
+    "districts": [
+      "Florence Avenue",
+      "Pacific Boulevard area",
+      "Seville Avenue",
+      "Santa Fe Avenue"
+    ],
+    "profile": "Walnut Park businesses are small and family-run. We set up simple, affordable phones and cameras that fit a one or two person shop.",
+    "layout": 4
+  },
+  {
+    "slug": "willowbrook",
+    "name": "Willowbrook",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "323",
+      "213",
+      "310",
+      "424"
+    ],
+    "intro": "Willowbrook is an unincorporated community in South Los Angeles, home to the Martin Luther King Jr. medical campus and Charles R. Drew University of Medicine and Science, along with small businesses and churches.",
+    "nearby": [
+      "compton",
+      "watts",
+      "lynwood",
+      "west-rancho-dominguez",
+      "athens",
+      "florence-graham"
+    ],
+    "industries": [
+      "healthcare",
+      "education",
+      "churches",
+      "non-profit"
+    ],
+    "knownFor": [
+      "MLK medical campus",
+      "Charles R. Drew University",
+      "Willowbrook/Rosa Parks Metro station",
+      "Churches and community groups"
+    ],
+    "needs": [
+      {
+        "icon": "queue",
+        "title": "Patients who wait on hold to book",
+        "pain": "Clinics and medical offices around the MLK campus get the heaviest call volume first thing in the morning.",
+        "fix": "Call queues with queue messages (Premium and up) hold callers in order and share useful information while they wait."
+      },
+      {
+        "icon": "menu",
+        "title": "A church office open a few days a week",
+        "pain": "Church and community offices have limited staff and hours, and calls about services and programs come in all week.",
+        "fix": "An auto attendant with custom greetings on every plan answers the common questions, and voicemail to email reaches staff on their days off."
+      },
+      {
+        "icon": "people",
+        "title": "Programs spread across several staff",
+        "pain": "Nonprofits and community programs have coordinators working different shifts and from the field.",
+        "fix": "Ring groups and find me / follow me (Pro and up) send calls to whoever is working, on a desk phone or cell."
+      }
+    ],
+    "districts": [
+      "MLK Community Hospital campus",
+      "Charles R. Drew University",
+      "Willowbrook/Rosa Parks station area",
+      "Imperial Highway"
+    ],
+    "profile": "Willowbrook organizations center on health care, education and community service. We set up phones that handle busy mornings and reach staff wherever they work.",
+    "layout": 0
+  },
+  {
+    "slug": "rancho-dominguez",
+    "name": "Rancho Dominguez",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "310",
+      "424"
+    ],
+    "intro": "Rancho Dominguez is an unincorporated, largely industrial area near Compton and Carson, with warehouses, distribution centers, trucking yards and manufacturers close to the 91, 405 and 710 freeways.",
+    "nearby": [
+      "carson",
+      "compton",
+      "long-beach",
+      "gardena",
+      "east-rancho-dominguez",
+      "paramount"
+    ],
+    "industries": [
+      "manufacturing-warehousing",
+      "construction",
+      "auto-shops"
+    ],
+    "knownFor": [
+      "Warehouses and distribution",
+      "Trucking and logistics",
+      "Freeway access to the ports",
+      "Manufacturing"
+    ],
+    "needs": [
+      {
+        "icon": "cable",
+        "title": "Wi-Fi that dies in the racking",
+        "pain": "Tall steel racking in large warehouses blocks the signal, and scanners and phones drop out deep in the building.",
+        "fix": "We run network cabling and place Wi-Fi access points so the signal reaches the aisles, docks and offices."
+      },
+      {
+        "icon": "record",
+        "title": "Disputes over a missed pickup",
+        "pain": "Dispatchers and carriers sometimes disagree about what pickup time or rate was promised on the phone.",
+        "fix": "Call recording (Pro and up) keeps a copy of the call, and call detail records on every plan show who called and when."
+      },
+      {
+        "icon": "people",
+        "title": "Shifts that start before the office opens",
+        "pain": "Early dock shifts start before office staff arrive, and calls to the main line go to voicemail.",
+        "fix": "Business hours routing on every plan sends early calls to the dock or a supervisor's cell, then back to the office when it opens."
+      }
+    ],
+    "districts": [
+      "Alameda Street corridor",
+      "Del Amo Boulevard",
+      "Victoria Street",
+      "Industrial parks near the 405 and 710"
+    ],
+    "profile": "Rancho Dominguez businesses move freight around the clock. We wire large buildings for Wi-Fi and set up phones that follow the shift schedule.",
+    "layout": 1
+  },
+  {
+    "slug": "harbor-city",
+    "name": "Harbor City",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "310",
+      "424"
+    ],
+    "intro": "Harbor City is a Los Angeles neighborhood between Torrance and Wilmington, home to the Kaiser Permanente South Bay Medical Center, Ken Malloy Harbor Regional Park and shops along Pacific Coast Highway.",
+    "nearby": [
+      "torrance",
+      "lomita",
+      "wilmington",
+      "harbor-gateway",
+      "san-pedro",
+      "carson"
+    ],
+    "industries": [
+      "healthcare",
+      "retail",
+      "auto-shops",
+      "restaurants"
+    ],
+    "knownFor": [
+      "Kaiser Permanente South Bay Medical Center",
+      "Ken Malloy Harbor Regional Park",
+      "Pacific Coast Highway",
+      "Near the Port of LA"
+    ],
+    "needs": [
+      {
+        "icon": "people",
+        "title": "Small medical offices near the hospital",
+        "pain": "Specialists and therapy offices near the medical center share one line between scheduling, billing and referrals.",
+        "fix": "A phone menu on every plan routes callers by reason, and call parking (Pro and up) lets staff pick up a held call from any phone."
+      },
+      {
+        "icon": "mobile",
+        "title": "Mechanics who can't stop for the phone",
+        "pain": "Auto shops along Pacific Coast Highway miss calls while the techs have their hands in an engine.",
+        "fix": "Ring groups (Pro and up) ring the counter and bay phones together, and the mobile app on every plan rings the owner's cell."
+      },
+      {
+        "icon": "scale",
+        "title": "A second location with a second bill",
+        "pain": "Businesses that add a shop in Torrance or Lomita end up with two phone systems and two bills.",
+        "fix": "Multi-location transfers on every plan connect both sites on one system, so calls move between locations with an extension."
+      }
+    ],
+    "districts": [
+      "Pacific Coast Highway",
+      "Western Avenue",
+      "Normandie Avenue",
+      "Vermont Avenue"
+    ],
+    "profile": "Harbor City businesses include medical offices, auto shops and neighborhood stores. We set up phones that route calls by reason and connect more than one location.",
+    "layout": 2
+  },
+  {
+    "slug": "harbor-gateway",
+    "name": "Harbor Gateway",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "310",
+      "424"
+    ],
+    "intro": "Harbor Gateway is the narrow strip of Los Angeles that connects the city to the harbor, running between Gardena and Torrance with industrial parks, warehouses, auto businesses and small shops.",
+    "nearby": [
+      "gardena",
+      "torrance",
+      "carson",
+      "harbor-city",
+      "west-carson",
+      "hawthorne"
+    ],
+    "industries": [
+      "manufacturing-warehousing",
+      "auto-shops",
+      "retail"
+    ],
+    "knownFor": [
+      "The Shoestring Strip",
+      "Industrial parks",
+      "Auto businesses",
+      "Between Gardena and Torrance"
+    ],
+    "needs": [
+      {
+        "icon": "paging",
+        "title": "An office that can't reach the shop floor",
+        "pain": "Small manufacturers and warehouses have a loud floor where nobody hears the office phone or a coworker calling.",
+        "fix": "Intercom and phone paging (Pro and up) reach staff across the building, and overhead paging (add-on) covers the loud areas."
+      },
+      {
+        "icon": "shield",
+        "title": "Customer data on an old office network",
+        "pain": "Suppliers to aerospace and auto companies are being asked about the security of their computers and network.",
+        "fix": "Managed IT and network security keep office systems patched, protected and documented."
+      },
+      {
+        "icon": "text",
+        "title": "Parts and pickups by text",
+        "pain": "Auto businesses spend time calling customers back about parts and pickup times.",
+        "fix": "Business texting from your shop's number (Pro and up) sends quick updates customers can reply to."
+      }
+    ],
+    "districts": [
+      "Vermont Avenue",
+      "Normandie Avenue",
+      "Figueroa Street",
+      "190th Street industrial area"
+    ],
+    "profile": "Harbor Gateway businesses are mostly industrial and auto. We set up paging for loud buildings and secure networks for suppliers.",
+    "layout": 3
+  },
+  {
+    "slug": "san-pedro",
+    "name": "San Pedro",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "310",
+      "424"
+    ],
+    "intro": "San Pedro is a Los Angeles harbor neighborhood where the Port of Los Angeles, maritime businesses and longtime family restaurants meet a revived downtown, Point Fermin and the Battleship USS Iowa museum.",
+    "nearby": [
+      "wilmington",
+      "rancho-palos-verdes",
+      "harbor-city",
+      "lomita",
+      "long-beach",
+      "avalon"
+    ],
+    "industries": [
+      "manufacturing-warehousing",
+      "restaurants",
+      "hospitality",
+      "healthcare"
+    ],
+    "knownFor": [
+      "Port of Los Angeles",
+      "Battleship USS Iowa",
+      "Point Fermin",
+      "Cabrillo Marine Aquarium"
+    ],
+    "needs": [
+      {
+        "icon": "globe",
+        "title": "Maritime businesses working across time zones",
+        "pain": "Shipping agents, brokers and marine service firms take calls from ships and partners overseas at all hours.",
+        "fix": "Find me / follow me (Pro and up) passes calls to whoever is on duty, and the mobile app on every plan answers the business line from home at night."
+      },
+      {
+        "icon": "menu",
+        "title": "Visitors calling about tours and tables",
+        "pain": "Museums, tour operators and restaurants near the waterfront answer the same questions about hours, parking and reservations.",
+        "fix": "An auto attendant on every plan answers the common questions with a recorded message and sends the rest to staff."
+      },
+      {
+        "icon": "plug",
+        "title": "An old building on 6th Street",
+        "pain": "Older downtown buildings still run phones, fax and alarms on aging copper lines that cost more each year.",
+        "fix": "We replace old copper (POTS) lines with modern service and rewire the office if needed, and you keep your current numbers."
+      }
+    ],
+    "districts": [
+      "Downtown San Pedro on 6th and 7th Streets",
+      "The waterfront and West Harbor",
+      "Gaffey Street",
+      "Point Fermin"
+    ],
+    "profile": "San Pedro businesses mix port work with tourism and longtime family shops. We set up phones that follow on-duty staff and replace aging lines in older buildings.",
+    "layout": 4
+  },
+  {
+    "slug": "wilmington",
+    "name": "Wilmington",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "310",
+      "424"
+    ],
+    "intro": "Wilmington is a Los Angeles harbor neighborhood next to the Port of Los Angeles, with trucking companies, refineries and industrial suppliers alongside family businesses on Avalon Boulevard and Pacific Coast Highway.",
+    "nearby": [
+      "san-pedro",
+      "carson",
+      "harbor-city",
+      "long-beach",
+      "west-carson"
+    ],
+    "industries": [
+      "manufacturing-warehousing",
+      "construction",
+      "auto-shops",
+      "retail"
+    ],
+    "knownFor": [
+      "Port of Los Angeles",
+      "Trucking and logistics",
+      "Banning Museum",
+      "Avalon Boulevard"
+    ],
+    "needs": [
+      {
+        "icon": "queue",
+        "title": "Truckers calling about the same container",
+        "pain": "Trucking and drayage offices get a flood of calls about container status and appointments when the terminals open.",
+        "fix": "Call queues (Premium and up) line callers up in order, and skill-based routing (Premium and up) sends them to the dispatcher for their account."
+      },
+      {
+        "icon": "camera",
+        "title": "Truck yards with chassis and trailers to watch",
+        "pain": "Yards near the port hold trucks, chassis and equipment overnight, with gates that need watching.",
+        "fix": "We install security cameras on gates, lots and buildings that you can view from your phone."
+      },
+      {
+        "icon": "menu",
+        "title": "Callers who want Spanish first",
+        "pain": "Many customers and drivers prefer Spanish, and an English-only line slows them down.",
+        "fix": "A custom phone menu on every plan offers English and Spanish options, with calls sent to bilingual staff."
+      }
+    ],
+    "districts": [
+      "Avalon Boulevard",
+      "Pacific Coast Highway",
+      "Anaheim Street",
+      "Port terminals and industrial area"
+    ],
+    "profile": "Wilmington businesses keep freight moving to and from the port. We set up phones for busy dispatch offices and cameras for truck yards.",
+    "layout": 0
+  },
+  {
+    "slug": "two-harbors",
+    "name": "Two Harbors",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "310",
+      "424"
+    ],
+    "intro": "Two Harbors is a small village on the isthmus of Santa Catalina Island, where a handful of lodging, dining, camping, boating and outdoor businesses serve visitors arriving by boat.",
+    "nearby": [
+      "avalon",
+      "san-pedro",
+      "long-beach",
+      "rancho-palos-verdes"
+    ],
+    "industries": [
+      "hospitality",
+      "restaurants",
+      "retail"
+    ],
+    "knownFor": [
+      "Santa Catalina Island",
+      "Isthmus Cove moorings",
+      "Camping and hiking",
+      "Boat and ferry visitors"
+    ],
+    "needs": [
+      {
+        "icon": "mobile",
+        "title": "Staff on the mainland part of the week",
+        "pain": "Managers and owners split time between the island and the mainland and miss calls when they are off island.",
+        "fix": "The mobile app and call forwarding on every plan ring the business line wherever you are."
+      },
+      {
+        "icon": "menu",
+        "title": "Visitors asking about boats and campsites",
+        "pain": "Visitors call with the same questions about transportation, moorings and campsites, and a small staff can't answer them all.",
+        "fix": "An auto attendant with a custom recorded message on every plan answers the common questions and takes a message for the rest."
+      },
+      {
+        "icon": "plug",
+        "title": "Help that has to happen remotely",
+        "pain": "Getting a technician out to a remote village is hard, so phone changes and fixes need to happen without a visit.",
+        "fix": "Phones set themselves up when plugged in, and settings and restarts are handled remotely through the admin portal on every plan."
+      }
+    ],
+    "districts": [
+      "Isthmus Cove",
+      "Cat Harbor",
+      "The village pier area",
+      "Campgrounds near the isthmus"
+    ],
+    "profile": "Two Harbors is a small island village that runs on visitors. We set up phones that can be managed remotely and ring the right person, on or off the island.",
+    "layout": 1
+  },
+  {
+    "slug": "south-whittier",
+    "name": "South Whittier",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "562"
+    ],
+    "intro": "South Whittier is an unincorporated community next to Whittier, Norwalk and Santa Fe Springs, mostly residential, with neighborhood shopping centers, churches and small service businesses.",
+    "nearby": [
+      "whittier",
+      "santa-fe-springs",
+      "norwalk",
+      "la-mirada",
+      "los-nietos",
+      "east-whittier"
+    ],
+    "industries": [
+      "retail",
+      "churches",
+      "construction",
+      "auto-shops"
+    ],
+    "knownFor": [
+      "Neighborhood shopping centers",
+      "Churches and schools",
+      "Home-based contractors",
+      "Residential community"
+    ],
+    "needs": [
+      {
+        "icon": "mobile",
+        "title": "A contractor's office in the garage",
+        "pain": "Many contractors and tradespeople run their business from home and take calls on a personal cell.",
+        "fix": "The mobile app on every plan puts a real business number on your cell, and you keep your current number if you already have one."
+      },
+      {
+        "icon": "people",
+        "title": "Church staff who are part-time",
+        "pain": "Churches and small schools have part-time staff and volunteers answering calls in different hours.",
+        "fix": "Ring groups (Pro and up) ring whoever is on duty, and voicemail to email on every plan sends messages to the right person."
+      },
+      {
+        "icon": "scale",
+        "title": "A phone bill that grew without anyone noticing",
+        "pain": "Small shops in older centers keep paying for extra lines and features they set up years ago.",
+        "fix": "We review what you actually use and move you to a plan that fits, starting with Basic."
+      }
+    ],
+    "districts": [
+      "Leffingwell Road",
+      "Telegraph Road",
+      "Mulberry Drive",
+      "Painter Avenue"
+    ],
+    "profile": "South Whittier businesses are mostly small, local and often run from home. We set up simple business phones at a plan that fits.",
+    "layout": 2
+  },
+  {
+    "slug": "hacienda-heights",
+    "name": "Hacienda Heights",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "626"
+    ],
+    "intro": "Hacienda Heights is an unincorporated community in the Puente Hills, home to Hsi Lai Temple and a large Chinese and Taiwanese American community, with restaurants, shops and professional offices along Colima Road and Hacienda Boulevard.",
+    "nearby": [
+      "rowland-heights",
+      "industry",
+      "la-puente",
+      "whittier",
+      "west-covina",
+      "diamond-bar"
+    ],
+    "industries": [
+      "restaurants",
+      "real-estate",
+      "professional-services",
+      "non-profit"
+    ],
+    "knownFor": [
+      "Hsi Lai Temple",
+      "Colima Road",
+      "Puente Hills",
+      "Chinese and Taiwanese American community"
+    ],
+    "needs": [
+      {
+        "icon": "menu",
+        "title": "Greetings in Mandarin and English",
+        "pain": "Many customers prefer Mandarin, and an English-only phone menu sends them to the wrong place or to hold.",
+        "fix": "A custom phone menu on every plan can greet callers in Mandarin and English and route them by language."
+      },
+      {
+        "icon": "record",
+        "title": "Real estate deals done on the phone",
+        "pain": "Agents and loan officers negotiate terms by phone and later need to check what was said.",
+        "fix": "Call recording (Pro and up) keeps a copy of the conversation, and voicemail transcription (Pro and up) turns messages into text."
+      },
+      {
+        "icon": "camera",
+        "title": "Plaza storefronts after closing",
+        "pain": "Shops and offices in the Colima Road plazas share parking lots and back hallways, and owners can't see what happens after hours.",
+        "fix": "We install security cameras on entrances, registers and back doors that you can view from your phone."
+      }
+    ],
+    "districts": [
+      "Colima Road",
+      "Hacienda Boulevard",
+      "Hsi Lai Temple area",
+      "Gale Avenue"
+    ],
+    "profile": "Hacienda Heights businesses serve a multilingual community. We set up phone menus in more than one language and phones that work across time zones.",
+    "layout": 3
+  },
+  {
+    "slug": "rowland-heights",
+    "name": "Rowland Heights",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "626"
+    ],
+    "intro": "Rowland Heights is an unincorporated community in the eastern San Gabriel Valley, known for the Asian restaurants, bakeries and shopping plazas along Colima Road, plus many real estate and financial offices.",
+    "nearby": [
+      "hacienda-heights",
+      "diamond-bar",
+      "walnut",
+      "industry",
+      "la-puente",
+      "west-covina"
+    ],
+    "industries": [
+      "restaurants",
+      "retail",
+      "real-estate",
+      "financial-services"
+    ],
+    "knownFor": [
+      "Colima Road restaurants",
+      "Asian shopping plazas",
+      "Bakeries and tea shops",
+      "Real estate and financial offices"
+    ],
+    "needs": [
+      {
+        "icon": "text",
+        "title": "Pickup questions sent by message",
+        "pain": "Many customers would rather text a restaurant or bakery than wait on a call.",
+        "fix": "Business texting from your number (Pro and up) lets staff take questions and confirm pickups by text."
+      },
+      {
+        "icon": "queue",
+        "title": "Lunch rush on Colima Road",
+        "pain": "Popular restaurants get a wall of calls at lunch and dinner, and some ring out while staff take orders in person.",
+        "fix": "Call queues (Premium and up) hold callers in order, and a recorded message on every plan can point them to online ordering."
+      },
+      {
+        "icon": "shield",
+        "title": "Client financial data on a plaza office network",
+        "pain": "Tax preparers and financial offices in shared plazas keep client files on small networks that nobody manages.",
+        "fix": "Managed IT and network security keep office computers patched, backed up and protected."
+      }
+    ],
+    "districts": [
+      "Colima Road",
+      "Nogales Street",
+      "Fullerton Road",
+      "Pathfinder Road"
+    ],
+    "profile": "Rowland Heights businesses run on busy restaurants and client offices. We set up phones that handle rushes and texts, and networks that protect client data.",
+    "layout": 4
+  },
+  {
+    "slug": "east-san-gabriel",
+    "name": "East San Gabriel",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "626"
+    ],
+    "intro": "East San Gabriel is an unincorporated community between San Gabriel and Temple City, mostly residential, with restaurants, medical and dental offices and small businesses along Rosemead Boulevard and Las Tunas Drive.",
+    "nearby": [
+      "san-gabriel",
+      "temple-city",
+      "arcadia",
+      "rosemead",
+      "pasadena",
+      "san-marino"
+    ],
+    "industries": [
+      "healthcare",
+      "restaurants",
+      "professional-services",
+      "retail"
+    ],
+    "knownFor": [
+      "Rosemead Boulevard",
+      "Las Tunas Drive",
+      "Medical and dental offices",
+      "Neighborhood restaurants"
+    ],
+    "needs": [
+      {
+        "icon": "people",
+        "title": "Dental offices with one person at the desk",
+        "pain": "A single front desk handles check-in, insurance calls and scheduling, and the phone rings while patients wait in line.",
+        "fix": "Ring groups (Pro and up) let back-office staff pick up, and an AI receptionist (add-on) can answer routine scheduling questions."
+      },
+      {
+        "icon": "mobile",
+        "title": "Owners who split time between businesses",
+        "pain": "Owners in the area often run more than one business or office and can't be at one desk all day.",
+        "fix": "The mobile app on every plan rings your business line on one phone, and extra phone numbers (add-on) let one account cover more than one business."
+      },
+      {
+        "icon": "plug",
+        "title": "An office move that means new numbers",
+        "pain": "Small offices moving a few blocks along Las Tunas worry about reprinting cards and losing callers.",
+        "fix": "You keep your current number when you switch, and phones set themselves up when plugged in at the new office."
+      }
+    ],
+    "districts": [
+      "Rosemead Boulevard",
+      "Las Tunas Drive",
+      "Neighborhood shopping centers"
+    ],
+    "profile": "East San Gabriel businesses are mostly small offices and restaurants. We set up phones that help a busy front desk and follow owners between locations.",
+    "layout": 0
+  },
+  {
+    "slug": "north-hollywood",
+    "name": "North Hollywood",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "818",
+      "747"
+    ],
+    "intro": "North Hollywood is home to the NoHo Arts District, small theaters, post-production and media offices, and a busy mix of shops and restaurants around the Metro station at Lankershim and Chandler.",
+    "nearby": [
+      "studio-city",
+      "toluca-lake",
+      "burbank",
+      "sun-valley",
+      "valley-village",
+      "van-nuys"
+    ],
+    "industries": [
+      "ad-agencies",
+      "startups",
+      "restaurants",
+      "professional-services"
+    ],
+    "knownFor": [
+      "NoHo Arts District",
+      "Small theaters",
+      "Post-production studios",
+      "Metro B and G Line hub"
+    ],
+    "needs": [
+      {
+        "icon": "teams",
+        "title": "Freelancers who come and go by project",
+        "pain": "Production and post houses staff up for a show and scale down after, so desk phones and extensions rarely match who is actually working this month.",
+        "fix": "Users are added and removed in the admin portal on every plan, and the desktop app and web phone (Pro and up) let project staff work from any laptop."
+      },
+      {
+        "icon": "people",
+        "title": "Box office lines on show nights",
+        "pain": "Small theaters around Lankershim get a rush of ticket and directions calls right before curtain, when the same two people are also running the house.",
+        "fix": "An auto attendant on every plan answers showtimes, parking and directions, and ring groups (Pro and up) ring several phones so whoever is free picks up."
+      },
+      {
+        "icon": "cable",
+        "title": "Edit bays starving for bandwidth",
+        "pain": "Converted buildings in the Arts District were not wired for large media files moving between edit suites, and calls and uploads fight for the same connection.",
+        "fix": "We run new network cabling as a separate service and set up the network so voice traffic stays clear while large files move."
+      }
+    ],
+    "districts": [
+      "NoHo Arts District",
+      "Lankershim Boulevard",
+      "Magnolia Boulevard",
+      "North Hollywood Metro station area"
+    ],
+    "profile": "North Hollywood businesses are often small creative teams with people coming and going. A flexible phone system with apps on every laptop and phone fits that, and you keep your current number when you switch.",
+    "layout": 1
+  },
+  {
+    "slug": "studio-city",
+    "name": "Studio City",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "818",
+      "747"
+    ],
+    "intro": "Studio City runs along Ventura Boulevard below the Santa Monica Mountains, with CBS Studio Center, entertainment and professional offices, and a long strip of restaurants and boutiques.",
+    "nearby": [
+      "north-hollywood",
+      "toluca-lake",
+      "sherman-oaks",
+      "valley-village",
+      "universal-city",
+      "burbank"
+    ],
+    "industries": [
+      "professional-services",
+      "ad-agencies",
+      "restaurants",
+      "healthcare"
+    ],
+    "knownFor": [
+      "CBS Studio Center",
+      "Ventura Boulevard dining",
+      "Entertainment offices",
+      "Laurel Canyon gateway"
+    ],
+    "needs": [
+      {
+        "icon": "shield",
+        "title": "Client files worth protecting",
+        "pain": "Managers, agents and entertainment attorneys along Ventura Boulevard hold contracts, scripts and payment details on small office networks with little protection.",
+        "fix": "Managed IT and network security as a separate service, with firewalls, backups and updates handled for you."
+      },
+      {
+        "icon": "record",
+        "title": "Deal terms agreed over the phone",
+        "pain": "Bookings and terms often get settled on a quick call between meetings, and later nobody is sure exactly what was said.",
+        "fix": "Call recording (Pro and up) keeps a copy of important calls, and voicemail transcription (Pro and up) turns messages into text you can search."
+      },
+      {
+        "icon": "text",
+        "title": "Diners texting for a table",
+        "pain": "Restaurants and cafes on Ventura Boulevard get reservation questions by text as often as by phone, and those texts land on someone's personal cell.",
+        "fix": "Business texting (Pro and up) lets staff text from the restaurant's main number, and a Shared SMS Inbox (add-on) lets the whole host team reply."
+      }
+    ],
+    "districts": [
+      "Ventura Boulevard",
+      "CBS Studio Center",
+      "Tujunga Village",
+      "Laurel Canyon Boulevard"
+    ],
+    "profile": "Studio City offices tend to be small teams handling sensitive client work. We pair a phone system with recording and texting with managed IT, and you keep your current numbers.",
+    "layout": 2
+  },
+  {
+    "slug": "toluca-lake",
+    "name": "Toluca Lake",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "818",
+      "747"
+    ],
+    "intro": "Toluca Lake is a small village-style neighborhood between Burbank and Studio City, with a walkable stretch of Riverside Drive lined with restaurants, salons and offices close to the major studios.",
+    "nearby": [
+      "studio-city",
+      "burbank",
+      "north-hollywood",
+      "universal-city",
+      "valley-village",
+      "glendale"
+    ],
+    "industries": [
+      "restaurants",
+      "professional-services",
+      "retail",
+      "real-estate"
+    ],
+    "knownFor": [
+      "Riverside Drive village",
+      "Lakeside Golf Club",
+      "Near the Burbank studios",
+      "Neighborhood restaurants"
+    ],
+    "needs": [
+      {
+        "icon": "menu",
+        "title": "A two-person office that looks bigger",
+        "pain": "Boutique agencies and consultants on Riverside Drive want callers to reach the right person without a full-time receptionist.",
+        "fix": "An auto attendant with custom greetings on every plan routes callers by name or department, and direct extensions give each person their own line."
+      },
+      {
+        "icon": "mobile",
+        "title": "Working out of the studio lot",
+        "pain": "Many local professionals spend the day on nearby studio lots or at meetings, so calls to the office number go unanswered.",
+        "fix": "The mobile app rings the office number on your cell, and find me / follow me (Pro and up) tries your desk, then your cell, in the order you choose."
+      },
+      {
+        "icon": "camera",
+        "title": "Small shops with street-side doors",
+        "pain": "Salons and boutiques along Riverside Drive have glass storefronts and back doors onto alleys and parking.",
+        "fix": "We install security cameras as a separate service, covering the front, back door and register area."
+      }
+    ],
+    "districts": [
+      "Riverside Drive",
+      "Cahuenga Boulevard",
+      "Lakeside area",
+      "Barham Boulevard edge"
+    ],
+    "profile": "Toluca Lake businesses are mostly small and personal. A simple plan with an auto attendant and the mobile app gives them a professional front, and they keep their current number when they switch.",
+    "layout": 3
+  },
+  {
+    "slug": "sun-valley",
+    "name": "Sun Valley",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "818",
+      "747"
+    ],
+    "intro": "Sun Valley is an industrial part of the northeast San Fernando Valley, with recycling and building-materials yards, auto businesses, contractors and small manufacturers near Hollywood Burbank Airport.",
+    "nearby": [
+      "pacoima",
+      "north-hollywood",
+      "burbank",
+      "sunland",
+      "panorama-city",
+      "arleta"
+    ],
+    "industries": [
+      "manufacturing-warehousing",
+      "construction",
+      "auto-shops",
+      "retail"
+    ],
+    "knownFor": [
+      "Industrial yards",
+      "Recycling and materials businesses",
+      "Near Hollywood Burbank Airport",
+      "San Fernando Road corridor"
+    ],
+    "needs": [
+      {
+        "icon": "paging",
+        "title": "Loaders and forklifts drown out the ring",
+        "pain": "In materials and recycling yards, the person a caller needs is outside near heavy equipment and cannot hear a phone in the office.",
+        "fix": "Overhead paging (add-on) reaches the whole yard, and ring groups (Pro and up) ring the office and a cordless phone in the yard together."
+      },
+      {
+        "icon": "queue",
+        "title": "Contractors calling for pickup times",
+        "pain": "Contractors call in all morning about orders, pickups and deliveries, and lines stay busy while one person looks things up.",
+        "fix": "Call queues (Premium and up) hold callers in order with a message about wait time, and a phone menu on every plan sends delivery questions to dispatch."
+      },
+      {
+        "icon": "camera",
+        "title": "Equipment left out overnight",
+        "pain": "Trucks, metal and materials sit in open yards along San Fernando Road and Glenoaks after hours.",
+        "fix": "We install security cameras as a separate service, covering gates, yards and loading areas, with footage you can check from your phone."
+      }
+    ],
+    "districts": [
+      "San Fernando Road",
+      "Glenoaks Boulevard",
+      "Sunland Boulevard",
+      "Industrial areas near the airport"
+    ],
+    "profile": "Sun Valley businesses work in loud, spread-out yards. Paging, ring groups and cameras help, and you keep your current numbers when you move to a new system.",
+    "layout": 4
+  },
+  {
+    "slug": "pacoima",
+    "name": "Pacoima",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "818",
+      "747"
+    ],
+    "intro": "Pacoima is a working community in the northeast San Fernando Valley, with family-run shops and restaurants on Van Nuys Boulevard, auto and repair businesses, light manufacturing and Whiteman Airport.",
+    "nearby": [
+      "san-fernando",
+      "sun-valley",
+      "arleta",
+      "sylmar",
+      "lake-view-terrace",
+      "mission-hills"
+    ],
+    "industries": [
+      "auto-shops",
+      "restaurants",
+      "manufacturing-warehousing",
+      "retail"
+    ],
+    "knownFor": [
+      "Van Nuys Boulevard murals",
+      "Whiteman Airport",
+      "Family-run businesses",
+      "Hansen Dam nearby"
+    ],
+    "needs": [
+      {
+        "icon": "menu",
+        "title": "A greeting in both languages",
+        "pain": "Shops and repair businesses on Van Nuys Boulevard serve customers in English and Spanish, and a single-language greeting loses some callers at hello.",
+        "fix": "Custom greetings and menus on every plan let you record a greeting in English and Spanish and route each caller to someone who can help."
+      },
+      {
+        "icon": "people",
+        "title": "Customers on hold while the bay is busy",
+        "pain": "At auto and repair shops, the person at the counter is also writing tickets and talking to mechanics, so the phone rings out.",
+        "fix": "Ring groups (Pro and up) ring the counter and the shop together, and voicemail to email on every plan sends missed messages to the owner."
+      },
+      {
+        "icon": "plug",
+        "title": "Paying for phone lines you barely use",
+        "pain": "Older businesses still pay for several copper lines for phones, fax and alarms, and the bill keeps rising.",
+        "fix": "We replace copper (POTS) lines with internet-based service, add fax to email (add-on) if you still fax, and you keep your current numbers."
+      }
+    ],
+    "districts": [
+      "Van Nuys Boulevard",
+      "San Fernando Road",
+      "Laurel Canyon Boulevard",
+      "Whiteman Airport area"
+    ],
+    "profile": "Pacoima businesses are often family-run with small staffs. A bilingual phone menu and the mobile app keep calls answered, and you keep the number your customers already know.",
+    "layout": 0
+  },
+  {
+    "slug": "sylmar",
+    "name": "Sylmar",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "818",
+      "747"
+    ],
+    "intro": "Sylmar sits at the north end of the San Fernando Valley where the 5, 210 and 14 freeways meet, with manufacturers and distribution businesses, Olive View-UCLA Medical Center, Los Angeles Mission College and horse properties in the foothills.",
+    "nearby": [
+      "san-fernando",
+      "pacoima",
+      "granada-hills",
+      "mission-hills",
+      "lake-view-terrace",
+      "santa-clarita"
+    ],
+    "industries": [
+      "manufacturing-warehousing",
+      "healthcare",
+      "education",
+      "construction"
+    ],
+    "knownFor": [
+      "Freeway junction of the 5, 210 and 14",
+      "Olive View-UCLA Medical Center",
+      "Los Angeles Mission College",
+      "Foothill horse properties"
+    ],
+    "needs": [
+      {
+        "icon": "globe",
+        "title": "Plants with offices in other cities",
+        "pain": "Manufacturers near the freeways often run a plant in Sylmar and offices or warehouses elsewhere, each with its own phones.",
+        "fix": "One phone system covers every site, with extension dialing and transfers between locations on every plan, and multi-site management (Enterprise) for larger groups."
+      },
+      {
+        "icon": "queue",
+        "title": "Patients calling the same front desk",
+        "pain": "Clinics and medical offices near Olive View get a steady stream of appointment and referral calls that pile up at one desk.",
+        "fix": "Call queues (Premium and up) hold callers in order, and an auto attendant on every plan sends prescription and billing calls to the right staff."
+      },
+      {
+        "icon": "shield",
+        "title": "Fire season and red flag days",
+        "pain": "Foothill areas in Sylmar have seen wildfires and power shutoffs, and an office phone that stops working leaves customers with no answer.",
+        "fix": "Forward calls during outages on every plan sends the business number to your cell, and the mobile app lets staff answer from wherever they are."
+      }
+    ],
+    "districts": [
+      "Foothill Boulevard",
+      "Glenoaks Boulevard",
+      "San Fernando Road",
+      "Olive View Medical Center area"
+    ],
+    "profile": "Sylmar businesses range from plants to clinics to small foothill operations. We set up phones that keep working when people move or the power goes out, and you keep your current numbers.",
+    "layout": 1
+  },
+  {
+    "slug": "granada-hills",
+    "name": "Granada Hills",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "818",
+      "747"
+    ],
+    "intro": "Granada Hills is a residential north San Fernando Valley community with medical and dental offices, insurance and real estate agencies, and neighborhood retail along Chatsworth Street and Balboa Boulevard.",
+    "nearby": [
+      "porter-ranch",
+      "northridge",
+      "mission-hills",
+      "sylmar",
+      "north-hills",
+      "san-fernando"
+    ],
+    "industries": [
+      "healthcare",
+      "real-estate",
+      "financial-services",
+      "retail"
+    ],
+    "knownFor": [
+      "Chatsworth Street shops",
+      "O'Melveny Park",
+      "Medical and dental offices",
+      "Granada Hills Charter school"
+    ],
+    "needs": [
+      {
+        "icon": "record",
+        "title": "Appointment reminders that get missed",
+        "pain": "Dental and medical offices lose time to patients who call back to confirm, reschedule or ask what to bring.",
+        "fix": "Business texting (Pro and up) lets staff text patients from the office number, and voicemail to email on every plan sends messages to whoever handles scheduling."
+      },
+      {
+        "icon": "mobile",
+        "title": "Agents who rarely sit at a desk",
+        "pain": "Insurance and real estate agents spend the day at showings and client homes, and calls to the office line go to voicemail.",
+        "fix": "The mobile app rings the business line on each agent's cell, and simultaneous ring (Pro and up) rings desk and cell at the same time."
+      },
+      {
+        "icon": "people",
+        "title": "One receptionist, three doctors",
+        "pain": "Shared medical suites have a single front desk answering for several providers, and callers wait while the receptionist checks someone in.",
+        "fix": "Ring groups (Pro and up) ring the front desk and back office together, and an auto attendant on every plan lets callers pick the provider."
+      }
+    ],
+    "districts": [
+      "Chatsworth Street",
+      "Balboa Boulevard",
+      "Devonshire Street",
+      "Zelzah Avenue"
+    ],
+    "profile": "Granada Hills offices are often small medical and agency practices. A phone system with ring groups, texting and the mobile app fits that work, and you keep your current number.",
+    "layout": 2
+  },
+  {
+    "slug": "tujunga",
+    "name": "Tujunga",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "818",
+      "747"
+    ],
+    "intro": "Tujunga sits in the foothills below the Angeles National Forest, with small shops, contractors, auto businesses and restaurants along Foothill Boulevard and homes reaching up toward Big Tujunga Canyon.",
+    "nearby": [
+      "sunland",
+      "la-crescenta-montrose",
+      "shadow-hills",
+      "lake-view-terrace",
+      "la-canada-flintridge",
+      "sun-valley"
+    ],
+    "industries": [
+      "construction",
+      "auto-shops",
+      "retail",
+      "restaurants"
+    ],
+    "knownFor": [
+      "Foothill Boulevard main street",
+      "Gateway to the Angeles National Forest",
+      "Bolton Hall Museum",
+      "Big Tujunga Canyon"
+    ],
+    "needs": [
+      {
+        "icon": "mobile",
+        "title": "Jobs up the canyon roads",
+        "pain": "Contractors and repair crews spend the day at hillside homes and canyon jobs, far from the office phone.",
+        "fix": "The mobile app rings the business number on each crew lead's phone, and call transfer on every plan passes a caller to whoever is closest."
+      },
+      {
+        "icon": "plug",
+        "title": "Older storefronts on old wiring",
+        "pain": "Many Foothill Boulevard storefronts still run on copper lines and tangled phone wiring from decades ago.",
+        "fix": "We replace copper (POTS) lines, run new network cabling as a separate service, and you keep your current phone numbers."
+      },
+      {
+        "icon": "record",
+        "title": "Estimates you need to remember",
+        "pain": "Owners take job details and quotes by phone between other tasks, then lose the scrap of paper they wrote it on.",
+        "fix": "Voicemail transcription and call recording (Pro and up) keep a written and recorded copy of what the customer asked for."
+      }
+    ],
+    "districts": [
+      "Foothill Boulevard",
+      "Commerce Avenue",
+      "Tujunga Canyon Boulevard",
+      "Sunland-Tujunga business strip"
+    ],
+    "profile": "Tujunga businesses are small and often out in the field. The mobile app and simple call handling keep them reachable, and they keep their current numbers when they switch.",
+    "layout": 3
+  },
+  {
+    "slug": "la-crescenta-montrose",
+    "name": "La Crescenta-Montrose",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "818",
+      "747"
+    ],
+    "intro": "La Crescenta-Montrose sits in the Crescenta Valley between the Verdugo Mountains and the San Gabriels, with the Montrose Shopping Park on Honolulu Avenue, neighborhood retail on Foothill Boulevard, and many medical, tutoring and home-based businesses.",
+    "nearby": [
+      "la-canada-flintridge",
+      "glendale",
+      "tujunga",
+      "sunland",
+      "altadena",
+      "burbank"
+    ],
+    "industries": [
+      "retail",
+      "healthcare",
+      "education",
+      "professional-services"
+    ],
+    "knownFor": [
+      "Montrose Shopping Park",
+      "Honolulu Avenue",
+      "Crescenta Valley schools",
+      "Foothill views"
+    ],
+    "needs": [
+      {
+        "icon": "text",
+        "title": "Parents who text, not call",
+        "pain": "Tutoring centers, music schools and after-school programs hear from busy parents who would rather send a quick text than call during work.",
+        "fix": "Business texting (Pro and up) lets staff text parents from your main number, and a Shared SMS Inbox (add-on) lets more than one person answer."
+      },
+      {
+        "icon": "menu",
+        "title": "Shop owners on the floor all day",
+        "pain": "Boutiques and cafes in the Montrose Shopping Park are run by owners who are helping customers when the phone rings.",
+        "fix": "An auto attendant on every plan answers hours, location and parking, and business hours routing plays a closed message after hours."
+      },
+      {
+        "icon": "globe",
+        "title": "A home office that needs to sound professional",
+        "pain": "Consultants and therapists working from home in the hills want a business line that is separate from the family phone.",
+        "fix": "A business number with the mobile app and desktop app (Pro and up) keeps work calls separate, and voicemail to email works on every plan."
+      }
+    ],
+    "districts": [
+      "Montrose Shopping Park",
+      "Honolulu Avenue",
+      "Foothill Boulevard",
+      "Verdugo Boulevard"
+    ],
+    "profile": "Crescenta Valley businesses are small shops, schools and home offices. We set up phones and texting that fit how families and customers reach them, and they keep their current numbers.",
+    "layout": 4
+  },
+  {
+    "slug": "west-hills",
+    "name": "West Hills",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "818",
+      "747"
+    ],
+    "intro": "West Hills is at the west edge of the San Fernando Valley, with West Hills Hospital and nearby medical offices, small business parks, neighborhood shopping centers and many professionals working from home.",
+    "nearby": [
+      "woodland-hills",
+      "canoga-park",
+      "chatsworth",
+      "hidden-hills",
+      "calabasas",
+      "bell-canyon"
+    ],
+    "industries": [
+      "healthcare",
+      "professional-services",
+      "tech-companies",
+      "retail"
+    ],
+    "knownFor": [
+      "West Hills Hospital",
+      "Medical offices",
+      "Fallbrook shopping centers",
+      "Hillside neighborhoods"
+    ],
+    "needs": [
+      {
+        "icon": "queue",
+        "title": "Referral calls stacking up",
+        "pain": "Specialty practices near the hospital field calls from patients and other offices about referrals, and the line backs up mid-morning.",
+        "fix": "Call queues (Premium and up) answer callers in order, and skill-based routing (Premium and up) sends referral calls to the staff who handle them."
+      },
+      {
+        "icon": "teams",
+        "title": "Home office, company headquarters elsewhere",
+        "pain": "Many residents work for companies based across LA and need their business line, extension and voicemail at home.",
+        "fix": "The desktop app and web phone (Pro and up) put a full office extension on your computer, and the mobile app works on every plan."
+      },
+      {
+        "icon": "cable",
+        "title": "Suites wired for a different tenant",
+        "pain": "Offices in small business parks change hands often, and new tenants inherit cabling that does not reach where the desks now sit.",
+        "fix": "We run and label new network cabling as a separate service, sized for phones, computers and Wi-Fi."
+      }
+    ],
+    "districts": [
+      "Fallbrook Avenue",
+      "Sherman Way",
+      "Victory Boulevard",
+      "West Hills Hospital area"
+    ],
+    "profile": "West Hills mixes medical practices with home offices. We set up the right plan for each, and you keep your current numbers when you switch.",
+    "layout": 0
+  },
+  {
+    "slug": "woodland-hills",
+    "name": "Woodland Hills",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "818",
+      "747"
+    ],
+    "intro": "Woodland Hills is a major office center in the west San Fernando Valley, with the Warner Center towers, insurance and financial firms, Kaiser Permanente's medical center, Pierce College and shopping at Westfield Topanga.",
+    "nearby": [
+      "west-hills",
+      "canoga-park",
+      "tarzana",
+      "calabasas",
+      "encino",
+      "hidden-hills"
+    ],
+    "industries": [
+      "financial-services",
+      "healthcare",
+      "professional-services",
+      "call-centers"
+    ],
+    "knownFor": [
+      "Warner Center",
+      "Westfield Topanga",
+      "Pierce College",
+      "Insurance and financial offices"
+    ],
+    "needs": [
+      {
+        "icon": "scale",
+        "title": "Growing from ten seats to fifty",
+        "pain": "Insurance agencies and financial firms in Warner Center add staff quickly, and older phone systems need hardware and a technician for every new desk.",
+        "fix": "Phone auto setup and bulk user import (Enterprise) get new hires working fast, and users can be added in the admin portal on every plan."
+      },
+      {
+        "icon": "people",
+        "title": "Calls that need the CRM open",
+        "pain": "Service and sales teams waste time asking callers for account details that are already in the CRM.",
+        "fix": "CRM integrations with screen pops (Premium and up) show the caller's record as the phone rings."
+      },
+      {
+        "icon": "record",
+        "title": "Compliance wants a record",
+        "pain": "Financial and insurance offices need to show what was said on client calls when questions come up later.",
+        "fix": "Call recording (Pro and up) and queue recording with call notes (Premium and up) keep a record you can review."
+      }
+    ],
+    "districts": [
+      "Warner Center",
+      "Ventura Boulevard",
+      "Topanga Canyon Boulevard",
+      "Canoga Avenue business parks"
+    ],
+    "profile": "Woodland Hills firms tend to be larger offices with growing teams. We set up queues, CRM links and recording on the plan that fits, and you keep your current numbers.",
+    "layout": 1
+  },
+  {
+    "slug": "altadena",
+    "name": "Altadena",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "626"
+    ],
+    "intro": "Altadena is an unincorporated foothill community above Pasadena, with neighborhood businesses along Lake Avenue and Fair Oaks, many home-based professionals, and a community rebuilding after the January 2025 Eaton Fire.",
+    "nearby": [
+      "pasadena",
+      "la-canada-flintridge",
+      "sierra-madre",
+      "la-crescenta-montrose",
+      "south-pasadena",
+      "arcadia"
+    ],
+    "industries": [
+      "professional-services",
+      "construction",
+      "retail",
+      "non-profit"
+    ],
+    "knownFor": [
+      "Lake Avenue",
+      "Foothills below Mount Wilson",
+      "Eaton Canyon",
+      "Rebuilding after the Eaton Fire"
+    ],
+    "needs": [
+      {
+        "icon": "mobile",
+        "title": "Working from a temporary space",
+        "pain": "Businesses displaced by the Eaton Fire are operating from home, a borrowed office or a new storefront while they rebuild, and customers still call the old number.",
+        "fix": "Your number moves to the new system and you keep it, and the mobile app rings it on your cell wherever you are working."
+      },
+      {
+        "icon": "cable",
+        "title": "Setting up a new space from scratch",
+        "pain": "Reopening in a new or rebuilt building means phones, internet and Wi-Fi all have to be put in at once.",
+        "fix": "We run network cabling, set up Wi-Fi and install phones as one project, with cameras as a separate service if you need them."
+      },
+      {
+        "icon": "text",
+        "title": "Contractors and clients reaching you",
+        "pain": "Owners rebuilding are juggling calls from contractors, insurers and customers, and messages get lost.",
+        "fix": "Voicemail to email on every plan and voicemail transcription (Pro and up) keep every message in writing, and business texting (Pro and up) lets you reply by text."
+      }
+    ],
+    "districts": [
+      "Lake Avenue",
+      "Fair Oaks Avenue",
+      "Mariposa Street",
+      "Lincoln Avenue"
+    ],
+    "profile": "Altadena businesses are small and community-rooted, and many are rebuilding. We help them get phones and network running in whatever space they have, and they keep their current numbers.",
+    "layout": 2
+  },
+  {
+    "slug": "charter-oak",
+    "name": "Charter Oak",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "626"
+    ],
+    "intro": "Charter Oak is a small unincorporated community between Covina, Glendora and San Dimas, mostly residential, with neighborhood shopping centers and home-based businesses.",
+    "nearby": [
+      "covina",
+      "glendora",
+      "san-dimas",
+      "azusa",
+      "west-covina",
+      "la-verne"
+    ],
+    "industries": [
+      "professional-services",
+      "construction",
+      "retail",
+      "education"
+    ],
+    "knownFor": [
+      "Charter Oak Unified schools",
+      "Residential neighborhoods",
+      "Home-based businesses",
+      "Close to Covina and Glendora"
+    ],
+    "needs": [
+      {
+        "icon": "people",
+        "title": "Your personal cell on every flyer",
+        "pain": "Home-based contractors and service providers put their personal cell on ads and invoices, and work calls follow them everywhere.",
+        "fix": "A business number with the mobile app keeps work and personal calls separate, and business hours routing on every plan sends after-hours calls to voicemail."
+      },
+      {
+        "icon": "globe",
+        "title": "Customers across the valley",
+        "pain": "Small service businesses here work across Covina, Glendora and San Dimas, and want callers to reach them wherever they are.",
+        "fix": "Call forwarding on every plan sends calls to any phone, and find me / follow me (Pro and up) tries several numbers in order."
+      },
+      {
+        "icon": "shield",
+        "title": "Business files on a family computer",
+        "pain": "Home offices keep client records on the same network as the kids' laptops and game consoles.",
+        "fix": "Managed IT and network security as a separate service separates work devices and keeps files backed up."
+      }
+    ],
+    "districts": [
+      "Neighborhood shopping centers",
+      "Home-based businesses",
+      "Charter Oak Unified schools",
+      "Nearby Covina and Glendora business districts"
+    ],
+    "profile": "Charter Oak businesses are mostly small and home-based. A basic plan with the mobile app gives them a professional line, and they keep their current number.",
+    "layout": 3
+  },
+  {
+    "slug": "valinda",
+    "name": "Valinda",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "626"
+    ],
+    "intro": "Valinda is an unincorporated community between La Puente and West Covina, mainly residential, with small shopping centers, restaurants and family-run service businesses.",
+    "nearby": [
+      "la-puente",
+      "west-covina",
+      "west-puente-valley",
+      "baldwin-park",
+      "industry",
+      "hacienda-heights"
+    ],
+    "industries": [
+      "restaurants",
+      "retail",
+      "auto-shops",
+      "construction"
+    ],
+    "knownFor": [
+      "Residential neighborhoods",
+      "Family-run businesses",
+      "Neighborhood shopping centers",
+      "Next to La Puente and West Covina"
+    ],
+    "needs": [
+      {
+        "icon": "menu",
+        "title": "Takeout and catering on one line",
+        "pain": "Family restaurants take takeout orders, catering requests and questions about hours on the same line during the lunch rush.",
+        "fix": "A phone menu on every plan separates catering from takeout, and music on hold plays while callers wait for the next person."
+      },
+      {
+        "icon": "mobile",
+        "title": "The owner is also the technician",
+        "pain": "In small service businesses the owner is out on calls most of the day, and the shop number rings to an empty room.",
+        "fix": "The mobile app rings the shop number on the owner's cell, and voicemail to email on every plan sends any missed message."
+      },
+      {
+        "icon": "plug",
+        "title": "Fax machines that still matter",
+        "pain": "Some small offices still send and receive forms by fax and pay for a separate line to do it.",
+        "fix": "Fax to email (add-on) sends faxes to your inbox, and we replace the old copper (POTS) line. You keep your current fax and phone numbers."
+      }
+    ],
+    "districts": [
+      "Neighborhood shopping centers",
+      "Amar Road area",
+      "Family-run storefronts",
+      "Nearby Puente Hills Mall area"
+    ],
+    "profile": "Valinda businesses are small and family-run. A simple plan with a phone menu and the mobile app keeps calls answered, and they keep their current numbers.",
+    "layout": 4
+  },
+  {
+    "slug": "west-puente-valley",
+    "name": "West Puente Valley",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "626"
+    ],
+    "intro": "West Puente Valley is an unincorporated community next to La Puente and Baldwin Park, mostly residential, with small retail strips, auto businesses and contractors who serve the wider San Gabriel Valley.",
+    "nearby": [
+      "la-puente",
+      "baldwin-park",
+      "valinda",
+      "industry",
+      "west-covina",
+      "el-monte"
+    ],
+    "industries": [
+      "auto-shops",
+      "construction",
+      "retail",
+      "restaurants"
+    ],
+    "knownFor": [
+      "Residential neighborhoods",
+      "Small retail strips",
+      "Auto and trade businesses",
+      "Near the City of Industry"
+    ],
+    "needs": [
+      {
+        "icon": "camera",
+        "title": "Cars and tools in the lot overnight",
+        "pain": "Auto shops and contractors keep customer vehicles, trailers and tools in small lots after closing.",
+        "fix": "We install security cameras as a separate service, covering lots, gates and bay doors, viewable from your phone."
+      },
+      {
+        "icon": "people",
+        "title": "Customers calling for status updates",
+        "pain": "Repair shops get call after call asking whether a car is ready, interrupting work in the bays.",
+        "fix": "Business texting (Pro and up) lets staff send updates from the shop number, and ring groups (Pro and up) ring the counter and bays together."
+      },
+      {
+        "icon": "globe",
+        "title": "Jobs spread across the valley",
+        "pain": "Contractors work sites from El Monte to Walnut and need calls to follow them between jobs.",
+        "fix": "The mobile app works on every plan, and simultaneous ring (Pro and up) rings the office and crew phones at once."
+      }
+    ],
+    "districts": [
+      "Small retail strips",
+      "Auto and trade businesses",
+      "Residential neighborhoods",
+      "Edge of the City of Industry"
+    ],
+    "profile": "West Puente Valley businesses are small trades and shops. Texting, the mobile app and cameras fit how they work, and they keep their current numbers.",
+    "layout": 0
+  },
+  {
+    "slug": "valencia",
+    "name": "Valencia",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "661"
+    ],
+    "intro": "Valencia is the business center of Santa Clarita, with the Valencia Industrial Center, office parks, medical offices around Henry Mayo Newhall Hospital, College of the Canyons, CalArts and Six Flags Magic Mountain.",
+    "nearby": [
+      "santa-clarita",
+      "newhall",
+      "stevenson-ranch",
+      "saugus",
+      "castaic",
+      "canyon-country"
+    ],
+    "industries": [
+      "manufacturing-warehousing",
+      "healthcare",
+      "tech-companies",
+      "education"
+    ],
+    "knownFor": [
+      "Valencia Industrial Center",
+      "Six Flags Magic Mountain",
+      "College of the Canyons",
+      "Westfield Valencia Town Center"
+    ],
+    "needs": [
+      {
+        "icon": "scale",
+        "title": "Production floor and front office on one system",
+        "pain": "Manufacturers in the industrial center run sales, shipping and production in the same building on phones that do not talk to each other.",
+        "fix": "One system with department management (Premium and up), intercom and phone paging (Pro and up), and overhead paging (add-on) for the floor."
+      },
+      {
+        "icon": "teams",
+        "title": "Engineers who work in Microsoft Teams",
+        "pain": "Tech and aerospace suppliers in Valencia run their day in Teams and do not want a separate phone app.",
+        "fix": "Microsoft Teams integration (Enterprise) lets staff make and take business calls inside Teams."
+      },
+      {
+        "icon": "cable",
+        "title": "A bigger building, a bigger network",
+        "pain": "Companies moving into larger industrial space need cabling across offices, labs and warehouse areas.",
+        "fix": "We design and install network cabling and Wi-Fi as a separate service, and can add cameras for docks and entrances."
+      }
+    ],
+    "districts": [
+      "Valencia Industrial Center",
+      "Valencia Town Center",
+      "Henry Mayo Newhall Hospital area",
+      "Rye Canyon business park"
+    ],
+    "profile": "Valencia companies tend to be growing manufacturers, tech suppliers and medical groups. We set up phones, cabling and network together, and you keep your current numbers.",
+    "layout": 1
+  },
+  {
+    "slug": "newhall",
+    "name": "Newhall",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "661"
+    ],
+    "intro": "Newhall is Santa Clarita's oldest neighborhood, with Old Town Newhall's Main Street restaurants and theaters, the Newhall Metrolink station, William S. Hart Park and a long history of Western film production.",
+    "nearby": [
+      "valencia",
+      "santa-clarita",
+      "stevenson-ranch",
+      "canyon-country",
+      "saugus",
+      "placerita-canyon"
+    ],
+    "industries": [
+      "restaurants",
+      "retail",
+      "professional-services",
+      "hospitality"
+    ],
+    "knownFor": [
+      "Old Town Newhall",
+      "Walk of Western Stars",
+      "William S. Hart Park",
+      "Western film history"
+    ],
+    "needs": [
+      {
+        "icon": "menu",
+        "title": "Event nights on Main Street",
+        "pain": "Restaurants and the theater on Main Street get a wave of calls about seating, parking and showtimes before events and holidays.",
+        "fix": "An auto attendant on every plan answers the common questions, and ring groups (Pro and up) ring several staff phones at once."
+      },
+      {
+        "icon": "plug",
+        "title": "Historic buildings, outdated lines",
+        "pain": "Older Old Town buildings have tired copper lines and wiring that make phones and card readers unreliable.",
+        "fix": "We replace copper (POTS) lines, install new network cabling as a separate service, and you keep your current numbers."
+      },
+      {
+        "icon": "people",
+        "title": "Offices near the courthouse and city hall",
+        "pain": "Small law, accounting and real estate offices near the civic center share one or two lines among several people.",
+        "fix": "Direct extensions on every plan give each person their own line, and shared lines and call pickup (Pro and up) let coworkers grab a ringing call."
+      }
+    ],
+    "districts": [
+      "Old Town Newhall (Main Street)",
+      "Lyons Avenue",
+      "Newhall Metrolink station area",
+      "William S. Hart Park"
+    ],
+    "profile": "Newhall businesses are restaurants, shops and small offices in an older downtown. We update their phones and wiring, and they keep their current numbers.",
+    "layout": 2
+  },
+  {
+    "slug": "canyon-country",
+    "name": "Canyon Country",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "661"
+    ],
+    "intro": "Canyon Country is Santa Clarita's eastern side along Sierra Highway and Soledad Canyon Road, with shopping centers, auto and trade businesses, medical offices and many commuters using Highway 14.",
+    "nearby": [
+      "santa-clarita",
+      "saugus",
+      "newhall",
+      "agua-dulce",
+      "valencia",
+      "acton"
+    ],
+    "industries": [
+      "auto-shops",
+      "construction",
+      "retail",
+      "healthcare"
+    ],
+    "knownFor": [
+      "Soledad Canyon Road",
+      "Sierra Highway",
+      "Via Princessa Metrolink",
+      "Highway 14 commuters"
+    ],
+    "needs": [
+      {
+        "icon": "teams",
+        "title": "Owners commuting over the pass",
+        "pain": "Owners who live in Canyon Country often split time between a local shop and work in the San Fernando Valley, and calls follow them up and down the 14.",
+        "fix": "The mobile app keeps the shop number on their cell, and moving a call between devices works on every plan."
+      },
+      {
+        "icon": "queue",
+        "title": "Monday morning at the service desk",
+        "pain": "Auto and repair shops along Soledad Canyon get a rush of calls at opening, and callers hang up after a few rings.",
+        "fix": "Call queues (Premium and up) keep callers in line with a message, and voicemail to email on every plan catches anyone who leaves one."
+      },
+      {
+        "icon": "shield",
+        "title": "Heat and wind taking the internet down",
+        "pain": "Summer heat and fire weather in the canyons can interrupt power and internet at the office.",
+        "fix": "Forward calls during outages on every plan sends the main number to a cell until service is back."
+      }
+    ],
+    "districts": [
+      "Soledad Canyon Road",
+      "Sierra Highway",
+      "Via Princessa",
+      "Golden Valley Road"
+    ],
+    "profile": "Canyon Country businesses are trades, shops and practices with owners on the move. The mobile app and outage forwarding keep calls answered, and they keep their current numbers.",
+    "layout": 3
+  },
+  {
+    "slug": "stevenson-ranch",
+    "name": "Stevenson Ranch",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "661"
+    ],
+    "intro": "Stevenson Ranch is a planned community west of Interstate 5 near Valencia, with neighborhood shopping centers, medical and dental offices, and many professionals who run a business from home.",
+    "nearby": [
+      "valencia",
+      "newhall",
+      "castaic",
+      "santa-clarita",
+      "val-verde",
+      "saugus"
+    ],
+    "industries": [
+      "professional-services",
+      "healthcare",
+      "real-estate",
+      "retail"
+    ],
+    "knownFor": [
+      "Planned community",
+      "Pico Canyon",
+      "Close to Interstate 5",
+      "Near Six Flags Magic Mountain"
+    ],
+    "needs": [
+      {
+        "icon": "globe",
+        "title": "A home office with clients statewide",
+        "pain": "Consultants and remote professionals here work with clients across California and want one business number that reaches them on any device.",
+        "fix": "The desktop app and web phone (Pro and up) put your business line on a laptop, and the mobile app works on every plan."
+      },
+      {
+        "icon": "text",
+        "title": "Patients confirming by text",
+        "pain": "Dental and therapy offices in local centers spend front-desk time on confirmation calls that a text could handle.",
+        "fix": "Business texting (Pro and up) lets staff text from the office number, with a Shared SMS Inbox (add-on) for the whole front desk."
+      },
+      {
+        "icon": "menu",
+        "title": "Sounding established from day one",
+        "pain": "New small businesses want callers to hear a professional greeting rather than a personal voicemail.",
+        "fix": "An auto attendant with custom greetings on every plan, plus a company directory so callers can reach each person by name."
+      }
+    ],
+    "districts": [
+      "The Old Road",
+      "Pico Canyon Road",
+      "Stevenson Ranch Parkway",
+      "Neighborhood shopping centers"
+    ],
+    "profile": "Stevenson Ranch is home offices and small practices. A professional phone line with apps on every device fits, and you keep your current number.",
+    "layout": 4
+  },
+  {
+    "slug": "castaic",
+    "name": "Castaic",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "661"
+    ],
+    "intro": "Castaic is a community along Interstate 5 north of Valencia, with Castaic Lake recreation, truck stops and travel businesses at the freeway, small shops, contractors and residents commuting into Santa Clarita.",
+    "nearby": [
+      "valencia",
+      "val-verde",
+      "stevenson-ranch",
+      "santa-clarita",
+      "newhall",
+      "gorman"
+    ],
+    "industries": [
+      "hospitality",
+      "construction",
+      "retail",
+      "auto-shops"
+    ],
+    "knownFor": [
+      "Castaic Lake",
+      "Interstate 5 travel stop",
+      "Lake Hughes Road",
+      "Rural canyons"
+    ],
+    "needs": [
+      {
+        "icon": "people",
+        "title": "Travelers calling from the freeway",
+        "pain": "Fuel, food and repair businesses near the I-5 exits get calls from drivers asking about hours and services while they are on the road.",
+        "fix": "An auto attendant on every plan answers hours and directions, and business hours routing sends late calls to the person on duty."
+      },
+      {
+        "icon": "mobile",
+        "title": "Lake season keeps you outside",
+        "pain": "Businesses that serve boaters and visitors to Castaic Lake spend busy weekends outdoors, away from any desk phone.",
+        "fix": "The mobile app rings the business line on staff cells, and ring groups (Pro and up) ring several phones at once."
+      },
+      {
+        "icon": "camera",
+        "title": "Trucks and trailers parked overnight",
+        "pain": "Truck and trailer businesses near the freeway keep vehicles and equipment in open lots.",
+        "fix": "We install security cameras as a separate service, covering lots and gates, with footage on your phone."
+      }
+    ],
+    "districts": [
+      "Lake Hughes Road",
+      "Castaic Lake area",
+      "Parker Road",
+      "I-5 exit businesses"
+    ],
+    "profile": "Castaic businesses deal with travelers, lake visitors and long drives. We set up phones that ring wherever staff are, and you keep your current number.",
+    "layout": 0
+  },
+  {
+    "slug": "val-verde",
+    "name": "Val Verde",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "661"
+    ],
+    "intro": "Val Verde is a small rural community west of Castaic, known historically as a mid-century resort for Black Angelenos, today mostly homes, horse properties and a few home-based businesses.",
+    "nearby": [
+      "castaic",
+      "valencia",
+      "stevenson-ranch",
+      "santa-clarita",
+      "piru",
+      "newhall"
+    ],
+    "industries": [
+      "construction",
+      "professional-services",
+      "non-profit"
+    ],
+    "knownFor": [
+      "Historic resort community",
+      "Val Verde Park",
+      "Horse properties",
+      "Rural canyon setting"
+    ],
+    "needs": [
+      {
+        "icon": "mobile",
+        "title": "Cell signal that comes and goes",
+        "pain": "In the canyons around Val Verde, cell coverage can be weak inside buildings, so calls drop or never ring.",
+        "fix": "The mobile app can ring over Wi-Fi, and simultaneous ring (Pro and up) rings a desk phone and cell together."
+      },
+      {
+        "icon": "globe",
+        "title": "Running a business from a ranch house",
+        "pain": "Home-based trades and consultants need a business number that is not the family landline.",
+        "fix": "A business number on any plan, with voicemail to email and business hours routing so work calls stay in work hours."
+      },
+      {
+        "icon": "cable",
+        "title": "Wi-Fi that stops at the barn",
+        "pain": "On larger properties the internet reaches the house but not the barn, workshop or office out back.",
+        "fix": "We run network cabling and Wi-Fi to outbuildings as a separate service."
+      }
+    ],
+    "districts": [
+      "Val Verde Park",
+      "San Martinez Road",
+      "Rural homes and horse properties",
+      "Nearby Castaic"
+    ],
+    "profile": "Val Verde is a small rural community with a handful of home-based businesses. A simple plan with the mobile app keeps them reachable, and they keep their current numbers.",
+    "layout": 1
+  },
+  {
+    "slug": "acton",
+    "name": "Acton",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "661"
+    ],
+    "intro": "Acton is a rural community along Highway 14 between Santa Clarita and Palmdale, with ranches, horse properties, a small commercial strip on Crown Valley Road and home-based trades.",
+    "nearby": [
+      "agua-dulce",
+      "palmdale",
+      "canyon-country",
+      "santa-clarita",
+      "littlerock",
+      "lancaster"
+    ],
+    "industries": [
+      "construction",
+      "auto-shops",
+      "retail"
+    ],
+    "knownFor": [
+      "Ranches and horse properties",
+      "Crown Valley Road",
+      "Highway 14 corridor",
+      "High desert foothills"
+    ],
+    "needs": [
+      {
+        "icon": "people",
+        "title": "Feed store questions all day",
+        "pain": "Small shops serving ranches get the same questions about stock, delivery and hours, while one person runs the register.",
+        "fix": "An auto attendant on every plan answers hours and delivery questions, and change greetings by phone lets you update a message from anywhere."
+      },
+      {
+        "icon": "mobile",
+        "title": "Out on the property, not at the phone",
+        "pain": "Ranch owners and trades spend most of the day outdoors and miss calls to the office line.",
+        "fix": "The mobile app rings the business number on your cell, and voicemail to email on every plan sends any message you miss."
+      },
+      {
+        "icon": "plug",
+        "title": "Rural lines being phased out",
+        "pain": "Older copper phone lines in rural areas are costly to keep and slow to repair.",
+        "fix": "We replace copper (POTS) lines with internet-based service, and you keep your current phone number."
+      }
+    ],
+    "districts": [
+      "Crown Valley Road",
+      "Soledad Canyon Road",
+      "Sierra Highway",
+      "Ranch and horse properties"
+    ],
+    "profile": "Acton is ranches, trades and a few local shops. A basic plan with the mobile app fits most, and they keep their current number when they switch.",
+    "layout": 2
+  },
+  {
+    "slug": "quartz-hill",
+    "name": "Quartz Hill",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "661"
+    ],
+    "intro": "Quartz Hill is a community on the west side of Lancaster, with small shops and restaurants along 50th Street West, Quartz Hill High School, and a long-running Almond Blossom Festival.",
+    "nearby": [
+      "lancaster",
+      "palmdale",
+      "leona-valley",
+      "lake-los-angeles",
+      "littlerock",
+      "acton"
+    ],
+    "industries": [
+      "retail",
+      "restaurants",
+      "education",
+      "construction"
+    ],
+    "knownFor": [
+      "Almond Blossom Festival",
+      "50th Street West",
+      "Quartz Hill High School",
+      "Antelope Valley views"
+    ],
+    "needs": [
+      {
+        "icon": "menu",
+        "title": "Festival week phone traffic",
+        "pain": "Local shops and restaurants get extra calls about hours and directions around community events.",
+        "fix": "Change greetings by phone on every plan lets you update your message for a busy week, and the auto attendant answers the common questions."
+      },
+      {
+        "icon": "shield",
+        "title": "High desert wind and outages",
+        "pain": "Strong winds in the Antelope Valley can knock out power and internet at a storefront.",
+        "fix": "Forward calls during outages on every plan sends the business number to a cell until service returns."
+      },
+      {
+        "icon": "people",
+        "title": "Contractors who need a dispatcher",
+        "pain": "Small trade companies have one person in the office routing calls to crews across Lancaster and Palmdale.",
+        "fix": "Call transfer and call forwarding on every plan, plus call parking and presence (Pro and up), let the office see who is free and hand calls off."
+      }
+    ],
+    "districts": [
+      "50th Street West",
+      "Avenue L",
+      "Quartz Hill High School area",
+      "Neighborhood shopping centers"
+    ],
+    "profile": "Quartz Hill businesses are local shops and trades. Simple call handling and outage forwarding suit them, and they keep their current numbers.",
+    "layout": 3
+  },
+  {
+    "slug": "littlerock",
+    "name": "Littlerock",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "661"
+    ],
+    "intro": "Littlerock is a small rural community east of Palmdale along Pearblossom Highway, known for fruit orchards and roadside fruit stands, with ranches and a few local businesses.",
+    "nearby": [
+      "palmdale",
+      "pearblossom",
+      "lake-los-angeles",
+      "acton",
+      "lancaster",
+      "quartz-hill"
+    ],
+    "industries": [
+      "retail",
+      "construction",
+      "restaurants"
+    ],
+    "knownFor": [
+      "Fruit stands",
+      "Orchards",
+      "Pearblossom Highway",
+      "Littlerock Reservoir"
+    ],
+    "needs": [
+      {
+        "icon": "menu",
+        "title": "What's in season this week",
+        "pain": "Fruit stands and farm shops get calls asking what is ripe and when they are open, often while staff are out in the orchard.",
+        "fix": "An auto attendant on every plan answers with a seasonal message you can change by phone, and voicemail to email catches the rest."
+      },
+      {
+        "icon": "cable",
+        "title": "Internet that barely reaches",
+        "pain": "Rural service in the east Antelope Valley can be limited, and a weak setup makes internet calls choppy.",
+        "fix": "We set up the network and Wi-Fi properly as a separate service so calls stay clear on the connection you have."
+      },
+      {
+        "icon": "mobile",
+        "title": "One phone for the stand and the ranch",
+        "pain": "Owners split time between a stand on the highway and work on the property.",
+        "fix": "The mobile app rings the business line on your cell on every plan, so you can answer from either place."
+      }
+    ],
+    "districts": [
+      "Pearblossom Highway",
+      "Fruit stands and orchards",
+      "Littlerock Reservoir area",
+      "Rural ranch properties"
+    ],
+    "profile": "Littlerock is a small farming community with a few local businesses. A basic plan with the mobile app is usually enough, and they keep their current number.",
+    "layout": 4
+  },
+  {
+    "slug": "lake-los-angeles",
+    "name": "Lake Los Angeles",
+    "county": "los-angeles-county",
+    "areaCodes": [
+      "661"
+    ],
+    "intro": "Lake Los Angeles is a rural desert community in the eastern Antelope Valley, with large lots, home-based businesses, a few local shops, and long drives to Palmdale and Lancaster.",
+    "nearby": [
+      "palmdale",
+      "littlerock",
+      "lancaster",
+      "pearblossom",
+      "quartz-hill",
+      "acton"
+    ],
+    "industries": [
+      "construction",
+      "auto-shops",
+      "retail"
+    ],
+    "knownFor": [
+      "High desert community",
+      "Large rural lots",
+      "Lake Los Angeles Park",
+      "Eastern Antelope Valley"
+    ],
+    "needs": [
+      {
+        "icon": "globe",
+        "title": "Customers who live 30 minutes away",
+        "pain": "Home-based trades here serve customers across Palmdale and Lancaster and spend much of the day driving.",
+        "fix": "The mobile app rings the business number on your cell on every plan, and call forwarding sends calls wherever you are."
+      },
+      {
+        "icon": "record",
+        "title": "Messages you can read on a break",
+        "pain": "On the road between jobs, listening to voicemail is hard.",
+        "fix": "Voicemail to email on every plan and voicemail transcription (Pro and up) let you read messages when you stop."
+      },
+      {
+        "icon": "camera",
+        "title": "Equipment on an open lot",
+        "pain": "Large desert lots with tools, trailers and vehicles are hard to keep an eye on.",
+        "fix": "We install security cameras as a separate service so you can check the property from your phone."
+      }
+    ],
+    "districts": [
+      "Avenue O",
+      "170th Street East",
+      "Lake Los Angeles Park",
+      "Rural home properties"
+    ],
+    "profile": "Lake Los Angeles businesses are mostly home-based and spread out. The mobile app and voicemail to email keep them reachable, and they keep their current numbers.",
+    "layout": 0
+  },
+  {
+    "slug": "santa-susana",
+    "name": "Santa Susana",
+    "county": "ventura-county",
+    "areaCodes": [
+      "805"
+    ],
+    "intro": "Santa Susana is the east end of Simi Valley near the Santa Susana Pass, with the historic Santa Susana Depot, horse properties in the knolls, and small businesses close to Simi Valley's industrial areas.",
+    "nearby": [
+      "simi-valley",
+      "chatsworth",
+      "moorpark",
+      "box-canyon",
+      "santa-susana-knolls",
+      "porter-ranch"
+    ],
+    "industries": [
+      "construction",
+      "professional-services",
+      "manufacturing-warehousing",
+      "retail"
+    ],
+    "knownFor": [
+      "Santa Susana Depot",
+      "Santa Susana Pass",
+      "Horse properties",
+      "East Simi Valley"
+    ],
+    "needs": [
+      {
+        "icon": "teams",
+        "title": "Two counties, one business",
+        "pain": "Businesses on the Simi side of the pass often have customers and staff in the San Fernando Valley as well as Ventura County.",
+        "fix": "One phone system with local numbers for both areas (extra numbers are an add-on), plus multi-location transfers on every plan."
+      },
+      {
+        "icon": "cable",
+        "title": "Shops in the back of the property",
+        "pain": "Home-based trades and horse businesses run their office from a garage, barn or shop that the house Wi-Fi does not reach.",
+        "fix": "We run network cabling and Wi-Fi to outbuildings as a separate service."
+      },
+      {
+        "icon": "mobile",
+        "title": "Calls from the arena or the job",
+        "pain": "Owners are with horses or out on a job when calls come in.",
+        "fix": "The mobile app rings the business number on your cell, and simultaneous ring (Pro and up) rings the office and cell together."
+      }
+    ],
+    "districts": [
+      "Santa Susana Depot area",
+      "Los Angeles Avenue",
+      "Santa Susana Knolls",
+      "Kuehner Drive"
+    ],
+    "profile": "Santa Susana businesses are small, many on larger properties. We wire the property and set up phones that ring on your cell, and you keep your current number.",
+    "layout": 0
+  },
+  {
+    "slug": "casitas-springs",
+    "name": "Casitas Springs",
+    "county": "ventura-county",
+    "areaCodes": [
+      "805"
+    ],
+    "intro": "Casitas Springs is a small community along Highway 33 by the Ventura River, between Ventura and Oak View, close to Lake Casitas, with homes, a few local businesses and home-based trades.",
+    "nearby": [
+      "oak-view",
+      "ventura",
+      "foster-park",
+      "ojai",
+      "mira-monte",
+      "meiners-oaks"
+    ],
+    "industries": [
+      "construction",
+      "professional-services",
+      "retail"
+    ],
+    "knownFor": [
+      "Highway 33",
+      "Ventura River",
+      "Near Lake Casitas",
+      "Small rural community"
+    ],
+    "needs": [
+      {
+        "icon": "people",
+        "title": "A tradesperson with no office staff",
+        "pain": "Home-based contractors and handymen answer every call themselves, often in the middle of a job.",
+        "fix": "An auto attendant on every plan greets callers and takes messages, and voicemail to email sends them straight to your inbox."
+      },
+      {
+        "icon": "shield",
+        "title": "Storms and fire along the river",
+        "pain": "Winter storms and fire weather along the Ventura River corridor can cut power and internet.",
+        "fix": "Forward calls during outages on every plan sends the business number to your cell until service is back."
+      },
+      {
+        "icon": "globe",
+        "title": "Customers in Ventura and Ojai",
+        "pain": "Local businesses serve both Ventura and the Ojai Valley and spend the day on Highway 33.",
+        "fix": "The mobile app works on every plan, and call forwarding sends calls to any phone you choose."
+      }
+    ],
+    "districts": [
+      "Highway 33 corridor",
+      "Ventura River area",
+      "Casitas Vista Road",
+      "Nearby Oak View"
+    ],
+    "profile": "Casitas Springs is a small community with a few home-based businesses. A basic plan with the mobile app fits, and they keep their current numbers.",
+    "layout": 1
+  },
+  {
+    "slug": "hope-ranch",
+    "name": "Hope Ranch",
+    "county": "santa-barbara-county",
+    "areaCodes": [
+      "805"
+    ],
+    "intro": "Hope Ranch is a private residential area on the coast west of Santa Barbara, with large estates, equestrian trails, La Cumbre Country Club and Laguna Blanca School, and many residents who run businesses or family offices from home.",
+    "nearby": [
+      "santa-barbara",
+      "goleta",
+      "mission-canyon",
+      "montecito",
+      "isla-vista",
+      "noleta"
+    ],
+    "industries": [
+      "financial-services",
+      "professional-services",
+      "real-estate",
+      "education"
+    ],
+    "knownFor": [
+      "Private estates",
+      "Equestrian trails",
+      "La Cumbre Country Club",
+      "Laguna Blanca School"
+    ],
+    "needs": [
+      {
+        "icon": "shield",
+        "title": "A family office on a home network",
+        "pain": "Investment and family offices run from estate homes keep sensitive financial records on a network built for streaming and guests.",
+        "fix": "Managed IT and network security as a separate service, with work devices separated from guest Wi-Fi and backups in place."
+      },
+      {
+        "icon": "cable",
+        "title": "Coverage across a large estate",
+        "pain": "Guest houses, offices and staff quarters spread across a property, and Wi-Fi and phones do not reach all of them.",
+        "fix": "We run network cabling and Wi-Fi across the property as a separate service, with desk or cordless phones where you need them."
+      },
+      {
+        "icon": "camera",
+        "title": "Gates, drives and long property lines",
+        "pain": "Estates with long drives and several entrances are hard to monitor from the house.",
+        "fix": "We install security cameras as a separate service at gates, drives and outbuildings, viewable from your phone."
+      }
+    ],
+    "districts": [
+      "Las Palmas Drive",
+      "Hope Ranch Park",
+      "La Cumbre Country Club",
+      "Laguna Blanca School"
+    ],
+    "profile": "Hope Ranch businesses are mostly home and family offices. We handle phones, network and cameras together, and you keep your current numbers.",
+    "layout": 4
+  },
+  {
+    "slug": "casmalia",
+    "name": "Casmalia",
+    "county": "santa-barbara-county",
+    "areaCodes": [
+      "805"
+    ],
+    "intro": "Casmalia is a tiny village in the hills between Santa Maria and Vandenberg Space Force Base, home to the original Hitching Post restaurant and surrounded by ranches and farmland.",
+    "nearby": [
+      "orcutt",
+      "santa-maria",
+      "guadalupe",
+      "vandenberg-village",
+      "los-alamos",
+      "lompoc"
+    ],
+    "industries": [
+      "restaurants",
+      "construction",
+      "hospitality"
+    ],
+    "knownFor": [
+      "The Hitching Post",
+      "Ranch land",
+      "Near Vandenberg",
+      "Casmalia Hills"
+    ],
+    "needs": [
+      {
+        "icon": "menu",
+        "title": "Reservation calls during service",
+        "pain": "A busy restaurant in a small village fields reservation and directions calls while the staff is serving dinner.",
+        "fix": "An auto attendant on every plan answers hours and directions, and ring groups (Pro and up) ring host and kitchen phones together."
+      },
+      {
+        "icon": "cable",
+        "title": "Rural internet with little to spare",
+        "pain": "Out in the hills, internet options are limited, and phones, card readers and Wi-Fi share a modest connection.",
+        "fix": "We set up the network as a separate service so voice traffic gets priority on the connection you have."
+      },
+      {
+        "icon": "mobile",
+        "title": "Ranch calls away from the house",
+        "pain": "Ranchers and contractors spend the day on the land and miss calls to a landline.",
+        "fix": "The mobile app rings the business number on your cell on every plan."
+      }
+    ],
+    "districts": [
+      "Point Sal Road",
+      "Black Road",
+      "Village center",
+      "Surrounding ranch land"
+    ],
+    "profile": "Casmalia has a handful of businesses, mostly ranches and a well-known restaurant. A simple plan and a well set-up network suit them, and they keep their current number.",
+    "layout": 0
+  },
+  {
+    "slug": "lake-cachuma",
+    "name": "Lake Cachuma area",
+    "county": "santa-barbara-county",
+    "areaCodes": [
+      "805"
+    ],
+    "intro": "The Lake Cachuma area lies along Highway 154 in the Santa Ynez Valley, with the Cachuma Lake Recreation Area's campground and marina, surrounding ranches, and a few small businesses serving visitors.",
+    "nearby": [
+      "santa-ynez",
+      "solvang",
+      "los-olivos",
+      "ballard",
+      "buellton",
+      "santa-barbara"
+    ],
+    "industries": [
+      "hospitality",
+      "construction",
+      "non-profit"
+    ],
+    "knownFor": [
+      "Cachuma Lake Recreation Area",
+      "Highway 154",
+      "Ranch land",
+      "Camping and boating"
+    ],
+    "needs": [
+      {
+        "icon": "people",
+        "title": "Weekend visitor questions",
+        "pain": "Businesses serving campers and boaters get a run of calls about availability and directions before holiday weekends.",
+        "fix": "An auto attendant on every plan answers the common questions, and business hours routing sends after-hours calls to voicemail."
+      },
+      {
+        "icon": "mobile",
+        "title": "Ranch work far from the house",
+        "pain": "Ranch owners and staff spend the day out on the land and miss calls to the house line.",
+        "fix": "The mobile app rings the business line on your cell on every plan, over Wi-Fi where cell signal is weak."
+      },
+      {
+        "icon": "shield",
+        "title": "Fire season on the 154",
+        "pain": "Wildfire risk along the Santa Ynez Mountains can bring power shutoffs and outages.",
+        "fix": "Forward calls during outages on every plan sends the business number to a cell until service returns."
+      }
+    ],
+    "districts": [
+      "Highway 154 corridor",
+      "Cachuma Lake Recreation Area",
+      "Ranch properties",
+      "Nearby Santa Ynez"
+    ],
+    "profile": "The Lake Cachuma area has a few small businesses and ranches. The mobile app and outage forwarding keep them reachable, and they keep their current numbers.",
+    "layout": 1
+  },
+  {
+    "slug": "ventucopa",
+    "name": "Ventucopa",
+    "county": "santa-barbara-county",
+    "areaCodes": [
+      "661"
+    ],
+    "intro": "Ventucopa is a small community on Highway 33 at the south end of the Cuyama Valley, surrounded by farms, ranches and the Los Padres National Forest.",
+    "nearby": [
+      "new-cuyama",
+      "cuyama",
+      "maricopa",
+      "ojai",
+      "santa-maria",
+      "taft"
+    ],
+    "industries": [
+      "construction",
+      "manufacturing-warehousing",
+      "hospitality"
+    ],
+    "knownFor": [
+      "Highway 33",
+      "Cuyama Valley farms",
+      "Los Padres National Forest",
+      "Ranch country"
+    ],
+    "needs": [
+      {
+        "icon": "cable",
+        "title": "Remote internet, remote help",
+        "pain": "Out in the Cuyama Valley, internet is limited and tech help is a long drive away.",
+        "fix": "We set up the network carefully as a separate service, and remote phone restart and phone auto setup on every plan cut down on site visits."
+      },
+      {
+        "icon": "mobile",
+        "title": "Farm crews spread across the valley",
+        "pain": "Farm and ranch operations have people out in the fields all day, far from any office phone.",
+        "fix": "The mobile app rings the business number on each lead's phone on every plan, and calls can transfer between them."
+      },
+      {
+        "icon": "menu",
+        "title": "Calls about directions and hours",
+        "pain": "Travelers on Highway 33 call small businesses for hours and directions when staff are busy.",
+        "fix": "An auto attendant on every plan answers those questions, and voicemail to email sends any message to the owner."
+      }
+    ],
+    "districts": [
+      "Highway 33",
+      "Cuyama River area",
+      "Farm and ranch land",
+      "Nearby New Cuyama"
+    ],
+    "profile": "Ventucopa is a very small community of ranches and farms. A basic plan with the mobile app is usually all that is needed, and they keep their current numbers.",
+    "layout": 2
+  },
 ];

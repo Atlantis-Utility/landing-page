@@ -474,4 +474,163 @@ export const placePhotos: Record<string, Photo[]> = {
     { src: "/images/places/whittier-1.jpg", alt: "Whittier, California", credit: cc("Northwalker", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:Greenleaf_Street_in_Whittier_California.jpg") },
     { src: "/images/places/whittier-2.jpg", alt: "Another view of Whittier, California", credit: cc("Los Angeles", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:C.W._Harvey_Home,_Whittier.JPG") },
   ],
+  "brentwood": [
+    { src: "/images/places/brentwood-1.jpg", alt: "Brentwood, California", credit: cc("Simon Cobb", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:Barrington_Recreation_Center.jpg") },
+    { src: "/images/places/brentwood-2.jpg", alt: "Another view of Brentwood, California", credit: cc("Jengod", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Brentwood_Country_Mart_-_2024_December_01.jpg") },
+    { src: "/images/places/brentwood-3.jpg", alt: "Another view of Brentwood, California", credit: cc("Jengod", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Brentwood_School,_Brentwood,_Los_Angeles,_California_-_2024_December_01.jpg") },
+  ],
+  "century-city": [
+    { src: "/images/places/century-city-1.jpg", alt: "Century City, California", credit: cc("Basil D Soufi", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Century_City_Towers.jpg") },
+    { src: "/images/places/century-city-2.jpg", alt: "Another view of Century City, California", credit: cc("No machine-readable author provided. Shkirenko assumed (based on copyr", "CC BY-SA 2.5", "https://creativecommons.org/licenses/by-sa/2.5", "https://commons.wikimedia.org/wiki/File:Century_City_2006-02-19.jpg") },
+    { src: "/images/places/century-city-3.jpg", alt: "Another view of Century City, California", credit: cc("Bobak Ha'Eri", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:2009-0727-CA-CenturyCity.jpg") },
+  ],
+  "fairfax": [
+    { src: "/images/places/fairfax-1.jpg", alt: "Fairfax, California", credit: cc("Downtowngal", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:99_Cents_Ony_store_Fairfax_6th.jpg") },
+    { src: "/images/places/fairfax-2.jpg", alt: "Another view of Fairfax, California", credit: cc("Shesmax", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Beverly_Fairfax._2022-03-04_12-20-54_(cropped).jpg") },
+  ],
+  "hollywood": [
+    { src: "/images/places/hollywood-1.jpg", alt: "Hollywood, California", credit: cc("Michael E. Arth", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:View_from_behind_Hollywood_Sign_overlooking_LA.jpg") },
+    { src: "/images/places/hollywood-2.jpg", alt: "Another view of Hollywood, California", credit: cc("Cbl62 (talk)", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Blessed_Sacrament_School,_Hollywood.JPG") },
+    { src: "/images/places/hollywood-3.jpg", alt: "Another view of Hollywood, California", credit: cc("Mateusz Kudła", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Aleja_Gwiazd_w_Hollywood_84.JPG") },
+  ],
+  "mar-vista": [
+    { src: "/images/places/mar-vista-1.jpg", alt: "Mar Vista, California", credit: cc("User:Alf.laylah.wa.laylah", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:2014.04.05,_Mark_Twain_Middle_School,_in_Mar_Vista,_Los_Angeles.jpg") },
+    { src: "/images/places/mar-vista-2.jpg", alt: "Another view of Mar Vista, California", credit: cc("Phatblackmama", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Mar_Vista.jpg") },
+  ],
+  "marina-del-rey": [
+    { src: "/images/places/marina-del-rey-1.jpg", alt: "Marina del Rey, California", credit: cc("Alexander Migl", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Marina_del_Rey_P4070297.jpg") },
+    { src: "/images/places/marina-del-rey-2.jpg", alt: "Another view of Marina del Rey, California", credit: cc("Wikimedia Commons contributor", "Public domain", undefined, "https://commons.wikimedia.org/wiki/File:Marina_Del_Rey_Looking_South.jpg") },
+    { src: "/images/places/marina-del-rey-3.jpg", alt: "Another view of Marina del Rey, California", credit: cc("Jengod", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Marina_Del_Rey_WaterBus.jpg") },
+  ],
+  "pacific-palisades": [
+    { src: "/images/places/pacific-palisades-1.jpg", alt: "Pacific Palisades, California", credit: cc("Don Ramey Logan", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Pacific_Palisades_Photo_Don_Ramey_Logan.jpg") },
+    { src: "/images/places/pacific-palisades-2.jpg", alt: "Another view of Pacific Palisades, California", credit: cc("Mirkomlux", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:200729_Thomas_Mann_House_ml.jpg") },
+  ],
+  "playa-del-rey": [
+    { src: "/images/places/playa-del-rey-1.jpg", alt: "Playa del Rey, California", credit: cc("Jengod", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Playa_Del_Rey_Los_Angeles_batch_2023_March_06.jpg") },
+    { src: "/images/places/playa-del-rey-2.jpg", alt: "Another view of Playa del Rey, California", credit: cc("Jengod", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Dickinson_Gillespie_building_Playa_Del_Rey_view_002_(cropped).jpg") },
+    { src: "/images/places/playa-del-rey-3.jpg", alt: "Another view of Playa del Rey, California", credit: cc("Mike Izzo", "Public domain", undefined, "https://commons.wikimedia.org/wiki/File:Breakers_on_The_Shore_at_Playa_del_Rey.jpg") },
+  ],
+  "venice": [
+    { src: "/images/places/venice-1.jpg", alt: "Venice, California", credit: cc("DanielMichaelPerry", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:Ocean_Front_Walk,_Venice_LA.jpg") },
+    { src: "/images/places/venice-2.jpg", alt: "Another view of Venice, California", credit: cc("Bobak Ha'Eri", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:052607-006-Chiat-Day.jpg") },
+  ],
+  "westwood": [
+    { src: "/images/places/westwood-1.jpg", alt: "Westwood, California", credit: cc("Cbl62 (talk)", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Looking_Up_Westwood_Blvd._from_Westside_Pavillion.JPG") },
+    { src: "/images/places/westwood-2.jpg", alt: "Another view of Westwood, California", credit: cc("Karen from I live in Worcester (UK) and work in Birmingham (UK) and wh", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Bruin_Theatre,_Westwood,_Los_Angeles,_CA_,_at_night.jpg") },
+    { src: "/images/places/westwood-3.jpg", alt: "Another view of Westwood, California", credit: cc("Leahcim506 at English Wikipedia", "Public domain", undefined, "https://commons.wikimedia.org/wiki/File:Gayley_and_Leconte.jpg") },
+  ],
+  "atwater-village": [
+    { src: "/images/places/atwater-village-1.jpg", alt: "Atwater Village, California", credit: cc("Phatblackmama", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:AtwaterVillageSign.jpg") },
+  ],
+  "eagle-rock": [
+    { src: "/images/places/eagle-rock-1.jpg", alt: "Eagle Rock, California", credit: cc("Dreamyshade", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Eagle_Rock_Women%27s_Christian_Temperence_Union_Home.JPG") },
+    { src: "/images/places/eagle-rock-2.jpg", alt: "Another view of Eagle Rock, California", credit: cc("Doncram", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:2007September_formerEagleRockBranchLibrary.jpg") },
+    { src: "/images/places/eagle-rock-3.jpg", alt: "Another view of Eagle Rock, California", credit: cc("Vahe Martirosyan from Glendale, CA, USA", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Eagle_Rock,_St._Dominic_Catholic_Church,_2016.05.13_(01)_(29376727885).jpg") },
+  ],
+  "highland-park": [
+    { src: "/images/places/highland-park-1.jpg", alt: "Highland Park, California", credit: cc("Downtowngal", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Arroyo_Seco_Bank_building_(cropped).jpg") },
+    { src: "/images/places/highland-park-2.jpg", alt: "Another view of Highland Park, California", credit: cc("Camiloarenivar", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Aerial_view_of_HIghland_Park.jpg") },
+  ],
+  "harbor-gateway": [
+    { src: "/images/places/harbor-gateway-1.jpg", alt: "Harbor Gateway, California", credit: cc("Jengod", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Gardena_High_School_2024_Feb.jpg") },
+    { src: "/images/places/harbor-gateway-2.jpg", alt: "Another view of Harbor Gateway, California", credit: cc("METRO96", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Artesia_Transit_Center_%26_Metro_Silver_Line-_Picture_10.JPG") },
+  ],
+  "san-pedro": [
+    { src: "/images/places/san-pedro-1.jpg", alt: "San Pedro, California", credit: cc("Los Angeles", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Harbor_View_House_(San_Pedro,_CA).jpg") },
+    { src: "/images/places/san-pedro-2.jpg", alt: "Another view of San Pedro, California", credit: cc("Los Angeles", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Cabrillo_Beach_Bathouse_(San_Pedro,_CA).jpg") },
+    { src: "/images/places/san-pedro-3.jpg", alt: "Another view of San Pedro, California", credit: cc("National Marine Sanctuaries", "Public domain", undefined, "https://commons.wikimedia.org/wiki/File:CINMS_-_Tomol_Crossing_Sunrise_.jpg") },
+  ],
+  "wilmington": [
+    { src: "/images/places/wilmington-1.jpg", alt: "Wilmington, California", credit: cc("Cbl62 (talk)", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:SS._Peter_and_Paul%27s_Catholic_Church,_Wilmington,_California.JPG") },
+    { src: "/images/places/wilmington-2.jpg", alt: "Another view of Wilmington, California", credit: cc("Los Angeles", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Banning_House,_Wilmington,_California_(cropped).jpg") },
+  ],
+  "north-hollywood": [
+    { src: "/images/places/north-hollywood-1.jpg", alt: "North Hollywood, California", credit: cc("Junkyardsparkle", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:El_Portal_Theater,_North_Hollywood_2014-11-18_(cropped).jpg") },
+    { src: "/images/places/north-hollywood-2.jpg", alt: "Another view of North Hollywood, California", credit: cc("Junkyardsparkle", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:East_Valley_High_School_North_Hollywood_2016-03-20.jpg") },
+  ],
+  "studio-city": [
+    { src: "/images/places/studio-city-1.jpg", alt: "Studio City, California", credit: cc("Jengod", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Studio_City_2024_Feb_01.jpg") },
+  ],
+  "sun-valley": [
+    { src: "/images/places/sun-valley-1.jpg", alt: "Sun Valley, California", credit: cc("Floyd B. Bariscale from Los Angeles, California", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Stonehurst_Recreation_Center_Building.jpg") },
+    { src: "/images/places/sun-valley-2.jpg", alt: "Another view of Sun Valley, California", credit: cc("Junkyardsparkle", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:LA-HCM_644_Stone_House_8642_Sunland_Blvd_(2014).jpg") },
+  ],
+  "pacoima": [
+    { src: "/images/places/pacoima-1.jpg", alt: "Pacoima, California", credit: cc("Cbl62 (talk)", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Guardian_Angel_Catholic_Church,_Pacoima,_California.JPG") },
+    { src: "/images/places/pacoima-2.jpg", alt: "Another view of Pacoima, California", credit: cc("Cbl62 (talk)", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Mary_Immaculate_Catholic_Church,_Pacoima,_CA.JPG") },
+  ],
+  "sylmar": [
+    { src: "/images/places/sylmar-1.jpg", alt: "Sylmar, California", credit: cc("TKirby at English Wikipedia", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Sylmar.JPG") },
+  ],
+  "granada-hills": [
+    { src: "/images/places/granada-hills-1.jpg", alt: "Granada Hills, California", credit: cc("Jdaskew", "Public domain", undefined, "https://commons.wikimedia.org/wiki/File:Granada_Hills_CA_2010.jpg") },
+    { src: "/images/places/granada-hills-2.jpg", alt: "Another view of Granada Hills, California", credit: cc("Junkyardsparkle", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:Cedrus_deodara_along_White_Oak_Ave_at_Tribune_St_in_Granada_Hills_2014.jpg") },
+    { src: "/images/places/granada-hills-3.jpg", alt: "Another view of Granada Hills, California", credit: cc("Los Angeles", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Eichler_Homes_-_Foster_Residence,_Granada_Hills.jpg") },
+  ],
+  "west-hills": [
+    { src: "/images/places/west-hills-1.jpg", alt: "West Hills, California", credit: cc("Los Angeles", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Canoga_Mission_Gallery.jpg") },
+    { src: "/images/places/west-hills-2.jpg", alt: "Another view of West Hills, California", credit: cc("Antarctic96", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Castle_Peak_1978.jpg") },
+  ],
+  "woodland-hills": [
+    { src: "/images/places/woodland-hills-1.jpg", alt: "Woodland Hills, California", credit: cc("Oakshade at en.wikipedia", "CC BY-SA 3.0", "http://creativecommons.org/licenses/by-sa/3.0/", "https://commons.wikimedia.org/wiki/File:Woodland_Hills_vista.jpg") },
+    { src: "/images/places/woodland-hills-2.jpg", alt: "Another view of Woodland Hills, California", credit: cc("Cbl62 (talk)", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Taft_High_School_Woodland_Hills.JPG") },
+  ],
+  "ladera-heights": [
+    { src: "/images/places/ladera-heights-1.jpg", alt: "Ladera Heights, California", credit: cc("Jengod", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Ladera_Heights_neighborhood_sign.jpg") },
+    { src: "/images/places/ladera-heights-2.jpg", alt: "Another view of Ladera Heights, California", credit: cc("Downtowngal", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Slauson_Ave_panoramic_from_Shenandoah.jpg") },
+  ],
+  "lennox": [
+    { src: "/images/places/lennox-1.jpg", alt: "Lennox, California", credit: cc("Pi.1415926535", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Hawthorne_Boulevard_in_Lennox,_April_2024.JPG") },
+    { src: "/images/places/lennox-2.jpg", alt: "Another view of Lennox, California", credit: cc("Jengod", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Lennox_CA_in_Los_Angeles_County_03.jpg") },
+  ],
+  "east-los-angeles": [
+    { src: "/images/places/east-los-angeles-1.jpg", alt: "East Los Angeles, California", credit: cc("GTD Aquitaine", "Public domain", undefined, "https://commons.wikimedia.org/wiki/File:East_LA_Civic_Center_Station.jpg") },
+    { src: "/images/places/east-los-angeles-2.jpg", alt: "Another view of East Los Angeles, California", credit: cc("Los Angeles", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Old_Theater,_5190_Whittier_Blvd.,_Los_Angeles.JPG") },
+    { src: "/images/places/east-los-angeles-3.jpg", alt: "Another view of East Los Angeles, California", credit: cc("Los Angeles", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Our_Lady_of_Solitude_Catholic_Church,_Los_Angeles.JPG") },
+  ],
+  "walnut-park": [
+    { src: "/images/places/walnut-park-1.jpg", alt: "Walnut Park, California", credit: cc("Pi.1415926535", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Aerial_view_of_houses_in_Walnut_Park,_Los_Angeles,_April_2024.JPG") },
+  ],
+  "willowbrook": [
+    { src: "/images/places/willowbrook-1.jpg", alt: "Willowbrook, California", credit: cc("Jeffrey Beall", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Green_line_platform_at_Willowbrook_(Los_Angeles_Metro_station).JPG") },
+  ],
+  "two-harbors": [
+    { src: "/images/places/two-harbors-1.jpg", alt: "Two Harbors, California", credit: cc("Don Ramey Logan", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Two_Harbors_Catalina_Island_copy_by_Don_Ramey_Logan.jpg") },
+    { src: "/images/places/two-harbors-2.jpg", alt: "Another view of Two Harbors, California", credit: cc("Doc Searls from Santa Barbara, USA", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Two_Harbors_Isthmus,_Santa_Catalina_Island.jpg") },
+  ],
+  "rowland-heights": [
+    { src: "/images/places/rowland-heights-1.jpg", alt: "Rowland Heights, California", credit: cc("Victorrocha", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Rowland_education_district.jpg") },
+    { src: "/images/places/rowland-heights-2.jpg", alt: "Another view of Rowland Heights, California", credit: cc("Victorrocha", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Colima_Nogales.jpg") },
+  ],
+  "la-crescenta-montrose": [
+    { src: "/images/places/la-crescenta-montrose-1.jpg", alt: "La Crescenta-Montrose, California", credit: cc("Jengod", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:City_of_Glendale_Montrose-Crescenta_Branch_Library_03.jpg") },
+  ],
+  "altadena": [
+    { src: "/images/places/altadena-1.jpg", alt: "Altadena, California", credit: cc("Weedwhacker128", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:Lake_Avenue_Altadena.jpg") },
+    { src: "/images/places/altadena-2.jpg", alt: "Another view of Altadena, California", credit: cc("Geographer", "CC BY 2.5", "https://creativecommons.org/licenses/by/2.5", "https://commons.wikimedia.org/wiki/File:Christmas_Tree_Lane.jpg") },
+  ],
+  "valencia": [
+    { src: "/images/places/valencia-1.jpg", alt: "Valencia, California", credit: cc("Coolcaesar at English Wikipedia", "CC BY-SA 3.0", "http://creativecommons.org/licenses/by-sa/3.0/", "https://commons.wikimedia.org/wiki/File:Paseo_on_Newhall_Ranch_Road.jpg") },
+  ],
+  "stevenson-ranch": [
+    { src: "/images/places/stevenson-ranch-1.jpg", alt: "Stevenson Ranch, California", credit: cc("Sparrowman980", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Stevenson_Ranch_Fountain_2.JPG") },
+    { src: "/images/places/stevenson-ranch-2.jpg", alt: "Another view of Stevenson Ranch, California", credit: cc("JPxG", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Stevenson_Ranch_to_the_left_of_I-5_northbound.JPG") },
+  ],
+  "castaic": [
+    { src: "/images/places/castaic-1.jpg", alt: "Castaic, California", credit: cc("Jamesb01 (talk) (Uploads)", "Public domain", undefined, "https://commons.wikimedia.org/wiki/File:Castaic_dam_50.jpg") },
+  ],
+  "acton": [
+    { src: "/images/places/acton-1.jpg", alt: "Acton, California", credit: cc("Chevy111", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Acton_at_dawn_2014.jpg") },
+  ],
+  "lake-los-angeles": [
+    { src: "/images/places/lake-los-angeles-1.jpg", alt: "Lake Los Angeles, California", credit: cc("Junkyardsparkle", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:Club_Ed_from_northwest_2016-12-10.jpg") },
+  ],
+  "casmalia": [
+    { src: "/images/places/casmalia-1.jpg", alt: "Casmalia, California", credit: cc("Missvain", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Casmalia_-_September_2023_-_Sarah_Stierch.jpg") },
+  ],
+  "lake-cachuma": [
+    { src: "/images/places/lake-cachuma-1.jpg", alt: "Lake Cachuma area, California", credit: cc("Py4nf", "Public domain", undefined, "https://commons.wikimedia.org/wiki/File:Lake_cachuma_1994.jpg") },
+    { src: "/images/places/lake-cachuma-2.jpg", alt: "Another view of Lake Cachuma area, California", credit: cc("John Wiley User:Jw4nvc - Santa Barbara, California", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Aerial-BradburyDam.jpg") },
+  ],
 };

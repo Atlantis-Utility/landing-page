@@ -32,6 +32,7 @@ import {
   listJoin,
   locationPath,
   locationsPath,
+  nearbyPages,
   placeName,
 } from "@/content/locations";
 import { absoluteUrl, breadcrumbSchema, webPageSchema } from "@/lib/schema";
@@ -86,7 +87,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 function cityFaqs(city: City, countyName: string, codes: string): Faq[] {
-  const nearby = city.nearby.map(placeName);
+  const nearby = nearbyPages(city).map(placeName);
   return [
     {
       question: `Do you install business phone systems on-site in ${city.name}?`,
