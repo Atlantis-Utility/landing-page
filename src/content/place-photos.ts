@@ -13,7 +13,6 @@ export const placePhotos: Record<string, Photo[]> = {
   ],
   "ojai": [
     { src: "/images/places/ojai-1.jpg", alt: "Ojai, California", credit: cc("John Clifford", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:Besant_Hill_School_Eos_Dorm.jpg") },
-    { src: "/images/places/ojai-2.jpg", alt: "Another view of Ojai, California", credit: cc("Ken Lund", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Ojai,_California_(12).jpg") },
   ],
   "santa-paula": [
     { src: "/images/places/santa-paula-1.jpg", alt: "Santa Paula, California", credit: cc("Ken Lund from Reno, Nevada, USA", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Santa_Paula_and_Oxnard,_California_(21399010458).jpg") },
@@ -27,7 +26,6 @@ export const placePhotos: Record<string, Photo[]> = {
   ],
   "camarillo": [
     { src: "/images/places/camarillo-1.jpg", alt: "Camarillo, California", credit: cc("Fettlemap", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Mary_Magdalene_Chapel_(cropped).jpg") },
-    { src: "/images/places/camarillo-2.jpg", alt: "Another view of Camarillo, California", credit: cc("Stephen Schafer", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:CSUCI-camarillo_state_hospital_bell_tower-schafphoto.jpg") },
   ],
   "port-hueneme": [
     { src: "/images/places/port-hueneme-1.jpg", alt: "Port Hueneme, California", credit: cc("Thomas from USA", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Point_Hueneme_Lighthouse.jpg") },
@@ -96,7 +94,6 @@ export const placePhotos: Record<string, Photo[]> = {
   ],
   "carpinteria": [
     { src: "/images/places/carpinteria-1.jpg", alt: "Carpinteria, California", credit: cc("Thomas Camargo", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Carpinteria,_California_-_panoramio_(19).jpg") },
-    { src: "/images/places/carpinteria-2.jpg", alt: "Another view of Carpinteria, California", credit: cc("Tom Ipri", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Carpinteria15_(4597615086).jpg") },
   ],
   "isla-vista": [
     { src: "/images/places/isla-vista-1.jpg", alt: "Isla Vista, California", credit: cc("Nandaro", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Isla_Vista_CA_(2014)_01.JPG") },
@@ -118,11 +115,9 @@ export const placePhotos: Record<string, Photo[]> = {
   ],
   "lompoc": [
     { src: "/images/places/lompoc-1.jpg", alt: "Lompoc, California", credit: cc("John Bergez General Custer", "CC BY 2.5", "https://creativecommons.org/licenses/by/2.5", "https://commons.wikimedia.org/wiki/File:La_Purisima_Mission.jpg") },
-    { src: "/images/places/lompoc-2.jpg", alt: "Another view of Lompoc, California", credit: cc("John Murphy", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Jalama_Beach_(6724198945)_(2)_(cropped).jpg") },
   ],
   "new-cuyama": [
     { src: "/images/places/new-cuyama-1.jpg", alt: "New Cuyama, California", credit: cc("Eric Shalov", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:New_Cuyama_from_Cessna_172,_20250526.jpg") },
-    { src: "/images/places/new-cuyama-2.jpg", alt: "Another view of New Cuyama, California", credit: cc("MikeGogulski", "CC BY 2.5", "https://creativecommons.org/licenses/by/2.5", "https://commons.wikimedia.org/wiki/File:US-CA,_New_cuyama.jpg") },
   ],
   "santa-barbara": [
     { src: "/images/places/santa-barbara-1.jpg", alt: "Santa Barbara, California", credit: cc("Ymblanter", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Casa_de_la_Guerra_right_side.jpg") },
@@ -210,7 +205,6 @@ export const placePhotos: Record<string, Photo[]> = {
   ],
   "arcadia": [
     { src: "/images/places/arcadia-1.jpg", alt: "Arcadia, California", credit: cc("InSapphoWeTrust from Los Angeles, California, USA", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Arcadia_High_School_(8310811059).jpg") },
-    { src: "/images/places/arcadia-2.jpg", alt: "Another view of Arcadia, California", credit: cc("Esun", "CC BY 2.5", "https://creativecommons.org/licenses/by/2.5", "https://commons.wikimedia.org/wiki/File:Arcadia_Peahen_1.jpg") },
   ],
   "artesia": [
     { src: "/images/places/artesia-1.jpg", alt: "Artesia, California", credit: cc("Ganeshk", "CC BY-SA 3.0", "http://creativecommons.org/licenses/by-sa/3.0/", "https://commons.wikimedia.org/wiki/File:Artesia_20060708_01.JPG") },
@@ -243,7 +237,6 @@ export const placePhotos: Record<string, Photo[]> = {
   ],
   "carson": [
     { src: "/images/places/carson-1.jpg", alt: "Carson, California", credit: cc("The Front Page Online", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Carson_city_hall.jpg") },
-    { src: "/images/places/carson-2.jpg", alt: "Another view of Carson, California", credit: cc("Jengod", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Carson_branch_Los_Angeles_County_Library_151_E_Carson_St_-_Feb_2024.jpg") },
   ],
   "cerritos": [
     { src: "/images/places/cerritos-1.jpg", alt: "Cerritos, California", credit: cc("The original uploader was AllyUnion at English Wikipedia.", "CC BY-SA 3.0", "http://creativecommons.org/licenses/by-sa/3.0/", "https://commons.wikimedia.org/wiki/File:Cerritos_Library_1.jpg") },
@@ -304,7 +297,6 @@ export const placePhotos: Record<string, Photo[]> = {
   ],
   "industry": [
     { src: "/images/places/industry-1.jpg", alt: "City of Industry, California", credit: cc("Caterpillar84", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Casa_nueva_front_(cropped).jpg") },
-    { src: "/images/places/industry-2.jpg", alt: "Another view of City of Industry, California", credit: cc("peter boy12qq12", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:City_of_Industry,_CA,_USA_-_panoramio_(6).jpg") },
   ],
   "inglewood": [
     { src: "/images/places/inglewood-1.jpg", alt: "Inglewood, California", credit: cc("Ken Lund from Reno, Nevada, USA", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Inglewood,_California_(14331081570).jpg") },
@@ -316,14 +308,12 @@ export const placePhotos: Record<string, Photo[]> = {
   "la-canada-flintridge": [
     { src: "/images/places/la-canada-flintridge-1.jpg", alt: "La Ca\u00f1ada Flintridge, California", credit: cc("Doc Searls from Santa Barbara, USA", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:La_Ca%C3%B1ada_Flintridge_%26_the_210_Freeway.jpg") },
     { src: "/images/places/la-canada-flintridge-2.jpg", alt: "Another view of La Ca\u00f1ada Flintridge, California", credit: cc("Stickpen", "Public domain", undefined, "https://commons.wikimedia.org/wiki/File:Descansogardens1.jpg") },
-    { src: "/images/places/la-canada-flintridge-3.jpg", alt: "Another view of La Ca\u00f1ada Flintridge, California", credit: cc("Saintrain", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:La_Canada_Flintridge_skyline.jpg") },
   ],
   "la-habra-heights": [
     { src: "/images/places/la-habra-heights-1.jpg", alt: "La Habra Heights, California", credit: cc("Sharon Mollerus", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:La_Habra_Heights.jpg") },
   ],
   "la-puente": [
     { src: "/images/places/la-puente-1.jpg", alt: "La Puente, California", credit: cc("Los Angeles", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Star_Theater,_La_Puente.JPG") },
-    { src: "/images/places/la-puente-2.jpg", alt: "Another view of La Puente, California", credit: cc("Los Angeles", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:La_Puente_Valley_Women%27s_Club.JPG") },
   ],
   "la-verne": [
     { src: "/images/places/la-verne-1.jpg", alt: "La Verne, California", credit: cc("Sherry Venegas from La Verne, CA", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Route_66_in_La_Verne_(3733009851).jpg") },
@@ -336,7 +326,6 @@ export const placePhotos: Record<string, Photo[]> = {
   "lancaster": [
     { src: "/images/places/lancaster-1.jpg", alt: "Lancaster, California", credit: cc("USEPA Environmental-Protection-Agency", "Public domain", undefined, "https://commons.wikimedia.org/wiki/File:October_2012_-_Overall_Excellence_in_Smart_Growth_2012-_Lancaster,_CA,_The_BLVD_Transformation_(8634270433).jpg") },
     { src: "/images/places/lancaster-2.jpg", alt: "Another view of Lancaster, California", credit: cc("Boris D (talk · contribs)", "CC BY-SA 3.0", "http://creativecommons.org/licenses/by-sa/3.0/", "https://commons.wikimedia.org/wiki/File:California_Poppies1.jpg") },
-    { src: "/images/places/lancaster-3.jpg", alt: "Another view of Lancaster, California", credit: cc("Alan Radecki", "CC BY 2.5", "https://creativecommons.org/licenses/by/2.5", "https://commons.wikimedia.org/wiki/File:Clear_channel_stadium-070125-01.jpg") },
   ],
   "lawndale": [
     { src: "/images/places/lawndale-1.jpg", alt: "Lawndale, California", credit: cc("FASTILY", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Lawndale,_California_1_2018-05-21.jpg") },
@@ -398,7 +387,6 @@ export const placePhotos: Record<string, Photo[]> = {
   ],
   "rancho-palos-verdes": [
     { src: "/images/places/rancho-palos-verdes-1.jpg", alt: "Rancho Palos Verdes, California", credit: cc("Vulpes marcrotis", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Point_Vicente.jpg") },
-    { src: "/images/places/rancho-palos-verdes-2.jpg", alt: "Another view of Rancho Palos Verdes, California", credit: cc("Dlcamp1928", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Peninsula_Center_Library.jpg") },
   ],
   "redondo-beach": [
     { src: "/images/places/redondo-beach-1.jpg", alt: "Redondo Beach, California", credit: cc("Funhistory at English Wikipedia", "Public domain", undefined, "https://commons.wikimedia.org/wiki/File:RedondoBeachKingHarborSign.jpg") },
@@ -411,7 +399,6 @@ export const placePhotos: Record<string, Photo[]> = {
   ],
   "san-dimas": [
     { src: "/images/places/san-dimas-1.jpg", alt: "San Dimas, California", credit: cc("YonderStone", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:San_Dimas_City_Hall.jpg") },
-    { src: "/images/places/san-dimas-2.jpg", alt: "Another view of San Dimas, California", credit: cc("Ron Reiring", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:MetroLink_San_Dimas.jpg") },
   ],
   "san-fernando": [
     { src: "/images/places/san-fernando-1.jpg", alt: "San Fernando, California", credit: cc("Cbl62 at English Wikipedia (Original text: Cbl62 (talk))", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Santa_Rosa_Catholic_Church,_San_Fernando,_CA.JPG") },
@@ -419,17 +406,14 @@ export const placePhotos: Record<string, Photo[]> = {
   ],
   "san-gabriel": [
     { src: "/images/places/san-gabriel-1.jpg", alt: "San Gabriel, California", credit: cc("Wikimedia Commons contributor", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:I_Like_a_Place_with_Benches_(6315511083)_(cropped).jpg") },
-    { src: "/images/places/san-gabriel-2.jpg", alt: "Another view of San Gabriel, California", credit: cc("Omgletmejoin Uploaded by Omgletmejoin at en.wikipedia", "Public domain", undefined, "https://commons.wikimedia.org/wiki/File:Gabrielino_High_School_Media_Center.JPG") },
   ],
   "san-marino": [
     { src: "/images/places/san-marino-1.jpg", alt: "San Marino, California", credit: cc("sebi ryffel from Los Angeles", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Rose_Garden_Temple_of_Love_at_Huntington_Library.jpg") },
     { src: "/images/places/san-marino-2.jpg", alt: "Another view of San Marino, California", credit: cc("Los Angeles", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:El_Molino_Viejo_(back_side),_San_Marino.jpg") },
-    { src: "/images/places/san-marino-3.jpg", alt: "Another view of San Marino, California", credit: cc("Mfield, Matthew Field, http://www.photography.mattfield.com", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Huntington_art_gallery_at_huntington_library_california_(cropped).jpg") },
   ],
   "santa-clarita": [
     { src: "/images/places/santa-clarita-1.jpg", alt: "Santa Clarita, California", credit: cc("Bobak Ha'Eri", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:2012-1104-CalArts01.jpg") },
     { src: "/images/places/santa-clarita-2.jpg", alt: "Another view of Santa Clarita, California", credit: cc("Jeff Turner", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:A_Sunrise_on_Vasquez_Canyon_Road.jpg") },
-    { src: "/images/places/santa-clarita-3.jpg", alt: "Another view of Santa Clarita, California", credit: cc("Mrrxx", "CC BY-SA 2.5", "https://creativecommons.org/licenses/by-sa/2.5", "https://commons.wikimedia.org/wiki/File:Fountain_in_front_of_the_Edwards_Theater,_at_Towncenter_and_Theater_Drives_in_Santa_Clarita_%E2%80%94_Los_Angeles_County,_year_2000.jpg") },
   ],
   "santa-fe-springs": [
     { src: "/images/places/santa-fe-springs-1.jpg", alt: "Santa Fe Springs, California", credit: cc("Northwalker", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:Little_Lake_Park,_Santa_Fe_Springs_CA_viewing_field.jpg") },
@@ -472,7 +456,6 @@ export const placePhotos: Record<string, Photo[]> = {
   ],
   "whittier": [
     { src: "/images/places/whittier-1.jpg", alt: "Whittier, California", credit: cc("Northwalker", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:Greenleaf_Street_in_Whittier_California.jpg") },
-    { src: "/images/places/whittier-2.jpg", alt: "Another view of Whittier, California", credit: cc("Los Angeles", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:C.W._Harvey_Home,_Whittier.JPG") },
   ],
   "brentwood": [
     { src: "/images/places/brentwood-1.jpg", alt: "Brentwood, California", credit: cc("Simon Cobb", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:Barrington_Recreation_Center.jpg") },
@@ -570,7 +553,6 @@ export const placePhotos: Record<string, Photo[]> = {
   ],
   "west-hills": [
     { src: "/images/places/west-hills-1.jpg", alt: "West Hills, California", credit: cc("Los Angeles", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Canoga_Mission_Gallery.jpg") },
-    { src: "/images/places/west-hills-2.jpg", alt: "Another view of West Hills, California", credit: cc("Antarctic96", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Castle_Peak_1978.jpg") },
   ],
   "woodland-hills": [
     { src: "/images/places/woodland-hills-1.jpg", alt: "Woodland Hills, California", credit: cc("Oakshade at en.wikipedia", "CC BY-SA 3.0", "http://creativecommons.org/licenses/by-sa/3.0/", "https://commons.wikimedia.org/wiki/File:Woodland_Hills_vista.jpg") },
@@ -632,5 +614,124 @@ export const placePhotos: Record<string, Photo[]> = {
   "lake-cachuma": [
     { src: "/images/places/lake-cachuma-1.jpg", alt: "Lake Cachuma area, California", credit: cc("Py4nf", "Public domain", undefined, "https://commons.wikimedia.org/wiki/File:Lake_cachuma_1994.jpg") },
     { src: "/images/places/lake-cachuma-2.jpg", alt: "Another view of Lake Cachuma area, California", credit: cc("John Wiley User:Jw4nvc - Santa Barbara, California", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Aerial-BradburyDam.jpg") },
+  ],
+  "oak-view": [
+    { src: "/images/places/oak-view-1.jpg", alt: "Oak View, California", credit: cc("Mountain Mike Johans…", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Oak_View,_CA,_USA_-_panoramio.jpg") },
+  ],
+  "channel-islands-beach": [
+    { src: "/images/places/channel-islands-beach-1.jpg", alt: "Channel Islands Beach, California", credit: cc("Sergei Gussev", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Channel_Islands,_Oxnard,_CA_93035,_USA_-_panoramio_-_Sergei_Gussev_(1).jpg") },
+    { src: "/images/places/channel-islands-beach-2.jpg", alt: "Another view of Channel Islands Beach, California", credit: cc("Fettlemap", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:CI-Harbor-scene.jpg") },
+    { src: "/images/places/channel-islands-beach-3.jpg", alt: "Another view of Channel Islands Beach, California", credit: cc("Sergei Gussev", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Channel_Islands,_Oxnard,_CA_93035,_USA_-_panoramio_-_Sergei_Gussev_(2).jpg") },
+  ],
+  "buellton": [
+    { src: "/images/places/buellton-1.jpg", alt: "Buellton, California", credit: cc("Thomas Camargo", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Buellton,_CA,_USA_-_panoramio_(1).jpg") },
+    { src: "/images/places/buellton-2.jpg", alt: "Another view of Buellton, California", credit: cc("Thomas Camargo", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Buellton,_CA,_USA_-_panoramio_(6).jpg") },
+    { src: "/images/places/buellton-3.jpg", alt: "Another view of Buellton, California", credit: cc("Damian Gadal", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Oaks_and_Hills_(4947247136).jpg") },
+  ],
+  "westlake-village": [
+    { src: "/images/places/westlake-village-1.jpg", alt: "Westlake Village, California", credit: cc("Seanydelight", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Westlake_Village_from_Sandstone_Peak.jpg") },
+    { src: "/images/places/westlake-village-2.jpg", alt: "Another view of Westlake Village, California", credit: cc("Rostom Aghanian", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Westlake_Village_CA_Civic_Center.jpg") },
+    { src: "/images/places/westlake-village-3.jpg", alt: "Another view of Westlake Village, California", credit: cc("Niceley", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Green-rolling-hills-behind-offices-of-American-Luxury-Limousine-in-Westlake_Village.jpg") },
+  ],
+  "downey": [
+    { src: "/images/places/downey-1.jpg", alt: "Downey, California", credit: cc("peter boy12qq12", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Downey,_CA,_USA_-_panoramio_(2).jpg") },
+    { src: "/images/places/downey-2.jpg", alt: "Another view of Downey, California", credit: cc("peter boy12qq12", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Downey,_CA,_USA_-_panoramio_(4).jpg") },
+  ],
+  "la-mirada": [
+    { src: "/images/places/la-mirada-1.jpg", alt: "La Mirada, California", credit: cc("Dwarfroe", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Neff_Historic_House_La_Mirada_01.jpg") },
+    { src: "/images/places/la-mirada-2.jpg", alt: "Another view of La Mirada, California", credit: cc("Dwarfroe", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Neff_Historic_House_La_Mirada_02.jpg") },
+    { src: "/images/places/la-mirada-3.jpg", alt: "Another view of La Mirada, California", credit: cc("Brendon Connelly", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Biola_bells.jpg") },
+  ],
+  "paramount": [
+    { src: "/images/places/paramount-1.jpg", alt: "Paramount, California", credit: cc("peter boy12qq12", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Paramount,_CA,_USA_-_panoramio.jpg") },
+  ],
+  "westchester": [
+    { src: "/images/places/westchester-1.jpg", alt: "Westchester, California", credit: cc("Bill Abbott", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:0745_Westchester_shopping_district_along_Sepulveda_Blvd_North_of_LAX_DSC_0745_(49104179326).jpg") },
+    { src: "/images/places/westchester-2.jpg", alt: "Another view of Westchester, California", credit: cc("Bill Abbott", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:0746_Westchester_parking_lots_1_block_East_from_Sepulveda_Boulevard_DSC_0746_(2)_(49103669418).jpg") },
+  ],
+  "toluca-lake": [
+    { src: "/images/places/toluca-lake-1.jpg", alt: "Toluca Lake, California", credit: cc("Sony 1992", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:Los_Angeles_CA_20190605_(24).jpg") },
+    { src: "/images/places/toluca-lake-2.jpg", alt: "Another view of Toluca Lake, California", credit: cc("Daniel E. Romero", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Toluca_lake.JPG") },
+  ],
+  "canyon-country": [
+    { src: "/images/places/canyon-country-1.jpg", alt: "Canyon Country, California", credit: cc("Ponderosapine210", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Canyon_Country,_Santa_Clarita.jpg") },
+    { src: "/images/places/canyon-country-2.jpg", alt: "Another view of Canyon Country, California", credit: cc("Ponderosapine210", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Canyon_Country_homes.jpg") },
+    { src: "/images/places/canyon-country-3.jpg", alt: "Another view of Canyon Country, California", credit: cc("Jeffrey Beall", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:CanyonCountry.JPG") },
+  ],
+  "littlerock": [
+    { src: "/images/places/littlerock-1.jpg", alt: "Littlerock, California", credit: cc("Chris English", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:2013,_When_Fruit_Stands_Grow_Up_-_panoramio_(2).jpg") },
+    { src: "/images/places/littlerock-2.jpg", alt: "Another view of Littlerock, California", credit: cc("Chris English", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:2013,_When_Fruit_Stands_Grow_Up_-_panoramio_(1).jpg") },
+  ],
+  "glendora": [
+    { src: "/images/places/glendora-1.jpg", alt: "Glendora, California", credit: cc("InSapphoWeTrust from Los Angeles, California, USA", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Glendora,_California_(7134837923).jpg") },
+  ],
+  "topanga": [
+    { src: "/images/places/topanga-1.jpg", alt: "Topanga, California", credit: cc("Dougtone", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:California_State_Highway_27_-_11385944355.jpg") },
+  ],
+  "hacienda-heights": [
+    { src: "/images/places/hacienda-heights-1.jpg", alt: "Hacienda Heights, California", credit: cc("PLawrence99cx", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Hsi_Lai_Temple_Hacienda_Heights,_CA,_USA.JPG") },
+  ],
+  "val-verde": [
+    { src: "/images/places/val-verde-1.jpg", alt: "Val Verde, California", credit: cc("Ponderosapine210", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Val_Verde,_California.jpg") },
+  ],
+  "harbor-city": [
+    { src: "/images/places/harbor-city-1.jpg", alt: "Harbor City, California", credit: cc("Tequask", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Harbor_Lake_-_Harbor_City,_California.jpg") },
+  ],
+  "mira-monte": [
+    { src: "/images/places/ojai-2.jpg", alt: "Ojai, near Mira Monte", credit: cc("Ken Lund", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Ojai,_California_(12).jpg") },
+  ],
+  "bell-canyon": [
+    { src: "/images/places/west-hills-2.jpg", alt: "West Hills, near Bell Canyon", credit: cc("Antarctic96", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Castle_Peak_1978.jpg") },
+  ],
+  "santa-rosa-valley": [
+    { src: "/images/places/camarillo-2.jpg", alt: "Camarillo, near Santa Rosa Valley", credit: cc("Stephen Schafer", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:CSUCI-camarillo_state_hospital_bell_tower-schafphoto.jpg") },
+  ],
+  "mission-hills": [
+    { src: "/images/places/lompoc-2.jpg", alt: "Lompoc, near Mission Hills", credit: cc("John Murphy", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Jalama_Beach_(6724198945)_(2)_(cropped).jpg") },
+  ],
+  "toro-canyon": [
+    { src: "/images/places/carpinteria-2.jpg", alt: "Carpinteria, near Toro Canyon", credit: cc("Tom Ipri", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Carpinteria15_(4597615086).jpg") },
+  ],
+  "rolling-hills": [
+    { src: "/images/places/rancho-palos-verdes-2.jpg", alt: "Rancho Palos Verdes, near Rolling Hills", credit: cc("Dlcamp1928", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Peninsula_Center_Library.jpg") },
+  ],
+  "el-monte": [
+    { src: "/images/places/arcadia-2.jpg", alt: "Arcadia, near El Monte", credit: cc("Esun", "CC BY 2.5", "https://creativecommons.org/licenses/by/2.5", "https://commons.wikimedia.org/wiki/File:Arcadia_Peahen_1.jpg") },
+  ],
+  "south-el-monte": [
+    { src: "/images/places/san-gabriel-2.jpg", alt: "San Gabriel, near South El Monte", credit: cc("Omgletmejoin Uploaded by Omgletmejoin at en.wikipedia", "Public domain", undefined, "https://commons.wikimedia.org/wiki/File:Gabrielino_High_School_Media_Center.JPG") },
+  ],
+  "rancho-dominguez": [
+    { src: "/images/places/carson-2.jpg", alt: "Carson, near Rancho Dominguez", credit: cc("Jengod", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Carson_branch_Los_Angeles_County_Library_151_E_Carson_St_-_Feb_2024.jpg") },
+  ],
+  "south-whittier": [
+    { src: "/images/places/whittier-2.jpg", alt: "Whittier, near South Whittier", credit: cc("Los Angeles", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:C.W._Harvey_Home,_Whittier.JPG") },
+  ],
+  "east-san-gabriel": [
+    { src: "/images/places/san-marino-3.jpg", alt: "San Marino, near East San Gabriel", credit: cc("Mfield, Matthew Field, http://www.photography.mattfield.com", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Huntington_art_gallery_at_huntington_library_california_(cropped).jpg") },
+  ],
+  "tujunga": [
+    { src: "/images/places/la-canada-flintridge-3.jpg", alt: "La Cañada Flintridge, near Tujunga", credit: cc("Saintrain", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:La_Canada_Flintridge_skyline.jpg") },
+  ],
+  "charter-oak": [
+    { src: "/images/places/san-dimas-2.jpg", alt: "San Dimas, near Charter Oak", credit: cc("Ron Reiring", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:MetroLink_San_Dimas.jpg") },
+  ],
+  "valinda": [
+    { src: "/images/places/la-puente-2.jpg", alt: "La Puente, near Valinda", credit: cc("Los Angeles", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:La_Puente_Valley_Women%27s_Club.JPG") },
+  ],
+  "west-puente-valley": [
+    { src: "/images/places/industry-2.jpg", alt: "City of Industry, near West Puente Valley", credit: cc("peter boy12qq12", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:City_of_Industry,_CA,_USA_-_panoramio_(6).jpg") },
+  ],
+  "newhall": [
+    { src: "/images/places/santa-clarita-3.jpg", alt: "Santa Clarita, near Newhall", credit: cc("Mrrxx", "CC BY-SA 2.5", "https://creativecommons.org/licenses/by-sa/2.5", "https://commons.wikimedia.org/wiki/File:Fountain_in_front_of_the_Edwards_Theater,_at_Towncenter_and_Theater_Drives_in_Santa_Clarita_%E2%80%94_Los_Angeles_County,_year_2000.jpg") },
+  ],
+  "quartz-hill": [
+    { src: "/images/places/lancaster-3.jpg", alt: "Lancaster, near Quartz Hill", credit: cc("Alan Radecki", "CC BY 2.5", "https://creativecommons.org/licenses/by/2.5", "https://commons.wikimedia.org/wiki/File:Clear_channel_stadium-070125-01.jpg") },
+  ],
+  "casitas-springs": [
+    { src: "/images/places/oak-view-2.jpg", alt: "Oak View, near Casitas Springs", credit: cc("Mountain Mike Johans…", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Oak_View,_CA,_USA_-_panoramio_(1).jpg") },
+  ],
+  "ventucopa": [
+    { src: "/images/places/new-cuyama-2.jpg", alt: "New Cuyama, near Ventucopa", credit: cc("MikeGogulski", "CC BY 2.5", "https://creativecommons.org/licenses/by/2.5", "https://commons.wikimedia.org/wiki/File:US-CA,_New_cuyama.jpg") },
   ],
 };
