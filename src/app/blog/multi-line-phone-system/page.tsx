@@ -1041,10 +1041,11 @@ export default function MultiLinePhoneSystemPost() {
                   ))}
                 </ul>
                 <p>
-                  If you&apos;re a small business getting ready to buy, our upcoming guides to{" "}
-                  {/* TODO link /blog/multi-line-phone-systems-small-business when live */}the multi line phone systems small business teams actually need,{" "}
+                  If you&apos;re a small business getting ready to buy, our guide to{" "}
+                  <Link href="/blog/multi-line-phone-systems-small-business">the multi line phone systems small business teams actually need</Link> goes
+                  into plans and phones. Upcoming guides cover{" "}
                   {/* TODO link /blog/2-line-phone-system when live */}whether a 2-line phone system is enough and{" "}
-                  {/* TODO link /blog/small-office-phone-systems when live */}small office phone systems go into plans and phones.
+                  {/* TODO link /blog/small-office-phone-systems when live */}small office phone systems.
                 </p>
 
                 {/* FAQ */}

@@ -274,6 +274,51 @@ const posts: Post[] = [
     body: [],
   },
   {
+    // Long-form guide with its own page layout: src/app/blog/multi-line-phone-systems-small-business/page.tsx.
+    slug: "multi-line-phone-systems-small-business",
+    title: "The Multi Line Phone Systems Small Business Teams Actually Need",
+    seoTitle: "Multi Line Phone Systems for Small Business: What to Buy",
+    metaDescription:
+      "Find the multi line phone system your small business actually needs: the right phone for each person, the features to start with and how to read a quote.",
+    summary: "Plan your phone system around the people who answer: the right phone for each person, the features to start with, and a free planner.",
+    category: "Phone Systems",
+    date: "2026-12-23",
+    image: "/images/blog/small-business-multi-line-phone-system-who-answers.jpg",
+    alt: "A smiling front desk employee answering a call on a desk phone",
+    position: "object-center",
+    body: [],
+  },
+  {
+    // Long-form guide with its own page layout: src/app/blog/sip-phone/page.tsx.
+    slug: "sip-phone",
+    title: "How a SIP Phone Simplifies Your Office Calls",
+    seoTitle: "SIP Phone: What It Is and How to Choose One for Your Office",
+    metaDescription:
+      "What a SIP phone is, whether the phones on your desks will work with a new provider, and how to choose the right one for each person.",
+    summary: "What a SIP phone is, whether your current phones will move with you to a new provider, and how to choose the right one for each person.",
+    category: "Phone Systems",
+    date: "2026-12-24",
+    image: "/images/blog/sip-phone-office-desk.jpg",
+    alt: "A modern IP desk phone with a display screen and keypad next to network equipment",
+    position: "object-center",
+    body: [],
+  },
+  {
+    // Long-form guide with its own page layout: src/app/blog/voip-landline/page.tsx.
+    slug: "voip-landline",
+    title: "Should Your Business Switch to a VoIP Landline Before Copper Lines Are Retired?",
+    seoTitle: "VoIP Landline vs Copper: When Should Your Business Switch?",
+    metaDescription:
+      "Copper phone lines are being retired. See what a VoIP landline really is, what happens to your alarm, fax and elevator lines, and when to switch.",
+    summary: "What a VoIP landline really is, what happens to every line you have now, and how to switch off copper on your own schedule.",
+    category: "Phone Systems",
+    date: "2026-12-23",
+    image: "/images/blog/voip-landline-switch-before-copper-retired.jpg",
+    alt: "A hand holding a corded phone handset in front of a network rack with fiber cables",
+    position: "object-center",
+    body: [],
+  },
+  {
     // Long-form guide with its own page layout: src/app/blog/voip-caller/page.tsx.
     slug: "voip-caller",
     title: "What Is a VoIP Caller? What It Means and How to Get Customers to Pick Up",

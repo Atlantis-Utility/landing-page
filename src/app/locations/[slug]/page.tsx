@@ -5,9 +5,9 @@ import { PageShell } from "@/components/layout/PageShell";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FaqSplit } from "@/components/sections/FaqSplit";
 import { PageHero } from "@/components/sections/PageHero";
+import Image from "next/image";
+import { DistrictList, IndustryCards, RegionGrid } from "@/components/sections/locations/LocationBlocks";
 import {
-  CheckList,
-  IndustryChips,
   LocationHeroMedia,
   LocationNeeds,
   LocationOfferings,
@@ -16,6 +16,7 @@ import {
   LocationSteps,
   PlaceChips,
 } from "@/components/sections/locations/LocationSections";
+import { MapLegend, ServiceMap } from "@/components/sections/locations/ServiceMap";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { type Faq, faqText } from "@/content/faq";
 import {
@@ -167,6 +168,28 @@ function CityPage({ city }: { city: City }) {
   const path = locationPath(city.slug);
   const { county, codes, title, description } = cityText(city);
   const faqs = cityFaqs(city, county.name, codes);
+  // Rotate three layouts so neighbouring city pages don't look the same.
+  const variant = cities.findIndex((c) => c.slug === city.slug) % 3;
+  const heroMedia =
+    variant === 1 ? (
+      <figure className="rounded-[1.5rem] border border-on-dark/10 bg-on-dark/[0.03] p-4 sm:p-5">
+        <ServiceMap
+          places={[city.slug, ...city.nearby]}
+          highlight={[city.slug, ...city.nearby.filter((n) => getCity(n))]}
+          pad={0.06}
+          title={`Map of ${city.name} and the nearby areas Atlantis serves`}
+        />
+        <figcaption className="mt-3 flex flex-wrap gap-2 border-t border-on-dark/10 pt-3">
+          {city.knownFor.slice(0, 3).map((k) => (
+            <span key={k} className="rounded-full bg-on-dark/10 px-3 py-1.5 text-small text-on-dark/85">
+              {k}
+            </span>
+          ))}
+        </figcaption>
+      </figure>
+    ) : (
+      <LocationHeroMedia city={city} countyName={county.name} />
+    );
 
   return (
     <PageShell
@@ -198,56 +221,78 @@ function CityPage({ city }: { city: City }) {
         body={`VoIP phone service, business phone installation, network cabling and security cameras for ${city.name} businesses, installed on-site by our team from Ventura.`}
         primary={{ label: "Get a Quote", href: "/contact-us" }}
         secondary={{ label: "Our Services", href: "#services" }}
-        media={<LocationHeroMedia city={city} countyName={county.name} />}
+        media={heroMedia}
       />
       <LocationStats city={city} />
 
       <section aria-labelledby="local-title" className="py-20 lg:py-28">
-        <div className="container-page grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+        <div className="container-page grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
           <div>
-            <SectionHeading id="local-title" eyebrow={`${city.name}, ${county.name}`}>
+            <SectionHeading id="local-title" eyebrow={`Doing business in ${city.name}`}>
               Business phone service for <span className="font-bold">{city.name} businesses.</span>
             </SectionHeading>
-            <p data-reveal="fade" className="mt-5 max-w-[38rem] text-body">
-              {city.intro}
-            </p>
-            <div data-reveal="fade" className="mt-8">
-              <IndustryChips slugs={city.industries} />
+            <div data-reveal="fade" className="mt-6 max-w-[40rem] space-y-5 text-body text-ink/80">
+              <p>{city.intro}</p>
+              <p>{city.profile}</p>
             </div>
-          </div>
-
-          <aside data-reveal="fade" className="self-start rounded-[1.5rem] bg-night p-7 text-on-dark lg:p-8">
-            <p className="font-display text-eyebrow text-amber">Local numbers</p>
-            <p className="mt-3 font-display text-stat font-bold tabular-nums">{city.areaCodes.join(" · ")}</p>
-            <p className="mt-3 text-body-snug text-on-dark/80">
+            <p data-reveal="fade" className="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-l-2 border-brand pl-4 text-body-snug text-ink/80">
+              <span className="font-display font-bold text-ink">Local numbers: {city.areaCodes.join(", ")}</span>
               Keep your current {codes} number, or add new local numbers for {city.name}.
             </p>
-            <div className="mt-6 border-t border-on-dark/15 pt-6">
-              <CheckList
-                items={[
-                  "Desk phones and the mobile app on one system",
-                  "Calls forward to cell phones during outages",
-                  "One bill for every location",
-                ]}
-              />
-            </div>
-          </aside>
+          </div>
+          <div data-reveal="fade" className="self-start">
+            <DistrictList districts={city.districts} place={city.name} />
+          </div>
         </div>
       </section>
 
-      <LocationNeeds city={city} />
-      <LocationServices place={city.name} />
-      <LocationOfferings place={city.name} />
-      <LocationSteps place={city.name} />
+      {variant === 1 ? (
+        <>
+          <IndustryCards slugs={city.industries} place={city.name} />
+          <LocationNeeds city={city} variant={1} />
+          <LocationSteps place={city.name} />
+          <LocationOfferings place={city.name} />
+        </>
+      ) : variant === 2 ? (
+        <>
+          <LocationNeeds city={city} variant={2} />
+          <IndustryCards slugs={city.industries} place={city.name} />
+          <LocationSteps place={city.name} />
+          <LocationOfferings place={city.name} />
+        </>
+      ) : (
+        <>
+          <LocationNeeds city={city} />
+          <IndustryCards slugs={city.industries} place={city.name} tone="sand" />
+          <LocationOfferings place={city.name} />
+          <LocationSteps place={city.name} />
+        </>
+      )}
 
       <section aria-labelledby="nearby-title" className="py-20 lg:py-28">
-        <div className="container-page">
-          <SectionHeading id="nearby-title" eyebrow="Nearby">
-            Also serving the areas <span className="font-bold">around {city.name}.</span>
-          </SectionHeading>
-          <div data-reveal="fade" className="mt-10">
-            <PlaceChips slugs={city.nearby} />
+        <div className="container-page grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16">
+          <div>
+            <SectionHeading id="nearby-title" eyebrow="Nearby">
+              Also serving the areas <span className="font-bold">around {city.name}.</span>
+            </SectionHeading>
+            <div data-reveal="fade" className="mt-8">
+              <PlaceChips slugs={city.nearby} />
+            </div>
           </div>
+          <figure data-reveal="fade" className="rounded-[1.5rem] border border-line-light bg-card p-4 sm:p-6">
+            <ServiceMap
+              tone="light"
+              places={[city.slug, ...city.nearby]}
+              highlight={[city.slug, ...city.nearby.filter((n) => getCity(n))]}
+              pad={0.06}
+              title={`Map of ${city.name} and nearby areas Atlantis serves`}
+            />
+            <figcaption className="mt-4 border-t border-line-light pt-4">
+              <MapLegend tone="light" office={city.nearby.includes("ventura") || city.slug === "ventura" || city.nearby.includes("oxnard")} />
+            </figcaption>
+          </figure>
+        </div>
+        <div className="container-page">
           <OtherAreas currentCity={city.slug} county={county} />
         </div>
       </section>
@@ -280,8 +325,8 @@ function CityPage({ city }: { city: City }) {
 function CountyPage({ county }: { county: County }) {
   const path = locationPath(county.slug);
   const { title, description } = countyText(county);
-  const here = citiesIn(county.slug);
-  const faqs = countyFaqs(county, here.map((c) => c.name));
+  const places = [...new Set(county.regions.flatMap((r) => r.places))];
+  const faqs = countyFaqs(county, places.map(placeName));
 
   return (
     <PageShell
@@ -309,22 +354,49 @@ function CountyPage({ county }: { county: County }) {
         body={county.intro}
         primary={{ label: "Get a Quote", href: "/contact-us" }}
         secondary={{ label: "Areas We Serve", href: "#areas" }}
+        media={
+          <figure className="rounded-[1.5rem] border border-on-dark/10 bg-on-dark/[0.03] p-4 sm:p-5">
+            <ServiceMap places={places} title={`Map of the communities Atlantis serves in ${county.name}`} />
+            <figcaption className="mt-3 border-t border-on-dark/10 pt-3">
+              <MapLegend office={places.includes("ventura")} />
+            </figcaption>
+          </figure>
+        }
       />
 
-      <section id="areas" aria-labelledby="areas-title" className="scroll-mt-24 py-20 lg:py-28">
-        <div className="container-page">
-          <SectionHeading id="areas-title" eyebrow={county.name}>
-            Cities and communities <span className="font-bold">we serve.</span>
-          </SectionHeading>
-          <div data-reveal="fade" className="mt-10">
-            <PlaceChips slugs={here.map((c) => c.slug)} />
+      <section aria-labelledby="landscape-title" className="py-20 lg:py-28">
+        <div className="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <SectionHeading id="landscape-title" eyebrow={`Doing business in ${county.name}`}>
+              One provider for <span className="font-bold">the whole county.</span>
+            </SectionHeading>
+            <div data-reveal="fade" className="mt-6 space-y-5 text-body text-ink/80">
+              {county.landscape.map((para) => (
+                <p key={para.slice(0, 24)}>{para}</p>
+              ))}
+            </div>
           </div>
-          <OtherAreas county={county} />
+          <div data-reveal="wipe" className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem]">
+            <Image src={county.image.src} alt={county.image.alt} fill unoptimized sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-transparent" />
+            <div className="absolute inset-x-5 bottom-5 rounded-[1rem] bg-card/95 p-5 backdrop-blur-sm">
+              <p className="font-display text-small font-bold uppercase tracking-[0.08em] text-brand-strong">Local numbers</p>
+              <p className="mt-1 font-display text-title-lg font-bold tabular-nums">{county.areaCodes.join(" · ")}</p>
+              <p className="mt-1 text-small text-ink/70">Keep the numbers you have, or add new local ones.</p>
+            </div>
+          </div>
         </div>
       </section>
 
+      <RegionGrid county={county} />
+      <IndustryCards slugs={county.industries} place={county.name} />
       <LocationServices place={county.name} />
-      <LocationSteps place={county.name} />
+
+      <section aria-label="More service areas" className="pb-4">
+        <div className="container-page">
+          <OtherAreas county={county} />
+        </div>
+      </section>
 
       <FaqSplit
         id="location-faq-title"
