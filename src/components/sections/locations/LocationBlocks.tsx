@@ -50,9 +50,9 @@ export function IndustryCards({ page, slugs, place, tone = "light" }: { page: st
                   />
                 </div>
                 ) : (
-                  <div className="flex aspect-[4/3] items-end bg-brand-gradient p-6 text-paper">
-                    <Storefront size={40} weight="light" aria-hidden />
-                  </div>
+                  <span className="mx-6 mt-6 flex size-12 items-center justify-center rounded-full bg-brand/10 text-brand-strong">
+                    <Storefront size={24} weight="bold" aria-hidden />
+                  </span>
                 )}
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="flex items-start justify-between gap-3 font-display text-title-sm font-bold">

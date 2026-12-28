@@ -22,7 +22,6 @@ import {
   ShareNetwork,
   Wrench,
 } from "@phosphor-icons/react/ssr";
-import Image from "next/image";
 import Link from "next/link";
 import type { ComponentType } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -234,43 +233,6 @@ const needIcons: Record<NeedIcon, IconType> = {
 };
 
 // Hero photo with a floating card: where this is, local area codes, on-site badge.
-export function LocationHeroMedia({ city, countyName }: { city: City; countyName: string }) {
-  return (
-    <div data-parallax="4" className="relative">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] shadow-[0_40px_80px_-40px_rgb(0_0_0/0.8)]">
-        <Image src={city.image.src} alt={city.image.alt} fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/70 via-night/10 to-transparent" />
-        <div className="absolute inset-x-5 bottom-5 flex flex-wrap gap-2">
-          {city.knownFor.slice(0, 3).map((k) => (
-            <span key={k} className="rounded-full bg-night/60 px-3 py-1.5 text-small font-medium text-on-dark backdrop-blur-sm">
-              {k}
-            </span>
-          ))}
-        </div>
-      </div>
-      <div className="absolute -top-5 -left-4 hidden rounded-[1.25rem] bg-card p-4 pr-6 text-ink shadow-[0_24px_48px_-24px_rgb(0_0_0/0.6)] sm:flex sm:items-center sm:gap-3 lg:-left-8">
-        <span className="flex size-11 items-center justify-center rounded-full bg-brand-gradient text-paper">
-          <MapPin size={22} weight="fill" aria-hidden />
-        </span>
-        <span>
-          <b className="block font-display text-title-sm">{city.name}, CA</b>
-          <span className="block text-small text-ink/65">
-            {countyName} · {city.areaCodes.slice(0, 3).join(", ")}
-            {city.areaCodes.length > 3 ? "…" : ""}
-          </span>
-        </span>
-      </div>
-      <div className="absolute -right-3 -bottom-5 hidden items-center gap-2.5 rounded-full bg-card px-4 py-2.5 text-small font-bold text-ink shadow-[0_20px_40px_-20px_rgb(0_0_0/0.6)] sm:flex lg:-right-6">
-        <span className="relative flex size-2.5">
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-status-free opacity-60 motion-reduce:hidden" />
-          <span className="relative inline-flex size-2.5 rounded-full bg-status-free" />
-        </span>
-        On-site installs in {city.name}
-      </div>
-    </div>
-  );
-}
-
 // Four plain facts under the hero: what we do here, where, support and price.
 export function LocationStats({ city }: { city: City }) {
   const nearby = city.nearby.slice(0, 3).map(placeName);

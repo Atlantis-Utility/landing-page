@@ -12,7 +12,8 @@
 // To add photos (for example from Magnific), put them in public/images and add
 // them to `pool`, or set a specific one in `fixed`.
 
-import { getIndustryPage } from "./industry-pages";
+import { isLive } from "../lib/pages";
+import { getIndustryPage, industryPath } from "./industry-pages";
 import { type City, type County, cities, counties } from "./locations";
 
 export type Photo = { src: string; alt: string };
@@ -33,17 +34,10 @@ export const fixed = {
   } as Record<County["slug"], Photo>,
   hubCta: p("business-phone-woman-on-mobile-call-wide", "A business owner on a mobile call"),
   countyHero: {
-    "ventura-county": [p("hero-business-owner-tablet", "A business owner checking orders on a tablet")],
-    "santa-barbara-county": [
-      p("host-taking-reservation-on-restaurant-phone", "A restaurant host taking a reservation by phone"),
-      p("florist-taking-phone-order-at-counter", "A florist taking a phone order at the counter"),
-    ],
-    "los-angeles-county": [
-      p("city-hall-clerk-on-phone-at-service-counter", "A clerk on the phone at a service counter"),
-      p("agency-director-on-desk-phone-in-studio", "An agency director on a desk phone in a studio"),
-      p("developer-on-headset-call-at-desk", "A developer on a headset call at his desk"),
-    ],
-  } as Record<County["slug"], Photo[]>,
+    "ventura-county": p("hero-business-owner-tablet", "A business owner checking orders on a tablet"),
+    "santa-barbara-county": p("host-taking-reservation-on-restaurant-phone", "A restaurant host taking a reservation by phone"),
+    "los-angeles-county": p("city-hall-clerk-on-phone-at-service-counter", "A clerk on the phone at a service counter"),
+  } as Record<County["slug"], Photo>,
   countyBody: {
     "ventura-county": p("hero-team-reviewing-tablet", "A team reviewing details on a tablet"),
     "santa-barbara-county": p("about-cafe-owner-answering-business-call", "A cafe owner answering a business call"),
@@ -55,6 +49,8 @@ export const fixed = {
     "los-angeles": p("call-center-agent-smiling-on-customer-call", "An agent smiling on a customer call"),
     "thousand-oaks": p("doctor-greeting-patients-clinic", "A doctor greeting patients at a clinic"),
     "santa-maria": p("business-sms-restaurant-owner-texting", "A restaurant owner texting a customer"),
+    "simi-valley": p("site-foreman-on-phone-at-framing-job", "A site foreman on the phone at a framing job"),
+    malibu: p("realtor-on-phone-outside-listed-home", "A realtor on the phone outside a listed home"),
   } as Record<string, Photo>,
 };
 
@@ -62,9 +58,10 @@ export const fixed = {
 const pool = [
   "accountant-on-desk-phone-reviewing-documents",
   "mechanic-on-phone-at-repair-shop-computer",
-  "realtor-on-phone-outside-listed-home",
   "studio-manager-on-phone-at-front-desk",
-  "site-foreman-on-phone-at-framing-job",
+  "florist-taking-phone-order-at-counter",
+  "agency-director-on-desk-phone-in-studio",
+  "developer-on-headset-call-at-desk",
   "startup-founder-on-phone-with-laptop",
   "school-secretary-on-phone-at-front-office",
   "church-administrator-answering-office-phone",
@@ -116,7 +113,7 @@ function fixedPhotos(): Photo[] {
     ...Object.values(fixed.hubTiles),
     ...Object.values(fixed.hubRows),
     fixed.hubCta,
-    ...Object.values(fixed.countyHero).flat(),
+    ...Object.values(fixed.countyHero),
     ...Object.values(fixed.countyBody),
     ...Object.values(fixed.citySecond),
     ...counties.map((c) => c.cta),
@@ -140,14 +137,16 @@ function buildPlan(): Plan {
 
   // Industry cards, in page order: counties, then cities.
   const pages: { slug: string; industries: string[] }[] = [...counties, ...cities];
+  // A row of cards either all have photos or none do, so it stays even.
   for (const page of pages) {
-    for (const ind of page.industries) {
-      const photo = getIndustryPage(ind)?.photo;
-      if (photo && !used.has(key(photo.src))) {
-        used.add(key(photo.src));
-        industry.set(`${page.slug}:${ind}`, photo);
-      } else industry.set(`${page.slug}:${ind}`, null);
-    }
+    const shown = page.industries.map(getIndustryPage).filter((ip) => ip && isLive(industryPath(ip))).slice(0, 4);
+    const photos = shown.map((ip) => ip!.photo);
+    const allFree = photos.every((ph) => ph && !used.has(key(ph.src)));
+    shown.forEach((ip, i) => {
+      const ph = allFree ? photos[i]! : null;
+      if (ph) used.add(key(ph.src));
+      industry.set(`${page.slug}:${ip!.slug}`, ph);
+    });
   }
 
   // Nearby cards, in city order.

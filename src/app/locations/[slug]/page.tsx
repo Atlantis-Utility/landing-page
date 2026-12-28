@@ -4,26 +4,19 @@ import { notFound } from "next/navigation";
 import { PageShell } from "@/components/layout/PageShell";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FaqSplit } from "@/components/sections/FaqSplit";
-import { PageHero } from "@/components/sections/PageHero";
 import Image from "next/image";
 import { DistrictList, IndustryCards, RegionGrid } from "@/components/sections/locations/LocationBlocks";
 import {
-  LocationHeroMedia,
   LocationNeeds,
   LocationOfferings,
   LocationServices,
-  LocationStats,
   LocationSteps,
 } from "@/components/sections/locations/LocationSections";
 import {
-  CollageHero,
   CountyFacts,
   LocalIntroPhoto,
-  MosaicHero,
   NearbyCards,
-  PanoramaHero,
   PhotoHero,
-  SnapshotHero,
 } from "@/components/sections/locations/LocationHeroes";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { type Faq, faqText } from "@/content/faq";
@@ -189,33 +182,19 @@ function CityPage({ city }: { city: City }) {
 
   // Five designs. Each city's `layout` picks the hero and the order and style
   // of the sections below it.
-  const hero =
-    layout === 1 ? (
-      <PhotoHero
-        copy={copy}
-        image={city.image}
-        eyebrow={eyebrow}
-        facts={[
-          { label: "On-site", text: `Installs, cabling and cameras at your ${city.name} location.` },
-          { label: "Local numbers", text: `New local ${codes} numbers, or we check whether yours can transfer.` },
-          { label: "Support", text: "Our Ventura team, Monday to Friday, 8am to 5pm." },
-        ]}
-      />
-    ) : layout === 2 ? (
-      <CollageHero copy={copy} eyebrow={eyebrow} main={city.image} second={fixed.citySecond[city.slug]} tag={city.knownFor[0]} />
-    ) : layout === 3 ? (
-      <PanoramaHero copy={copy} eyebrow={eyebrow} image={city.image} districts={city.districts} />
-    ) : layout === 4 ? (
-      <SnapshotHero copy={copy} eyebrow={eyebrow} city={city} countyName={county.name} />
-    ) : (
-      <PageHero
-        title={copy.title}
-        body={copy.body}
-        primary={{ label: "Get a Quote", href: "/contact-us" }}
-        secondary={copy.secondary}
-        media={<LocationHeroMedia city={city} countyName={county.name} />}
-      />
-    );
+  // Same hero on every service-area page: a full-width photo with three facts.
+  const hero = (
+    <PhotoHero
+      copy={copy}
+      image={city.image}
+      eyebrow={eyebrow}
+      facts={[
+        { label: "On-site", text: `Installs, cabling and cameras at your ${city.name} location.` },
+        { label: "Local numbers", text: `New local ${codes} numbers, or we check whether yours can transfer.` },
+        { label: "Known for", text: listJoin(city.knownFor.slice(0, 3)) + "." },
+      ]}
+    />
+  );
 
   const introText = (
     <section aria-labelledby="local-title" className="py-20 lg:py-28">
@@ -239,7 +218,7 @@ function CityPage({ city }: { city: City }) {
       </div>
     </section>
   );
-  const introPhoto = <LocalIntroPhoto city={city} image={layout === 4 ? city.image : fixed.citySecond[city.slug]} codes={codes} />;
+  const introPhoto = <LocalIntroPhoto city={city} image={fixed.citySecond[city.slug]} codes={codes} />;
   const other = <OtherAreas currentCity={city.slug} county={county} />;
 
   const body =
@@ -254,9 +233,8 @@ function CityPage({ city }: { city: City }) {
       </>
     ) : layout === 2 ? (
       <>
-        <LocationStats city={city} />
         <LocationNeeds city={city} variant={2} />
-        {introText}
+        {introPhoto}
         <IndustryCards page={city.slug} slugs={city.industries} place={city.name} tone="sand" />
         <LocationOfferings place={city.name} />
         <NearbyCards city={city}>{other}</NearbyCards>
@@ -282,7 +260,6 @@ function CityPage({ city }: { city: City }) {
       </>
     ) : (
       <>
-        <LocationStats city={city} />
         {introText}
         <LocationNeeds city={city} />
         <IndustryCards page={city.slug} slugs={city.industries} place={city.name} tone="sand" />
@@ -373,32 +350,16 @@ function CountyPage({ county }: { county: County }) {
         faqSchema(faqs),
       ]}
     >
-      {county.slug === "ventura-county" ? (
-        <PhotoHero
-          copy={countyCopy}
-          image={fixed.countyHero[county.slug][0]}
-          eyebrow="Ventura County, California"
-          facts={[
-            { label: "Our office", text: "Based in Ventura, with technicians across the county." },
-            { label: "Local numbers", text: `New local ${listJoin(county.areaCodes)} numbers, or we check whether yours can transfer.` },
-            { label: "On-site", text: "Phones, cabling, cameras and managed IT." },
-          ]}
-        />
-      ) : county.slug === "santa-barbara-county" ? (
-        <CollageHero
-          copy={countyCopy}
-          eyebrow="Santa Barbara County, California"
-          main={fixed.countyHero[county.slug][0]}
-          second={fixed.countyHero[county.slug][1]}
-          tag="From Carpinteria to Santa Maria"
-        />
-      ) : (
-        <MosaicHero
-          copy={countyCopy}
-          eyebrow={`${county.name}, California`}
-          images={fixed.countyHero[county.slug]}
-        />
-      )}
+      <PhotoHero
+        copy={countyCopy}
+        image={fixed.countyHero[county.slug]}
+        eyebrow={`${county.name}, California`}
+        facts={[
+          { label: "Our office", text: "Based in Ventura, with technicians across the county." },
+          { label: "Local numbers", text: `New local ${listJoin(county.areaCodes)} numbers, or we check whether yours can transfer.` },
+          { label: "On-site", text: "Phones, cabling, cameras and managed IT." },
+        ]}
+      />
       <CountyFacts county={county} places={places.length} />
 
       <section aria-labelledby="landscape-title" className="py-20 lg:py-28">

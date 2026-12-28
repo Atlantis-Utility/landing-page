@@ -1,12 +1,11 @@
-import { ArrowUpRight, Buildings, Headset, MapPin, Phone, Storefront, Wrench } from "@phosphor-icons/react/ssr";
+import { ArrowUpRight, MapPin, Storefront } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { HeroGlow } from "@/components/ui/HeroGlow";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { nearbyPhoto } from "@/content/location-photos";
-import { type City, type County, getCity, listJoin, locationPath, placeName } from "@/content/locations";
+import { type City, type County, getCity, locationPath, placeName } from "@/content/locations";
 
 // Hero designs for the service-area pages. Each city has a `layout` (0-4) and
 // each county its own hero, so pages next to each other don't look alike.
@@ -61,165 +60,6 @@ export function PhotoHero({ copy, image, eyebrow, facts }: { copy: HeroCopy; ima
             </div>
           ))}
         </dl>
-      </div>
-    </section>
-  );
-}
-
-// 2 — text on the left, two overlapping photos on the right.
-export function CollageHero({ copy, eyebrow, main, second, tag }: { copy: HeroCopy; eyebrow: string; main: City["image"]; second: City["image"]; tag: string }) {
-  return (
-    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-night text-on-dark">
-      <HeroGlow />
-      <div className="container-page pt-36 pb-20 lg:pt-44 lg:pb-28">
-        <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
-          <div>
-            <Eyebrow>{eyebrow}</Eyebrow>
-            <h1 id="hero-title" data-intro="lines" className="mt-3 text-h2">
-              {copy.title}
-            </h1>
-            <p data-intro className="mt-5 max-w-[34rem] text-body text-on-dark/85">
-              {copy.body}
-            </p>
-            <Buttons secondary={copy.secondary} />
-          </div>
-          <div data-intro className="relative pb-10 pl-10 sm:pb-14 sm:pl-16">
-            <div className="relative aspect-[5/4] overflow-hidden rounded-[1.75rem]">
-              <Image src={main.src} alt={main.alt} fill preload sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
-            </div>
-            <div className="absolute bottom-0 left-0 w-[46%] overflow-hidden rounded-[1.25rem] border-4 border-night shadow-[0_30px_60px_-30px_rgb(0_0_0/0.9)]">
-              <div className="relative aspect-square">
-                <Image src={second.src} alt={second.alt} fill sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover" />
-              </div>
-            </div>
-            <span className="absolute top-5 right-5 rounded-full bg-brand-gradient px-4 py-2 font-display text-small font-bold text-paper shadow-lg">
-              {tag}
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// 3 — centered heading, then a wide photo with the business districts on it.
-export function PanoramaHero({ copy, eyebrow, image, districts }: { copy: HeroCopy; eyebrow: string; image: City["image"]; districts: string[] }) {
-  return (
-    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-night text-on-dark">
-      <HeroGlow />
-      <div className="container-page pt-36 pb-16 lg:pt-44 lg:pb-24">
-        <div className="mx-auto max-w-[52rem] text-center">
-          <div className="flex justify-center">
-            <Eyebrow>{eyebrow}</Eyebrow>
-          </div>
-          <h1 id="hero-title" data-intro="lines" className="mt-3 text-h2">
-            {copy.title}
-          </h1>
-          <p data-intro className="mx-auto mt-5 max-w-[40rem] text-body text-on-dark/85">
-            {copy.body}
-          </p>
-          <div className="flex justify-center">
-            <Buttons secondary={copy.secondary} />
-          </div>
-        </div>
-        <div data-intro className="relative mt-14 aspect-[16/9] overflow-hidden rounded-[1.75rem] sm:aspect-[21/8] lg:mt-20">
-          <Image src={image.src} alt={image.alt} fill preload sizes="100vw" className="object-cover" />
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/80 via-transparent to-transparent" />
-          <ul className="absolute inset-x-5 bottom-5 hidden flex-wrap gap-2 sm:flex lg:inset-x-8 lg:bottom-8">
-            {districts.map((d) => (
-              <li key={d} className="flex items-center gap-1.5 rounded-full bg-on-dark/15 px-3.5 py-1.5 text-small font-medium text-on-dark backdrop-blur-md">
-                <Storefront size={14} weight="bold" aria-hidden />
-                {d}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// 4 — text on the left, an "at a glance" card on the right (no photo).
-export function SnapshotHero({ copy, eyebrow, city, countyName }: { copy: HeroCopy; eyebrow: string; city: City; countyName: string }) {
-  const rows = [
-    { Icon: Buildings, label: "County", value: countyName },
-    { Icon: Phone, label: "Local area codes", value: listJoin(city.areaCodes) },
-    { Icon: Wrench, label: "On-site", value: "Phones, cabling, cameras and IT" },
-    { Icon: Headset, label: "Support", value: "Our Ventura team, Mon to Fri, 8am to 5pm" },
-  ];
-  return (
-    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-night text-on-dark">
-      <HeroGlow />
-      <div className="container-page pt-36 pb-16 lg:pt-44 lg:pb-24">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
-          <div>
-            <Eyebrow>{eyebrow}</Eyebrow>
-            <h1 id="hero-title" data-intro="lines" className="mt-3 text-h2">
-              {copy.title}
-            </h1>
-            <p data-intro className="mt-5 max-w-[37.5rem] text-body text-on-dark/85">
-              {copy.body}
-            </p>
-            <Buttons secondary={copy.secondary} />
-          </div>
-          <aside data-intro aria-label={`${city.name} at a glance`} className="rounded-[1.75rem] bg-card p-7 text-ink shadow-[0_40px_80px_-40px_rgb(0_0_0/0.8)] lg:p-9">
-            <p className="font-display text-small font-bold uppercase tracking-[0.08em] text-brand-strong">{city.name} at a glance</p>
-            <dl className="mt-5 divide-y divide-line-light">
-              {rows.map(({ Icon, label, value }) => (
-                <div key={label} className="flex items-start gap-4 py-4">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand-strong">
-                    <Icon size={20} weight="bold" aria-hidden />
-                  </span>
-                  <div>
-                    <dt className="text-small text-ink/60">{label}</dt>
-                    <dd className="font-display font-bold">{value}</dd>
-                  </div>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-2 border-t border-line-light pt-5">
-              <p className="text-small text-ink/60">Known for</p>
-              <ul className="mt-2 flex flex-wrap gap-2">
-                {city.knownFor.map((k) => (
-                  <li key={k} className="rounded-full bg-sand px-3 py-1.5 text-small font-medium">
-                    {k}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// County hero: a three-photo mosaic beside the heading.
-export function MosaicHero({ copy, eyebrow, images }: { copy: HeroCopy; eyebrow: string; images: City["image"][] }) {
-  const [a, b, c] = images;
-  return (
-    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-night text-on-dark">
-      <HeroGlow />
-      <div className="container-page pt-36 pb-16 lg:pt-44 lg:pb-24">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
-          <div>
-            <Eyebrow>{eyebrow}</Eyebrow>
-            <h1 id="hero-title" data-intro="lines" className="mt-3 text-h2">
-              {copy.title}
-            </h1>
-            <p data-intro className="mt-5 max-w-[34rem] text-body text-on-dark/85">
-              {copy.body}
-            </p>
-            <Buttons secondary={copy.secondary} />
-          </div>
-          <div data-intro className="grid h-[26rem] grid-cols-2 grid-rows-[1.35fr_1fr] gap-3 sm:h-[32rem] lg:h-[34rem]">
-            {[a, b, c].map((img, i) => (
-              <div key={img.src} className={`relative overflow-hidden rounded-[1.25rem] ${i === 0 ? "col-span-2" : ""}`}>
-                <Image src={img.src} alt={img.alt} fill preload={i === 0} loading={i === 0 ? undefined : "eager"} sizes={i === 0 ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 1024px) 28vw, 50vw"} className="object-cover" />
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );
