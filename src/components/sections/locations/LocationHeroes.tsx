@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { nearbyPhoto } from "@/content/location-photos";
+import { nearbyPhoto, type Photo } from "@/content/location-photos";
 import { type City, type County, getCity, locationPath, placeName } from "@/content/locations";
 
 // Hero designs for the service-area pages. Each city has a `layout` (0-4) and
@@ -35,10 +35,40 @@ function Eyebrow({ children }: { children: ReactNode }) {
 }
 
 // 1 — full-bleed photo with the text over it and three facts along the bottom.
-export function PhotoHero({ copy, image, eyebrow, facts }: { copy: HeroCopy; image: City["image"]; eyebrow: string; facts: { label: string; text: string }[] }) {
+/** Attribution line for an openly licensed photo. */
+export function PhotoCredit({ photo, className = "" }: { photo?: Photo | null; className?: string }) {
+  const c = photo?.credit;
+  if (!c) return null;
+  return (
+    <p className={`text-[0.6875rem] leading-4 ${className}`}>
+      Photo:{" "}
+      <a href={c.source} target="_blank" rel="noopener noreferrer" className="underline decoration-dotted underline-offset-2">
+        {c.author}
+      </a>
+      ,{" "}
+      {c.licenseUrl ? (
+        <a href={c.licenseUrl} target="_blank" rel="noopener noreferrer license" className="underline decoration-dotted underline-offset-2">
+          {c.license}
+        </a>
+      ) : (
+        c.license
+      )}
+    </p>
+  );
+}
+
+export function PhotoHero({ copy, image, eyebrow, facts }: { copy: HeroCopy; image?: Photo; eyebrow: string; facts: { label: string; text: string }[] }) {
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-night text-on-dark">
-      <Image src={image.src} alt={image.alt} fill preload sizes="100vw" className="-z-10 object-cover" />
+      {image ? (
+        <Image src={image.src} alt={image.alt} fill preload sizes="100vw" className="-z-10 object-cover" />
+      ) : (
+        <div aria-hidden className="absolute inset-0 -z-10">
+          <div className="absolute -top-40 -right-32 size-[36rem] rounded-full bg-brand/35 blur-3xl" />
+          <div className="absolute -bottom-48 left-1/4 size-[30rem] rounded-full bg-amber/15 blur-3xl" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgb(255_255_255/0.07)_1px,transparent_0)] bg-[length:28px_28px]" />
+        </div>
+      )}
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-night via-night/85 to-night/30" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-transparent to-night/60" />
       <div className="container-page pt-40 pb-10 lg:pt-52 lg:pb-12">
@@ -60,6 +90,7 @@ export function PhotoHero({ copy, image, eyebrow, facts }: { copy: HeroCopy; ima
             </div>
           ))}
         </dl>
+        <PhotoCredit photo={image} className="mt-4 text-right text-on-dark/55" />
       </div>
     </section>
   );
@@ -69,7 +100,7 @@ export function PhotoHero({ copy, image, eyebrow, facts }: { copy: HeroCopy; ima
 
 // Intro with a photo on the left and the districts as chips (for layouts whose
 // hero has no photo, or shows it small).
-export function LocalIntroPhoto({ city, image, codes }: { city: City; image: City["image"]; codes: string }) {
+export function LocalIntroPhoto({ city, image, codes }: { city: City; image: Photo; codes: string }) {
   return (
     <section aria-labelledby="local-title" className="py-20 lg:py-28">
       <div className="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
@@ -128,7 +159,7 @@ export function NearbyCards({ city, tone = "light", children }: { city: City; to
               <>
                 {photo ? (
                   <span className="relative size-16 shrink-0 overflow-hidden rounded-full ring-2 ring-paper shadow-[0_8px_20px_-10px_rgb(0_0_0/0.5)]">
-                    <Image src={photo} alt="" fill sizes="64px" className="object-cover" />
+                    <Image src={photo.src} alt="" fill sizes="64px" className="object-cover" />
                   </span>
                 ) : (
                   <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand-strong">
@@ -158,9 +189,24 @@ export function NearbyCards({ city, tone = "light", children }: { city: City; to
             );
           })}
         </ul>
+        <NearbyCredits city={city} />
         {children}
       </div>
     </section>
+  );
+}
+
+function NearbyCredits({ city }: { city: City }) {
+  const credited = city.nearby.map((slug) => ({ slug, photo: nearbyPhoto(city, slug) })).filter((x) => x.photo?.credit);
+  if (!credited.length) return null;
+  return (
+    <div className="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-ink/50">
+      {credited.map(({ slug, photo }) => (
+        <span key={slug} className="flex gap-1 text-[0.6875rem] leading-4">
+          {placeName(slug)}: <PhotoCredit photo={photo} />
+        </span>
+      ))}
+    </div>
   );
 }
 

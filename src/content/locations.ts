@@ -8,6 +8,11 @@
 // To add a city: add it to `cities` with its county, area codes and nearby
 // slugs. Nearby slugs that don't have a page yet show as plain text.
 
+import { moreCities } from "./location-cities-more";
+
+/** A photo; `credit` is set for openly licensed photos that need attribution. */
+export type Photo = { src: string; alt: string; credit?: { author: string; license: string; licenseUrl?: string; source: string } };
+
 export type CountySlug = "ventura-county" | "santa-barbara-county" | "los-angeles-county";
 
 export type County = {
@@ -40,16 +45,16 @@ export type City = {
   knownFor: string[];
   /** What local businesses most often need from a phone system. */
   needs: Need[];
-  /** Hero photo (wide) and its alt text. */
-  image: { src: string; alt: string };
+  /** Hero photo (wide). Leave out to use a photo of the town from place-photos.ts, or none. */
+  image?: Photo;
   /** Business districts and areas within the city. */
   districts: string[];
   /** A second paragraph: how local businesses use their phones and network. */
   profile: string;
   /** Which of the five page designs this city uses (0-4). Neighbours should differ. */
   layout: 0 | 1 | 2 | 3 | 4;
-  /** Photo behind the closing call to action; different on every page. */
-  cta: { src: string; alt: string };
+  /** Photo behind the closing call to action; different on every page. Leave out for a plain band. */
+  cta?: Photo;
 };
 
 export type NeedIcon = "people" | "mobile" | "menu" | "paging" | "camera" | "cable" | "record" | "teams" | "text" | "queue" | "globe" | "shield" | "plug" | "scale";
@@ -114,19 +119,22 @@ export const counties: County[] = [
       "Many businesses here run more than one location, across more than one area code. We put every site on one phone system, with local numbers customers recognize and calls that transfer between offices.",
     ],
     regions: [
-      { name: "Downtown and Central LA", blurb: "Offices, studios and the city’s core.", places: ["los-angeles", "west-hollywood"] },
+      { name: "Downtown and Central LA", blurb: "Offices, studios, garment and food businesses at the city’s core.", places: ["los-angeles", "west-hollywood", "vernon", "commerce", "huntington-park", "maywood", "bell", "cudahy", "bell-gardens"] },
       { name: "Westside and the coast", blurb: "Media, tech, professional offices and coastal businesses.", places: ["malibu", "santa-monica", "culver-city", "beverly-hills", "inglewood"] },
-      { name: "San Fernando Valley", blurb: "Studios, medical offices and small businesses.", places: ["burbank", "glendale", "calabasas", "agoura-hills", "westlake-village", "san-fernando"] },
-      { name: "San Gabriel Valley", blurb: "Healthcare, retail and family-run businesses.", places: ["pasadena", "alhambra", "arcadia", "el-monte", "west-covina", "pomona"] },
-      { name: "South Bay and Harbor", blurb: "Aerospace, logistics and the ports.", places: ["torrance", "long-beach", "redondo-beach", "manhattan-beach", "hawthorne", "carson"] },
-      { name: "Gateway Cities", blurb: "Manufacturing, distribution and retail.", places: ["downey", "whittier", "norwalk", "cerritos", "lakewood", "compton"] },
+      { name: "San Fernando Valley and the Verdugos", blurb: "Studios, medical offices and small businesses.", places: ["burbank", "glendale", "la-canada-flintridge", "san-fernando", "calabasas", "hidden-hills", "agoura-hills", "westlake-village"] },
+      { name: "West San Gabriel Valley", blurb: "Healthcare, retail, restaurants and family-run businesses.", places: ["pasadena", "south-pasadena", "san-marino", "alhambra", "monterey-park", "san-gabriel", "rosemead", "temple-city", "arcadia", "sierra-madre", "el-monte", "south-el-monte"] },
+      { name: "Foothills and East San Gabriel Valley", blurb: "Distribution, light industry, colleges and retail.", places: ["monrovia", "bradbury", "duarte", "irwindale", "azusa", "glendora", "baldwin-park", "west-covina", "covina", "la-puente", "industry", "walnut", "diamond-bar", "san-dimas", "la-verne", "claremont", "pomona"] },
+      { name: "South Bay", blurb: "Aerospace, logistics, offices and beach-town retail.", places: ["el-segundo", "manhattan-beach", "hermosa-beach", "redondo-beach", "torrance", "hawthorne", "lawndale", "gardena", "lomita", "carson"] },
+      { name: "Palos Verdes and Catalina", blurb: "Home offices, small businesses and island hospitality.", places: ["palos-verdes-estates", "rancho-palos-verdes", "rolling-hills", "rolling-hills-estates", "avalon"] },
+      { name: "Long Beach and the Gateway Cities", blurb: "The port, manufacturing, distribution and retail.", places: ["long-beach", "signal-hill", "lakewood", "bellflower", "paramount", "compton", "lynwood", "south-gate", "downey", "norwalk", "cerritos", "artesia", "hawaiian-gardens"] },
+      { name: "Whittier and the southeast", blurb: "Industrial parks, healthcare and neighborhood retail.", places: ["whittier", "pico-rivera", "montebello", "santa-fe-springs", "la-mirada", "la-habra-heights"] },
       { name: "Santa Clarita and Antelope Valley", blurb: "Growing business parks and aerospace.", places: ["santa-clarita", "lancaster", "palmdale"] },
     ],
     industries: ["professional-services", "healthcare", "tech-companies", "restaurants", "retail", "real-estate"],
     cta: { src: "/images/ucaas-video-meeting-on-laptop-wide.jpg", alt: "A colleague joining a video meeting on a laptop" },
   },
 ];
-export const cities: City[] = [
+const baseCities: City[] = [
   // Ventura County
   {
     slug: "ventura",
@@ -355,6 +363,8 @@ export const cities: City[] = [
 ];
 
 // Names for nearby places that don't have a page yet, so they can still be listed.
+export const cities: City[] = [...baseCities, ...moreCities];
+
 export const placeNames: Record<string, string> = {
   ojai: "Ojai",
   "santa-paula": "Santa Paula",
@@ -429,6 +439,65 @@ export const placeNames: Record<string, string> = {
   "santa-clarita": "Santa Clarita",
   "lancaster": "Lancaster",
   "palmdale": "Palmdale",
+  "acton": "Acton",
+  "altadena": "Altadena",
+  "atwater-village": "Atwater Village",
+  "brentwood": "Brentwood",
+  "canyon-country": "Canyon Country",
+  "casitas-springs": "Casitas Springs",
+  "casmalia": "Casmalia",
+  "castaic": "Castaic",
+  "century-city": "Century City",
+  "charter-oak": "Charter Oak",
+  "eagle-rock": "Eagle Rock",
+  "east-los-angeles": "East Los Angeles",
+  "east-san-gabriel": "East San Gabriel",
+  "fairfax": "Fairfax",
+  "granada-hills": "Granada Hills",
+  "hacienda-heights": "Hacienda Heights",
+  "harbor-city": "Harbor City",
+  "harbor-gateway": "Harbor Gateway",
+  "highland-park": "Highland Park",
+  "hollywood": "Hollywood",
+  "la-crescenta-montrose": "La Crescenta-Montrose",
+  "ladera-heights": "Ladera Heights",
+  "lake-cachuma": "Lake Cachuma",
+  "lake-los-angeles": "Lake Los Angeles",
+  "lennox": "Lennox",
+  "littlerock": "Littlerock",
+  "mar-vista": "Mar Vista",
+  "marina-del-rey": "Marina del Rey",
+  "newhall": "Newhall",
+  "north-hollywood": "North Hollywood",
+  "pacific-palisades": "Pacific Palisades",
+  "pacoima": "Pacoima",
+  "playa-del-rey": "Playa del Rey",
+  "quartz-hill": "Quartz Hill",
+  "rancho-dominguez": "Rancho Dominguez",
+  "rowland-heights": "Rowland Heights",
+  "san-pedro": "San Pedro",
+  "south-whittier": "South Whittier",
+  "stevenson-ranch": "Stevenson Ranch",
+  "studio-city": "Studio City",
+  "sun-valley": "Sun Valley",
+  "sylmar": "Sylmar",
+  "toluca-lake": "Toluca Lake",
+  "topanga": "Topanga",
+  "tujunga": "Tujunga",
+  "two-harbors": "Two Harbors",
+  "val-verde": "Val Verde",
+  "valencia": "Valencia",
+  "valinda": "Valinda",
+  "venice": "Venice",
+  "ventucopa": "Ventucopa",
+  "walnut-park": "Walnut Park",
+  "west-hills": "West Hills",
+  "west-puente-valley": "West Puente Valley",
+  "westchester": "Westchester",
+  "westwood": "Westwood",
+  "willowbrook": "Willowbrook",
+  "wilmington": "Wilmington",
+  "woodland-hills": "Woodland Hills",
 };
 
 

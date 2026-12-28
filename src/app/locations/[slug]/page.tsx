@@ -20,7 +20,7 @@ import {
 } from "@/components/sections/locations/LocationHeroes";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { type Faq, faqText } from "@/content/faq";
-import { fixed } from "@/content/location-photos";
+import { fixed, heroOf } from "@/content/location-photos";
 import {
   type City,
   type County,
@@ -186,12 +186,12 @@ function CityPage({ city }: { city: City }) {
   const hero = (
     <PhotoHero
       copy={copy}
-      image={city.image}
+      image={heroOf(city)}
       eyebrow={eyebrow}
       facts={[
         { label: "On-site", text: `Installs, cabling and cameras at your ${city.name} location.` },
         { label: "Local numbers", text: `Keep your current number, or get a new local ${codes} number.` },
-        { label: "Known for", text: listJoin(city.knownFor.slice(0, 3)) + "." },
+        { label: "Known for", text: city.knownFor.slice(0, 3).join(" · ") },
       ]}
     />
   );
@@ -218,7 +218,8 @@ function CityPage({ city }: { city: City }) {
       </div>
     </section>
   );
-  const introPhoto = <LocalIntroPhoto city={city} image={fixed.citySecond[city.slug]} codes={codes} />;
+  const second = fixed.citySecond[city.slug];
+  const introPhoto = second ? <LocalIntroPhoto city={city} image={second} codes={codes} /> : introText;
   const other = <OtherAreas currentCity={city.slug} county={county} />;
 
   const body =
@@ -312,7 +313,7 @@ function CityPage({ city }: { city: City }) {
         ctaLabel="Get a Quote"
       />
 
-      <ClosingCta eyebrow={`Serving ${city.name} and ${county.name}`} image={city.cta.src} imageAlt={city.cta.alt} title={ctaTitles[layout]} />
+      <ClosingCta eyebrow={`Serving ${city.name} and ${county.name}`} image={city.cta?.src ?? null} imageAlt={city.cta?.alt ?? ""} title={ctaTitles[layout]} />
     </PageShell>
   );
 }

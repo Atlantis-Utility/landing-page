@@ -14,9 +14,10 @@
 
 import { isLive } from "../lib/pages";
 import { getIndustryPage, industryPath } from "./industry-pages";
-import { type City, type County, cities, counties } from "./locations";
+import { type City, type County, type Photo, cities, counties } from "./locations";
+import { placePhotos } from "./place-photos";
 
-export type Photo = { src: string; alt: string };
+export type { Photo };
 
 const p = (file: string, alt: string): Photo => ({ src: `/images/${file}.jpg`, alt });
 
@@ -117,7 +118,7 @@ function fixedPhotos(): Photo[] {
     ...Object.values(fixed.countyBody),
     ...Object.values(fixed.citySecond),
     ...counties.map((c) => c.cta),
-    ...cities.flatMap((c) => [c.image, c.cta]),
+    ...cities.flatMap((c) => [heroOf(c), c.cta]).filter((ph): ph is Photo => !!ph),
   ];
   const seen = new Map<string, string>();
   for (const ph of list) {
@@ -128,12 +129,12 @@ function fixedPhotos(): Photo[] {
   return list;
 }
 
-type Plan = { industry: Map<string, Photo | null>; nearby: Map<string, string | null> };
+type Plan = { industry: Map<string, Photo | null>; nearby: Map<string, Photo | null> };
 
 function buildPlan(): Plan {
   const used = new Set(fixedPhotos().map((ph) => key(ph.src)));
   const industry = new Map<string, Photo | null>();
-  const nearby = new Map<string, string | null>();
+  const nearby = new Map<string, Photo | null>();
 
   // Industry cards, in page order: counties, then cities.
   const pages: { slug: string; industries: string[] }[] = [...counties, ...cities];
@@ -150,12 +151,15 @@ function buildPlan(): Plan {
   }
 
   // Nearby cards, in city order.
+  // A photo of the place itself comes first, then an unused business photo.
   const free = pool.filter((src) => !used.has(key(src)));
   for (const city of cities) {
     for (const slug of city.nearby) {
-      const src = free.shift() ?? null;
-      if (src) used.add(key(src));
-      nearby.set(`${city.slug}:${slug}`, src);
+      const own = (placePhotos[slug] ?? []).find((ph) => !used.has(key(ph.src)));
+      const src = own ? undefined : free.shift();
+      const ph = own ?? (src ? { src, alt: "" } : null);
+      if (ph) used.add(key(ph.src));
+      nearby.set(`${city.slug}:${slug}`, ph);
     }
   }
   return { industry, nearby };
@@ -163,6 +167,11 @@ function buildPlan(): Plan {
 
 let plan: Plan | undefined;
 const getPlan = () => (plan ??= buildPlan());
+
+/** A city hero: its own photo, else the first photo of the town, else none. */
+export function heroOf(city: City): Photo | undefined {
+  return city.image ?? placePhotos[city.slug]?.[0];
+}
 
 export const industryPhoto = (page: string, industry: string) => getPlan().industry.get(`${page}:${industry}`) ?? null;
 export const nearbyPhoto = (city: City, place: string) => getPlan().nearby.get(`${city.slug}:${place}`) ?? null;

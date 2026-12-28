@@ -130,7 +130,7 @@ export const compareGroups: CompareGroup[] = [
     rows: [
       { name: "Main business number", description: "Your main number, new or moved from your current provider.", values: ["included", "included", "included", "included"] },
       { name: "Direct extension per user", description: "Assign each team member a dedicated extension so customers can reach them directly.", values: ["included", "included", "included", "included"] },
-      { name: "Number transfer", description: "Bring your current business number with you, in most cases.", values: ["included", "included", "included", "included"] },
+      { name: "Number transfer", description: "Bring your current business number with you.", values: ["included", "included", "included", "included"] },
       { name: "Unlimited calling in the US", description: "Call mobile phones and landlines across the US at no extra cost.", values: ["included", "included", "included", "included"] },
       { name: "Unlimited calling to Canada, Mexico, and Puerto Rico", description: "Call mobile phones and landlines in these countries at no extra cost.", values: ["none", "included", "included", "included"] },
       { name: "One free toll-free number", description: "A number callers can reach at no cost to them.", values: ["included", "included", "included", "included"] },
