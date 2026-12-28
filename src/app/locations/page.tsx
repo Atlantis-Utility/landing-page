@@ -10,9 +10,10 @@ import { citiesIn, counties, listJoin, locationPath, locationsPath } from "@/con
 import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { ogImage } from "@/lib/seo";
 
-const title = "Service Areas: Ventura, Santa Barbara and LA County | Atlantis";
-const description =
-  "Atlantis installs and supports business phone systems, VoIP, network cabling and security cameras on-site across Ventura County, Santa Barbara County and Los Angeles County.";
+// Built from the county list, so adding a county updates the copy too.
+const countyNames = listJoin(counties.map((c) => c.name));
+const title = "Service Areas in Southern California | Atlantis";
+const description = `Atlantis installs and supports business phone systems, VoIP, network cabling and security cameras on-site across ${countyNames}.`;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -31,7 +32,7 @@ export default function LocationsPage() {
             Areas <span className="font-bold">We Serve</span>
           </>
         }
-        body="From our office in Ventura, our team installs and supports business phone systems, cabling and cameras on-site across Ventura, Santa Barbara and Los Angeles counties."
+        body={`From our office in Ventura, our team installs and supports business phone systems, cabling and cameras on-site across ${countyNames}.`}
         primary={{ label: "Get a Quote", href: "/contact-us" }}
         secondary={{ label: "Find Your Area", href: "#counties" }}
       />
@@ -39,7 +40,7 @@ export default function LocationsPage() {
       <section id="counties" aria-labelledby="counties-title" className="scroll-mt-24 py-20 lg:py-28">
         <div className="container-page">
           <SectionHeading id="counties-title" eyebrow="Service Areas">
-            Three counties, <span className="font-bold">one local team.</span>
+            Every area, <span className="font-bold">one local team.</span>
           </SectionHeading>
           <ul data-reveal="stagger" className="mt-12 grid gap-5 lg:mt-16 lg:grid-cols-3">
             {counties.map((c) => (
@@ -49,7 +50,6 @@ export default function LocationsPage() {
                     {c.name}
                   </Link>
                 </h3>
-                <p className="mt-1 text-small text-ink/60">Area codes {listJoin(c.areaCodes)}</p>
                 <p className="mt-4 text-body-snug text-ink/80">{c.intro}</p>
                 <div className="mt-6">
                   <PlaceChips slugs={citiesIn(c.slug).map((x) => x.slug)} />
@@ -70,7 +70,7 @@ export default function LocationsPage() {
       <LocationServices />
 
       <ClosingCta
-        eyebrow="Ventura, Santa Barbara and LA County"
+        eyebrow="Local business phone service"
         image="/images/business-phone-woman-on-mobile-call-wide.jpg"
         title={
           <>
