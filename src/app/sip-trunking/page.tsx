@@ -82,7 +82,7 @@ export default function SipTrunkingPage() {
         points={[
           "Your PBX makes and receives calls over the internet",
           "Your phones and extensions stay the way your team knows them",
-          "We check whether your current business numbers can move over",
+          "Your current business numbers can move over in most cases",
         ]}
         primary={{ label: "See if Your PBX Can Connect", href: "/contact-us" }}
         secondary={{ label: "Learn About Hosted PBX", href: "/hosted-voip-pbx" }}
@@ -170,7 +170,7 @@ export default function SipTrunkingPage() {
             size your service.
           </>,
           <>
-            <strong>Your current phone numbers:</strong> a recent bill helps us check which ones can move.
+            <strong>Your current phone numbers:</strong> in most cases, they can move with you.
           </>,
           <>
             <strong>A backup plan:</strong> choose where calls go if your power or internet goes out.

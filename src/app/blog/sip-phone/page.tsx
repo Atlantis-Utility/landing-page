@@ -157,7 +157,7 @@ const terms: { term: string; means: string; matters: string }[] = [
   {
     term: "SIP phone number",
     means: "A regular phone number your callers dial. Your extensions are the short internal numbers behind it",
-    matters: "When you move your numbers to a new provider",
+    matters: "When you keep your numbers during a switch",
   },
   {
     term: "SIP phone system",
@@ -347,7 +347,7 @@ const faqs: { q: string; a: string[] }[] = [
   },
   {
     q: "What is a SIP phone number?",
-    a: ["A regular phone number that rings on SIP phones.", "Callers dial it like any other number, and you can usually move your existing numbers over when you switch."],
+    a: ["A regular phone number that rings on SIP phones.", "Callers dial it like any other number, and you keep your existing numbers when you switch."],
   },
   {
     q: "Can I keep my phones if I switch providers?",

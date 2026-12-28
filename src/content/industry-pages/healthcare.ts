@@ -144,7 +144,7 @@ export const healthcare: IndustryPage = {
     },
     {
       question: "Can we keep our current phone numbers?",
-      answer: "It depends on the number and your current carrier. We check each number before you switch and tell you which ones can move.",
+      answer: "Yes. We’ll look into it for you before you switch.",
       link: { href: "/number-porting", label: "Learn about number porting" },
     },
     {

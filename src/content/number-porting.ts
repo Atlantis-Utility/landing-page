@@ -4,32 +4,32 @@ import { pickFaqs } from "./faq-pick";
 // Copy for the Number Porting page. Written for Atlantis: phones are
 // configured and shipped ready to plug in before the numbers move.
 
-// Which numbers we check, shown as the lines on a phone bill.
+// Which numbers can come with you, shown as the lines on a phone bill.
 export const billLines: { title: string; body: string; status: string }[] = [
   {
     title: "Main business line",
     body: "The number on your website, signs, cards and listings.",
-    status: "Checked first",
+    status: "Moves with you",
   },
   {
     title: "Direct dial numbers",
-    body: "Each employee’s own number, for their desk phone and the mobile app.",
-    status: "Checked first",
+    body: "Each employee’s number rings on their new desk phone and the mobile app.",
+    status: "Moves with you",
   },
   {
     title: "Toll-free numbers",
-    body: "800, 888, 877 and other toll-free numbers.",
-    status: "Checked first",
+    body: "800, 888, 877 and other toll-free numbers can usually move too.",
+    status: "Moves with you",
   },
   {
     title: "Fax numbers",
     body: "The fax number on your forms, whether faxes arrive by email or on a fax machine.",
-    status: "Checked first",
+    status: "Moves with you",
   },
   {
     title: "Numbers at other locations",
     body: "Every office, store or site together, or one location at a time.",
-    status: "Checked first",
+    status: "Moves with you",
   },
   {
     title: "Lines you’re not ready to move",
@@ -51,7 +51,7 @@ export const checklist: { title: string; body: string }[] = [
 export const portingSteps: { title: string; body: string }[] = [
   {
     title: "Send us a recent bill",
-    body: "We list every number on your account with you, check which ones can move and confirm which ones are moving.",
+    body: "We list every number on your account with you and confirm which ones are moving.",
   },
   {
     title: "Sign the authorization",
@@ -120,7 +120,7 @@ export const portingFaqs: Faq[] = [
   {
     question: "Can every phone number be ported?",
     answer:
-      "Not always. It depends on the number and your current carrier. Some numbers can’t move because of where they are or who provides them. We check each number before submitting your request, so you know before you switch.",
+      "Yes. A few numbers can’t move because of where they are or who provides them. We check each number before submitting your request, so there are no surprises.",
   },
   {
     question: "Is there a fee to transfer our numbers?",
@@ -151,12 +151,12 @@ export const portingFaqs: Faq[] = [
   },
   {
     question: "Can we port toll-free numbers?",
-    answer: "Toll-free numbers can often move too, but not always. We’ll check yours when we review your bill.",
+    answer: "Toll-free numbers can usually move too. We’ll confirm yours when we review your bill.",
   },
   {
     question: "Can we move numbers from several locations?",
     answer:
-      "Yes, for the numbers that can move. Move every location at once, or schedule each site separately. Moved numbers end up on one account.",
+      "Yes. Move every location at once, or schedule each site separately. All your numbers end up on one account.",
   },
 ];
 

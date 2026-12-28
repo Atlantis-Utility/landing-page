@@ -97,7 +97,7 @@ export const professionalServices: IndustryPage = {
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment in the office.", href: "/hosted-voip-pbx" },
       { title: "Business VoIP", body: `Answer the firm’s number from a desk phone or cell phone, or from a computer ${planPhrase("Desktop app")}.`, href: "/business-voip" },
       { title: "Integrations", body: `Connect calls to your CRM ${planPhrase("CRM integrations")}, Microsoft Teams on Enterprise, and email.`, href: "/integrations" },
-      { title: "Number Porting", body: "Check whether your current numbers can move to Atlantis.", href: "/number-porting" },
+      { title: "Number Porting", body: "In most cases, keep the numbers your clients already know.", href: "/number-porting" },
     ],
   },
   plans: {

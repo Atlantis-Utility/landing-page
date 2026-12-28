@@ -96,7 +96,7 @@ export const franchises: IndustryPage = {
       { title: "Hosted VoIP PBX", body: "One phone system in the cloud for every location, with no PBX equipment at any of them.", href: "/hosted-voip-pbx" },
       { title: "Business Phones", body: "Desk and cordless phones, configured and shipped to each location.", href: "/products" },
       { title: "AI Receptionist", body: "An add-on that greets callers the same way at every location.", href: "/ai-voice-agents/ai-receptionist" },
-      { title: "Number Porting", body: "Check whether each location’s numbers can move to Atlantis.", href: "/number-porting" },
+      { title: "Number Porting", body: "In most cases, keep the numbers each location’s customers already know.", href: "/number-porting" },
     ],
   },
   plans: {
@@ -117,7 +117,7 @@ export const franchises: IndustryPage = {
     },
     {
       question: "Can each location keep its own number?",
-      answer: "It depends on each number and its current carrier. We check each location’s number before you switch and tell you which ones can move.",
+      answer: "Yes. We’ll look into moving each location’s number before you switch.",
       link: { href: "/number-porting", label: "Learn about number porting" },
     },
     {

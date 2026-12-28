@@ -1099,7 +1099,7 @@ export default function SmallBusinessMultiLinePost() {
                 </p>
                 <p>This is general information, not legal advice.</p>
 
-                <h3 id="numbers">5. Moving your numbers</h3>
+                <h3 id="numbers">5. Keeping your numbers</h3>
                 <p>Moving your numbers to a new provider is called porting.</p>
                 <p>The FCC advises against canceling your existing service before starting service with the new company.</p>
                 <p>
@@ -1107,11 +1107,7 @@ export default function SmallBusinessMultiLinePost() {
                   <Ext href={src.fccPorting}>FCC</Ext>).
                 </p>
                 <p>With Atlantis, number transfer is included on every plan.</p>
-                <p>Whether a number can move depends on the number and your current carrier.</p>
-                <p>
-                  We check your main, toll-free and fax numbers before you switch, and coordinate the transfer date for the ones that can move. See{" "}
-                  <Link href="/number-porting">number porting</Link> or <Link href="/contact-us">contact us</Link> to check yours.
-                </p>
+                <p>In most cases, your main, toll-free and fax numbers can move with you, and we coordinate the transfer date with you.</p>
                 <p>Keep your current service active until your numbers ring on the new system.</p>
                 <p>
                   If your phone service is bundled with your internet, check what else changes when you cancel, and look for early termination fees.

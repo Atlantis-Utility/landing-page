@@ -64,8 +64,8 @@ export const benefits: { title: string; body: string }[] = [
     body: "Ring groups, business hours routing and call forwarding move each call to someone who can take it.",
   },
   {
-    title: "Check your current number",
-    body: "We check whether your current business number can move to Atlantis before you switch.",
+    title: "Keep the number customers know",
+    body: "In most cases, you can bring your current business number with you when you switch.",
   },
   {
     title: "Make changes yourself",
@@ -86,7 +86,7 @@ export const voipFaqs: Faq[] = [
   {
     question: "Is VoIP a good fit for a small business?",
     answer:
-      "Usually, yes. Small teams get features such as an auto attendant, voicemail to email and a mobile app without buying on-site phone equipment, and each person is priced individually.",
+      "Yes. Small teams get features such as an auto attendant, voicemail to email and a mobile app without buying on-site phone equipment, and each person is priced individually.",
     link: { href: "/pricing", label: "See plans and pricing" },
   },
   {
@@ -106,7 +106,7 @@ export const voipFaqs: Faq[] = [
   },
   {
     question: "Can I keep my current business phone number?",
-    answer: "It depends on the number and your current carrier. We check each number before you switch and tell you which ones can move.",
+    answer: "Yes. We’ll look into it for you before you switch.",
     link: { href: "/number-porting", label: "Learn about number porting" },
   },
   {

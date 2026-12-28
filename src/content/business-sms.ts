@@ -56,7 +56,7 @@ export const smsFaqs: Faq[] = [
   {
     question: "Can customers text our main business number?",
     answer:
-      "In most cases, yes. Once texting is turned on for your number, customers can text the same number they already call. We’ll check your numbers before you switch.",
+      "Yes. Once texting is turned on for your number, customers can text the same number they already call. We’ll check your numbers before you switch.",
   },
   {
     question: "Which plans include business texting?",

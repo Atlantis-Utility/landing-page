@@ -188,7 +188,7 @@ const checks = [
   { id: "check-internet", label: "Call quality and internet drops" },
   { id: "check-features", label: "The features you'll really use" },
   { id: "check-apps", label: "Apps that fit your team" },
-  { id: "check-numbers", label: "Moving your phone numbers" },
+  { id: "check-numbers", label: "Keeping your phone numbers" },
   { id: "check-911", label: "911 set up properly" },
   { id: "check-caller-id", label: "Caller ID customers trust" },
   { id: "check-support", label: "Support you can reach" },
@@ -243,7 +243,7 @@ const faqs = [
   { q: "What do VoIP services for business include?", a: "Usually phone numbers, calling, desk phones or apps, call handling features, an admin portal, number porting, 911 and support. Which features come with each plan varies, so check that before you compare prices." },
   { q: "Are VoIP services good for small business?", a: "For most small businesses, yes. A small team can share one number, answer from anywhere and greet callers with a menu, without buying or looking after a phone system box. A steady internet connection is the main thing you need." },
   { q: "How much do VoIP services cost?", a: "It depends on how many users you have, the phones you choose, your locations and the features you need. Ask for one itemized quote that includes equipment, setup, and taxes and fees, so you can compare providers fairly." },
-  { q: "Can I keep my business phone number when I switch VoIP services?", a: "It depends on the number and your current carrier. If it's eligible, your new provider ports it for you. Keep your old service running until the move is finished and your new phones are tested." },
+  { q: "Can I keep my business phone number when I switch VoIP services?", a: "Yes. Your new provider ports the number for you. Keep your old service running until the move is finished and your new phones are tested." },
   { q: "What happens to VoIP service if the internet goes down?", a: "Desk phones can't make or take calls until the connection is back. A good service forwards calls to cell phones or another number automatically, and your team can keep working from the mobile app." },
   { q: "Is a VoIP service the same as a VoIP phone?", a: "No. The VoIP phone is the device. The VoIP service is what makes it work: the numbers, calling, features and support. You can even use a VoIP service with no desk phone at all, just the app." },
 ];
@@ -638,11 +638,10 @@ export default function VoipServicesPost() {
                 </figure>
 
                 <h3 id="check-numbers">
-                  <span className="ckn">4</span>Moving your phone numbers
+                  <span className="ckn">4</span>Keeping your phone numbers
                 </h3>
                 <p className="answer">
-                  <strong>Ask who moves your numbers, how long it usually takes and whether there&apos;s a charge.</strong> Whether a number can move depends on the number and
-                  your current carrier, so ask them to check each one first.
+                  <strong>Ask who moves your numbers, how long it usually takes and whether there&apos;s a charge.</strong> In most cases you can keep them.
                   The <Ext href={fcc.porting}>FCC confirms</Ext> that you can keep your number when you switch providers and stay in the same area.
                 </p>
                 <div className="warn" role="note">
@@ -796,7 +795,7 @@ export default function VoipServicesPost() {
                 </ul>
 
                 <p>
-                  Switching VoIP services is usually simpler than people expect. Check first which of your numbers can come with you. Done in the right order, most customers
+                  Switching VoIP services is usually simpler than people expect. Your numbers can come with you, and done in the right order, most customers
                   won&apos;t notice the switch. If missed calls are the main problem,{" "}
                   <Link href="/blog/real-cost-of-missed-business-calls">The Real Cost of Missed Business Calls</Link> shows what they&apos;re really costing
                   you. And if your phone company is retiring copper lines in your area, read{" "}

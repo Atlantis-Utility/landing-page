@@ -482,7 +482,7 @@ const faqs: { q: string; a: ReactNode[]; ld: string }[] = [
 
 const related = [
   { href: "/blog/report-voip-calls", k: "Business VoIP", title: "How to Report VoIP Scam Calls That Target Your Business", body: "Where each report goes, what to save first and how to keep your number trusted." },
-  { href: "/blog/voip-number", k: "Business VoIP", title: "What Is a VoIP Number? How It Works and Why Businesses Use One", body: "How VoIP numbers work, texting, and number porting when you switch." },
+  { href: "/blog/voip-number", k: "Business VoIP", title: "What Is a VoIP Number? How It Works and Why Businesses Use One", body: "How VoIP numbers work, texting, and keeping your number when you switch." },
   { href: "/blog/real-cost-of-missed-business-calls", k: "Customer Experience", title: "The Real Cost of Missed Business Calls", body: "What unanswered calls cost a small business, and simple ways to fix it." },
   { href: "/blog/voip-services", k: "Business VoIP", title: "How to Pick VoIP Services That Fit Your Business", body: "What's included, what to check and how to compare providers fairly." },
 ];
@@ -1354,7 +1354,7 @@ export default function VoipCallerPost() {
                   </p>
                   <p>Pro plans and up add dynamic caller ID, business texting, ring groups and call recording.</p>
                   <p>
-                    If you&apos;re switching, see <Link href="/number-porting">number porting</Link> to check whether your current numbers can move.
+                    And with <Link href="/number-porting">number porting</Link>, you can usually keep the numbers your customers already know when you switch.
                   </p>
                   <p>Not sure what your customers see?</p>
                   <p>Start with the worksheet above.</p>

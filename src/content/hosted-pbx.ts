@@ -9,7 +9,7 @@ export const startingPrice = plans[0].price;
 export const pbxFacts: { label: string; value: string }[] = [
   { label: "Equipment on site", value: "IP phones only" },
   { label: "How it’s priced", value: "Per user, per month" },
-  { label: "Your phone numbers", value: "Checked for porting before you switch" },
+  { label: "Your phone numbers", value: "Move with you in most cases" },
   { label: "Where you can answer", value: "Desk phone, cell phone or computer" },
 ];
 
@@ -189,7 +189,7 @@ export const pbxAudiences: { title: string; body: string; link?: { href: string;
 export const pbxSwitch: { title: string; body: string }[] = [
   {
     title: "Review",
-    body: "Tell us how your calls should flow today. We review your numbers, users and current phones, and check which numbers can move.",
+    body: "Tell us how your calls should flow today. We review your numbers, users and current phones.",
   },
   {
     title: "Configure",
@@ -201,7 +201,7 @@ export const pbxSwitch: { title: string; body: string }[] = [
   },
   {
     title: "Go live",
-    body: "Numbers that can move go over on a date we agree with you, and we show your team the basics.",
+    body: "Your numbers move over on a date we agree with you, and we show your team the basics.",
   },
 ];
 
@@ -254,7 +254,7 @@ export const pbxFaqs: Faq[] = [
   },
   {
     question: "Can I keep my current phone numbers?",
-    answer: "It depends on the number and your current carrier. We check each number before you switch and tell you which ones can move.",
+    answer: "Yes. We’ll look into it for you before you switch.",
     link: { href: "/number-porting", label: "Learn about number porting" },
   },
   {

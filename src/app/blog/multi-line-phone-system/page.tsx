@@ -340,7 +340,7 @@ const faqs: FaqItem[] = [
   {
     q: "Can I keep my current number?",
     a: [
-      "It depends on the number and your current carrier.",
+      "Yes.",
       "Moving a number to a new provider is called porting.",
       "The FCC advises not canceling your current service before the new company starts the transfer.",
     ],

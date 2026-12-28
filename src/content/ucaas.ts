@@ -101,7 +101,7 @@ export const ucaasFaqs: Faq[] = [
   {
     question: "Is UCaaS a good fit for a small business?",
     answer:
-      "Usually, yes. Small teams get video, chat and business calling from one provider without buying on-site equipment, and each person is priced individually.",
+      "Yes. Small teams get video, chat and business calling from one provider without buying on-site equipment, and each person is priced individually.",
   },
   {
     question: "Which plan includes video meetings and team chat?",
@@ -110,7 +110,7 @@ export const ucaasFaqs: Faq[] = [
   },
   {
     question: "Can I keep my current business phone number?",
-    answer: "It depends on the number and your current carrier. We check each number before you switch and tell you which ones can move.",
+    answer: "Yes. We’ll look into it for you before you switch.",
     link: { href: "/number-porting", label: "Learn about number porting" },
   },
   {

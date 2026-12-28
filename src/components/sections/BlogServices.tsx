@@ -10,7 +10,7 @@ const blurbs: Record<string, string> = {
   "/business-phone-systems": "Desk phones, apps and call routing set up for your team.",
   "/business-voip": "Cloud calling on your business number, at the desk or on a cell.",
   "/hosted-voip-pbx": "Menus, ring groups and extensions, run in the cloud.",
-  "/number-porting": "Check whether your current numbers can move to Atlantis.",
+  "/number-porting": "Keep the numbers your customers already know.",
   "/business-sms": "Text customers from your business number.",
   "/shared-sms": "One team inbox for your business texts.",
   "/pricing": "Plans from $19.99 per user per month.",

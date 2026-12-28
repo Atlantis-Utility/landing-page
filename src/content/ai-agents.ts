@@ -149,7 +149,7 @@ export const aiFaqs: Faq[] = [
     question: "Do I need new phones or a new number?",
     answer:
       "No. The agent answers calls to your Atlantis business number, so it works with the phones and numbers you already use on our system.",
-    link: { href: "/number-porting", label: "Moving your current number" },
+    link: { href: "/number-porting", label: "Keeping your current number" },
   },
   {
     question: "Can I use more than one agent?",
