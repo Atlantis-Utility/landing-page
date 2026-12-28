@@ -7,7 +7,6 @@ import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FaqSplit } from "@/components/sections/FaqSplit";
 import { PlaceLink } from "@/components/sections/locations/LocationBlocks";
 import { LocationOfferings } from "@/components/sections/locations/LocationSections";
-import { MapLegend, ServiceMap } from "@/components/sections/locations/ServiceMap";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { HeroGlow } from "@/components/ui/HeroGlow";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -71,7 +70,7 @@ export default function LocationsPage() {
 
   return (
     <PageShell schema={[webPageSchema("CollectionPage", locationsPath, title, description), breadcrumbSchema(locationsPath), faqSchema]}>
-      {/* Hero: the map is the point of this page, so it gets the space. */}
+      {/* Hero: one photo per county, each linking to its page. */}
       <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-night text-on-dark">
         <HeroGlow />
         <div className="container-page pt-36 pb-16 lg:pt-44 lg:pb-24">
@@ -96,12 +95,19 @@ export default function LocationsPage() {
                 </ButtonLink>
               </div>
             </div>
-            <figure data-intro className="rounded-[1.5rem] border border-on-dark/10 bg-on-dark/[0.03] p-4 sm:p-6">
-              <ServiceMap places={allPlaces} title={`Map of the areas Atlantis serves on-site: ${countyNames}`} />
-              <figcaption className="mt-4 border-t border-on-dark/10 pt-4">
-                <MapLegend />
-              </figcaption>
-            </figure>
+            <div data-intro className="grid h-[22rem] grid-cols-2 grid-rows-2 gap-3 sm:h-[28rem] lg:h-[32rem]">
+              {counties.slice(0, 3).map((c, i) => (
+                <Link
+                  key={c.slug}
+                  href={locationPath(c.slug)}
+                  className={`group relative overflow-hidden rounded-[1.25rem] ${i === 0 ? "row-span-2" : ""}`}
+                >
+                  <Image src={c.image.src} alt={c.image.alt} fill preload={i === 0} sizes="(min-width: 1024px) 30vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/80 via-night/10 to-transparent" />
+                  <span className="absolute inset-x-4 bottom-4 font-display text-title-sm font-bold text-on-dark">{c.name}</span>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -142,7 +148,7 @@ export default function LocationsPage() {
                   className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16"
                 >
                   <div className={`relative aspect-[3/2] overflow-hidden rounded-[1.5rem] ${i % 2 ? "lg:order-2" : ""}`}>
-                    <Image src={c.image.src} alt={c.image.alt} fill unoptimized sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+                    <Image src={(pages[0] ?? c).image.src} alt={(pages[0] ?? c).image.alt} fill unoptimized sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
                     <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/60 to-transparent" />
                     <p className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-card/95 px-4 py-2 text-small font-bold text-ink">
                       <MapPin size={16} weight="fill" aria-hidden className="text-brand" />

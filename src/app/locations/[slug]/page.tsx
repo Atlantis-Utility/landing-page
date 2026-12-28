@@ -14,9 +14,17 @@ import {
   LocationServices,
   LocationStats,
   LocationSteps,
-  PlaceChips,
 } from "@/components/sections/locations/LocationSections";
-import { MapLegend, ServiceMap } from "@/components/sections/locations/ServiceMap";
+import {
+  CollageHero,
+  CountyFacts,
+  LocalIntroPhoto,
+  MosaicHero,
+  NearbyCards,
+  PanoramaHero,
+  PhotoHero,
+  SnapshotHero,
+} from "@/components/sections/locations/LocationHeroes";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { type Faq, faqText } from "@/content/faq";
 import {
@@ -41,8 +49,6 @@ type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
   return [...counties.map((c) => ({ slug: c.slug })), ...cities.map((c) => ({ slug: c.slug }))];
 }
-
-const ctaImage = "/images/business-phone-woman-on-mobile-call-wide.jpg";
 
 function cityText(city: City) {
   const county = getCounty(city.county)!;
@@ -168,28 +174,130 @@ function CityPage({ city }: { city: City }) {
   const path = locationPath(city.slug);
   const { county, codes, title, description } = cityText(city);
   const faqs = cityFaqs(city, county.name, codes);
-  // Rotate three layouts so neighbouring city pages don't look the same.
-  const variant = cities.findIndex((c) => c.slug === city.slug) % 3;
-  const heroMedia =
-    variant === 1 ? (
-      <figure className="rounded-[1.5rem] border border-on-dark/10 bg-on-dark/[0.03] p-4 sm:p-5">
-        <ServiceMap
-          places={[city.slug, ...city.nearby]}
-          highlight={[city.slug, ...city.nearby.filter((n) => getCity(n))]}
-          pad={0.06}
-          title={`Map of ${city.name} and the nearby areas Atlantis serves`}
-        />
-        <figcaption className="mt-3 flex flex-wrap gap-2 border-t border-on-dark/10 pt-3">
-          {city.knownFor.slice(0, 3).map((k) => (
-            <span key={k} className="rounded-full bg-on-dark/10 px-3 py-1.5 text-small text-on-dark/85">
-              {k}
-            </span>
-          ))}
-        </figcaption>
-      </figure>
+  const layout = city.layout;
+  const eyebrow = `${city.name}, ${county.name}`;
+  const copy = {
+    title: (
+      <>
+        Business Phone Systems in <span className="font-bold">{city.name}, CA</span>
+      </>
+    ),
+    body: `VoIP phone service, business phone installation, network cabling and security cameras for ${city.name} businesses, installed on-site by our team from Ventura.`,
+    secondary: { label: "Our Services", href: "#services" },
+  };
+
+  // Five designs. Each city's `layout` picks the hero and the order and style
+  // of the sections below it.
+  const hero =
+    layout === 1 ? (
+      <PhotoHero
+        copy={copy}
+        image={city.image}
+        eyebrow={eyebrow}
+        facts={[
+          { label: "On-site", text: `Installs, cabling and cameras at your ${city.name} location.` },
+          { label: "Local numbers", text: `Keep your ${codes} number, or add new ones.` },
+          { label: "Support", text: "Our Ventura team, Monday to Friday, 8am to 5pm." },
+        ]}
+      />
+    ) : layout === 2 ? (
+      <CollageHero copy={copy} eyebrow={eyebrow} main={city.image} second={county.image} tag={city.knownFor[0]} />
+    ) : layout === 3 ? (
+      <PanoramaHero copy={copy} eyebrow={eyebrow} image={city.image} districts={city.districts} />
+    ) : layout === 4 ? (
+      <SnapshotHero copy={copy} eyebrow={eyebrow} city={city} countyName={county.name} />
     ) : (
-      <LocationHeroMedia city={city} countyName={county.name} />
+      <PageHero
+        title={copy.title}
+        body={copy.body}
+        primary={{ label: "Get a Quote", href: "/contact-us" }}
+        secondary={copy.secondary}
+        media={<LocationHeroMedia city={city} countyName={county.name} />}
+      />
     );
+
+  const introText = (
+    <section aria-labelledby="local-title" className="py-20 lg:py-28">
+      <div className="container-page grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
+        <div>
+          <SectionHeading id="local-title" eyebrow={`Doing business in ${city.name}`}>
+            Business phone service for <span className="font-bold">{city.name} businesses.</span>
+          </SectionHeading>
+          <div data-reveal="fade" className="mt-6 max-w-[40rem] space-y-5 text-body text-ink/80">
+            <p>{city.intro}</p>
+            <p>{city.profile}</p>
+          </div>
+          <p data-reveal="fade" className="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-l-2 border-brand pl-4 text-body-snug text-ink/80">
+            <span className="font-display font-bold text-ink">Local numbers: {city.areaCodes.join(", ")}</span>
+            Keep your current {codes} number, or add new local numbers for {city.name}.
+          </p>
+        </div>
+        <div data-reveal="fade" className="self-start">
+          <DistrictList districts={city.districts} place={city.name} />
+        </div>
+      </div>
+    </section>
+  );
+  const introPhoto = <LocalIntroPhoto city={city} image={layout === 4 ? city.image : county.image} codes={codes} />;
+  const other = <OtherAreas currentCity={city.slug} county={county} />;
+
+  const body =
+    layout === 1 ? (
+      <>
+        {introText}
+        <IndustryCards slugs={city.industries} place={city.name} tone="sand" />
+        <LocationNeeds city={city} variant={1} />
+        <LocationSteps place={city.name} />
+        <LocationOfferings place={city.name} />
+        <NearbyCards city={city}>{other}</NearbyCards>
+      </>
+    ) : layout === 2 ? (
+      <>
+        <LocationStats city={city} />
+        <LocationNeeds city={city} variant={2} />
+        {introText}
+        <IndustryCards slugs={city.industries} place={city.name} tone="sand" />
+        <LocationOfferings place={city.name} />
+        <NearbyCards city={city}>{other}</NearbyCards>
+        <LocationSteps place={city.name} />
+      </>
+    ) : layout === 3 ? (
+      <>
+        {introPhoto}
+        <LocationNeeds city={city} variant={0} />
+        <LocationOfferings place={city.name} />
+        <IndustryCards slugs={city.industries} place={city.name} />
+        <LocationSteps place={city.name} />
+        <NearbyCards city={city} tone="sand">{other}</NearbyCards>
+      </>
+    ) : layout === 4 ? (
+      <>
+        {introPhoto}
+        <LocationNeeds city={city} variant={2} />
+        <IndustryCards slugs={city.industries} place={city.name} tone="sand" />
+        <LocationSteps place={city.name} />
+        <LocationOfferings place={city.name} />
+        <NearbyCards city={city}>{other}</NearbyCards>
+      </>
+    ) : (
+      <>
+        <LocationStats city={city} />
+        {introText}
+        <LocationNeeds city={city} />
+        <IndustryCards slugs={city.industries} place={city.name} tone="sand" />
+        <LocationOfferings place={city.name} />
+        <LocationSteps place={city.name} />
+        <NearbyCards city={city}>{other}</NearbyCards>
+      </>
+    );
+
+  const ctaTitles = [
+    <>Talk to our team about <span className="font-bold">your {city.name} office.</span></>,
+    <>Ready to upgrade phones <span className="font-bold">in {city.name}?</span></>,
+    <>Let&apos;s plan your <span className="font-bold">{city.name} phone system.</span></>,
+    <>Get a quote for <span className="font-bold">your {city.name} business.</span></>,
+    <>One team for {city.name} <span className="font-bold">phones, network and cameras.</span></>,
+  ];
 
   return (
     <PageShell
@@ -212,94 +320,11 @@ function CityPage({ city }: { city: City }) {
         faqSchema(faqs),
       ]}
     >
-      <PageHero
-        title={
-          <>
-            Business Phone Systems in <span className="font-bold">{city.name}, CA</span>
-          </>
-        }
-        body={`VoIP phone service, business phone installation, network cabling and security cameras for ${city.name} businesses, installed on-site by our team from Ventura.`}
-        primary={{ label: "Get a Quote", href: "/contact-us" }}
-        secondary={{ label: "Our Services", href: "#services" }}
-        media={heroMedia}
-      />
-      <LocationStats city={city} />
-
-      <section aria-labelledby="local-title" className="py-20 lg:py-28">
-        <div className="container-page grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
-          <div>
-            <SectionHeading id="local-title" eyebrow={`Doing business in ${city.name}`}>
-              Business phone service for <span className="font-bold">{city.name} businesses.</span>
-            </SectionHeading>
-            <div data-reveal="fade" className="mt-6 max-w-[40rem] space-y-5 text-body text-ink/80">
-              <p>{city.intro}</p>
-              <p>{city.profile}</p>
-            </div>
-            <p data-reveal="fade" className="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-l-2 border-brand pl-4 text-body-snug text-ink/80">
-              <span className="font-display font-bold text-ink">Local numbers: {city.areaCodes.join(", ")}</span>
-              Keep your current {codes} number, or add new local numbers for {city.name}.
-            </p>
-          </div>
-          <div data-reveal="fade" className="self-start">
-            <DistrictList districts={city.districts} place={city.name} />
-          </div>
-        </div>
-      </section>
-
-      {variant === 1 ? (
-        <>
-          <IndustryCards slugs={city.industries} place={city.name} />
-          <LocationNeeds city={city} variant={1} />
-          <LocationSteps place={city.name} />
-          <LocationOfferings place={city.name} />
-        </>
-      ) : variant === 2 ? (
-        <>
-          <LocationNeeds city={city} variant={2} />
-          <IndustryCards slugs={city.industries} place={city.name} />
-          <LocationSteps place={city.name} />
-          <LocationOfferings place={city.name} />
-        </>
-      ) : (
-        <>
-          <LocationNeeds city={city} />
-          <IndustryCards slugs={city.industries} place={city.name} tone="sand" />
-          <LocationOfferings place={city.name} />
-          <LocationSteps place={city.name} />
-        </>
-      )}
-
-      <section aria-labelledby="nearby-title" className="py-20 lg:py-28">
-        <div className="container-page grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16">
-          <div>
-            <SectionHeading id="nearby-title" eyebrow="Nearby">
-              Also serving the areas <span className="font-bold">around {city.name}.</span>
-            </SectionHeading>
-            <div data-reveal="fade" className="mt-8">
-              <PlaceChips slugs={city.nearby} />
-            </div>
-          </div>
-          <figure data-reveal="fade" className="rounded-[1.5rem] border border-line-light bg-card p-4 sm:p-6">
-            <ServiceMap
-              tone="light"
-              places={[city.slug, ...city.nearby]}
-              highlight={[city.slug, ...city.nearby.filter((n) => getCity(n))]}
-              pad={0.06}
-              title={`Map of ${city.name} and nearby areas Atlantis serves`}
-            />
-            <figcaption className="mt-4 border-t border-line-light pt-4">
-              <MapLegend tone="light" office={city.nearby.includes("ventura") || city.slug === "ventura" || city.nearby.includes("oxnard")} />
-            </figcaption>
-          </figure>
-        </div>
-        <div className="container-page">
-          <OtherAreas currentCity={city.slug} county={county} />
-        </div>
-      </section>
+      {hero}
+      {body}
 
       <FaqSplit
         id="location-faq-title"
-        flushTop
         title={
           <>
             {city.name} phone system <span className="font-bold">questions.</span>
@@ -309,24 +334,33 @@ function CityPage({ city }: { city: City }) {
         ctaLabel="Get a Quote"
       />
 
-      <ClosingCta
-        eyebrow={`Serving ${city.name} and ${county.name}`}
-        image={ctaImage}
-        title={
-          <>
-            Talk to our team about <span className="font-bold">your {city.name} office.</span>
-          </>
-        }
-      />
+      <ClosingCta eyebrow={`Serving ${city.name} and ${county.name}`} image={city.cta.src} imageAlt={city.cta.alt} title={ctaTitles[layout]} />
     </PageShell>
   );
 }
+
+// A second photo for the county page body, so it doesn't repeat the hero.
+const landscapeImage: Record<County["slug"], { src: string; alt: string }> = {
+  "ventura-county": { src: "/images/tech-team-open-office-wide.jpg", alt: "A team working in an open office" },
+  "santa-barbara-county": { src: "/images/startup-team-coworking-space-wide.jpg", alt: "A small team working in a coworking space" },
+  "los-angeles-county": { src: "/images/ad-agency-team-reviewing-campaign-wide.jpg", alt: "An agency team reviewing a campaign together" },
+};
 
 function CountyPage({ county }: { county: County }) {
   const path = locationPath(county.slug);
   const { title, description } = countyText(county);
   const places = [...new Set(county.regions.flatMap((r) => r.places))];
   const faqs = countyFaqs(county, places.map(placeName));
+
+  const countyCopy = {
+    title: (
+      <>
+        Business Phone Systems in <span className="font-bold">{county.name}</span>
+      </>
+    ),
+    body: county.intro,
+    secondary: { label: "Areas We Serve", href: "#areas" },
+  };
 
   return (
     <PageShell
@@ -345,24 +379,33 @@ function CountyPage({ county }: { county: County }) {
         faqSchema(faqs),
       ]}
     >
-      <PageHero
-        title={
-          <>
-            Business Phone Systems in <span className="font-bold">{county.name}</span>
-          </>
-        }
-        body={county.intro}
-        primary={{ label: "Get a Quote", href: "/contact-us" }}
-        secondary={{ label: "Areas We Serve", href: "#areas" }}
-        media={
-          <figure className="rounded-[1.5rem] border border-on-dark/10 bg-on-dark/[0.03] p-4 sm:p-5">
-            <ServiceMap places={places} title={`Map of the communities Atlantis serves in ${county.name}`} />
-            <figcaption className="mt-3 border-t border-on-dark/10 pt-3">
-              <MapLegend office={places.includes("ventura")} />
-            </figcaption>
-          </figure>
-        }
-      />
+      {county.slug === "ventura-county" ? (
+        <PhotoHero
+          copy={countyCopy}
+          image={county.image}
+          eyebrow="Ventura County, California"
+          facts={[
+            { label: "Our office", text: "Based in Ventura, with technicians across the county." },
+            { label: "Local numbers", text: `Keep your ${listJoin(county.areaCodes)} numbers, or add new ones.` },
+            { label: "On-site", text: "Phones, cabling, cameras and managed IT." },
+          ]}
+        />
+      ) : county.slug === "santa-barbara-county" ? (
+        <CollageHero
+          copy={countyCopy}
+          eyebrow="Santa Barbara County, California"
+          main={county.image}
+          second={(getCity("santa-barbara") ?? cities[0]).image}
+          tag="From Carpinteria to Santa Maria"
+        />
+      ) : (
+        <MosaicHero
+          copy={countyCopy}
+          eyebrow={`${county.name}, California`}
+          images={[county.image, (getCity("los-angeles") ?? cities[0]).image, (getCity("malibu") ?? cities[0]).image]}
+        />
+      )}
+      <CountyFacts county={county} places={places.length} />
 
       <section aria-labelledby="landscape-title" className="py-20 lg:py-28">
         <div className="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
@@ -377,7 +420,7 @@ function CountyPage({ county }: { county: County }) {
             </div>
           </div>
           <div data-reveal="wipe" className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem]">
-            <Image src={county.image.src} alt={county.image.alt} fill unoptimized sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            <Image src={landscapeImage[county.slug].src} alt={landscapeImage[county.slug].alt} fill unoptimized sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-transparent" />
             <div className="absolute inset-x-5 bottom-5 rounded-[1rem] bg-card/95 p-5 backdrop-blur-sm">
               <p className="font-display text-small font-bold uppercase tracking-[0.08em] text-brand-strong">Local numbers</p>
@@ -411,7 +454,8 @@ function CountyPage({ county }: { county: County }) {
 
       <ClosingCta
         eyebrow={`Serving ${county.name}`}
-        image={ctaImage}
+        image={county.cta.src}
+        imageAlt={county.cta.alt}
         title={
           <>
             Talk to our team about <span className="font-bold">your business phones.</span>

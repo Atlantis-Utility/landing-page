@@ -23,6 +23,8 @@ export type County = {
   industries: string[];
   /** Wide photo for the county page. */
   image: { src: string; alt: string };
+  /** Photo behind the closing call to action; different on every page. */
+  cta: { src: string; alt: string };
 };
 
 export type City = {
@@ -46,6 +48,10 @@ export type City = {
   districts: string[];
   /** A second paragraph: how local businesses use their phones and network. */
   profile: string;
+  /** Which of the five page designs this city uses (0-4). Neighbours should differ. */
+  layout: 0 | 1 | 2 | 3 | 4;
+  /** Photo behind the closing call to action; different on every page. */
+  cta: { src: string; alt: string };
 };
 
 export type NeedIcon = "people" | "mobile" | "menu" | "paging" | "camera" | "cable" | "record" | "teams" | "text" | "queue" | "globe" | "shield" | "plug" | "scale";
@@ -75,7 +81,8 @@ export const counties: County[] = [
       { name: "Santa Clara River Valley", blurb: "Agriculture, packing houses and small towns.", places: ["santa-paula", "fillmore", "piru"] },
     ],
     industries: ["manufacturing-warehousing", "healthcare", "professional-services", "construction", "restaurants", "retail"],
-    image: { src: "/images/warehouse-manager-scanning-inventory-wide.jpg", alt: "Warehouse manager scanning inventory, typical of Ventura County logistics businesses" },
+    image: { src: "/images/network-cabling-technician-organizing-rack-wide.jpg", alt: "A technician organizing a network rack during an office install" },
+    cta: { src: "/images/number-porting-woman-on-desk-phone-wide.jpg", alt: "A business owner talking on her desk phone" },
   },
   {
     slug: "santa-barbara-county",
@@ -96,7 +103,8 @@ export const counties: County[] = [
       { name: "Cuyama Valley", blurb: "Farming communities in the county’s far northeast.", places: ["new-cuyama", "cuyama"] },
     ],
     industries: ["hospitality", "restaurants", "tech-companies", "healthcare", "real-estate", "manufacturing-warehousing"],
-    image: { src: "/images/hotel-front-desk-guest-wide.jpg", alt: "Guest checking in at a hotel front desk, typical of Santa Barbara County hospitality" },
+    image: { src: "/images/pots-shop-owner-smiling-wide.jpg", alt: "A smiling shop owner at the counter of a small business" },
+    cta: { src: "/images/hosted-pbx-agent-on-headset-call-wide.jpg", alt: "A team member answering a call on a headset" },
   },
   {
     slug: "los-angeles-county",
@@ -118,7 +126,8 @@ export const counties: County[] = [
       { name: "Santa Clarita and Antelope Valley", blurb: "Growing business parks and aerospace.", places: ["santa-clarita", "lancaster", "palmdale"] },
     ],
     industries: ["professional-services", "healthcare", "tech-companies", "restaurants", "retail", "real-estate"],
-    image: { src: "/images/professional-team-meeting-wide.jpg", alt: "Professional team in a meeting, like the offices across Los Angeles County" },
+    image: { src: "/images/pasadena-city-hall-wide.jpg", alt: "Pasadena City Hall in Los Angeles County" },
+    cta: { src: "/images/ucaas-video-meeting-on-laptop-wide.jpg", alt: "A colleague joining a video meeting on a laptop" },
   },
 ];
 export const cities: City[] = [
@@ -142,6 +151,8 @@ export const cities: City[] = [
     districts: ["Downtown and Main Street", "Ventura Harbor", "Midtown medical offices", "Ventura Auto Center", "Eastside business parks"],
     profile:
       "Many Ventura businesses are small teams where the owner answers the phone, so calls need to reach a cell when nobody is at the desk. Larger offices add a phone menu, ring groups and call recording as they grow, without changing providers.",
+    layout: 0,
+    cta: { src: "/images/pricing-two-colleagues-reviewing-plan-wide.jpg", alt: "Two colleagues reviewing a plan together" },
   },
   {
     slug: "oxnard",
@@ -162,6 +173,8 @@ export const cities: City[] = [
     districts: ["Port of Hueneme area", "Downtown Oxnard", "The Collection at RiverPark", "Oxnard Airport area", "Industrial areas along Rice Avenue"],
     profile:
       "Logistics and agriculture businesses here often have an office, a warehouse and people in the field all answering the same line. One phone system ties them together, with paging on the floor and the mobile app for crews on the move.",
+    layout: 1,
+    cta: { src: "/images/auto-repair-shop-service-bays-wide.jpg", alt: "Service bays at a local repair shop" },
   },
   {
     slug: "camarillo",
@@ -182,6 +195,8 @@ export const cities: City[] = [
     districts: ["Camarillo Airport business district", "Business parks along the 101", "Camarillo Premium Outlets", "Old Town Camarillo"],
     profile:
       "Companies in Camarillo’s business parks often move or expand suites. We plan cabling, phones and Wi-Fi together so a new space is ready when you move in, and keep your numbers through the move.",
+    layout: 2,
+    cta: { src: "/images/sip-trunking-team-reviewing-tablet-wide.jpg", alt: "A team reviewing details on a tablet" },
   },
   {
     slug: "thousand-oaks",
@@ -202,6 +217,8 @@ export const cities: City[] = [
     districts: ["Rancho Conejo business area", "Thousand Oaks Boulevard", "The Oaks and Janss Marketplace", "Conejo Valley corporate campuses"],
     profile:
       "Client-facing offices in Thousand Oaks expect calls to be answered professionally and routed fast. Call queues, recording and integrations help larger teams, while smaller practices can start on a simpler plan.",
+    layout: 3,
+    cta: { src: "/images/financial-advisor-meeting-clients-wide.jpg", alt: "An advisor meeting with clients in an office" },
   },
   {
     slug: "simi-valley",
@@ -222,6 +239,8 @@ export const cities: City[] = [
     districts: ["West End industrial area", "Simi Valley Town Center", "Los Angeles Avenue retail", "Tapo Canyon business parks"],
     profile:
       "Contractors and trades in Simi Valley spend much of the day on job sites, so the office line has to follow them. Shops and yards add security cameras they can check from a phone.",
+    layout: 4,
+    cta: { src: "/images/managed-it-team-reviewing-network-on-laptop-wide.jpg", alt: "A team reviewing their network on a laptop" },
   },
 
   // Santa Barbara County
@@ -244,6 +263,8 @@ export const cities: City[] = [
     districts: ["State Street and downtown", "The Funk Zone", "Upper State Street offices", "Santa Barbara Harbor and waterfront"],
     profile:
       "Santa Barbara’s busy seasons bring call spikes for hotels, restaurants and shops. Queues, texting and after-hours routing help guests and clients reach someone, even when the front desk is busy.",
+    layout: 1,
+    cta: { src: "/images/restaurant-dining-room-guests-wide.jpg", alt: "Guests dining at a busy local restaurant" },
   },
   {
     slug: "santa-maria",
@@ -264,6 +285,8 @@ export const cities: City[] = [
     districts: ["Broadway corridor", "Santa Maria Town Center", "Santa Maria Airport business park", "Agricultural and packing areas"],
     profile:
       "Many Santa Maria businesses run several sites across the valley, from offices to packing houses and fields. One phone system connects them, and copper lines for alarms and fax move over before they’re retired.",
+    layout: 3,
+    cta: { src: "/images/business-sms-texting-at-desk-wide.jpg", alt: "An employee texting a customer from her desk" },
   },
   {
     slug: "goleta",
@@ -284,6 +307,8 @@ export const cities: City[] = [
     districts: ["Business parks along Hollister Avenue", "Areas near Santa Barbara Airport", "Old Town Goleta", "Camino Real Marketplace"],
     profile:
       "Goleta’s tech and research teams grow quickly and often work hybrid. Users and numbers can be added as the team changes, and calls can run inside the tools the team already uses.",
+    layout: 0,
+    cta: { src: "/images/custom-software-developers-reviewing-build-wide.jpg", alt: "Developers reviewing a build together" },
   },
 
   // Los Angeles County
@@ -306,6 +331,8 @@ export const cities: City[] = [
     districts: ["Downtown LA", "Hollywood", "Mid-Wilshire", "The Westside", "The San Fernando Valley"],
     profile:
       "Los Angeles businesses often have offices in different parts of the city, each with its own area code. We keep every location on one system, so staff transfer calls between sites and customers dial a local number.",
+    layout: 2,
+    cta: { src: "/images/call-center-agents-headsets-wide.jpg", alt: "Agents taking calls on headsets" },
   },
   {
     slug: "malibu",
@@ -326,6 +353,8 @@ export const cities: City[] = [
     districts: ["Malibu Civic Center", "Cross Creek", "Point Dume", "Along Pacific Coast Highway"],
     profile:
       "In Malibu, staff are often away from a desk, at a showing, a client’s home or out along the coast. The business line rings on their phone, and calls forward to cells automatically if the office goes offline.",
+    layout: 4,
+    cta: { src: "/images/features-team-laughing-at-laptop-wide.jpg", alt: "A small team laughing together at a laptop" },
   },
 ];
 
@@ -406,96 +435,6 @@ export const placeNames: Record<string, string> = {
   "palmdale": "Palmdale",
 };
 
-
-// Approximate latitude and longitude of each place, for the service-area maps.
-export const placeCoords: Record<string, [number, number]> = {
-  "ventura": [34.275, -119.229],
-  "oxnard": [34.197, -119.177],
-  "camarillo": [34.216, -119.038],
-  "thousand-oaks": [34.17, -118.838],
-  "simi-valley": [34.269, -118.781],
-  "santa-barbara": [34.42, -119.698],
-  "santa-maria": [34.953, -120.436],
-  "goleta": [34.436, -119.828],
-  "los-angeles": [34.052, -118.244],
-  "malibu": [34.026, -118.78],
-  "ojai": [34.448, -119.243],
-  "santa-paula": [34.354, -119.059],
-  "fillmore": [34.399, -118.918],
-  "piru": [34.415, -118.794],
-  "saticoy": [34.283, -119.15],
-  "el-rio": [34.236, -119.161],
-  "port-hueneme": [34.148, -119.195],
-  "channel-islands-beach": [34.158, -119.223],
-  "somis": [34.258, -118.996],
-  "santa-rosa-valley": [34.243, -118.943],
-  "moorpark": [34.286, -118.882],
-  "newbury-park": [34.184, -118.91],
-  "westlake": [34.153, -118.817],
-  "oak-park": [34.18, -118.763],
-  "lake-sherwood": [34.139, -118.869],
-  "casa-conejo": [34.183, -118.944],
-  "bell-canyon": [34.205, -118.69],
-  "santa-susana": [34.271, -118.709],
-  "oak-view": [34.4, -119.3],
-  "meiners-oaks": [34.447, -119.278],
-  "mira-monte": [34.434, -119.287],
-  "montecito": [34.437, -119.632],
-  "summerland": [34.421, -119.596],
-  "carpinteria": [34.399, -119.518],
-  "isla-vista": [34.413, -119.861],
-  "mission-canyon": [34.45, -119.713],
-  "hope-ranch": [34.432, -119.763],
-  "toro-canyon": [34.421, -119.565],
-  "buellton": [34.614, -120.193],
-  "solvang": [34.596, -120.137],
-  "santa-ynez": [34.613, -120.08],
-  "los-olivos": [34.668, -120.115],
-  "ballard": [34.633, -120.117],
-  "los-alamos": [34.744, -120.278],
-  "lompoc": [34.639, -120.458],
-  "vandenberg-village": [34.708, -120.467],
-  "mission-hills": [34.686, -120.437],
-  "orcutt": [34.865, -120.436],
-  "guadalupe": [34.972, -120.572],
-  "cuyama": [34.935, -119.614],
-  "new-cuyama": [34.948, -119.689],
-  "agoura-hills": [34.153, -118.762],
-  "glendale": [34.143, -118.255],
-  "burbank": [34.181, -118.309],
-  "pasadena": [34.148, -118.144],
-  "santa-monica": [34.019, -118.491],
-  "culver-city": [34.021, -118.396],
-  "beverly-hills": [34.074, -118.4],
-  "calabasas": [34.158, -118.638],
-  "westlake-village": [34.146, -118.806],
-  "west-hollywood": [34.09, -118.362],
-  "inglewood": [33.962, -118.353],
-  "san-fernando": [34.282, -118.439],
-  "alhambra": [34.095, -118.127],
-  "arcadia": [34.14, -118.035],
-  "el-monte": [34.069, -118.028],
-  "west-covina": [34.069, -117.939],
-  "pomona": [34.055, -117.75],
-  "torrance": [33.836, -118.341],
-  "long-beach": [33.77, -118.194],
-  "redondo-beach": [33.849, -118.388],
-  "manhattan-beach": [33.885, -118.411],
-  "hawthorne": [33.916, -118.353],
-  "carson": [33.832, -118.282],
-  "downey": [33.94, -118.133],
-  "whittier": [33.979, -118.033],
-  "norwalk": [33.902, -118.082],
-  "cerritos": [33.858, -118.065],
-  "lakewood": [33.853, -118.134],
-  "compton": [33.896, -118.22],
-  "santa-clarita": [34.392, -118.543],
-  "lancaster": [34.687, -118.154],
-  "palmdale": [34.579, -118.116],
-};
-
-/** The Atlantis office on Donlon Street, Ventura. */
-export const officeCoords: [number, number] = [34.262, -119.214];
 
 export const getCounty = (slug: string) => counties.find((c) => c.slug === slug);
 export const getCity = (slug: string) => cities.find((c) => c.slug === slug);
