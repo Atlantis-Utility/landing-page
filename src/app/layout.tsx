@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ogImage } from "@/lib/seo";
 import { business, officeHours, site, socialLinks } from "@/lib/site";
@@ -119,6 +120,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             ],
           }}
         />
+        {/* Sectira site analytics */}
+        <Script src="https://app.sectira.com/t.js" data-site="pw_9ienX7ahdz24" strategy="afterInteractive" />
       </body>
     </html>
   );
