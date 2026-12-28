@@ -101,7 +101,7 @@ const toc = [
   { id: "banks-and-apps-reject-voip-numbers", label: "Banks and security codes" },
   { id: "voip-number-scammer", label: "VoIP number scams" },
   { id: "internet-or-power-outage", label: "Internet or power outages" },
-  { id: "keep-your-business-number", label: "Keeping your number" },
+  { id: "keep-your-business-number", label: "Moving your number" },
   { id: "voip-number-911", label: "911" },
   { id: "voip-number-cost", label: "What it costs" },
   { id: "planning-checklist", label: "Planning checklist" },
@@ -117,7 +117,7 @@ const faqs = [
   },
   {
     q: "Is a VoIP number a real phone number?",
-    a: ["Yes.", "It's a normal US phone number on the public phone network.", "Anyone can call it, and in most cases you can move it to another provider later."],
+    a: ["Yes.", "It's a normal US phone number on the public phone network.", "Anyone can call it, and it may be possible to move it to another provider later, depending on the number and the carrier."],
   },
   {
     q: "Is a VoIP number a cell phone number?",
@@ -146,7 +146,7 @@ const faqs = [
   {
     q: "Can a VoIP number be transferred to a cell phone?",
     a: [
-      "Usually, yes.",
+      "It depends on the number and the carrier.",
       "The FCC says numbers can move between landline, internet and wireless companies when you stay in the same area.",
       "Ask the cell carrier to check the number first.",
     ],
@@ -231,7 +231,7 @@ export default function VoipNumberPost() {
                   What Is a VoIP Number? <b>How It Works and Why Businesses Use One</b>
                 </h1>
                 <p className="hero-lede">
-                  A plain-English guide to VoIP numbers: how they work, what businesses use them for, texting, costs, and how to keep your number when you
+                  A plain-English guide to VoIP numbers: how they work, what businesses use them for, texting, costs, and how number porting works when you
                   switch.
                 </p>
                 <div className="meta">
@@ -292,7 +292,7 @@ export default function VoipNumberPost() {
                 <p>
                   Calls to a <strong>VoIP number</strong> can ring at the office, on your cell phone through an app, or on your laptop.
                 </p>
-                <p>And in most cases you can keep the number your customers have been calling for years.</p>
+                <p>And if it&apos;s eligible, you can move the number your customers have been calling for years.</p>
 
                 <p>There are a few things to know before you switch, though.</p>
                 <p>
@@ -309,7 +309,7 @@ export default function VoipNumberPost() {
                   <p>A normal phone number that works over the internet.</p>
                   <p>Callers don&apos;t need anything special to reach it.</p>
                   <p>It can ring on desk phones, cell phones and computers, depending on how it&apos;s set up.</p>
-                  <p>You can usually bring your current business number with you.</p>
+                  <p>Your current business number may be able to move with you, depending on the number and your carrier.</p>
                   <p>Texting, security codes, 911 and internet outages each need a little planning, and this guide shows you how.</p>
                 </div>
 
@@ -326,7 +326,7 @@ export default function VoipNumberPost() {
                 <p>It helps to separate the number from the service behind it.</p>
                 <p>The number is the 10 digits customers dial.</p>
                 <p>The VoIP service decides where those calls go and which phones ring.</p>
-                <p>You can move the same number from a landline company to a VoIP provider, and most customers won&apos;t notice the switch.</p>
+                <p>When a number moves from a landline company to a VoIP provider, most customers won&apos;t notice the switch.</p>
 
                 <p>You&apos;ll also see the terms &quot;virtual phone number&quot; and &quot;cloud phone number.&quot;</p>
                 <p>They overlap with VoIP number, but they aren&apos;t always the same thing.</p>
@@ -899,15 +899,17 @@ export default function VoipNumberPost() {
 
                 {/* 13 */}
                 <h2 data-reveal="lines" id="keep-your-business-number">
-                  <span className="n">13</span>Can You Keep Your Existing Business Number?
+                  <span className="n">13</span>Can You Move Your Existing Business Number?
                 </h2>
                 <p className="answer">
-                  <strong>In most cases, yes.</strong>
+                  <strong>It depends on the number and your current carrier.</strong>
                   <br />
                   <strong>
                     Moving your number to a new provider is called porting, and the <Ext href={src.fccPorting}>FCC says</Ext> you can keep your number when you
                     switch providers as long as you stay in the same area.
                   </strong>
+                  <br />
+                  Each number still has to be checked for eligibility first.
                 </p>
 
                 <p>Think about everywhere your number already appears: your website, your Google Business Profile, invoices, business cards, ads and maybe the side of your trucks.</p>
@@ -919,12 +921,12 @@ export default function VoipNumberPost() {
                 >
                   Your number is printed in more places than you remember.
                   <br />
-                  That&apos;s why it pays to keep it when you switch.
+                  That&apos;s why it pays to check whether it can move before you switch.
                 </Figure>
 
                 <p>The FCC also says numbers can move between landline, internet and wireless companies.</p>
-                <p>So a VoIP number can usually move to a cell carrier later if you want, and a cell number can move to VoIP.</p>
-                <p>A few numbers can&apos;t move because of where they are or who provides them, so ask your new provider to check every number before you sign anything.</p>
+                <p>So a VoIP number may be able to move to a cell carrier later, and a cell number may be able to move to VoIP.</p>
+                <p>Some numbers can&apos;t move because of where they are or who provides them, so ask your new provider to check every number before you sign anything.</p>
 
                 <p>To move a number, you&apos;ll usually need:</p>
 
@@ -948,9 +950,10 @@ export default function VoipNumberPost() {
                   <p>Don&apos;t cancel your old service until your numbers have moved and your new phones are working.</p>
                   <p>The FCC gives the same advice.</p>
                   <p>Cancel too early and you can lose the number.</p>
-                  <p>When you move with Atlantis, number transfer is included, and we&apos;ll tell you when it&apos;s safe to cancel.</p>
+                  <p>When you move with Atlantis, we check each number first, number transfer is included, and we&apos;ll tell you when it&apos;s safe to cancel.</p>
                   <p>
-                    Our <Link href="/number-porting">number porting</Link> page walks through each step.
+                    Our <Link href="/number-porting">number porting</Link> page walks through each step, or <Link href="/contact-us">contact us</Link> to
+                    check your numbers.
                   </p>
                 </div>
 
@@ -1082,7 +1085,7 @@ export default function VoipNumberPost() {
                   <span className="n">17</span>How to Get a VoIP Number for Your Business
                 </h2>
                 <p className="answer">
-                  <strong>Pick a business phone provider, then either keep your current numbers or choose new ones.</strong>
+                  <strong>Pick a business phone provider, then move your current numbers if they&apos;re eligible, or choose new ones.</strong>
                   <br />
                   After that, you decide where each number rings.
                 </p>
@@ -1091,7 +1094,7 @@ export default function VoipNumberPost() {
                   {[
                     "Go through the checklist above.",
                     "Choose a provider and a plan that covers the features on your list.",
-                    "Keep your existing numbers, or pick new ones with area codes your customers know.",
+                    "Move your existing numbers if they're eligible, or pick new ones with area codes your customers know.",
                     "Set up where calls ring, texting registration and 911 addresses, then test everything before the switch date.",
                   ].map((s) => (
                     <li key={s} className="step">
@@ -1134,9 +1137,9 @@ export default function VoipNumberPost() {
                   <p>Here&apos;s what that means for your numbers:</p>
                   <ul className="ul">
                     <li>
-                      <strong>Keep the numbers you have.</strong>
+                      <strong>Check the numbers you have.</strong>
                       <br />
-                      Your main business number and number transfer are included on every plan, and we check your numbers before you switch.
+                      We check whether your numbers can move before you switch. Your main business number and number transfer are included on every plan.
                     </li>
                     <li>
                       <strong>A toll-free number on every plan.</strong>
@@ -1276,7 +1279,7 @@ export default function VoipNumberPost() {
             <div data-reveal="fade" className="final-in">
               <div>
                 <h2 data-reveal="lines" id="avn-final">
-                  Keep your number. <b>Answer it anywhere.</b>
+                  Your business number. <b>Answer it anywhere.</b>
                 </h2>
                 <p>
                   Tell us how calls come into your business today.

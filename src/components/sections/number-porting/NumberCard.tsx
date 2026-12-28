@@ -23,7 +23,7 @@ export function NumberCard() {
         </dl>
       </div>
       <figcaption className="mt-5 text-small text-on-dark/85">
-        Same number on your signs, cards and listings. Only the provider changes.
+        When a number ports, it stays the same on your signs, cards and listings. Only the provider changes.
       </figcaption>
     </figure>
   );

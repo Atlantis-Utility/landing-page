@@ -110,7 +110,7 @@ const toc = [
   { id: "whats-changing", label: "What is changing" },
   { id: "now-or-later", label: "Switch now or plan first?" },
   { id: "each-line", label: "What happens to each line" },
-  { id: "keep", label: "Keep your number and phones" },
+  { id: "keep", label: "Your number and phones" },
   { id: "outages", label: "Power and internet outages" },
   { id: "emergency-911", label: "911 on a VoIP landline" },
   { id: "how-we-switch", label: "How the switch works" },
@@ -295,7 +295,7 @@ const faqs: { q: string; a: ReactNode[] }[] = [
   },
   {
     q: "Can I keep my landline number if I switch to VoIP?",
-    a: ["In most cases, yes.", "The number is ported from your current carrier.", "Keep your current service active until the number rings on the new system."],
+    a: ["It depends on the number and your current carrier.", "If it’s eligible, the number is ported from your current carrier.", "Keep your current service active until the number rings on the new system."],
   },
   {
     q: "What is a VoIP landline adapter?",
@@ -813,15 +813,14 @@ export default function VoipLandlinePost() {
 
                 {/* 06 */}
                 <h2 data-reveal="lines" id="keep">
-                  <span className="n">06</span>Can You Keep Your Number, Phones and Phone System?
+                  <span className="n">06</span>What Happens to Your Number, Phones and Phone System?
                 </h2>
 
                 <h3>Your numbers</h3>
-                <p>In most cases, yes.</p>
                 <p>Moving a number to a new provider is called porting.</p>
+                <p>Whether a number can move depends on the number and your current carrier.</p>
                 <p>
-                  Main numbers, direct numbers, toll-free numbers and fax numbers can usually move, but each one has to be checked first, and timing depends on
-                  your current carrier.
+                  We check each main, direct, toll-free and fax number for eligibility before you switch. Timing also depends on your current carrier.
                 </p>
                 <p>The FCC advises against canceling your existing service before your new service is set up.</p>
                 <p>
@@ -835,7 +834,8 @@ export default function VoipLandlinePost() {
                 </p>
                 <p>We fill in the authorization from your bill and give you an expected date once the request is submitted.</p>
                 <p>
-                  See our <Link href="/number-porting">number porting page</Link> and our guide to <Link href="/blog/voip-number">VoIP numbers</Link>.
+                  See our <Link href="/number-porting">number porting page</Link> to check your numbers, or <Link href="/contact-us">contact us</Link>.
+                  Our guide to <Link href="/blog/voip-number">VoIP numbers</Link> has more.
                 </p>
 
                 <h3>Your phones</h3>
@@ -1013,7 +1013,7 @@ export default function VoipLandlinePost() {
                   <li className="step">
                     <div>
                       <b>Move your numbers.</b>
-                      <p>We submit the transfer and keep you updated until every number has moved.</p>
+                      <p>We submit the transfer for the numbers that can move and keep you updated until each one has moved.</p>
                     </div>
                   </li>
                   <li className="step">

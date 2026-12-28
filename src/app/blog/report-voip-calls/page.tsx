@@ -403,7 +403,7 @@ const faqs = [
 ];
 
 const related = [
-  { href: "/blog/voip-number", k: "Business VoIP", title: "What Is a VoIP Number? How It Works and Why Businesses Use One", body: "How VoIP numbers work, texting, costs and keeping your number when you switch." },
+  { href: "/blog/voip-number", k: "Business VoIP", title: "What Is a VoIP Number? How It Works and Why Businesses Use One", body: "How VoIP numbers work, texting, costs and number porting when you switch." },
   { href: "/blog/voip-services", k: "Business VoIP", title: "How to Pick VoIP Services That Fit Your Business", body: "What's included, what to check and how to compare quotes fairly." },
   { href: "/blog/real-cost-of-missed-business-calls", k: "Customer Experience", title: "The Real Cost of Missed Business Calls", body: "What unanswered calls cost a small business, and simple ways to fix it." },
   { href: "/blog/voip-caller", k: "Business VoIP", title: "What Is a VoIP Caller and How to Get Customers to Pick Up", body: "What \"VoIP caller\" on your screen means, and how to get your own calls answered." },

@@ -160,8 +160,8 @@ export default function UcaasPage() {
             app or the web phone.
           </>,
           <>
-            <strong>Your current phone numbers:</strong> in most cases, they can
-            move with you.
+            <strong>Your current phone numbers:</strong> a recent bill helps us
+            check which ones can move.
           </>,
           <>
             <strong>A list of your team:</strong> who needs a phone, who works

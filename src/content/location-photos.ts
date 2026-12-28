@@ -1,0 +1,169 @@
+// Every photo on the service-area pages (/locations, county and city pages) is
+// used once only, across all of those pages. This file hands them out:
+//
+// 1. Fixed photos (heroes, intros, closing banners, hub tiles) come from the
+//    location data and the table below. `checkFixed` throws at build time if
+//    any of them repeats.
+// 2. Industry cards then take their industry page's photo, but only the first
+//    page that shows that industry gets it; later cards show no photo.
+// 3. Nearby cards take the next unused photo from `pool`. When the pool runs
+//    out, the card shows an icon instead.
+//
+// To add photos (for example from Magnific), put them in public/images and add
+// them to `pool`, or set a specific one in `fixed`.
+
+import { getIndustryPage } from "./industry-pages";
+import { type City, type County, cities, counties } from "./locations";
+
+export type Photo = { src: string; alt: string };
+
+const p = (file: string, alt: string): Photo => ({ src: `/images/${file}.jpg`, alt });
+
+// Photos that aren't in the location data itself.
+export const fixed = {
+  hubTiles: {
+    "ventura-county": p("warehouse-supervisor-on-phone-with-checklist", "A warehouse supervisor taking a call between the aisles"),
+    "santa-barbara-county": p("hotel-receptionist-answering-guest-call", "A hotel receptionist answering a guest call"),
+    "los-angeles-county": p("pasadena-city-hall-wide", "Pasadena City Hall in Los Angeles County"),
+  } as Record<County["slug"], Photo>,
+  hubRows: {
+    "ventura-county": p("business-team-discussing-voip-plan", "A business team discussing their phone plan"),
+    "santa-barbara-county": p("hero-owner-with-coffee", "A business owner with a coffee at her shop"),
+    "los-angeles-county": p("ucaas-man-on-video-call-at-laptop", "A professional on a video call at his laptop"),
+  } as Record<County["slug"], Photo>,
+  hubCta: p("business-phone-woman-on-mobile-call-wide", "A business owner on a mobile call"),
+  countyHero: {
+    "ventura-county": [p("hero-business-owner-tablet", "A business owner checking orders on a tablet")],
+    "santa-barbara-county": [
+      p("host-taking-reservation-on-restaurant-phone", "A restaurant host taking a reservation by phone"),
+      p("florist-taking-phone-order-at-counter", "A florist taking a phone order at the counter"),
+    ],
+    "los-angeles-county": [
+      p("city-hall-clerk-on-phone-at-service-counter", "A clerk on the phone at a service counter"),
+      p("agency-director-on-desk-phone-in-studio", "An agency director on a desk phone in a studio"),
+      p("developer-on-headset-call-at-desk", "A developer on a headset call at his desk"),
+    ],
+  } as Record<County["slug"], Photo[]>,
+  countyBody: {
+    "ventura-county": p("hero-team-reviewing-tablet", "A team reviewing details on a tablet"),
+    "santa-barbara-county": p("about-cafe-owner-answering-business-call", "A cafe owner answering a business call"),
+    "los-angeles-county": p("ad-agency-team-reviewing-campaign-wide", "An agency team reviewing a campaign together"),
+  } as Record<County["slug"], Photo>,
+  /** Second photo for cities whose design shows two (collage hero or photo intro). */
+  citySecond: {
+    camarillo: p("network-cabling-technician-testing-cables", "A technician testing network cables during an install"),
+    "los-angeles": p("call-center-agent-smiling-on-customer-call", "An agent smiling on a customer call"),
+    "thousand-oaks": p("doctor-greeting-patients-clinic", "A doctor greeting patients at a clinic"),
+    "santa-maria": p("business-sms-restaurant-owner-texting", "A restaurant owner texting a customer"),
+  } as Record<string, Photo>,
+};
+
+// Photos for the nearby cards, in the order they're handed out.
+const pool = [
+  "accountant-on-desk-phone-reviewing-documents",
+  "mechanic-on-phone-at-repair-shop-computer",
+  "realtor-on-phone-outside-listed-home",
+  "studio-manager-on-phone-at-front-desk",
+  "site-foreman-on-phone-at-framing-job",
+  "startup-founder-on-phone-with-laptop",
+  "school-secretary-on-phone-at-front-office",
+  "church-administrator-answering-office-phone",
+  "food-bank-coordinator-on-phone",
+  "financial-advisor-on-call-reviewing-document",
+  "business-owner-mobile-call",
+  "business-owner-phone-call",
+  "bps-employee-answering-business-call",
+  "bps-team-checking-mobile-calls",
+  "bps-team-planning-call-flow",
+  "business-sms-phone-on-office-desk",
+  "business-sms-reply-from-laptop-and-phone",
+  "business-sms-woman-reading-customer-text",
+  "business-sms-woman-texting-outside-office",
+  "business-voip-man-on-desk-phone-office",
+  "copper-line-team-meeting",
+  "custom-software-team-planning-app-at-whiteboard",
+  "hosted-pbx-team-headset-calls",
+  "hosted-pbx-woman-on-headset-call-laptop",
+  "hw-business-desk-phone-office",
+  "hw-employee-headset-call",
+  "industries-workers-from-different-fields-smiling",
+  "network-security-lead-on-call-checking-network",
+  "office-employee-desk-phone-call",
+  "pots-business-owner-smiling-in-office",
+  "pots-managers-planning-multi-site-rollout-on-tablet",
+  "sip-trunking-man-on-call-at-desk",
+  "sip-trunking-team-reviewing-tablet-outside-office",
+  "ucaas-microsoft-teams-business-call-on-laptop",
+  "ucaas-woman-on-laptop-call-with-earphones",
+  "about-team-reviewing-network-server-room",
+  "ai-support-team-on-headset-calls",
+  "security-camera-technician-mounting-camera-outside-business",
+  "fitness-studio-group-class-wide",
+  "students-walking-school-hallway-wide",
+  "volunteer-sorting-donations-wide",
+  "church-sanctuary-pews-wide",
+  "network-security-engineer-inspecting-rack-wide",
+  "network-cabling-technician-organizing-rack-wide",
+  "security-camera-mounted-on-office-ceiling-wide",
+  "pots-shop-owner-smiling-wide",
+].map((f) => `/images/${f}.jpg`);
+
+// "-wide" files are a crop of the same photo, so they count as one.
+const key = (src: string) => src.replace(/-wide(\.jpg)$/, "$1");
+
+function fixedPhotos(): Photo[] {
+  const list: Photo[] = [
+    ...Object.values(fixed.hubTiles),
+    ...Object.values(fixed.hubRows),
+    fixed.hubCta,
+    ...Object.values(fixed.countyHero).flat(),
+    ...Object.values(fixed.countyBody),
+    ...Object.values(fixed.citySecond),
+    ...counties.map((c) => c.cta),
+    ...cities.flatMap((c) => [c.image, c.cta]),
+  ];
+  const seen = new Map<string, string>();
+  for (const ph of list) {
+    const k = key(ph.src);
+    if (seen.has(k)) throw new Error(`Location photo used twice: ${ph.src}`);
+    seen.set(k, ph.src);
+  }
+  return list;
+}
+
+type Plan = { industry: Map<string, Photo | null>; nearby: Map<string, string | null> };
+
+function buildPlan(): Plan {
+  const used = new Set(fixedPhotos().map((ph) => key(ph.src)));
+  const industry = new Map<string, Photo | null>();
+  const nearby = new Map<string, string | null>();
+
+  // Industry cards, in page order: counties, then cities.
+  const pages: { slug: string; industries: string[] }[] = [...counties, ...cities];
+  for (const page of pages) {
+    for (const ind of page.industries) {
+      const photo = getIndustryPage(ind)?.photo;
+      if (photo && !used.has(key(photo.src))) {
+        used.add(key(photo.src));
+        industry.set(`${page.slug}:${ind}`, photo);
+      } else industry.set(`${page.slug}:${ind}`, null);
+    }
+  }
+
+  // Nearby cards, in city order.
+  const free = pool.filter((src) => !used.has(key(src)));
+  for (const city of cities) {
+    for (const slug of city.nearby) {
+      const src = free.shift() ?? null;
+      if (src) used.add(key(src));
+      nearby.set(`${city.slug}:${slug}`, src);
+    }
+  }
+  return { industry, nearby };
+}
+
+let plan: Plan | undefined;
+const getPlan = () => (plan ??= buildPlan());
+
+export const industryPhoto = (page: string, industry: string) => getPlan().industry.get(`${page}:${industry}`) ?? null;
+export const nearbyPhoto = (city: City, place: string) => getPlan().nearby.get(`${city.slug}:${place}`) ?? null;

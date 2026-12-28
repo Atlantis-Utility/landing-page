@@ -97,7 +97,7 @@ export const government: IndustryPage = {
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment to keep on site.", href: "/hosted-voip-pbx" },
       { title: "SIP Trunking", body: `Keep the phone system you already own and connect it over the internet, ${planPhrase("SIP trunking")}.`, href: "/sip-trunking" },
       { title: "POTS Line Replacement", body: "Plan ahead for copper lines still running alarms, elevators and emergency phones.", href: "/pots-line-replacement" },
-      { title: "Number Porting", body: "In most cases, keep the numbers residents already know.", href: "/number-porting" },
+      { title: "Number Porting", body: "Check whether your current numbers can move to Atlantis.", href: "/number-porting" },
     ],
   },
   plans: {

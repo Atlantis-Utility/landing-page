@@ -3,14 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getIndustryPage, industryPath } from "@/content/industry-pages";
+import { industryPhoto } from "@/content/location-photos";
 import { type County, getCity, locationPath, placeName } from "@/content/locations";
 import { isLive } from "@/lib/pages";
 
 // Industry pages that fit the area, as photo cards. Only live pages show.
-export function IndustryCards({ slugs, place, tone = "light" }: { slugs: string[]; place: string; tone?: "light" | "sand" }) {
+// Each photo appears once across the location pages, so later cards may have none.
+export function IndustryCards({ page, slugs, place, tone = "light" }: { page: string; slugs: string[]; place: string; tone?: "light" | "sand" }) {
   const pages = slugs
     .map(getIndustryPage)
-    .filter((p): p is NonNullable<typeof p> => !!p && !!p.photo && isLive(industryPath(p)));
+    .filter((p): p is NonNullable<typeof p> => !!p && isLive(industryPath(p)));
   if (pages.length === 0) return null;
   return (
     <section aria-labelledby="industries-title" className={`py-20 lg:py-28 ${tone === "sand" ? "bg-sand" : ""}`}>
@@ -28,22 +30,30 @@ export function IndustryCards({ slugs, place, tone = "light" }: { slugs: string[
           </Link>
         </div>
         <ul data-reveal="fade" className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
-          {pages.slice(0, 4).map((p) => (
+          {pages.slice(0, 4).map((p) => {
+            const photo = industryPhoto(page, p.slug);
+            return (
             <li key={p.slug}>
               <Link
                 href={industryPath(p)}
                 className="group flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-line-light bg-card transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_24px_40px_-28px_rgb(0_0_0/0.35)] motion-reduce:hover:translate-y-0"
               >
+                {photo ? (
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <Image
-                    src={p.photo!.src}
-                    alt={p.photo!.alt}
+                    src={photo.src}
+                    alt={photo.alt}
                     fill
                     unoptimized
                     sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
                   />
                 </div>
+                ) : (
+                  <div className="flex aspect-[4/3] items-end bg-brand-gradient p-6 text-paper">
+                    <Storefront size={40} weight="light" aria-hidden />
+                  </div>
+                )}
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="flex items-start justify-between gap-3 font-display text-title-sm font-bold">
                     {p.name}
@@ -53,7 +63,8 @@ export function IndustryCards({ slugs, place, tone = "light" }: { slugs: string[
                 </div>
               </Link>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </div>
     </section>

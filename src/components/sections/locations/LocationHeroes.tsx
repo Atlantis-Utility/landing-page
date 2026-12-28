@@ -5,7 +5,8 @@ import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { HeroGlow } from "@/components/ui/HeroGlow";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { type City, type County, getCity, listJoin, locationPath, nearbyPhotos, placeName } from "@/content/locations";
+import { nearbyPhoto } from "@/content/location-photos";
+import { type City, type County, getCity, listJoin, locationPath, placeName } from "@/content/locations";
 
 // Hero designs for the service-area pages. Each city has a `layout` (0-4) and
 // each county its own hero, so pages next to each other don't look alike.
@@ -267,7 +268,6 @@ export function LocalIntroPhoto({ city, image, codes }: { city: City; image: Cit
 
 // Nearby places as cards: places with a page link to it.
 export function NearbyCards({ city, tone = "light", children }: { city: City; tone?: "light" | "sand"; children?: ReactNode }) {
-  const photos = nearbyPhotos(city.slug, city.nearby);
   return (
     <section aria-labelledby="nearby-title" className={`py-20 lg:py-28 ${tone === "sand" ? "bg-sand" : ""}`}>
       <div className="container-page">
@@ -283,11 +283,18 @@ export function NearbyCards({ city, tone = "light", children }: { city: City; to
         <ul data-reveal="fade" className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
           {city.nearby.map((slug) => {
             const page = getCity(slug);
+            const photo = nearbyPhoto(city, slug);
             const inner = (
               <>
-                <span className="relative size-16 shrink-0 overflow-hidden rounded-full ring-2 ring-paper shadow-[0_8px_20px_-10px_rgb(0_0_0/0.5)]">
-                  <Image src={photos[slug]} alt="" fill sizes="64px" className="object-cover" />
-                </span>
+                {photo ? (
+                  <span className="relative size-16 shrink-0 overflow-hidden rounded-full ring-2 ring-paper shadow-[0_8px_20px_-10px_rgb(0_0_0/0.5)]">
+                    <Image src={photo} alt="" fill sizes="64px" className="object-cover" />
+                  </span>
+                ) : (
+                  <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand-strong">
+                    <MapPin size={24} weight={page ? "fill" : "bold"} aria-hidden />
+                  </span>
+                )}
                 <span className="min-w-0 flex-1">
                   <span className="block font-display text-title-sm font-bold">{placeName(slug)}</span>
                   <span className="block text-small text-ink/60">{page ? "Business phone systems" : "Served on-site"}</span>

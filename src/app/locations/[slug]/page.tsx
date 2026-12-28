@@ -27,6 +27,7 @@ import {
 } from "@/components/sections/locations/LocationHeroes";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { type Faq, faqText } from "@/content/faq";
+import { fixed } from "@/content/location-photos";
 import {
   type City,
   type County,
@@ -201,7 +202,7 @@ function CityPage({ city }: { city: City }) {
         ]}
       />
     ) : layout === 2 ? (
-      <CollageHero copy={copy} eyebrow={eyebrow} main={city.image} second={county.image} tag={city.knownFor[0]} />
+      <CollageHero copy={copy} eyebrow={eyebrow} main={city.image} second={fixed.citySecond[city.slug]} tag={city.knownFor[0]} />
     ) : layout === 3 ? (
       <PanoramaHero copy={copy} eyebrow={eyebrow} image={city.image} districts={city.districts} />
     ) : layout === 4 ? (
@@ -238,14 +239,14 @@ function CityPage({ city }: { city: City }) {
       </div>
     </section>
   );
-  const introPhoto = <LocalIntroPhoto city={city} image={layout === 4 ? city.image : county.image} codes={codes} />;
+  const introPhoto = <LocalIntroPhoto city={city} image={layout === 4 ? city.image : fixed.citySecond[city.slug]} codes={codes} />;
   const other = <OtherAreas currentCity={city.slug} county={county} />;
 
   const body =
     layout === 1 ? (
       <>
         {introText}
-        <IndustryCards slugs={city.industries} place={city.name} tone="sand" />
+        <IndustryCards page={city.slug} slugs={city.industries} place={city.name} tone="sand" />
         <LocationNeeds city={city} variant={1} />
         <LocationSteps place={city.name} />
         <LocationOfferings place={city.name} />
@@ -256,7 +257,7 @@ function CityPage({ city }: { city: City }) {
         <LocationStats city={city} />
         <LocationNeeds city={city} variant={2} />
         {introText}
-        <IndustryCards slugs={city.industries} place={city.name} tone="sand" />
+        <IndustryCards page={city.slug} slugs={city.industries} place={city.name} tone="sand" />
         <LocationOfferings place={city.name} />
         <NearbyCards city={city}>{other}</NearbyCards>
         <LocationSteps place={city.name} />
@@ -266,7 +267,7 @@ function CityPage({ city }: { city: City }) {
         {introPhoto}
         <LocationNeeds city={city} variant={0} />
         <LocationOfferings place={city.name} />
-        <IndustryCards slugs={city.industries} place={city.name} />
+        <IndustryCards page={city.slug} slugs={city.industries} place={city.name} />
         <LocationSteps place={city.name} />
         <NearbyCards city={city} tone="sand">{other}</NearbyCards>
       </>
@@ -274,7 +275,7 @@ function CityPage({ city }: { city: City }) {
       <>
         {introPhoto}
         <LocationNeeds city={city} variant={2} />
-        <IndustryCards slugs={city.industries} place={city.name} tone="sand" />
+        <IndustryCards page={city.slug} slugs={city.industries} place={city.name} tone="sand" />
         <LocationSteps place={city.name} />
         <LocationOfferings place={city.name} />
         <NearbyCards city={city}>{other}</NearbyCards>
@@ -284,7 +285,7 @@ function CityPage({ city }: { city: City }) {
         <LocationStats city={city} />
         {introText}
         <LocationNeeds city={city} />
-        <IndustryCards slugs={city.industries} place={city.name} tone="sand" />
+        <IndustryCards page={city.slug} slugs={city.industries} place={city.name} tone="sand" />
         <LocationOfferings place={city.name} />
         <LocationSteps place={city.name} />
         <NearbyCards city={city}>{other}</NearbyCards>
@@ -339,13 +340,6 @@ function CityPage({ city }: { city: City }) {
   );
 }
 
-// A second photo for the county page body, so it doesn't repeat the hero.
-const landscapeImage: Record<County["slug"], { src: string; alt: string }> = {
-  "ventura-county": { src: "/images/tech-team-open-office-wide.jpg", alt: "A team working in an open office" },
-  "santa-barbara-county": { src: "/images/startup-team-coworking-space-wide.jpg", alt: "A small team working in a coworking space" },
-  "los-angeles-county": { src: "/images/ad-agency-team-reviewing-campaign-wide.jpg", alt: "An agency team reviewing a campaign together" },
-};
-
 function CountyPage({ county }: { county: County }) {
   const path = locationPath(county.slug);
   const { title, description } = countyText(county);
@@ -382,7 +376,7 @@ function CountyPage({ county }: { county: County }) {
       {county.slug === "ventura-county" ? (
         <PhotoHero
           copy={countyCopy}
-          image={county.image}
+          image={fixed.countyHero[county.slug][0]}
           eyebrow="Ventura County, California"
           facts={[
             { label: "Our office", text: "Based in Ventura, with technicians across the county." },
@@ -394,15 +388,15 @@ function CountyPage({ county }: { county: County }) {
         <CollageHero
           copy={countyCopy}
           eyebrow="Santa Barbara County, California"
-          main={county.image}
-          second={(getCity("santa-barbara") ?? cities[0]).image}
+          main={fixed.countyHero[county.slug][0]}
+          second={fixed.countyHero[county.slug][1]}
           tag="From Carpinteria to Santa Maria"
         />
       ) : (
         <MosaicHero
           copy={countyCopy}
           eyebrow={`${county.name}, California`}
-          images={[county.image, (getCity("los-angeles") ?? cities[0]).image, (getCity("malibu") ?? cities[0]).image]}
+          images={fixed.countyHero[county.slug]}
         />
       )}
       <CountyFacts county={county} places={places.length} />
@@ -420,7 +414,7 @@ function CountyPage({ county }: { county: County }) {
             </div>
           </div>
           <div data-reveal="wipe" className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem]">
-            <Image src={landscapeImage[county.slug].src} alt={landscapeImage[county.slug].alt} fill unoptimized sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            <Image src={fixed.countyBody[county.slug].src} alt={fixed.countyBody[county.slug].alt} fill unoptimized sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-transparent" />
             <div className="absolute inset-x-5 bottom-5 rounded-[1rem] bg-card/95 p-5 backdrop-blur-sm">
               <p className="font-display text-small font-bold uppercase tracking-[0.08em] text-brand-strong">Local numbers</p>
@@ -432,7 +426,7 @@ function CountyPage({ county }: { county: County }) {
       </section>
 
       <RegionGrid county={county} />
-      <IndustryCards slugs={county.industries} place={county.name} />
+      <IndustryCards page={county.slug} slugs={county.industries} place={county.name} />
       <LocationServices place={county.name} />
 
       <section aria-label="More service areas" className="pb-4">

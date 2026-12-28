@@ -14,7 +14,7 @@ export const comparison = [
   },
   { topic: "Your phone system", before: "Stays on site", after: "Stays on site" },
   { topic: "Adding call capacity", before: "Often a new line order", after: "Adjusted on the service side" },
-  { topic: "Your phone numbers", before: "Tied to the line", after: "Can move over in most cases" },
+  { topic: "Your phone numbers", before: "Tied to the line", after: "Checked for porting before you switch" },
   { topic: "Multiple locations", before: "Separate lines per site", after: "Planned together on one service" },
   {
     topic: "If your internet goes down",
@@ -62,8 +62,8 @@ export const benefits = [
     body: "Plan your switch from copper lines before your carrier sets the deadline for you.",
   },
   {
-    title: "Keep the numbers customers know",
-    body: "In most cases, your main line and direct numbers can move with you.",
+    title: "Check your numbers first",
+    body: "We check whether your main line and direct numbers can move before you switch.",
   },
   { title: "No retraining", body: "Your team keeps the same phones, extensions and call handling they use today." },
   { title: "Room to grow", body: "Add call capacity and locations without ordering new phone lines." },
@@ -154,7 +154,7 @@ export const sipFaqs: Faq[] = [
   },
   {
     question: "Can I keep my current business phone numbers?",
-    answer: "In most cases, yes. We’ll look into it for you before you switch.",
+    answer: "It depends on the number and your current carrier. We check each number before you switch and tell you which ones can move.",
     link: { href: "/number-porting", label: "Learn about number porting" },
   },
   {

@@ -93,7 +93,7 @@ const miniBoard: {
 const cards: { title: string; body: string; link: { label: string; href: string }; art: ReactNode }[] = [
   {
     title: "A new number or your existing one",
-    body: "Choose a new local number or port your current one. Registration and first campaign review included.",
+    body: "Choose a new local number or, if it’s eligible, port your current one. Registration and first campaign review included.",
     link: { label: "About number porting", href: "/number-porting" },
     art: (
       <Frame>

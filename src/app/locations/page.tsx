@@ -11,6 +11,7 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { HeroGlow } from "@/components/ui/HeroGlow";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { type Faq, faqText } from "@/content/faq";
+import { fixed } from "@/content/location-photos";
 import { cities, counties, listJoin, locationPath, locationsPath } from "@/content/locations";
 import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { business } from "@/lib/site";
@@ -102,7 +103,7 @@ export default function LocationsPage() {
                   href={locationPath(c.slug)}
                   className={`group relative overflow-hidden rounded-[1.25rem] ${i === 0 ? "col-span-2" : ""}`}
                 >
-                  <Image src={c.image.src} alt={c.image.alt} fill preload={i === 0} loading={i === 0 ? undefined : "eager"} sizes={i === 0 ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 1024px) 28vw, 50vw"} className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <Image src={fixed.hubTiles[c.slug].src} alt={fixed.hubTiles[c.slug].alt} fill preload={i === 0} loading={i === 0 ? undefined : "eager"} sizes={i === 0 ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 1024px) 28vw, 50vw"} className="object-cover transition-transform duration-500 group-hover:scale-105" />
                   <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/80 via-night/10 to-transparent" />
                   <span className="absolute inset-x-4 bottom-4 font-display text-title-sm font-bold text-on-dark">{c.name}</span>
                 </Link>
@@ -148,7 +149,7 @@ export default function LocationsPage() {
                   className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16"
                 >
                   <div className={`relative aspect-[3/2] overflow-hidden rounded-[1.5rem] ${i % 2 ? "lg:order-2" : ""}`}>
-                    <Image src={(pages[0] ?? c).image.src} alt={(pages[0] ?? c).image.alt} fill unoptimized sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+                    <Image src={fixed.hubRows[c.slug].src} alt={fixed.hubRows[c.slug].alt} fill unoptimized sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
                     <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/60 to-transparent" />
                     <p className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-card/95 px-4 py-2 text-small font-bold text-ink">
                       <MapPin size={16} weight="fill" aria-hidden className="text-brand" />
@@ -229,7 +230,8 @@ export default function LocationsPage() {
 
       <ClosingCta
         eyebrow="Local business phone service"
-        image="/images/business-phone-woman-on-mobile-call-wide.jpg"
+        image={fixed.hubCta.src}
+        imageAlt={fixed.hubCta.alt}
         title={
           <>
             Talk to our team about <span className="font-bold">your business phones.</span>

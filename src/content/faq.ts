@@ -82,11 +82,11 @@ const downtime: Faq = {
 const keepNumbers: Faq = {
   question: "Can I keep my existing phone numbers?",
   answer:
-    "In most cases, yes. We handle the number transfer process for you, so your customers can continue dialing the same numbers they already know.",
+    "It depends on the number and your current carrier. We check each number before you switch. For the numbers that can move, we handle the transfer for you.",
   more: [
     {
       type: "p",
-      text: "This can include your main line, toll-free and fax numbers. We recommend keeping your current service active until the transfer is complete, and we’ll coordinate the transfer date with you.",
+      text: "We check your main line, toll-free and fax numbers. We recommend keeping your current service active until the transfer is complete, and we’ll coordinate the transfer date with you.",
     },
   ],
   link: { href: "/number-porting", label: "Learn about number transfers" },

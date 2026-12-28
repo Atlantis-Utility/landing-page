@@ -290,8 +290,8 @@ const faqs = [
   {
     q: "Can I keep my phone numbers when I replace my PBX?",
     a: [
-      "In most cases, yes.",
-      "Numbers can usually be moved to a new provider, a process called porting.",
+      "It depends on the number and your current carrier.",
+      "Moving a number to a new provider is called porting, and not every number is eligible.",
       "A good provider checks eligibility before the switch and moves the numbers on an agreed date.",
     ],
   },
@@ -965,7 +965,7 @@ export default function PbxPhoneSystemPost() {
                   <li className="step">
                     <div>
                       <b>Check your numbers can move.</b>
-                      <p>In most cases you can keep your numbers.</p>
+                      <p>Whether a number can move depends on the number and your current carrier.</p>
                       <p>
                         Confirm eligibility and account details before you commit, and see our <Link href="/number-porting">number porting</Link> page for
                         how it works.

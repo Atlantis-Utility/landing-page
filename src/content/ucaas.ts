@@ -110,7 +110,7 @@ export const ucaasFaqs: Faq[] = [
   },
   {
     question: "Can I keep my current business phone number?",
-    answer: "In most cases, yes. We’ll look into it for you before you switch.",
+    answer: "It depends on the number and your current carrier. We check each number before you switch and tell you which ones can move.",
     link: { href: "/number-porting", label: "Learn about number porting" },
   },
   {

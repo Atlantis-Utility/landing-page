@@ -97,7 +97,7 @@ export const education: IndustryPage = {
       { title: "Hosted VoIP PBX", body: "A complete phone system in the cloud, with no PBX equipment to keep on site.", href: "/hosted-voip-pbx" },
       { title: "Business Phones", body: "Desk and cordless phones for the front office, classrooms and staff on the move.", href: "/products" },
       { title: "POTS Line Replacement", body: "Plan ahead for copper lines still running fire alarms, elevators and fax machines.", href: "/pots-line-replacement" },
-      { title: "Number Porting", body: "In most cases, keep the numbers families already know.", href: "/number-porting" },
+      { title: "Number Porting", body: "Check whether your current numbers can move to Atlantis.", href: "/number-porting" },
     ],
   },
   plans: {

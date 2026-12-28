@@ -21,8 +21,6 @@ export type County = {
   regions: { name: string; blurb: string; places: string[] }[];
   /** Industry page slugs that fit the county's business mix. */
   industries: string[];
-  /** Wide photo for the county page. */
-  image: { src: string; alt: string };
   /** Photo behind the closing call to action; different on every page. */
   cta: { src: string; alt: string };
 };
@@ -81,7 +79,6 @@ export const counties: County[] = [
       { name: "Santa Clara River Valley", blurb: "Agriculture, packing houses and small towns.", places: ["santa-paula", "fillmore", "piru"] },
     ],
     industries: ["manufacturing-warehousing", "healthcare", "professional-services", "construction", "restaurants", "retail"],
-    image: { src: "/images/warehouse-supervisor-on-phone-with-checklist.jpg", alt: "A warehouse supervisor taking a call between the aisles, typical of Ventura County logistics" },
     cta: { src: "/images/number-porting-woman-on-desk-phone-wide.jpg", alt: "A business owner talking on her desk phone" },
   },
   {
@@ -103,7 +100,6 @@ export const counties: County[] = [
       { name: "Cuyama Valley", blurb: "Farming communities in the county’s far northeast.", places: ["new-cuyama", "cuyama"] },
     ],
     industries: ["hospitality", "restaurants", "tech-companies", "healthcare", "real-estate", "manufacturing-warehousing"],
-    image: { src: "/images/hotel-receptionist-answering-guest-call.jpg", alt: "A hotel receptionist answering a guest call, typical of Santa Barbara County hospitality" },
     cta: { src: "/images/hosted-pbx-agent-on-headset-call-wide.jpg", alt: "A team member answering a call on a headset" },
   },
   {
@@ -126,7 +122,6 @@ export const counties: County[] = [
       { name: "Santa Clarita and Antelope Valley", blurb: "Growing business parks and aerospace.", places: ["santa-clarita", "lancaster", "palmdale"] },
     ],
     industries: ["professional-services", "healthcare", "tech-companies", "restaurants", "retail", "real-estate"],
-    image: { src: "/images/pasadena-city-hall-wide.jpg", alt: "Pasadena City Hall in Los Angeles County" },
     cta: { src: "/images/ucaas-video-meeting-on-laptop-wide.jpg", alt: "A colleague joining a video meeting on a laptop" },
   },
 ];
@@ -264,7 +259,7 @@ export const cities: City[] = [
     profile:
       "Santa Barbara’s busy seasons bring call spikes for hotels, restaurants and shops. Queues, texting and after-hours routing help guests and clients reach someone, even when the front desk is busy.",
     layout: 1,
-    cta: { src: "/images/restaurant-dining-room-guests-wide.jpg", alt: "Guests dining at a busy local restaurant" },
+    cta: { src: "/images/about-team-smiling-in-office-meeting.jpg", alt: "A team smiling together in an office meeting" },
   },
   {
     slug: "santa-maria",
@@ -451,43 +446,3 @@ export const locationPages = [
 // "805" -> "805", ["213","323"] -> "213 and 323", three or more -> "213, 323 and 310".
 export const listJoin = (items: string[]) =>
   items.length <= 1 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
-
-// Round photos for the "Nearby" cards. A place with its own photo here uses it;
-// a place with a page uses its page photo; anything else gets a photo from the
-// pool below. To use a specific photo for a place, add it to `placePhotos`
-// (file in public/images/locations/, keyed by place slug).
-export const placePhotos: Record<string, string> = {};
-
-const photoPool = [
-  "/images/business-owner-mobile-call.jpg",
-  "/images/florist-taking-phone-order-at-counter.jpg",
-  "/images/realtor-on-phone-outside-listed-home.jpg",
-  "/images/mechanic-on-phone-at-repair-shop-computer.jpg",
-  "/images/host-taking-reservation-on-restaurant-phone.jpg",
-  "/images/studio-manager-on-phone-at-front-desk.jpg",
-  "/images/accountant-on-desk-phone-reviewing-documents.jpg",
-  "/images/site-foreman-on-phone-at-framing-job.jpg",
-  "/images/doctor-greeting-patients-clinic.jpg",
-  "/images/startup-founder-on-phone-with-laptop.jpg",
-  "/images/warehouse-supervisor-on-phone-with-checklist.jpg",
-  "/images/hotel-receptionist-answering-guest-call.jpg",
-];
-
-const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-
-/** A photo for each nearby place, with no repeats within one list. */
-export function nearbyPhotos(owner: string, slugs: string[]): Record<string, string> {
-  const out: Record<string, string> = {};
-  const used = new Set<string>();
-  let n = hash(owner);
-  for (const slug of slugs) {
-    let src = placePhotos[slug] ?? cities.find((c) => c.slug === slug)?.image.src;
-    if (!src || used.has(src)) {
-      do src = photoPool[n++ % photoPool.length];
-      while (used.has(src) && used.size < photoPool.length);
-    }
-    used.add(src);
-    out[slug] = src;
-  }
-  return out;
-}

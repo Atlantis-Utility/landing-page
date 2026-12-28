@@ -81,7 +81,7 @@ const faqs = [
   { q: "How does a VoIP phone work?", a: "It turns your voice into digital data and sends it over your internet connection to your phone service. The service connects the call, and the other end turns the data back into sound almost instantly." },
   { q: "Does VoIP require a special phone?", a: "No. You can use a desk IP phone, an app on a device you already own, or a basic phone with an adapter. Most businesses use a mix, depending on how each person works." },
   { q: "Can I use my existing phone with VoIP?", a: "Basic analog phones and fax machines usually can, through an adapter. Digital phones from older office systems usually can't, because they only work with their own system." },
-  { q: "Can I keep my business phone number with VoIP?", a: "In most cases, yes. Your number can be ported to your new provider. Just keep your old service running until the number has moved and your new phones are tested." },
+  { q: "Can I keep my business phone number with VoIP?", a: "It depends on the number and your current carrier. If it's eligible, your number can be ported to your new provider. Just keep your old service running until the number has moved and your new phones are tested." },
   { q: "Do VoIP phones work during a power outage?", a: "Not without power. A battery backup on your network equipment keeps desk phones running through short outages, and calls can forward to cell phones during longer ones." },
   { q: "Can I use my VoIP phone at home?", a: "Yes. Plug your desk IP phone in at home, or use the app on your laptop or cell. Calls still come in on your business number. Just make sure your 911 location is updated to your home address." },
 ];
@@ -219,7 +219,7 @@ export default function VoipPhonePost() {
                     It signs in to a phone service, a bit like you sign in to your email, so it doesn&apos;t care where it is.{" "}
                     <strong>Your number follows your people instead of sitting on a desk.</strong>
                   </p>
-                  <p>In most cases you keep your number. Just keep the old service running until it has moved.</p>
+                  <p>Whether your number can move depends on the number and your carrier. If it can, keep the old service running until it has moved.</p>
                 </div>
 
                 {/* 01 */}
@@ -601,18 +601,18 @@ export default function VoipPhonePost() {
                   <span className="n">07</span>Can I Keep My Phone Number With VoIP?
                 </h2>
                 <p className="answer">
-                  <strong>In most cases, yes.</strong> It&apos;s usually the first thing business owners ask us.
+                  <strong>It depends on the number and your current carrier.</strong> It&apos;s usually the first thing business owners ask us.
                 </p>
                 <p>
                   Moving your number from one provider to another is called porting. The <Ext href={fcc.porting}>FCC is clear about it</Ext>: if you&apos;re
                   &ldquo;switching service providers and remaining in the same geographic area, you can keep your existing phone number.&rdquo; That&apos;s true
                   whether you&apos;re moving between landline, internet or wireless providers.
                 </p>
-                <p>So the number on your trucks, your website, your Google Business Profile and twenty years of business cards? It stays put.</p>
+                <p>Each number still has to be checked first. If yours is eligible, the number on your trucks, your website, your Google Business Profile and business cards stays put.</p>
                 <p>
                   Your VoIP phone number can also grow with you. Add a local number for a new city you&apos;re moving into, a toll-free line, or direct numbers
                   for your key people. They all ring into the same system. Our <Link href="/number-porting">number porting</Link> page explains how the move
-                  works.
+                  works, or you can <Link href="/contact-us">contact us</Link> to check your numbers.
                 </p>
 
                 <div className="warn" role="note">

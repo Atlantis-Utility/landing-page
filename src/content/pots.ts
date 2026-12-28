@@ -68,7 +68,7 @@ export const steps: { title: string; body: string }[] = [
   },
   {
     title: "Test, then cancel copper",
-    body: "Plug in each device and test it with your alarm company or elevator contractor. Your numbers move over, and copper is cancelled only once everything works.",
+    body: "Plug in each device and test it with your alarm company or elevator contractor. Numbers that can move are transferred, and copper is cancelled only once everything works.",
   },
 ];
 
@@ -78,8 +78,8 @@ export const benefits: { title: string; body: string }[] = [
     body: "Most alarms, entry systems and fax machines keep working as they are, connected through an adapter.",
   },
   {
-    title: "Keep your numbers",
-    body: "In most cases, the numbers on your main, fax and alarm lines move with you.",
+    title: "Check your numbers",
+    body: "We check whether the numbers on your main, fax and alarm lines can move before you switch.",
   },
   {
     title: "One provider, one bill",
@@ -127,7 +127,7 @@ export const potsFaqs: Faq[] = [
   },
   {
     question: "Can we keep the same phone numbers?",
-    answer: "In most cases, yes. We’ll look into each number for you before you switch.",
+    answer: "It depends on the number and your current carrier. We check each number before you switch and tell you which ones can move.",
     link: { href: "/number-porting", label: "Learn about number porting" },
   },
   {

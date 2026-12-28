@@ -208,7 +208,7 @@ const posts: Post[] = [
       { type: "h2", text: "Number transfer" },
       {
         type: "p",
-        text: "Your existing numbers are transferred to our service, and we coordinate the transfer date with you. We recommend keeping your current service active until the transfer is complete.",
+        text: "We check which of your existing numbers can move, then coordinate the transfer date with you. We recommend keeping your current service active until the transfer is complete.",
       },
       { type: "h2", text: "Testing and training" },
       {
@@ -369,8 +369,8 @@ const posts: Post[] = [
     title: "What Is a VoIP Number? How It Works and Why Businesses Use One",
     seoTitle: "What Is a VoIP Number? Uses, Examples and Costs",
     metaDescription:
-      "What is a VoIP number? How it works, what businesses use one for, texting, costs, and how to keep your current number when you switch providers.",
-    summary: "How VoIP numbers work, what businesses use them for, texting, costs, and how to keep your number when you switch.",
+      "What is a VoIP number? How it works, what businesses use one for, texting, costs, and and how to check whether your number can move when you switch providers.",
+    summary: "How VoIP numbers work, what businesses use them for, texting, costs, and how number porting works when you switch.",
     category: "Business VoIP",
     date: "2026-12-14",
     image: "/images/blog/voip-number-one-number-rings-every-device.jpg",

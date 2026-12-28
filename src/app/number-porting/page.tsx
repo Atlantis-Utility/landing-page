@@ -17,9 +17,9 @@ import { site } from "@/lib/site";
 import { ogImage } from "@/lib/seo";
 
 const path = "/number-porting";
-const title = "Business Number Porting | Keep Your Numbers | Atlantis";
+const title = "Business Number Porting | Move Your Numbers to Atlantis";
 const description =
-  "Keep your business phone numbers when you switch. Atlantis handles the transfer, ships your phones ready to plug in, and coordinates the date with you.";
+  "Find out whether your business phone numbers can move to Atlantis. We check each number first, handle the transfer and coordinate the date with you.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -55,12 +55,12 @@ export default function NumberPortingPage() {
       <PageHero
         title={
           <>
-            Switch Your Phone System,{" "}
+            Move Your Business Numbers{" "}
             <br className="max-sm:hidden" />
-            <span className="font-bold">Keep Your Business Numbers</span>
+            <span className="font-bold">to Atlantis</span>
           </>
         }
-        body="Your customers already know your number. We move your main line, direct numbers, toll-free and fax numbers to Atlantis, and coordinate the transfer date with you, so calls keep reaching your team."
+        body="Whether a number can move depends on the number and your current carrier. We check each one first. Then we move the eligible main, direct, toll-free and fax numbers to Atlantis and coordinate the transfer date with you."
         primary={{ label: "Start My Number Transfer", href: "/contact-us" }}
         secondary={{ label: "See How It Works", href: "#how-it-works" }}
       />
@@ -73,13 +73,14 @@ export default function NumberPortingPage() {
               Same number. <span className="font-bold">New phone system.</span>
             </SectionHeading>
             <p data-reveal="fade" className="mt-4 max-w-[34rem] text-body">
-              Number porting moves your phone numbers from your current provider to Atlantis. The number stays the
-              same; only the company carrying your calls changes. We handle the paperwork and keep you updated until
-              every number has moved.
+              Number porting moves your phone numbers from your current provider to Atlantis. When a number ports,
+              it stays the same; only the company carrying your calls changes. Not every number can move, so we
+              check each one for eligibility before we submit anything. Then we handle the paperwork and keep you
+              updated.
             </p>
             <p data-reveal="fade" className="mt-4 max-w-[34rem] text-body">
-              No new numbers to print on signs, cards or your website, and your listings, reviews and ads keep
-              pointing to the right place. Number transfer is included on every plan.
+              Numbers that port don’t need reprinting on signs, cards or your website. If a number can’t move,
+              we’ll tell you before you switch. Number transfer is included on every plan.
             </p>
             <ButtonLink href="/pricing" variant="outline-brand" data-reveal="fade" className="mt-8 w-full sm:w-auto sm:px-9">
               See Plans and Pricing

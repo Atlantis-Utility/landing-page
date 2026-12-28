@@ -157,7 +157,7 @@ const terms: { term: string; means: string; matters: string }[] = [
   {
     term: "SIP phone number",
     means: "A regular phone number your callers dial. Your extensions are the short internal numbers behind it",
-    matters: "When you keep your numbers during a switch",
+    matters: "When you move your numbers to a new provider",
   },
   {
     term: "SIP phone system",

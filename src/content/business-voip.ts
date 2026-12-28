@@ -64,8 +64,8 @@ export const benefits: { title: string; body: string }[] = [
     body: "Ring groups, business hours routing and call forwarding move each call to someone who can take it.",
   },
   {
-    title: "Keep the number customers know",
-    body: "In most cases, you can bring your current business number with you when you switch.",
+    title: "Check your current number",
+    body: "We check whether your current business number can move to Atlantis before you switch.",
   },
   {
     title: "Make changes yourself",
@@ -106,7 +106,7 @@ export const voipFaqs: Faq[] = [
   },
   {
     question: "Can I keep my current business phone number?",
-    answer: "In most cases, yes. We’ll look into it for you before you switch.",
+    answer: "It depends on the number and your current carrier. We check each number before you switch and tell you which ones can move.",
     link: { href: "/number-porting", label: "Learn about number porting" },
   },
   {

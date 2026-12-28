@@ -118,8 +118,8 @@ export default function BusinessVoipPage() {
             helps you choose.
           </>,
           <>
-            <strong>Your current phone numbers:</strong> in most cases, they can
-            move with you.
+            <strong>Your current phone numbers:</strong> a recent bill helps us
+            check which ones can move.
           </>,
           <>
             <strong>A backup plan:</strong> choose where calls go if your power
