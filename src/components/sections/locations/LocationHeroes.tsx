@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { HeroGlow } from "@/components/ui/HeroGlow";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { type City, type County, getCity, listJoin, locationPath, placeName } from "@/content/locations";
+import { type City, type County, getCity, listJoin, locationPath, nearbyPhotos, placeName } from "@/content/locations";
 
 // Hero designs for the service-area pages. Each city has a `layout` (0-4) and
 // each county its own hero, so pages next to each other don't look alike.
@@ -88,7 +88,7 @@ export function CollageHero({ copy, eyebrow, main, second, tag }: { copy: HeroCo
             </div>
             <div className="absolute bottom-0 left-0 w-[46%] overflow-hidden rounded-[1.25rem] border-4 border-night shadow-[0_30px_60px_-30px_rgb(0_0_0/0.9)]">
               <div className="relative aspect-square">
-                <Image src={second.src} alt={second.alt} fill sizes="20vw" className="object-cover" />
+                <Image src={second.src} alt={second.alt} fill sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover" />
               </div>
             </div>
             <span className="absolute top-5 right-5 rounded-full bg-brand-gradient px-4 py-2 font-display text-small font-bold text-paper shadow-lg">
@@ -211,10 +211,10 @@ export function MosaicHero({ copy, eyebrow, images }: { copy: HeroCopy; eyebrow:
             </p>
             <Buttons secondary={copy.secondary} />
           </div>
-          <div data-intro className="grid h-[22rem] grid-cols-2 grid-rows-2 gap-3 sm:h-[28rem] lg:h-[30rem]">
+          <div data-intro className="grid h-[26rem] grid-cols-2 grid-rows-[1.35fr_1fr] gap-3 sm:h-[32rem] lg:h-[34rem]">
             {[a, b, c].map((img, i) => (
-              <div key={img.src} className={`relative overflow-hidden rounded-[1.25rem] ${i === 0 ? "row-span-2" : ""}`}>
-                <Image src={img.src} alt={img.alt} fill preload={i === 0} sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
+              <div key={img.src} className={`relative overflow-hidden rounded-[1.25rem] ${i === 0 ? "col-span-2" : ""}`}>
+                <Image src={img.src} alt={img.alt} fill preload={i === 0} loading={i === 0 ? undefined : "eager"} sizes={i === 0 ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 1024px) 28vw, 50vw"} className="object-cover" />
               </div>
             ))}
           </div>
@@ -246,7 +246,7 @@ export function LocalIntroPhoto({ city, image, codes }: { city: City; image: Cit
           <div data-reveal="fade" className="mt-6 space-y-5 text-body text-ink/80">
             <p>{city.intro}</p>
             <p>{city.profile}</p>
-            <p>Keep your current {codes} number, or add new local numbers for {city.name}.</p>
+            <p>We can set up new local {codes} numbers for {city.name}, or check whether your current number can be transferred.</p>
           </div>
           <p data-reveal="fade" className="mt-8 font-display text-small font-bold uppercase tracking-[0.08em] text-ink/55">
             Where we work in {city.name}
@@ -267,6 +267,7 @@ export function LocalIntroPhoto({ city, image, codes }: { city: City; image: Cit
 
 // Nearby places as cards: places with a page link to it.
 export function NearbyCards({ city, tone = "light", children }: { city: City; tone?: "light" | "sand"; children?: ReactNode }) {
+  const photos = nearbyPhotos(city.slug, city.nearby);
   return (
     <section aria-labelledby="nearby-title" className={`py-20 lg:py-28 ${tone === "sand" ? "bg-sand" : ""}`}>
       <div className="container-page">
@@ -284,8 +285,8 @@ export function NearbyCards({ city, tone = "light", children }: { city: City; to
             const page = getCity(slug);
             const inner = (
               <>
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand-strong">
-                  <MapPin size={20} weight={page ? "fill" : "bold"} aria-hidden />
+                <span className="relative size-16 shrink-0 overflow-hidden rounded-full ring-2 ring-paper shadow-[0_8px_20px_-10px_rgb(0_0_0/0.5)]">
+                  <Image src={photos[slug]} alt="" fill sizes="64px" className="object-cover" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-display text-title-sm font-bold">{placeName(slug)}</span>

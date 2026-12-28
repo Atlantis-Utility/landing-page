@@ -46,11 +46,11 @@ const faqs: Faq[] = [
   },
   {
     question: "Can locations in different cities share one phone system?",
-    answer: "Yes. Every location joins the same system, so staff dial extensions and transfer calls between sites, and each office can keep its own local number.",
+    answer: "Yes. Every location joins the same system, so staff dial extensions and transfer calls between sites, and each office can have its own local number.",
   },
   {
-    question: "Can we keep our local phone numbers?",
-    answer: `Yes. We transfer your existing numbers in any area code, including ${listJoin(areaCodes.slice(0, 5))}, and coordinate the date with you.`,
+    question: "Can we move our current phone numbers to Atlantis?",
+    answer: `Most business numbers can be transferred, but it depends on the number and your current carrier. We check each one, including ${listJoin(areaCodes.slice(0, 5))} numbers, and if a number can move we coordinate the date with you.`,
     link: { href: "/number-porting", label: "How number porting works" },
   },
 ];
@@ -95,14 +95,14 @@ export default function LocationsPage() {
                 </ButtonLink>
               </div>
             </div>
-            <div data-intro className="grid h-[22rem] grid-cols-2 grid-rows-2 gap-3 sm:h-[28rem] lg:h-[32rem]">
+            <div data-intro className="grid h-[26rem] grid-cols-2 grid-rows-[1.35fr_1fr] gap-3 sm:h-[32rem] lg:h-[34rem]">
               {counties.slice(0, 3).map((c, i) => (
                 <Link
                   key={c.slug}
                   href={locationPath(c.slug)}
-                  className={`group relative overflow-hidden rounded-[1.25rem] ${i === 0 ? "row-span-2" : ""}`}
+                  className={`group relative overflow-hidden rounded-[1.25rem] ${i === 0 ? "col-span-2" : ""}`}
                 >
-                  <Image src={c.image.src} alt={c.image.alt} fill preload={i === 0} sizes="(min-width: 1024px) 30vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <Image src={c.image.src} alt={c.image.alt} fill preload={i === 0} loading={i === 0 ? undefined : "eager"} sizes={i === 0 ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 1024px) 28vw, 50vw"} className="object-cover transition-transform duration-500 group-hover:scale-105" />
                   <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/80 via-night/10 to-transparent" />
                   <span className="absolute inset-x-4 bottom-4 font-display text-title-sm font-bold text-on-dark">{c.name}</span>
                 </Link>
