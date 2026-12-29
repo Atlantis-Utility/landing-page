@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  ArrowUpRight,
   ChatsCircle,
   Code,
   Desktop,
@@ -16,8 +17,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { reviews } from "@/content/reviews";
+import { type Review, reviews } from "@/content/reviews";
 import { business, site } from "@/lib/site";
+import { ReviewerAvatar } from "./ReviewerAvatar";
 
 // The About page, top to bottom: photo hero, who we are, values with reviews,
 // the foundation cards, services, what "one team" means, company details,
@@ -27,7 +29,7 @@ import { business, site } from "@/lib/site";
 function review(start: string) {
   const found = reviews.find((r) => r.quote.startsWith(start));
   if (!found) throw new Error(`About page: no review starts with "${start}"`);
-  return found.quote;
+  return found;
 }
 
 const valueReviews = [
@@ -135,14 +137,16 @@ function Hero() {
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-night text-on-dark">
       <div className="absolute inset-0 -z-10">
         {/* Mirrored so the people sit clear of the text. */}
-        <Image
-          src="/images/managed-it-team-reviewing-network-on-laptop-wide.jpg"
-          alt=""
-          fill
-          priority
-          unoptimized
-          className="-scale-x-100 object-cover object-[35%_30%]"
-        />
+        <div data-drift className="absolute inset-0">
+          <Image
+            src="/images/managed-it-team-reviewing-network-on-laptop-wide.jpg"
+            alt=""
+            fill
+            priority
+            unoptimized
+            className="-scale-x-100 object-cover object-[35%_30%]"
+          />
+        </div>
         <div className="absolute inset-0 bg-night/60" />
         <div className="absolute inset-0 bg-gradient-to-r from-night via-night/70 to-night/0" />
       </div>
@@ -164,13 +168,35 @@ function Hero() {
   );
 }
 
-function ReviewCard({ quote, className = "" }: { quote: string; className?: string }) {
+/** `avatar` picks one of the drawn avatars. The whole card opens Google reviews. */
+function ReviewCard({ review: { quote, name }, avatar }: { review: Review; avatar: number }) {
   return (
-    <figure className={`flex flex-col rounded-[1.25rem] border border-line-light bg-card p-7 text-ink ${className}`}>
+    <div>
+    <figure className="group relative flex h-full flex-col rounded-[1.25rem] border border-line-light bg-card p-7 text-ink focus-within:border-brand-strong transition duration-300 hover:-translate-y-1 hover:border-brand-strong hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <Quotes size={28} weight="fill" aria-hidden="true" className="text-brand-strong/80" />
       <blockquote className="mt-4 flex-1 text-body text-ink/85">“{quote}”</blockquote>
-      <figcaption className="mt-5 text-small text-ink/70">Google review</figcaption>
+      <figcaption className="mt-6 flex items-center gap-3">
+        <ReviewerAvatar index={avatar} />
+        <span>
+          <span className="block font-display text-body-sm font-bold">{name ?? "Atlantis customer"}</span>
+          <a
+            href={business.reviewsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-small text-brand-strong underline-offset-4 after:absolute after:inset-0 after:rounded-[1.25rem] hover:underline"
+          >
+            See our Google reviews
+            <ArrowUpRight
+              size={14}
+              aria-hidden="true"
+              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+            />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        </span>
+      </figcaption>
     </figure>
+    </div>
   );
 }
 
@@ -210,7 +236,7 @@ function WhoWeAre() {
         </div>
       </div>
       <div data-reveal="fade" className="container-page mt-12 lg:mt-16">
-        <ReviewCard quote={backgroundReview} />
+        <ReviewCard review={backgroundReview} avatar={0} />
       </div>
     </section>
   );
@@ -231,9 +257,9 @@ function Values() {
           before we recommend anything, being honest about what you do and don’t need, and being there when something
           goes wrong.
         </p>
-        <div data-reveal="fade" className="mt-10 grid gap-5 lg:mt-12 lg:grid-cols-3">
-          {valueReviews.map((quote) => (
-            <ReviewCard key={quote} quote={quote} />
+        <div data-reveal="stagger" className="mt-10 grid gap-5 lg:mt-12 lg:grid-cols-3">
+          {valueReviews.map((r, i) => (
+            <ReviewCard key={r.quote} review={r} avatar={i + 1} />
           ))}
         </div>
         <ArrowLink href="/reviews">Read all reviews</ArrowLink>
@@ -269,14 +295,14 @@ function Services() {
           Your phones, computers, Wi-Fi and cameras all share one network. We can look after all of it, or just the part
           you need help with.
         </p>
-        <ul data-reveal="fade" className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+        <ul data-reveal="stagger" className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
           {services.map(({ icon: Icon, title, body, href }) => (
             <li key={href}>
               <Link
                 href={href}
-                className="flex h-full gap-5 rounded-[1.25rem] border border-line-light bg-card p-6 transition-colors hover:border-brand-strong focus-visible:border-brand-strong"
+                className="group flex h-full gap-5 rounded-[1.25rem] border border-line-light bg-card p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-strong hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 focus-visible:border-brand-strong"
               >
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-strong/10 text-brand-strong">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-strong/10 text-brand-strong transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
                   <Icon size={24} weight="duotone" aria-hidden="true" />
                 </span>
                 <div>
@@ -287,9 +313,9 @@ function Services() {
             </li>
           ))}
         </ul>
-        <div data-reveal="fade" className="mt-5 grid gap-5 lg:grid-cols-2">
-          {itReviews.map((quote) => (
-            <ReviewCard key={quote} quote={quote} />
+        <div data-reveal="stagger" className="mt-5 grid gap-5 lg:grid-cols-2">
+          {itReviews.map((r, i) => (
+            <ReviewCard key={r.quote} review={r} avatar={i + 4} />
           ))}
         </div>
       </div>
@@ -307,10 +333,10 @@ function Foundation() {
         <p data-reveal="fade" className="mt-4 max-w-[40rem] text-body text-on-dark/85">
           Four things you can expect when you work with us.
         </p>
-        <ul data-reveal="fade" className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
+        <ul data-reveal="stagger" className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
           {foundation.map(({ icon: Icon, title, body }) => (
-            <li key={title} className="rounded-[1.25rem] bg-card p-7 text-ink">
-              <span className="flex size-12 items-center justify-center rounded-full bg-brand-strong/10 text-brand-strong">
+            <li key={title} className="group rounded-[1.25rem] bg-card p-7 text-ink">
+              <span className="flex size-12 items-center justify-center rounded-full bg-brand-strong/10 text-brand-strong transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
                 <Icon size={24} weight="duotone" aria-hidden="true" />
               </span>
               <h3 className="mt-5 font-display text-title font-bold">{title}</h3>
@@ -348,7 +374,7 @@ function CompanyDetails() {
           <h2 id="details-title" data-reveal="lines" className="text-h2 font-bold">
             Company details
           </h2>
-          <dl data-reveal="fade" className="mt-8 divide-y divide-on-dark/15 border-y border-on-dark/15">
+          <dl data-reveal="stagger" className="mt-8 divide-y divide-on-dark/15 border-y border-on-dark/15">
             {details.map(({ label, value }) => (
               <div key={label} className="grid gap-1 py-4 sm:grid-cols-[16rem_1fr] sm:gap-6">
                 <dt className="text-body text-on-dark/70">{label}</dt>
@@ -369,12 +395,12 @@ function RelatedPages() {
         <h2 id="related-title" data-reveal="lines" className="text-h2 font-bold">
           Related pages
         </h2>
-        <ul data-reveal="fade" className="mt-8 grid gap-5 md:grid-cols-3">
+        <ul data-reveal="stagger" className="mt-8 grid gap-5 md:grid-cols-3">
           {related.map(({ title, body, href }) => (
             <li key={href}>
               <Link
                 href={href}
-                className="group flex h-full flex-col rounded-[1.25rem] border border-line-light bg-card p-7 transition-colors hover:border-brand-strong focus-visible:border-brand-strong"
+                className="group flex h-full flex-col rounded-[1.25rem] border border-line-light bg-card p-7 transition duration-300 hover:-translate-y-1 hover:border-brand-strong hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 focus-visible:border-brand-strong"
               >
                 <h3 className="font-display text-title-lg font-bold">{title}</h3>
                 <p className="mt-2 flex-1 text-body-sm text-ink/75">{body}</p>
