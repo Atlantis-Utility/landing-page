@@ -1,3 +1,4 @@
+import type { Icon } from "@phosphor-icons/react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -11,6 +12,9 @@ import {
   Quotes,
   SecurityCamera,
   ShieldCheck,
+  Star,
+  WifiHigh,
+  Wine,
 } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import Link from "next/link";
@@ -33,12 +37,15 @@ function review(start: string) {
 }
 
 const valueReviews = [
-  review("Great customer service from Atlantis Utility!"),
-  review("Atlantis utility goes above and beyond."),
-  review("Very reliable company"),
+  { review: review("Great customer service from Atlantis Utility!"), icon: PhoneCall },
+  { review: review("Atlantis utility goes above and beyond."), icon: Star },
+  { review: review("Very reliable company"), icon: Handshake },
 ];
 const backgroundReview = review("Extremely time efficient");
-const itReviews = [review("Our internet went out"), review("Fantastic company")];
+const itReviews = [
+  { review: review("Our internet went out"), icon: WifiHigh },
+  { review: review("Fantastic company"), icon: Plugs },
+];
 
 const services = [
   {
@@ -168,15 +175,15 @@ function Hero() {
   );
 }
 
-/** `avatar` picks one of the drawn avatars. The whole card opens Google reviews. */
-function ReviewCard({ review: { quote, name }, avatar }: { review: Review; avatar: number }) {
+/** `icon` stands in for the reviewer until we have a name. The whole card opens Google reviews. */
+function ReviewCard({ review: { quote, name }, icon }: { review: Review; icon: Icon }) {
   return (
     <div>
     <figure className="group relative flex h-full flex-col rounded-[1.25rem] border border-line-light bg-card p-7 text-ink focus-within:border-brand-strong transition duration-300 hover:-translate-y-1 hover:border-brand-strong hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <Quotes size={28} weight="fill" aria-hidden="true" className="text-brand-strong/80" />
       <blockquote className="mt-4 flex-1 text-body text-ink/85">“{quote}”</blockquote>
       <figcaption className="mt-6 flex items-center gap-3">
-        <ReviewerAvatar index={avatar} />
+        <ReviewerAvatar name={name} icon={icon} />
         <span>
           <span className="block font-display text-body-sm font-bold">{name ?? "Atlantis customer"}</span>
           <a
@@ -236,7 +243,7 @@ function WhoWeAre() {
         </div>
       </div>
       <div data-reveal="fade" className="container-page mt-12 lg:mt-16">
-        <ReviewCard review={backgroundReview} avatar={0} />
+        <ReviewCard review={backgroundReview} icon={Wine} />
       </div>
     </section>
   );
@@ -258,8 +265,8 @@ function Values() {
           goes wrong.
         </p>
         <div data-reveal="stagger" className="mt-10 grid gap-5 lg:mt-12 lg:grid-cols-3">
-          {valueReviews.map((r, i) => (
-            <ReviewCard key={r.quote} review={r} avatar={i + 1} />
+          {valueReviews.map((r) => (
+            <ReviewCard key={r.review.quote} {...r} />
           ))}
         </div>
         <ArrowLink href="/reviews">Read all reviews</ArrowLink>
@@ -314,8 +321,8 @@ function Services() {
           ))}
         </ul>
         <div data-reveal="stagger" className="mt-5 grid gap-5 lg:grid-cols-2">
-          {itReviews.map((r, i) => (
-            <ReviewCard key={r.quote} review={r} avatar={i + 4} />
+          {itReviews.map((r) => (
+            <ReviewCard key={r.review.quote} {...r} />
           ))}
         </div>
       </div>
