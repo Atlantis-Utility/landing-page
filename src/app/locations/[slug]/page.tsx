@@ -16,7 +16,6 @@ import {
   CountyFacts,
   LocalIntroPhoto,
   NearbyCards,
-  PhotoCredit,
   PhotoHero,
 } from "@/components/sections/locations/LocationHeroes";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -314,7 +313,7 @@ function CityPage({ city }: { city: City }) {
         ctaLabel="Get a Quote"
       />
 
-      <ClosingCta eyebrow={`Serving ${city.name} and ${county.name}`} image={ctaOf(city)?.src ?? null} imageAlt={ctaOf(city)?.alt ?? ""} credit={<PhotoCredit photo={ctaOf(city)} />} title={ctaTitles[layout]} />
+      <ClosingCta eyebrow={`Serving ${city.name} and ${county.name}`} image={ctaOf(city)?.src ?? null} imageAlt={ctaOf(city)?.alt ?? ""} title={ctaTitles[layout]} />
     </PageShell>
   );
 }

@@ -36,27 +36,6 @@ function Eyebrow({ children }: { children: ReactNode }) {
 
 // 1 — full-bleed photo with the text over it and three facts along the bottom.
 /** Attribution line for an openly licensed photo. */
-export function PhotoCredit({ photo, className = "" }: { photo?: Photo | null; className?: string }) {
-  const c = photo?.credit;
-  if (!c) return null;
-  return (
-    <p className={`text-[0.6875rem] leading-4 ${className}`}>
-      Photo:{" "}
-      <a href={c.source} target="_blank" rel="noopener noreferrer" className="underline decoration-dotted underline-offset-2">
-        {c.author}
-      </a>
-      ,{" "}
-      {c.licenseUrl ? (
-        <a href={c.licenseUrl} target="_blank" rel="noopener noreferrer license" className="underline decoration-dotted underline-offset-2">
-          {c.license}
-        </a>
-      ) : (
-        c.license
-      )}
-    </p>
-  );
-}
-
 export function PhotoHero({ copy, image, eyebrow, facts }: { copy: HeroCopy; image?: Photo; eyebrow: string; facts: { label: string; text: string }[] }) {
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-night text-on-dark">
@@ -90,7 +69,6 @@ export function PhotoHero({ copy, image, eyebrow, facts }: { copy: HeroCopy; ima
             </div>
           ))}
         </dl>
-        <PhotoCredit photo={image} className="mt-4 text-right text-on-dark/55" />
       </div>
     </section>
   );
@@ -189,24 +167,9 @@ export function NearbyCards({ city, tone = "light", children }: { city: City; to
             );
           })}
         </ul>
-        <NearbyCredits city={city} />
         {children}
       </div>
     </section>
-  );
-}
-
-function NearbyCredits({ city }: { city: City }) {
-  const credited = nearbyPages(city).map((slug) => ({ slug, photo: nearbyPhoto(city, slug) })).filter((x) => x.photo?.credit);
-  if (!credited.length) return null;
-  return (
-    <div className="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-ink/50">
-      {credited.map(({ slug, photo }) => (
-        <span key={slug} className="flex gap-1 text-[0.6875rem] leading-4">
-          {placeName(slug)}: <PhotoCredit photo={photo} />
-        </span>
-      ))}
-    </div>
   );
 }
 
