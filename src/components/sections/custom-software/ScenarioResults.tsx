@@ -31,7 +31,7 @@ function Quote() {
       </ul>
       <Total label="Per month" value="$615" />
       <p className="mt-5 rounded-[0.75rem] bg-amber/15 px-3.5 py-3 text-ink/80">
-        They asked about Friday evenings. Your price list has no evening rate, so please check this one.
+        They asked for Friday evenings, but your price list has no evening rate. Please add one before sending.
       </p>
     </>
   );

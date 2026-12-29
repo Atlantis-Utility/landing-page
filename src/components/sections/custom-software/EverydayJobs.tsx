@@ -36,7 +36,7 @@ export function EverydayJobs() {
 function Panel({ scenario: s }: { scenario: Scenario }) {
   const Result = results[s.key];
   return (
-    <div className="grid h-full overflow-hidden rounded-[1.5rem] border border-line-light bg-card lg:min-h-[43rem] lg:grid-cols-2">
+    <div className="grid h-full overflow-hidden rounded-[1.5rem] border border-line-light bg-card lg:min-h-[48rem] lg:grid-cols-2">
       <div className="p-6 lg:p-9">
         <h3 className="font-display text-route-title font-bold">{s.title}</h3>
         <p className="mt-5 font-display text-small font-bold text-ink/65">By hand today</p>
