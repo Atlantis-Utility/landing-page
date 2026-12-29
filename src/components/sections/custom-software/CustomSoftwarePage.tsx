@@ -9,9 +9,9 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { faqText } from "@/content/faq";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
+import { AutomationApp } from "./AutomationApp";
 import { customSoftware as page } from "./content";
 import { EverydayJobs } from "./EverydayJobs";
-import { InvoiceRun } from "./InvoiceRun";
 
 // Custom Software & AI Development. Visitors arrive with a problem, not a
 // product, so the page opens with routine jobs being automated, then the kinds
@@ -51,7 +51,7 @@ export function CustomSoftwarePage() {
         body={page.heroBody}
         primary={{ label: "Tell Us What You Need", href: "/contact-us" }}
         secondary={{ label: "See Everyday Examples", href: "#everyday-jobs" }}
-        media={<InvoiceRun />}
+        below={<AutomationApp />}
       />
 
       <EverydayJobs />

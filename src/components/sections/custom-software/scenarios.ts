@@ -85,7 +85,7 @@ export const scenarios: Scenario[] = [
   {
     key: "report",
     title: "Putting together the weekly report",
-    fits: "Owners and managers with more than one system",
+    fits: "Owners and managers",
     byHand: "Every Monday, someone copies numbers out of three systems into a spreadsheet before the meeting.",
     steps: [
       { when: "Mon 6:00 AM", text: "It collects last week’s jobs, sales and calls from the tools you use." },

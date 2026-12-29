@@ -2,7 +2,7 @@
 
 import { type KeyboardEvent, type ReactNode, useRef, useState } from "react";
 
-type Item = { key: string; title: string; fits: string; panel: ReactNode };
+type Item = { key: string; title: string; fits: string; icon: ReactNode; panel: ReactNode };
 
 // Pick an everyday job to see it done. The list reads like a to-do list beside
 // the panel on desktop, and scrolls sideways above it on smaller screens. Every
@@ -22,12 +22,12 @@ export function ScenarioTabs({ items }: { items: Item[] }) {
   };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,9fr)] lg:gap-0">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,9fr)] lg:gap-8">
       <div
         role="tablist"
         aria-label="Everyday jobs"
         onKeyDown={onKey}
-        className="-mx-(--gutter) flex gap-2 overflow-x-auto px-(--gutter) py-1 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:p-0"
+        className="-mx-(--gutter) flex gap-2 overflow-x-auto px-(--gutter) py-1 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:gap-2 lg:overflow-visible lg:p-0"
       >
         {items.map((s, i) => (
           <button
@@ -45,14 +45,23 @@ export function ScenarioTabs({ items }: { items: Item[] }) {
               setActive(i);
               e.currentTarget.scrollIntoView({ block: "nearest", inline: "center" });
             }}
-            className={`min-h-11 shrink-0 cursor-pointer border px-4 py-2.5 text-left transition-colors duration-200 lg:flex-1 lg:border-0 lg:border-l-4 lg:px-6 lg:py-4 ${
+            className={`flex min-h-11 shrink-0 cursor-pointer items-center gap-3 rounded-full border py-2 pr-5 pl-2 text-left transition-colors duration-200 lg:flex-1 lg:rounded-[1.25rem] lg:px-4 lg:py-3 ${
               i === active
-                ? "border-night bg-night text-on-dark lg:border-brand"
-                : "border-line bg-card text-ink hover:border-ink lg:border-line lg:bg-transparent lg:hover:border-brand lg:hover:bg-sand"
+                ? "border-brand bg-brand/10"
+                : "border-line-light bg-card hover:border-brand"
             }`}
           >
-            <span className="block font-display text-body-sm font-bold max-lg:whitespace-nowrap">{s.title}</span>
-            <span className={`mt-0.5 hidden text-small lg:block ${i === active ? "text-on-dark/75" : "text-ink/65"}`}>{s.fits}</span>
+            <span
+              className={`flex size-9 shrink-0 items-center justify-center rounded-full lg:size-11 ${
+                i === active ? "bg-brand-gradient text-on-dark" : "bg-brand/10 text-brand-strong"
+              }`}
+            >
+              {s.icon}
+            </span>
+            <span>
+              <span className="block font-display text-body-sm font-bold max-lg:whitespace-nowrap">{s.title}</span>
+              <span className="mt-0.5 hidden text-small text-ink/70 lg:block">{s.fits}</span>
+            </span>
           </button>
         ))}
       </div>

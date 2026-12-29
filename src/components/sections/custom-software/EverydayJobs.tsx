@@ -1,5 +1,6 @@
-import { UserCircle } from "@phosphor-icons/react/ssr";
+import { CheckCircle, UserCircle } from "@phosphor-icons/react/ssr";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { jobIcons } from "./icons";
 import { results } from "./ScenarioResults";
 import { type Scenario, scenarios } from "./scenarios";
 import { ScenarioTabs } from "./ScenarioTabs";
@@ -20,7 +21,12 @@ export function EverydayJobs() {
           </p>
         </div>
         <div className="mt-10 lg:mt-14">
-          <ScenarioTabs items={scenarios.map((s) => ({ key: s.key, title: s.title, fits: s.fits, panel: <Panel scenario={s} /> }))} />
+          <ScenarioTabs
+            items={scenarios.map((s) => {
+              const Icon = jobIcons[s.key];
+              return { key: s.key, title: s.title, fits: s.fits, icon: <Icon size={20} aria-hidden="true" />, panel: <Panel scenario={s} /> };
+            })}
+          />
         </div>
       </div>
     </section>
@@ -30,7 +36,7 @@ export function EverydayJobs() {
 function Panel({ scenario: s }: { scenario: Scenario }) {
   const Result = results[s.key];
   return (
-    <div className="grid h-full bg-sand lg:min-h-[42rem] lg:grid-cols-2">
+    <div className="grid h-full overflow-hidden rounded-[1.5rem] border border-line-light bg-card lg:min-h-[43rem] lg:grid-cols-2">
       <div className="p-6 lg:p-9">
         <h3 className="font-display text-route-title font-bold">{s.title}</h3>
         <p className="mt-5 font-display text-small font-bold text-ink/65">By hand today</p>
@@ -46,7 +52,7 @@ function Panel({ scenario: s }: { scenario: Scenario }) {
             >
               {i < s.steps.length - 1 && <span aria-hidden="true" className="absolute top-3 bottom-[-0.5rem] left-[0.5625rem] w-0.5 bg-brand/30" />}
               {step.person ? (
-                <UserCircle size={24} weight="fill" aria-hidden="true" className="relative -ml-0.5 rounded-full bg-sand text-ink" />
+                <UserCircle size={24} weight="fill" aria-hidden="true" className="relative -ml-0.5 rounded-full bg-card text-brand" />
               ) : (
                 <span aria-hidden="true" className="relative mt-1.5 ml-1 size-3 rounded-full bg-brand" />
               )}
@@ -62,10 +68,12 @@ function Panel({ scenario: s }: { scenario: Scenario }) {
         </ol>
       </div>
 
-      {/* The finished work, as a sheet of paper on the panel. */}
-      <div className="flex flex-col justify-center bg-night p-6 lg:p-9">
-        <p className="font-display text-small font-bold text-amber">{s.result}</p>
-        <div className="mt-4 bg-card p-6 text-small text-ink">
+      {/* The finished work, as a card in the app. */}
+      <div className="flex flex-col justify-center bg-soft-glow p-5 lg:p-7">
+        <div className="rounded-[1.25rem] border border-line-light bg-card p-5 text-small shadow-[0_30px_60px_-40px_rgb(0_0_0/0.45)] lg:p-6">
+          <p className="mb-5 inline-flex items-center gap-1.5 rounded-full bg-status-free/12 px-3 py-1 text-xs font-bold text-status-free">
+            <CheckCircle size={14} weight="fill" aria-hidden="true" /> {s.result}
+          </p>
           <Result />
         </div>
       </div>

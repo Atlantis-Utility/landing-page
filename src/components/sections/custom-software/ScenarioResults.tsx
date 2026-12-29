@@ -6,7 +6,7 @@ import type { ScenarioKey } from "./scenarios";
 // the business would end up with. Made-up names and amounts.
 
 const Total = ({ label, value }: { label: string; value: string }) => (
-  <p className="flex justify-between border-t border-ink pt-2.5 font-bold">
+  <p className="flex justify-between border-t border-line pt-2.5 font-bold">
     <span>{label}</span>
     <span className="tabular-nums">{value}</span>
   </p>
@@ -30,7 +30,7 @@ function Quote() {
         ))}
       </ul>
       <Total label="Per month" value="$615" />
-      <p className="mt-5 border-l-2 border-amber pl-3 text-ink/75">
+      <p className="mt-5 rounded-[0.75rem] bg-amber/15 px-3.5 py-3 text-ink/80">
         They asked about Friday evenings. Your price list has no evening rate, so please check this one.
       </p>
     </>
@@ -47,9 +47,9 @@ function Schedule() {
   return (
     <>
       <p className="font-display text-title font-bold">Tomorrow afternoon</p>
-      <ul className="mt-4 border-t border-line">
+      <ul className="mt-3">
         {rows.map((r) => (
-          <li key={r.t} className={`grid grid-cols-[3rem_minmax(0,1fr)] border-b border-line py-3 ${r.was ? "-mx-3 bg-amber/20 px-3" : ""}`}>
+          <li key={r.t} className={`grid grid-cols-[3rem_minmax(0,1fr)] px-3 py-3 -mx-3 ${r.was ? "rounded-[0.75rem] bg-amber/20" : ""}`}>
             <span className="tabular-nums text-ink/65">{r.t}</span>
             <span>
               {r.was && <s className="mr-2 text-ink/60">{r.was}</s>}
@@ -76,18 +76,20 @@ function Paperwork() {
       <p className="mt-1 text-ink/65">4 of 4 documents received</p>
       <div className="mt-4 grid grid-cols-4 gap-1">
         {files.map((f) => (
-          <span key={f.n} className="h-1.5 bg-status-free" />
+          <span key={f.n} className="h-1.5 rounded-full bg-status-free" />
         ))}
       </div>
       <ul className="mt-5 grid gap-4">
         {files.map((f) => (
           <li key={f.n} className="flex items-start gap-3">
-            <FileText size={20} className="mt-px shrink-0 text-ink/55" />
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand-strong">
+              <FileText size={17} />
+            </span>
             <span className="min-w-0 flex-1">
               <span className="block font-bold">{f.n}</span>
               <span className="text-ink/65">{f.d}</span>
             </span>
-            <Check size={18} weight="bold" className="shrink-0 text-status-free" />
+            <Check size={18} weight="bold" className="mt-2 shrink-0 text-status-free" />
           </li>
         ))}
       </ul>
@@ -105,9 +107,9 @@ function Payments() {
   return (
     <>
       <p className="font-display text-title font-bold">Follow-ups this month</p>
-      <ul className="mt-4 border-t border-line">
+      <ul className="mt-3">
         {rows.map((r) => (
-          <li key={r.n} className="border-b border-line py-3">
+          <li key={r.n} className="border-b border-line-light py-3 last:border-b-0 last:pb-0">
             <p className="flex justify-between gap-4 font-bold">
               <span>{r.n}</span>
               <span className={`tabular-nums ${r.done ? "text-ink/60 line-through" : ""}`}>{r.a}</span>
@@ -123,19 +125,19 @@ function Payments() {
 function JobNotes() {
   return (
     <>
-      <div className="flex gap-3 border-l-2 border-line pl-3 text-ink/75">
+      <div className="flex gap-3 rounded-[1rem] rounded-bl-sm bg-sand p-3.5 text-ink/80">
         <Microphone size={18} className="mt-0.5 shrink-0 text-brand" />
         <p>“Swapped the capacitor, about an hour and a half. The filter’s in bad shape, so I should come back next week with a new one.”</p>
       </div>
       <p className="mt-6 font-display text-title font-bold">Work order 3057</p>
-      <dl className="mt-3 border-t border-line">
+      <dl className="mt-2">
         {[
           ["Work done", "Capacitor replaced"],
           ["Parts", "1 capacitor"],
           ["Labor", "1.5 hours"],
           ["Next visit", "Next week, new filter"],
         ].map(([k, v]) => (
-          <div key={k} className="flex justify-between gap-4 border-b border-line py-2.5">
+          <div key={k} className="flex justify-between gap-4 border-b border-line-light py-2.5 last:border-b-0 last:pb-0">
             <dt className="text-ink/65">{k}</dt>
             <dd className="text-right font-bold">{v}</dd>
           </div>
@@ -157,11 +159,11 @@ function Report() {
     <>
       <p className="font-display text-title font-bold">Last week</p>
       <p className="mt-1 text-ink/65">33 jobs completed</p>
-      <div className="mt-5 grid grid-cols-5 items-end gap-2.5 border-b border-ink">
+      <div className="mt-5 grid grid-cols-5 items-end gap-2.5">
         {days.map((x) => (
           <div key={x.d} className="text-center">
             <span className="text-xs font-bold tabular-nums">{x.n}</span>
-            <span className={`mt-1 block ${x.n === 3 ? "bg-brand" : "bg-ink/20"}`} style={{ height: `${x.n * 0.7}rem` }} />
+            <span className={`mt-1 block rounded-[0.5rem] ${x.n === 3 ? "bg-brand" : "bg-brand/20"}`} style={{ height: `${x.n * 0.7}rem` }} />
           </div>
         ))}
       </div>
