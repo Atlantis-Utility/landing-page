@@ -7,7 +7,7 @@ import { ogImage } from "@/lib/seo";
 const path = "/about-us";
 const title = "About Atlantis | Real People, Real Answers Since 1984";
 const description =
-  "Atlantis Utility has kept businesses connected since 1984. Meet the Ventura team behind your phones, network and cabling: who we are, how we work and where we serve.";
+  "Atlantis Utility has kept businesses connected since 1984. Meet the Ventura VoIP and IT company behind your phones and network: who we are, how we work and where we serve.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

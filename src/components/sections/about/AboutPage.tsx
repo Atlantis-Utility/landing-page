@@ -23,7 +23,7 @@ const foundation = [
   {
     icon: Handshake,
     title: "One Team",
-    body: "Phones, network and cabling come from the same people, so you aren’t passed between providers.",
+    body: "VoIP, IT and cabling come from the same people, so you aren’t passed between providers.",
   },
   {
     icon: HandHeart,
@@ -86,7 +86,7 @@ function Hero() {
           Keeping businesses connected <span className="font-bold">since {site.foundingYear}.</span>
         </h1>
         <p data-intro className="mt-5 max-w-[36rem] text-body text-on-dark/85">
-          Atlantis Utility is a business phone, network and cabling company based in {address.city}, California.
+          Atlantis Utility is a VoIP and IT company based in {address.city}, California.
         </p>
         <ButtonLink href="/contact-us" data-intro className="mt-8 w-full sm:w-auto sm:px-9">
           Get a Free Quote
@@ -106,7 +106,7 @@ function WhoWeAre() {
           </h2>
           <div data-reveal="fade" className="mt-6 space-y-5 text-body text-ink/80">
             <p>
-              Atlantis Utility sets up and supports the systems a business runs on: phones, internet, network and
+              Atlantis Utility sets up and supports the systems a business runs on: VoIP phones, IT, networks and
               cabling. We plan them together, so you have one team to call instead of several vendors.
             </p>
             <p>
