@@ -1,13 +1,81 @@
-import { ArrowRight, ChatsCircle, HandHeart, Handshake, PhoneCall } from "@phosphor-icons/react/ssr";
+import {
+  ArrowRight,
+  ChatsCircle,
+  Code,
+  Desktop,
+  HandHeart,
+  Handshake,
+  PhoneCall,
+  Plugs,
+  Quotes,
+  SecurityCamera,
+  ShieldCheck,
+} from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { reviews } from "@/content/reviews";
 import { business, site } from "@/lib/site";
 
-// The About page, top to bottom: photo hero, who we are, the foundation cards,
-// what "one team" means, company details, service area, related pages, CTA.
+// The About page, top to bottom: photo hero, who we are, values with reviews,
+// the foundation cards, services, what "one team" means, company details,
+// service area, related pages, CTA.
+
+/** A review from the shared list, found by how it starts, so quotes stay as written. */
+function review(start: string) {
+  const found = reviews.find((r) => r.quote.startsWith(start));
+  if (!found) throw new Error(`About page: no review starts with "${start}"`);
+  return found.quote;
+}
+
+const valueReviews = [
+  review("Great customer service from Atlantis Utility!"),
+  review("Atlantis utility goes above and beyond."),
+  review("Very reliable company"),
+];
+const backgroundReview = review("Extremely time efficient");
+const itReviews = [review("Our internet went out"), review("Fantastic company")];
+
+const services = [
+  {
+    icon: PhoneCall,
+    title: "Business VoIP",
+    body: "Calling over your internet, on desk phones, cell phones and laptops.",
+    href: "/business-voip",
+  },
+  {
+    icon: Desktop,
+    title: "Managed IT Services",
+    body: "Your network looked after by the team that runs your phones.",
+    href: "/it-services/managed-it-services",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Network Security",
+    body: "Firewalls, secure Wi-Fi and safe remote access, set up and kept current.",
+    href: "/it-services/network-security",
+  },
+  {
+    icon: Plugs,
+    title: "Network Cabling",
+    body: "The cabling behind your phones, computers, Wi-Fi and cameras.",
+    href: "/network-cabling",
+  },
+  {
+    icon: SecurityCamera,
+    title: "Security Cameras",
+    body: "Cameras planned, cabled and set up on your network.",
+    href: "/security-systems",
+  },
+  {
+    icon: Code,
+    title: "Custom Software & AI",
+    body: "AI automation, integrations and software built for your business.",
+    href: "/it-services/custom-software-development",
+  },
+];
 
 const foundation = [
   {
@@ -96,6 +164,16 @@ function Hero() {
   );
 }
 
+function ReviewCard({ quote, className = "" }: { quote: string; className?: string }) {
+  return (
+    <figure className={`flex flex-col rounded-[1.25rem] border border-line-light bg-card p-7 text-ink ${className}`}>
+      <Quotes size={28} weight="fill" aria-hidden="true" className="text-brand-strong/80" />
+      <blockquote className="mt-4 flex-1 text-body text-ink/85">“{quote}”</blockquote>
+      <figcaption className="mt-5 text-small text-ink/70">Google review</figcaption>
+    </figure>
+  );
+}
+
 function WhoWeAre() {
   return (
     <section aria-labelledby="who-title" className="bg-sand py-20 lg:py-28">
@@ -106,13 +184,17 @@ function WhoWeAre() {
           </h2>
           <div data-reveal="fade" className="mt-6 space-y-5 text-body text-ink/80">
             <p>
-              Atlantis Utility sets up and supports the systems a business runs on: VoIP phones, IT, networks and
-              cabling. We plan them together, so you have one team to call instead of several vendors.
+              Atlantis Utility is a VoIP and IT company. We set up and support the systems a business runs on: phones,
+              computers, networks, security and cabling.
             </p>
             <p>
-              Our roots go back to {site.foundingYear}, when Affordable Telephone Systems started out in business phone
-              systems. Atlantis later took the business on. Calls have since moved from copper lines to VoIP and the
-              cloud, and we’ve moved with them.
+              Our roots in business phone systems go back to {site.foundingYear}, and our team brings 30 years of
+              experience to the table. We’ve worked through the move from copper lines to the cloud, and we keep up with
+              what’s new, from VoIP to AI.
+            </p>
+            <p>
+              You get both: people who have seen how technology changes, and who can tell you plainly which of the
+              latest tools are worth it for your business.
             </p>
           </div>
         </div>
@@ -125,6 +207,90 @@ function WhoWeAre() {
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover object-[60%_50%]"
           />
+        </div>
+      </div>
+      <div data-reveal="fade" className="container-page mt-12 lg:mt-16">
+        <ReviewCard quote={backgroundReview} />
+      </div>
+    </section>
+  );
+}
+
+function Values() {
+  return (
+    <section aria-labelledby="values-title" className="bg-canvas py-20 lg:py-28">
+      <div className="container-page">
+        <p data-reveal="fade" className="font-display text-eyebrow text-brand-strong">
+          Our Values
+        </p>
+        <h2 id="values-title" data-reveal="lines" className="mt-3 text-h2">
+          Our customers <span className="font-bold">come first.</span>
+        </h2>
+        <p data-reveal="fade" className="mt-5 max-w-[44rem] text-body text-ink/80">
+          We value our customers over everything, and looking after them is our first priority. That means listening
+          before we recommend anything, being honest about what you do and don’t need, and being there when something
+          goes wrong.
+        </p>
+        <div data-reveal="fade" className="mt-10 grid gap-5 lg:mt-12 lg:grid-cols-3">
+          {valueReviews.map((quote) => (
+            <ReviewCard key={quote} quote={quote} />
+          ))}
+        </div>
+        <ArrowLink href="/reviews">Read all reviews</ArrowLink>
+      </div>
+    </section>
+  );
+}
+
+function ArrowLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="mt-6 inline-flex items-center gap-2 font-display font-bold text-brand-strong underline-offset-4 hover:underline"
+    >
+      {children}
+      <ArrowRight size={18} aria-hidden="true" />
+    </Link>
+  );
+}
+
+function Services() {
+  return (
+    <section aria-labelledby="services-title" className="bg-sand py-20 lg:py-28">
+      <div className="container-page">
+        <p data-reveal="fade" className="font-display text-eyebrow text-brand-strong">
+          What We Do
+        </p>
+        <h2 id="services-title" data-reveal="lines" className="mt-3 text-h2">
+          More than phones. <br />
+          <span className="font-bold">We handle your IT.</span>
+        </h2>
+        <p data-reveal="fade" className="mt-5 max-w-[44rem] text-body text-ink/80">
+          Your phones, computers, Wi-Fi and cameras all share one network. We can look after all of it, or just the part
+          you need help with.
+        </p>
+        <ul data-reveal="fade" className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+          {services.map(({ icon: Icon, title, body, href }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                className="flex h-full gap-5 rounded-[1.25rem] border border-line-light bg-card p-6 transition-colors hover:border-brand-strong focus-visible:border-brand-strong"
+              >
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-strong/10 text-brand-strong">
+                  <Icon size={24} weight="duotone" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="font-display text-title font-bold">{title}</h3>
+                  <p className="mt-1 text-body-sm text-ink/75">{body}</p>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div data-reveal="fade" className="mt-5 grid gap-5 lg:grid-cols-2">
+          {itReviews.map((quote) => (
+            <ReviewCard key={quote} quote={quote} />
+          ))}
         </div>
       </div>
     </section>
@@ -234,7 +400,9 @@ export function AboutPageSections() {
     <>
       <Hero />
       <WhoWeAre />
+      <Values />
       <Foundation />
+      <Services />
       <TextBand id="one-team-title" title="What “one team” means">
         <p>
           The systems in your office depend on each other, whoever installed them. Phones need a network. The network
@@ -248,13 +416,7 @@ export function AboutPageSections() {
           We work on site with businesses across Ventura, Santa Barbara and Los Angeles counties. Based somewhere else?
           We configure, ship and support phone systems nationwide.
         </p>
-        <Link
-          href="/locations"
-          className="group mt-5 inline-flex items-center gap-2 font-display font-bold text-brand-strong underline-offset-4 hover:underline"
-        >
-          See our service areas
-          <ArrowRight size={18} aria-hidden="true" />
-        </Link>
+        <ArrowLink href="/locations">See our service areas</ArrowLink>
       </TextBand>
       <RelatedPages />
       <ClosingCta
