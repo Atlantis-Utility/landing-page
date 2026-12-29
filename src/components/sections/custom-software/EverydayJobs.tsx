@@ -11,11 +11,12 @@ export function EverydayJobs() {
   return (
     <section id="everyday-jobs" aria-labelledby="everyday-jobs-title" className="scroll-mt-24 py-20 lg:py-28">
       <div className="container-page">
-        <div className="grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-16">
+        <div>
           <SectionHeading id="everyday-jobs-title" eyebrow="Everyday Jobs, Automated">
-            The routine work gets done. <span className="font-bold">Your team decides the rest.</span>
+            Routine work, done. <br />
+            <span className="font-bold">You stay in charge.</span>
           </SectionHeading>
-          <p data-reveal="fade" className="max-w-[34rem] text-body">
+          <p data-reveal="fade" className="mt-4 max-w-[44rem] text-body">
             Pick a job your team does by hand today and see how an automation could handle it. These are examples. Yours
             would follow your own steps and rules.
           </p>
