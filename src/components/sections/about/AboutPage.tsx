@@ -2,8 +2,8 @@ import type { Icon } from "@phosphor-icons/react";
 import {
   ArrowRight,
   ArrowUpRight,
-  ChatsCircle,
   Code,
+  Cpu,
   Desktop,
   HandHeart,
   Handshake,
@@ -13,6 +13,7 @@ import {
   SecurityCamera,
   ShieldCheck,
   Star,
+  UsersThree,
   WifiHigh,
   Wine,
 } from "@phosphor-icons/react/ssr";
@@ -25,7 +26,7 @@ import { type Review, reviews } from "@/content/reviews";
 import { business, site } from "@/lib/site";
 import { ReviewerAvatar } from "./ReviewerAvatar";
 
-// The About page, top to bottom: photo hero, who we are, values with reviews,
+// The About page, top to bottom: photo hero, our story, values with reviews,
 // the foundation cards, services, what "one team" means, company details,
 // service area, related pages, CTA.
 
@@ -88,24 +89,24 @@ const services = [
 
 const foundation = [
   {
-    icon: PhoneCall,
-    title: "We Pick Up",
-    body: `Call during business hours and you reach our team in ${business.address.city}. In an emergency, we answer on nights, weekends and holidays too.`,
-  },
-  {
-    icon: ChatsCircle,
-    title: "Plain Answers",
-    body: "We explain your options in plain language and give you a clear quote before any work starts.",
-  },
-  {
-    icon: Handshake,
-    title: "One Team",
-    body: "VoIP, IT and cabling come from the same people, so you aren’t passed between providers.",
+    icon: UsersThree,
+    title: "People Above Profits",
+    body: "Our culture is built on honesty, fairness, flexibility, and respect. We value people, recognize individual contributions, and believe that doing the right thing always comes before making a profit.",
   },
   {
     icon: HandHeart,
-    title: "Ongoing Support",
-    body: "The team that sets you up stays with you, so you talk to someone who knows your setup.",
+    title: "Simplicity at Heart",
+    body: "We believe technology should make life easier, not more complicated. We listen, communicate in plain language, and deliver practical solutions without unnecessary complexity.",
+  },
+  {
+    icon: Cpu,
+    title: "Technology in Our DNA",
+    body: "With a strong IT foundation and decades of hands-on experience, we embrace innovation and emerging technologies while focusing on what genuinely adds value to your business.",
+  },
+  {
+    icon: Handshake,
+    title: "Your Business, Our Commitment",
+    body: "We take the complexity out of technology so you can focus on what you do best: running and growing your business. We take care of your technology while you take care of your business.",
   },
 ];
 
@@ -207,31 +208,38 @@ function ReviewCard({ review: { quote, name }, icon }: { review: Review; icon: I
   );
 }
 
-function WhoWeAre() {
+const story = [
+  "Our story began in 1984, when Affordable Telephone Systems started helping businesses stay connected. Atlantis Utility carried that legacy forward, bringing together decades of telecommunications experience, a strong IT foundation, and a passion for helping businesses succeed.",
+  "A lot has changed since those early days. We’ve seen business communications evolve from traditional copper lines and phone closets to VoIP, cloud technology, and artificial intelligence. We’ve grown and adapted along the way, never losing sight of what matters most—the people who use these technologies every day.",
+  "We believe technology should make life easier, not more complicated. It should be practical, easy to use, and fit naturally into the way your business operates.",
+  "That’s why we take the time to listen, understand your challenges, and learn what matters to you. We explain your options in plain language and help you find solutions that make sense for your business.",
+  "At the heart of Atlantis Utility is a culture of honesty, fairness, flexibility, and genuine respect for people. We value relationships, recognize human contributions, and believe that doing the right thing is more important than making a profit.",
+  "For us, success isn’t just about delivering great technology. It’s about earning your trust, being there when you need us, and growing together.",
+];
+
+function OurStory() {
   return (
-    <section aria-labelledby="who-title" className="bg-sand py-20 lg:py-28">
-      <div className="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+    <section aria-labelledby="story-title" className="bg-sand py-20 lg:py-28">
+      <div className="container-page grid items-start gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
         <div>
-          <h2 id="who-title" data-reveal="lines" className="text-h2 font-bold">
-            Who we are
+          <h2 id="story-title" data-reveal="lines" className="text-h2">
+            Our Story and <br />
+            <span className="font-bold">What We Believe</span>
           </h2>
-          <div data-reveal="fade" className="mt-6 space-y-5 text-body text-ink/80">
-            <p>
-              Atlantis Utility is a VoIP and IT company. We set up and support the systems a business runs on: phones,
-              computers, networks, security and cabling.
-            </p>
-            <p>
-              Our roots in business phone systems go back to {site.foundingYear}, and our team brings 30 years of
-              IT experience to the table. We’ve worked through the move from copper lines to the cloud, and we keep up with
-              what’s new, from VoIP to AI.
-            </p>
-            <p>
-              You get both: people who have seen how technology changes, and who can tell you plainly which of the
-              latest tools are worth it for your business.
-            </p>
+          <div data-reveal="stagger" className="mt-6 space-y-5 text-body text-ink/80">
+            {story.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
           </div>
+          <p
+            data-reveal="fade"
+            className="mt-8 border-l-4 border-brand-strong pl-5 font-display text-route-title font-bold text-ink"
+          >
+            Technology is what we do. <br />
+            People are why we do it.
+          </p>
         </div>
-        <div data-reveal="wipe" className="relative aspect-[6/5] overflow-hidden rounded-[1.25rem]">
+        <div data-reveal="wipe" className="relative aspect-[6/5] overflow-hidden rounded-[1.25rem] lg:sticky lg:top-28 lg:aspect-[4/5]">
           <Image
             src="/images/about-team-smiling-in-office-meeting.jpg"
             alt="Business team smiling together during a meeting in a bright office"
@@ -432,7 +440,7 @@ export function AboutPageSections() {
   return (
     <>
       <Hero />
-      <WhoWeAre />
+      <OurStory />
       <Values />
       <Foundation />
       <Services />
