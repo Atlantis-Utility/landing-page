@@ -13,6 +13,8 @@ type Props = {
   imageAlt?: string;
   /** Tailwind object-position class, for photos whose subject isn't centered. */
   imagePosition?: string;
+  /** Optional photo credit, shown small in the corner. */
+  credit?: ReactNode;
 };
 
 export function ClosingCta({
@@ -26,6 +28,7 @@ export function ClosingCta({
   image = null,
   imageAlt = "",
   imagePosition = "object-center",
+  credit,
 }: Props) {
   // A placeholder photo is treated as no photo: the band shows plain.
   const src = image && !image.includes("placeholder") ? image : null;
@@ -64,6 +67,7 @@ export function ClosingCta({
           Get in Touch with Sales
         </ButtonLink>
       </div>
+      {src && credit && <div className="absolute right-4 bottom-3 text-on-dark/55">{credit}</div>}
     </section>
   );
 }
