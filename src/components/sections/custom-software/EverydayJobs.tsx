@@ -12,13 +12,13 @@ export function EverydayJobs() {
     <section id="everyday-jobs" aria-labelledby="everyday-jobs-title" className="scroll-mt-24 py-20 lg:py-28">
       <div className="container-page">
         <div>
-          <SectionHeading id="everyday-jobs-title" eyebrow="Everyday Jobs, Automated">
+          <SectionHeading id="everyday-jobs-title" eyebrow="Sound Familiar?">
             Routine work, done. <br />
             <span className="font-bold">You stay in charge.</span>
           </SectionHeading>
           <p data-reveal="fade" className="mt-4 max-w-[44rem] text-body">
-            Pick a job your team does by hand today and see how an automation could handle it. These are examples. Yours
-            would follow your own steps and rules.
+            Every business has jobs nobody looks forward to. Pick one that sounds like your week and see how we could take
+            it off your team’s plate. These are examples. Yours would follow your own steps and rules.
           </p>
         </div>
         <div className="mt-10 lg:mt-14">
@@ -40,10 +40,10 @@ function Panel({ scenario: s }: { scenario: Scenario }) {
     <div className="grid h-full overflow-hidden rounded-[1.5rem] border border-line-light bg-card lg:min-h-[48rem] lg:grid-cols-2">
       <div className="p-6 lg:p-9">
         <h3 className="font-display text-route-title font-bold">{s.title}</h3>
-        <p className="mt-5 font-display text-small font-bold text-ink/65">By hand today</p>
-        <p className="mt-1 text-body-snug text-ink/80">{s.byHand}</p>
+        <p className="mt-5 font-display text-small font-bold text-ink/65">The problem</p>
+        <p className="mt-1 text-body-snug text-ink/80">{s.problem}</p>
 
-        <p className="mt-7 font-display text-small font-bold text-brand-strong">With automation</p>
+        <p className="mt-7 font-display text-small font-bold text-brand-strong">How we can help</p>
         <ol className="mt-3">
           {s.steps.map((step, i) => (
             <li
@@ -77,6 +77,8 @@ function Panel({ scenario: s }: { scenario: Scenario }) {
           </p>
           <Result />
         </div>
+        <p className="mt-6 px-1 font-display text-small font-bold text-brand-strong">What it means for you</p>
+        <p className="mt-1 px-1 text-body-snug font-bold">{s.outcome}</p>
       </div>
     </div>
   );

@@ -99,8 +99,8 @@ function Paperwork() {
 
 function Payments() {
   const rows = [
-    { n: "Harlow Studio", a: "$1,240", s: "Paid after the first reminder", done: true },
-    { n: "Pine Street Cafe", a: "$385", s: "Paid after the second reminder", done: true },
+    { n: "Harlow Studio", a: "$1,240", s: "Paid, reminders stopped", done: true },
+    { n: "Pine Street Cafe", a: "$385", s: "Paid, reminders stopped", done: true },
     { n: "Westgate Rentals", a: "$2,100", s: "Reminder sent, 3 days late" },
     { n: "Corner Print Shop", a: "$760", s: "Over to you, 21 days late", you: true },
   ];
