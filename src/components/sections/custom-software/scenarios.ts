@@ -21,7 +21,7 @@ export type Scenario = {
 export const scenarios: Scenario[] = [
   {
     key: "quotes",
-    title: "Quotes that wait until morning",
+    title: "Answering quote requests",
     fits: "Cleaning, landscaping, contractors",
     problem: "A customer asks for a quote at 9 PM. You’re off the clock, so it sits overnight, and they may already be asking someone else.",
     steps: [
@@ -35,7 +35,7 @@ export const scenarios: Scenario[] = [
   },
   {
     key: "cancellations",
-    title: "Cancellations that leave gaps",
+    title: "Filling cancelled appointments",
     fits: "Dental, medical, salons",
     problem: "A patient cancels for tomorrow. Now your front desk is calling down the waitlist while people stand at the counter.",
     steps: [
@@ -49,7 +49,7 @@ export const scenarios: Scenario[] = [
   },
   {
     key: "paperwork",
-    title: "Paperwork you have to chase",
+    title: "Collecting client paperwork",
     fits: "Accounting, insurance, property management",
     problem: "You can’t start until the last document arrives, so someone spends the week sending “just checking in” emails.",
     steps: [
@@ -63,7 +63,7 @@ export const scenarios: Scenario[] = [
   },
   {
     key: "payments",
-    title: "Invoices that go unpaid",
+    title: "Following up on unpaid invoices",
     fits: "Any business that bills customers",
     problem: "The work is done, but the money isn’t in. Asking for it is awkward, so it keeps slipping to next week.",
     steps: [
@@ -77,7 +77,7 @@ export const scenarios: Scenario[] = [
   },
   {
     key: "jobnotes",
-    title: "Job notes nobody can read",
+    title: "Typing up job notes",
     fits: "HVAC, plumbing, electrical, repairs",
     problem: "The repair is finished, but the bill can’t go out until someone works out what was scribbled in the van.",
     steps: [
@@ -91,7 +91,7 @@ export const scenarios: Scenario[] = [
   },
   {
     key: "report",
-    title: "Monday reports built by hand",
+    title: "Building the weekly report",
     fits: "Owners and managers",
     problem: "The week starts with copying numbers out of three systems, and the meeting starts before the report is ready.",
     steps: [

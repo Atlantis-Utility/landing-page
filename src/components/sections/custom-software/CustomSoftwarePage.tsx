@@ -50,7 +50,7 @@ export function CustomSoftwarePage() {
         }
         body={page.heroBody}
         primary={{ label: "Tell Us What You Need", href: "/contact-us" }}
-        secondary={{ label: "See Everyday Examples", href: "#everyday-jobs" }}
+        secondary={{ label: "See Examples", href: "#everyday-jobs" }}
         below={<AutomationApp />}
       />
 
@@ -70,7 +70,7 @@ export function CustomSoftwarePage() {
         items={page.faqs}
         ctaLabel="Tell Us What You Need"
       />
-      <ClosingCta subline="Tell us which job your team would love to hand off, and we’ll put together a quote." image={page.banner.src} imageAlt={page.banner.alt} imagePosition={page.banner.position} />
+      <ClosingCta subline="Tell us which jobs you want automated, and we’ll put together a quote." image={page.banner.src} imageAlt={page.banner.alt} imagePosition={page.banner.position} />
     </PageShell>
   );
 }
@@ -111,11 +111,11 @@ function Ideas() {
       <div className="container-page">
         <div>
           <SectionHeading id="software-ideas-title" eyebrow="Ideas to Start From">
-            Not sure what to build? <br />
+            Not sure what to automate? <br />
             <span className="font-bold">Start with what your team repeats.</span>
           </SectionHeading>
           <p data-reveal="fade" className="mt-4 max-w-[44rem] text-body">
-            Listen for “I do this every single day.” That’s often the job worth handing off. Here are some places to look.
+            Listen for “I do this every single day.” That’s often a good job to automate. Here are some places to look.
           </p>
         </div>
         <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-line">

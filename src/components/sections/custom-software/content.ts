@@ -12,7 +12,7 @@ export const customSoftware = {
     "Custom AI agents, phone system integrations and software built around how your business works, by the team behind your phones. Tell us what you need built.",
   summary: "AI agents, integrations and software built for your business.",
   heroBody:
-    "Your team has better things to do than retype invoices, chase paperwork and call down a waitlist. Tell us which jobs eat up the day, and we can build AI automation and software to take them on.",
+    "We automate the mundane jobs your team does every day, like entering invoices, chasing paperwork and filling cancelled appointments. Every automation is based on your business and your needs.",
   photo: {
     src: "/images/custom-software-team-planning-app-at-whiteboard.jpg",
     alt: "Software team planning an app at a whiteboard beside a screen of code",
