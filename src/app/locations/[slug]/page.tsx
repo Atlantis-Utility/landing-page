@@ -25,7 +25,6 @@ import {
   type City,
   type County,
   cities,
-  citiesIn,
   counties,
   getCity,
   getCounty,
@@ -423,50 +422,73 @@ function CountyPage({ county }: { county: County }) {
   );
 }
 
-// Links across the service-area pages: the rest of this county, then the other counties.
+// Links across the service-area pages: this county's pages grouped by area, then the other counties.
 function OtherAreas({ county, currentCity }: { county: County; currentCity?: string }) {
-  const sameCounty = currentCity ? citiesIn(county.slug).filter((c) => c.slug !== currentCity) : [];
+  const hasPage = new Set(cities.map((c) => c.slug));
+  const groups = currentCity
+    ? county.regions
+        .map((r) => ({
+          name: r.name,
+          places: r.places
+            .filter((slug) => hasPage.has(slug) && slug !== currentCity)
+            .sort((x, y) => placeName(x).localeCompare(placeName(y))),
+        }))
+        .filter((r) => r.places.length > 0)
+    : [];
   const others = counties.filter((c) => c.slug !== county.slug);
-  const link = "font-medium text-brand-strong underline underline-offset-4 hover:no-underline";
   return (
-    <div data-reveal="fade" className="mt-10 grid gap-6 border-t border-line-light pt-8 lg:grid-cols-2 lg:gap-12">
-      {currentCity && (
-        <div>
-          <h3 className="font-display text-title-sm font-bold">
-            More of{" "}
-            <Link href={locationPath(county.slug)} className={link}>
-              {county.name}
+    <div data-reveal="fade" className="mt-12 border-t border-line-light pt-10">
+      {groups.length > 0 && (
+        <>
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h3 className="font-display text-title-sm font-bold">More service areas in {county.name}</h3>
+            <Link
+              href={locationPath(county.slug)}
+              className="text-small font-semibold text-brand-strong hover:underline"
+            >
+              {county.name} overview →
             </Link>
-          </h3>
-          {sameCounty.length > 0 && (
-            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-body-snug">
-              {sameCounty.map((c) => (
-                <li key={c.slug}>
-                  <Link href={locationPath(c.slug)} className={link}>
-                    {c.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+          </div>
+          <div className="mt-6 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+            {groups.map((g) => (
+              <div key={g.name}>
+                <p className="text-small font-bold text-ink">{g.name}</p>
+                <ul className="mt-3 space-y-1.5 border-l border-line-light pl-4">
+                  {g.places.map((slug) => (
+                    <li key={slug}>
+                      <Link
+                        href={locationPath(slug)}
+                        className="text-small text-ink/80 transition-colors hover:text-brand-strong"
+                      >
+                        {placeName(slug)}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </>
       )}
-      <div>
+      <div className={groups.length > 0 ? "mt-10 border-t border-line-light pt-8" : ""}>
         <h3 className="font-display text-title-sm font-bold">Other counties we serve</h3>
-        <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-body-snug">
+        <div className="mt-4 flex flex-wrap gap-3">
           {others.map((c) => (
-            <li key={c.slug}>
-              <Link href={locationPath(c.slug)} className={link}>
-                {c.name}
-              </Link>
-            </li>
-          ))}
-          <li>
-            <Link href={locationsPath} className={link}>
-              All service areas
+            <Link
+              key={c.slug}
+              href={locationPath(c.slug)}
+              className="rounded-full border border-line-light bg-card px-5 py-2.5 text-small font-semibold transition-colors hover:border-brand hover:text-brand-strong"
+            >
+              {c.name} →
             </Link>
-          </li>
-        </ul>
+          ))}
+          <Link
+            href={locationsPath}
+            className="rounded-full bg-brand-gradient px-5 py-2.5 text-small font-semibold text-white"
+          >
+            All service areas →
+          </Link>
+        </div>
       </div>
     </div>
   );
