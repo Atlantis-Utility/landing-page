@@ -10,6 +10,7 @@ import { faqText } from "@/content/faq";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 import { customSoftware as page } from "./content";
+import { buildVisuals, CrmPreview } from "./SoftwareVisuals";
 
 // Custom Software & AI Development. Visitors arrive with a problem, not a
 // product, so the page shows the kinds of things we build with a concrete
@@ -49,6 +50,7 @@ export function CustomSoftwarePage() {
         body={page.heroBody}
         primary={{ label: "Tell Us What You Need", href: "/contact-us" }}
         secondary={{ label: "See What We Build", href: "#software-builds" }}
+        below={<CrmPreview />}
       />
 
       <Builds />
@@ -71,7 +73,7 @@ export function CustomSoftwarePage() {
   );
 }
 
-// Four kinds of build, each with one plain example of what it looks like.
+// Four kinds of build, each with an example screen and the same example in words.
 function Builds() {
   return (
     <section id="software-builds" aria-labelledby="software-builds-title" className="scroll-mt-24 py-20 lg:py-28">
@@ -80,19 +82,23 @@ function Builds() {
           Tools that fit <span className="font-bold">the way your business runs.</span>
         </SectionHeading>
         <ul className="mt-10 grid border-t border-line lg:mt-14 lg:grid-cols-2">
-          {page.builds.map((b) => (
+          {page.builds.map((b) => {
+            const Visual = buildVisuals[b.visual];
+            return (
             <li
               key={b.title}
               className="flex flex-col border-b border-line py-8 lg:px-10 lg:py-10 lg:odd:border-r lg:odd:pl-0 lg:even:pr-0"
             >
-              <h3 className="font-display text-title-lg">{b.title}</h3>
-              <p className="mt-3 max-w-[32rem] text-body text-ink/80">{b.body}</p>
-              <p className="mt-6 rounded-[0.5rem] bg-sand px-5 py-4 text-body-snug lg:mt-auto">
+              <Visual />
+              <h3 className="mt-8 font-display text-title-lg">{b.title}</h3>
+              <p className="mt-3 mb-6 max-w-[32rem] text-body text-ink/80">{b.body}</p>
+              <p className="mt-auto rounded-[0.5rem] bg-sand px-5 py-4 text-body-snug">
                 <span className="font-display font-bold text-brand-strong">For example: </span>
                 {b.example}
               </p>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </div>
     </section>
