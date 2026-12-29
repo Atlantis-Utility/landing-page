@@ -189,7 +189,7 @@ function WhoWeAre() {
             </p>
             <p>
               Our roots in business phone systems go back to {site.foundingYear}, and our team brings 30 years of
-              experience to the table. We’ve worked through the move from copper lines to the cloud, and we keep up with
+              IT experience to the table. We’ve worked through the move from copper lines to the cloud, and we keep up with
               what’s new, from VoIP to AI.
             </p>
             <p>
