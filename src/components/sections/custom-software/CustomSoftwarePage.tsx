@@ -10,11 +10,12 @@ import { faqText } from "@/content/faq";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 import { customSoftware as page } from "./content";
-import { buildVisuals, CrmPreview } from "./SoftwareVisuals";
+import { EverydayJobs } from "./EverydayJobs";
+import { InvoiceRun } from "./InvoiceRun";
 
 // Custom Software & AI Development. Visitors arrive with a problem, not a
-// product, so the page shows the kinds of things we build with a concrete
-// example each, then how a build actually runs.
+// product, so the page opens with routine jobs being automated, then the kinds
+// of things we build and how a build actually runs.
 export function CustomSoftwarePage() {
   const { path, title, description } = page;
 
@@ -49,10 +50,11 @@ export function CustomSoftwarePage() {
         }
         body={page.heroBody}
         primary={{ label: "Tell Us What You Need", href: "/contact-us" }}
-        secondary={{ label: "See What We Build", href: "#software-builds" }}
-        below={<CrmPreview />}
+        secondary={{ label: "See Everyday Examples", href: "#everyday-jobs" }}
+        media={<InvoiceRun />}
       />
 
+      <EverydayJobs />
       <Builds />
       <Ideas />
       <Process />
@@ -73,32 +75,28 @@ export function CustomSoftwarePage() {
   );
 }
 
-// Four kinds of build, each with an example screen and the same example in words.
+// Four kinds of build, each with one plain example of what it looks like.
 function Builds() {
   return (
-    <section id="software-builds" aria-labelledby="software-builds-title" className="scroll-mt-24 py-20 lg:py-28">
+    <section id="software-builds" aria-labelledby="software-builds-title" className="scroll-mt-24 pb-20 lg:pb-28">
       <div className="container-page">
         <SectionHeading id="software-builds-title" eyebrow="What We Build">
           Tools that fit <span className="font-bold">the way your business runs.</span>
         </SectionHeading>
         <ul className="mt-10 grid border-t border-line lg:mt-14 lg:grid-cols-2">
-          {page.builds.map((b) => {
-            const Visual = buildVisuals[b.visual];
-            return (
+          {page.builds.map((b) => (
             <li
               key={b.title}
               className="flex flex-col border-b border-line py-8 lg:px-10 lg:py-10 lg:odd:border-r lg:odd:pl-0 lg:even:pr-0"
             >
-              <Visual />
-              <h3 className="mt-8 font-display text-title-lg">{b.title}</h3>
-              <p className="mt-3 mb-6 max-w-[32rem] text-body text-ink/80">{b.body}</p>
-              <p className="mt-auto rounded-[0.5rem] bg-sand px-5 py-4 text-body-snug">
+              <h3 className="font-display text-title-lg">{b.title}</h3>
+              <p className="mt-3 max-w-[32rem] text-body text-ink/80">{b.body}</p>
+              <p className="mt-6 rounded-[0.5rem] bg-sand px-5 py-4 text-body-snug lg:mt-auto">
                 <span className="font-display font-bold text-brand-strong">For example: </span>
                 {b.example}
               </p>
             </li>
-            );
-          })}
+          ))}
         </ul>
       </div>
     </section>

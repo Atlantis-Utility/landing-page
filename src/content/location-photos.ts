@@ -1,4 +1,4 @@
-// Every photo on the service-area pages (/locations, county and city pages) is
+// Large photos on the service-area pages (/locations, county and city pages) are
 // used once only, across all of those pages. This file hands them out:
 //
 // 1. Fixed photos (heroes, intros, closing banners, hub tiles) come from the
@@ -6,15 +6,15 @@
 //    any of them repeats.
 // 2. Industry cards then take their industry page's photo, but only the first
 //    page that shows that industry gets it; later cards show no photo.
-// 3. Nearby cards take the next unused photo from `pool`. When the pool runs
-//    out, the card shows an icon instead.
+// 3. Nearby cards always show a photo of the town they link to, so these small
+//    round photos can repeat ones used elsewhere, but not on the same page.
 //
 // To add photos (for example from Magnific), put them in public/images and add
-// them to `pool`, or set a specific one in `fixed`.
+// them to `ctaPool` or to the town in place-photos.ts, or set one in `fixed`.
 
 import { isLive } from "../lib/pages";
 import { getIndustryPage, industryPath } from "./industry-pages";
-import { type City, type County, type Photo, cities, counties, nearbyPages, placeName } from "./locations";
+import { type City, type County, type Photo, cities, counties, getCity, nearbyPages, placeName } from "./locations";
 import { placePhotos } from "./place-photos";
 
 export type { Photo };
@@ -54,57 +54,6 @@ export const fixed = {
     malibu: p("realtor-on-phone-outside-listed-home", "A realtor on the phone outside a listed home"),
   } as Record<string, Photo>,
 };
-
-// Photos for the nearby cards, in the order they're handed out.
-const pool = [
-  "accountant-on-desk-phone-reviewing-documents",
-  "mechanic-on-phone-at-repair-shop-computer",
-  "studio-manager-on-phone-at-front-desk",
-  "florist-taking-phone-order-at-counter",
-  "agency-director-on-desk-phone-in-studio",
-  "developer-on-headset-call-at-desk",
-  "startup-founder-on-phone-with-laptop",
-  "school-secretary-on-phone-at-front-office",
-  "church-administrator-answering-office-phone",
-  "food-bank-coordinator-on-phone",
-  "financial-advisor-on-call-reviewing-document",
-  "business-owner-mobile-call",
-  "business-owner-phone-call",
-  "bps-employee-answering-business-call",
-  "bps-team-checking-mobile-calls",
-  "bps-team-planning-call-flow",
-  "business-sms-phone-on-office-desk",
-  "business-sms-reply-from-laptop-and-phone",
-  "business-sms-woman-reading-customer-text",
-  "business-sms-woman-texting-outside-office",
-  "business-voip-man-on-desk-phone-office",
-  "copper-line-team-meeting",
-  "custom-software-team-planning-app-at-whiteboard",
-  "hosted-pbx-team-headset-calls",
-  "hosted-pbx-woman-on-headset-call-laptop",
-  "hw-business-desk-phone-office",
-  "hw-employee-headset-call",
-  "industries-workers-from-different-fields-smiling",
-  "network-security-lead-on-call-checking-network",
-  "office-employee-desk-phone-call",
-  "pots-business-owner-smiling-in-office",
-  "pots-managers-planning-multi-site-rollout-on-tablet",
-  "sip-trunking-man-on-call-at-desk",
-  "sip-trunking-team-reviewing-tablet-outside-office",
-  "ucaas-microsoft-teams-business-call-on-laptop",
-  "ucaas-woman-on-laptop-call-with-earphones",
-  "about-team-reviewing-network-server-room",
-  "ai-support-team-on-headset-calls",
-  "security-camera-technician-mounting-camera-outside-business",
-  "fitness-studio-group-class-wide",
-  "students-walking-school-hallway-wide",
-  "volunteer-sorting-donations-wide",
-  "church-sanctuary-pews-wide",
-  "network-security-engineer-inspecting-rack-wide",
-  "network-cabling-technician-organizing-rack-wide",
-  "security-camera-mounted-on-office-ceiling-wide",
-  "pots-shop-owner-smiling-wide",
-].map((f) => `/images/${f}.jpg`);
 
 // "-wide" files are a crop of the same photo, so they count as one.
 const key = (src: string) => src.replace(/-wide(\.jpg)$/, "$1");
@@ -251,15 +200,13 @@ function buildPlan(): Plan {
     });
   }
 
-  // Nearby cards, in city order.
-  // A photo of the place itself comes first, then an unused business photo.
-  const free = pool.filter((src) => !used.has(key(src)));
+  // Nearby cards: the town's own photo, skipping any already on this page.
   for (const city of cities) {
+    const onPage = new Set([heroOf(city), ctaOf(city)].filter((ph): ph is Photo => !!ph).map((ph) => key(ph.src)));
     for (const slug of nearbyPages(city)) {
-      const own = (placePhotos[slug] ?? []).find((ph) => !used.has(key(ph.src)));
-      const src = own ? undefined : free.shift();
-      const ph = own ?? (src ? { src, alt: "" } : null);
-      if (ph) used.add(key(ph.src));
+      const own = [...(placePhotos[slug] ?? []), getCity(slug)?.image].filter((ph): ph is Photo => !!ph);
+      const ph = own.find((x) => !onPage.has(key(x.src))) ?? own[0] ?? null;
+      if (ph) onPage.add(key(ph.src));
       nearby.set(`${city.slug}:${slug}`, ph);
     }
   }

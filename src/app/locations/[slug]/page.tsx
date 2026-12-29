@@ -5,6 +5,7 @@ import { PageShell } from "@/components/layout/PageShell";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FaqSplit } from "@/components/sections/FaqSplit";
 import Image from "next/image";
+import { AreaDirectory } from "@/components/sections/locations/AreaDirectory";
 import { DistrictList, IndustryCards, RegionGrid } from "@/components/sections/locations/LocationBlocks";
 import {
   LocationNeeds,
@@ -424,21 +425,10 @@ function CountyPage({ county }: { county: County }) {
 
 // Links across the service-area pages: this county's pages grouped by area, then the other counties.
 function OtherAreas({ county, currentCity }: { county: County; currentCity?: string }) {
-  const hasPage = new Set(cities.map((c) => c.slug));
-  const groups = currentCity
-    ? county.regions
-        .map((r) => ({
-          name: r.name,
-          places: r.places
-            .filter((slug) => hasPage.has(slug) && slug !== currentCity)
-            .sort((x, y) => placeName(x).localeCompare(placeName(y))),
-        }))
-        .filter((r) => r.places.length > 0)
-    : [];
   const others = counties.filter((c) => c.slug !== county.slug);
   return (
     <div data-reveal="fade" className="mt-12 border-t border-line-light pt-10">
-      {groups.length > 0 && (
+      {currentCity && (
         <>
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h3 className="font-display text-title-sm font-bold">More service areas in {county.name}</h3>
@@ -449,28 +439,12 @@ function OtherAreas({ county, currentCity }: { county: County; currentCity?: str
               {county.name} overview →
             </Link>
           </div>
-          <div className="mt-6 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-            {groups.map((g) => (
-              <div key={g.name}>
-                <p className="text-small font-bold text-ink">{g.name}</p>
-                <ul className="mt-3 space-y-1.5 border-l border-line-light pl-4">
-                  {g.places.map((slug) => (
-                    <li key={slug}>
-                      <Link
-                        href={locationPath(slug)}
-                        className="text-small text-ink/80 transition-colors hover:text-brand-strong"
-                      >
-                        {placeName(slug)}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="mt-6">
+            <AreaDirectory county={county} currentCity={currentCity} wide />
           </div>
         </>
       )}
-      <div className={groups.length > 0 ? "mt-10 border-t border-line-light pt-8" : ""}>
+      <div className={currentCity ? "mt-10 border-t border-line-light pt-8" : ""}>
         <h3 className="font-display text-title-sm font-bold">Other counties we serve</h3>
         <div className="mt-4 flex flex-wrap gap-3">
           {others.map((c) => (

@@ -1,6 +1,5 @@
 import { planPhrase } from "@/content/plan-availability";
 import type { Faq } from "@/content/faq";
-import type { BuildVisual } from "./SoftwareVisuals";
 
 // Grounded in what Atlantis already offers: custom AI agents "set up for other
 // tasks based on the info you give it", CRM integrations, web hooks that send
@@ -13,7 +12,7 @@ export const customSoftware = {
     "Custom AI agents, phone system integrations and software built around how your business works, by the team behind your phones. Tell us what you need built.",
   summary: "AI agents, integrations and software built for your business.",
   heroBody:
-    "When off-the-shelf tools don’t fit, Atlantis can build what does: AI agents for tasks your team repeats, connections between your phone system and your other apps, and software made for your business.",
+    "Entering invoices, chasing paperwork, filling cancelled appointments: Atlantis can build AI automation that takes on the jobs your team repeats, along with the software and connections your business needs.",
   photo: {
     src: "/images/custom-software-team-planning-app-at-whiteboard.jpg",
     alt: "Software team planning an app at a whiteboard beside a screen of code",
@@ -23,28 +22,24 @@ export const customSoftware = {
     {
       title: "AI agents for your own tasks",
       body: "Our AI agents already answer calls. We also set them up for other work your team repeats, based on the information you give them.",
-      visual: "agent",
       example: "An agent that takes service requests and logs them for your team.",
     },
     {
       title: "Your phone system, connected",
       body: "We connect your phone system to your CRM and the tools your team already uses, so call details go to the apps you already use.",
-      visual: "crm",
       example: "Calls logged against the matching customer record.",
     },
     {
       title: "Call data, sent where you need it",
       body: "We send call data to your other apps as calls happen, so the next step starts without anyone copying it across.",
-      visual: "missedCall",
       example: "A missed call from a new number shows up in your sales tool.",
     },
     {
       title: "Software made for your business",
       body: "When spreadsheets and a patchwork of apps are holding your team back, we build a tool for the job.",
-      visual: "stock",
       example: "A simple internal app for bookings, jobs or stock.",
     },
-  ] satisfies { title: string; body: string; visual: BuildVisual; example: string }[],
+  ],
   // Starting points by team, drawn from what the AI agents, SMS and
   // integrations pages already offer. Ideas, not past projects.
   ideas: [

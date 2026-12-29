@@ -1,11 +1,45 @@
-import { ArrowRight, ArrowUpRight, MapPin, Storefront } from "@phosphor-icons/react/ssr";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Bank,
+  Bed,
+  Briefcase,
+  Car,
+  ForkKnife,
+  GraduationCap,
+  HardHat,
+  House,
+  Laptop,
+  Rocket,
+  ShoppingBag,
+  Stethoscope,
+  Storefront,
+  Warehouse,
+} from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import Link from "next/link";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getIndustryPage, industryPath } from "@/content/industry-pages";
+import { AreaDirectory } from "./AreaDirectory";
 import { industryPhoto } from "@/content/location-photos";
-import { type County, getCity, locationPath, placeName } from "@/content/locations";
+import { type County } from "@/content/locations";
 import { isLive } from "@/lib/pages";
+
+const industryIcons: Record<string, typeof Storefront> = {
+  "auto-shops": Car,
+  construction: HardHat,
+  education: GraduationCap,
+  "financial-services": Bank,
+  healthcare: Stethoscope,
+  hospitality: Bed,
+  "manufacturing-warehousing": Warehouse,
+  "professional-services": Briefcase,
+  "real-estate": House,
+  restaurants: ForkKnife,
+  retail: ShoppingBag,
+  startups: Rocket,
+  "tech-companies": Laptop,
+};
 
 // Industry pages that fit the area, as photo cards. Only live pages show.
 // Each photo appears once across the location pages, so later cards may have none.
@@ -32,6 +66,7 @@ export function IndustryCards({ page, slugs, place, tone = "light" }: { page: st
         <ul data-reveal="fade" className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
           {pages.slice(0, 4).map((p) => {
             const photo = industryPhoto(page, p.slug);
+            const Icon = industryIcons[p.slug] ?? Storefront;
             return (
             <li key={p.slug}>
               <Link
@@ -51,7 +86,7 @@ export function IndustryCards({ page, slugs, place, tone = "light" }: { page: st
                 </div>
                 ) : (
                   <span className="mx-6 mt-6 flex size-12 items-center justify-center rounded-full bg-brand/10 text-brand-strong">
-                    <Storefront size={24} weight="bold" aria-hidden />
+                    <Icon size={24} weight="bold" aria-hidden />
                   </span>
                 )}
                 <div className="flex flex-1 flex-col p-6">
@@ -71,17 +106,6 @@ export function IndustryCards({ page, slugs, place, tone = "light" }: { page: st
   );
 }
 
-// A place name that links when the place has its own page.
-export function PlaceLink({ slug, className = "" }: { slug: string; className?: string }) {
-  return getCity(slug) ? (
-    <Link href={locationPath(slug)} className={`font-medium text-brand-strong underline underline-offset-4 hover:no-underline ${className}`}>
-      {placeName(slug)}
-    </Link>
-  ) : (
-    <span className={className}>{placeName(slug)}</span>
-  );
-}
-
 // County page: every area of the county with the communities in it.
 export function RegionGrid({ county }: { county: County }) {
   return (
@@ -92,27 +116,13 @@ export function RegionGrid({ county }: { county: County }) {
             Every community, <span className="font-bold">served on-site.</span>
           </SectionHeading>
           <p data-reveal="fade" className="text-body text-ink/75">
-            Our technicians install and support business phone systems, cabling and cameras in each of these areas. Places
-            with their own page are linked.
+            Our technicians install and support business phone systems, cabling and cameras in each of these areas. Open
+            an area to find your city.
           </p>
         </div>
-        <ol data-reveal="fade" className="mt-12 grid gap-px overflow-hidden rounded-[1.5rem] border border-line-light bg-line-light sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
-          {county.regions.map((r, i) => (
-            <li key={r.name} className="flex flex-col bg-card p-7 lg:p-8">
-              <span className="font-display text-small font-bold tabular-nums text-ink/35">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-3 font-display text-title-sm font-bold">{r.name}</h3>
-              <p className="mt-1.5 text-body-snug text-ink/70">{r.blurb}</p>
-              <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-body-snug">
-                {r.places.map((p) => (
-                  <li key={p} className="flex items-center gap-1.5">
-                    <MapPin size={14} weight={getCity(p) ? "fill" : "bold"} aria-hidden className={getCity(p) ? "text-brand" : "text-ink/30"} />
-                    <PlaceLink slug={p} />
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
+        <div data-reveal="fade" className="mt-12 lg:mt-16">
+          <AreaDirectory county={county} wide detailed />
+        </div>
       </div>
     </section>
   );

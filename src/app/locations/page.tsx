@@ -162,7 +162,9 @@ export default function LocationsPage() {
                       </Link>
                     </h3>
                     <p className="mt-4 text-body text-ink/80">{c.landscape[0]}</p>
-                    <AreaDirectory county={c} />
+                    <div className="mt-8">
+                      <AreaDirectory county={c} />
+                    </div>
                     <Link
                       href={locationPath(c.slug)}
                       className="mt-8 inline-flex items-center gap-2 font-display font-bold text-brand-strong hover:underline"
