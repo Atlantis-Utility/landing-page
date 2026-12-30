@@ -16,6 +16,7 @@ import { isLive } from "../lib/pages";
 import { getIndustryPage, industryPath } from "./industry-pages";
 import { type City, type County, type Photo, cities, counties, nearbyPages, placeName } from "./locations";
 import { placePhotos } from "./place-photos";
+import { stockCta, stockHero } from "./stock-photos";
 
 export type { Photo };
 
@@ -195,6 +196,11 @@ function getCtas(): Map<string, Photo> {
       map.set(city.slug, city.cta);
       continue;
     }
+    const stock = take(stockCta[city.slug]);
+    if (stock) {
+      map.set(city.slug, stock);
+      continue;
+    }
     const own = (placePhotos[city.slug] ?? []).slice(1).find((ph) => !used.has(key(ph.src)));
     let ph = take(own);
     if (!ph) {
@@ -269,9 +275,9 @@ function buildPlan(): Plan {
 let plan: Plan | undefined;
 const getPlan = () => (plan ??= buildPlan());
 
-/** A city hero: its own photo, else the first photo of the town, else none. */
+/** A city hero: its own photo, else a stock photo, else the first photo of the town, else none. */
 export function heroOf(city: City): Photo | undefined {
-  return city.image ?? placePhotos[city.slug]?.[0];
+  return city.image ?? stockHero[city.slug] ?? placePhotos[city.slug]?.[0];
 }
 
 export const industryPhoto = (page: string, industry: string) => getPlan().industry.get(`${page}:${industry}`) ?? null;
