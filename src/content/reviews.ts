@@ -1,6 +1,8 @@
 export type Review = {
   quote: string;
   rating: number;
+  /** The reviewer's real name as shown on Google. Never a made-up one. */
+  name?: string;
   /** Shown in the homepage carousel. Everything is listed on the Reviews page. */
   featured?: boolean;
 };

@@ -5,14 +5,14 @@ import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FaqSplit } from "@/components/sections/FaqSplit";
-import { PlaceLink } from "@/components/sections/locations/LocationBlocks";
+import { AreaDirectory } from "@/components/sections/locations/AreaDirectory";
 import { LocationOfferings } from "@/components/sections/locations/LocationSections";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { HeroGlow } from "@/components/ui/HeroGlow";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { type Faq, faqText } from "@/content/faq";
 import { fixed } from "@/content/location-photos";
-import { cities, counties, listJoin, locationPath, locationsPath } from "@/content/locations";
+import { counties, listJoin, locationPath, locationsPath } from "@/content/locations";
 import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { business } from "@/lib/site";
 import { ogImage } from "@/lib/seo";
@@ -140,15 +140,14 @@ export default function LocationsPage() {
           </SectionHeading>
           <div className="mt-12 grid gap-16 lg:mt-16 lg:gap-24">
             {counties.map((c, i) => {
-              const pages = cities.filter((x) => x.county === c.slug);
               const places = c.regions.reduce((n, r) => n + r.places.length, 0);
               return (
                 <article
                   key={c.slug}
                   data-reveal="fade"
-                  className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16"
+                  className="grid items-start gap-8 lg:grid-cols-2 lg:gap-16"
                 >
-                  <div className={`relative aspect-[3/2] overflow-hidden rounded-[1.5rem] ${i % 2 ? "lg:order-2" : ""}`}>
+                  <div className={`relative aspect-[3/2] overflow-hidden rounded-[1.5rem] lg:sticky lg:top-28 ${i % 2 ? "lg:order-2" : ""}`}>
                     <Image src={fixed.hubRows[c.slug].src} alt={fixed.hubRows[c.slug].alt} fill unoptimized sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
                     <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/60 to-transparent" />
                     <p className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-card/95 px-4 py-2 text-small font-bold text-ink">
@@ -163,24 +162,9 @@ export default function LocationsPage() {
                       </Link>
                     </h3>
                     <p className="mt-4 text-body text-ink/80">{c.landscape[0]}</p>
-                    <ul className="mt-6 flex flex-wrap gap-2">
-                      {c.regions.map((r) => (
-                        <li key={r.name} className="rounded-full border border-line-light bg-card px-3.5 py-1.5 text-small font-medium text-ink/80">
-                          {r.name}
-                        </li>
-                      ))}
-                    </ul>
-                    {pages.length > 0 && (
-                      <p className="mt-6 text-body-snug text-ink/75">
-                        <span className="font-bold text-ink">City pages: </span>
-                        {pages.map((p, j) => (
-                          <span key={p.slug}>
-                            {j > 0 && ", "}
-                            <PlaceLink slug={p.slug} />
-                          </span>
-                        ))}
-                      </p>
-                    )}
+                    <div className="mt-8">
+                      <AreaDirectory county={c} />
+                    </div>
                     <Link
                       href={locationPath(c.slug)}
                       className="mt-8 inline-flex items-center gap-2 font-display font-bold text-brand-strong hover:underline"

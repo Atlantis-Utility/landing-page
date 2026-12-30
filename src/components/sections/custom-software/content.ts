@@ -12,7 +12,7 @@ export const customSoftware = {
     "Custom AI agents, phone system integrations and software built around how your business works, by the team behind your phones. Tell us what you need built.",
   summary: "AI agents, integrations and software built for your business.",
   heroBody:
-    "When off-the-shelf tools don’t fit, Atlantis can build what does: AI agents for tasks your team repeats, connections between your phone system and your other apps, and software made for your business.",
+    "We automate the mundane jobs your team does every day, like entering invoices, chasing paperwork and filling cancelled appointments. Every automation is based on your business and your needs.",
   photo: {
     src: "/images/custom-software-team-planning-app-at-whiteboard.jpg",
     alt: "Software team planning an app at a whiteboard beside a screen of code",
@@ -20,24 +20,24 @@ export const customSoftware = {
   banner: { src: "/images/custom-software-developers-reviewing-build-wide.jpg", alt: "Developers reviewing a software build together", position: "object-[35%_35%]" },
   builds: [
     {
-      title: "AI agents for your own tasks",
-      body: "Our AI agents already answer calls. We also set them up for other work your team repeats, based on the information you give them.",
-      example: "An agent that takes service requests and logs them for your team.",
+      title: "AI agents for the work you repeat",
+      body: "The same requests land on your team’s desk every day. We set up an AI agent to handle them your way, based on the information you give it.",
+      example: "Service requests logged with the details filled in, ready for your team to act on.",
     },
     {
       title: "Your phone system, connected",
-      body: "We connect your phone system to your CRM and the tools your team already uses, so call details go to the apps you already use.",
-      example: "Calls logged against the matching customer record.",
+      body: "Your team finishes a call, then types it all into the CRM. We connect the two, so call details go to the apps your team already uses.",
+      example: "Whoever helps the customer next can see what the last call was about.",
     },
     {
       title: "Call data, sent where you need it",
-      body: "We send call data to your other apps as calls happen, so the next step starts without anyone copying it across.",
-      example: "A missed call from a new number shows up in your sales tool.",
+      body: "On a busy day, a missed call is easy to forget. We send call data to your other apps as calls happen, so following up doesn’t depend on someone’s memory.",
+      example: "A missed call from a new number shows up in your sales tool as someone to call back.",
     },
     {
       title: "Software made for your business",
-      body: "When spreadsheets and a patchwork of apps are holding your team back, we build a tool for the job.",
-      example: "A simple internal app for bookings, jobs or stock.",
+      body: "The spreadsheet worked when you were smaller. Now there are three versions and nobody’s sure which one is right. We build one tool for the job.",
+      example: "Bookings, jobs or stock in one place your whole team can check.",
     },
   ],
   // Starting points by team, drawn from what the AI agents, SMS and
@@ -77,10 +77,10 @@ export const customSoftware = {
     },
   ],
   steps: [
-    { title: "Share", body: "Tell us what you need it to do, the tools you already use and the information it should work from." },
-    { title: "Build", body: "We build it from what you tell us, and check it with you along the way." },
-    { title: "Test", body: "We test it together and adjust it until it’s right." },
-    { title: "Go live", body: "It goes into use, and we change it as your business changes." },
+    { title: "Share", body: "Walk us through the job that’s slowing you down, the tools you use today and the information it needs." },
+    { title: "Build", body: "We build it around how you already work, and check it with you along the way." },
+    { title: "Test", body: "You try it on your own examples, tell us what’s off, and we adjust it." },
+    { title: "Go live", body: "Your team starts using it. When your business changes, we can change it too." },
   ],
   faqs: [
     {

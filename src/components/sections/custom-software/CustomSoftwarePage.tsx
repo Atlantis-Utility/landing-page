@@ -9,11 +9,13 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { faqText } from "@/content/faq";
 import { absoluteUrl, webPageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
+import { AutomationApp } from "./AutomationApp";
 import { customSoftware as page } from "./content";
+import { EverydayJobs } from "./EverydayJobs";
 
 // Custom Software & AI Development. Visitors arrive with a problem, not a
-// product, so the page shows the kinds of things we build with a concrete
-// example each, then how a build actually runs.
+// product, so the page opens with routine jobs being automated, then the kinds
+// of things we build and how a build actually runs.
 export function CustomSoftwarePage() {
   const { path, title, description } = page;
 
@@ -48,9 +50,11 @@ export function CustomSoftwarePage() {
         }
         body={page.heroBody}
         primary={{ label: "Tell Us What You Need", href: "/contact-us" }}
-        secondary={{ label: "See What We Build", href: "#software-builds" }}
+        secondary={{ label: "See Examples", href: "#everyday-jobs" }}
+        below={<AutomationApp />}
       />
 
+      <EverydayJobs />
       <Builds />
       <Ideas />
       <Process />
@@ -66,15 +70,15 @@ export function CustomSoftwarePage() {
         items={page.faqs}
         ctaLabel="Tell Us What You Need"
       />
-      <ClosingCta subline="Tell us what you need and we’ll put together a quote." image={page.banner.src} imageAlt={page.banner.alt} imagePosition={page.banner.position} />
+      <ClosingCta subline="Tell us which jobs you want automated, and we’ll put together a quote." image={page.banner.src} imageAlt={page.banner.alt} imagePosition={page.banner.position} />
     </PageShell>
   );
 }
 
-// Four kinds of build, each with one plain example of what it looks like.
+// Four kinds of build, each with the problem it solves and what you end up with.
 function Builds() {
   return (
-    <section id="software-builds" aria-labelledby="software-builds-title" className="scroll-mt-24 py-20 lg:py-28">
+    <section id="software-builds" aria-labelledby="software-builds-title" className="scroll-mt-24 pb-20 lg:pb-28">
       <div className="container-page">
         <SectionHeading id="software-builds-title" eyebrow="What We Build">
           Tools that fit <span className="font-bold">the way your business runs.</span>
@@ -86,9 +90,9 @@ function Builds() {
               className="flex flex-col border-b border-line py-8 lg:px-10 lg:py-10 lg:odd:border-r lg:odd:pl-0 lg:even:pr-0"
             >
               <h3 className="font-display text-title-lg">{b.title}</h3>
-              <p className="mt-3 max-w-[32rem] text-body text-ink/80">{b.body}</p>
-              <p className="mt-6 rounded-[0.5rem] bg-sand px-5 py-4 text-body-snug lg:mt-auto">
-                <span className="font-display font-bold text-brand-strong">For example: </span>
+              <p className="mt-3 mb-6 max-w-[32rem] text-body text-ink/80">{b.body}</p>
+              <p className="rounded-[0.5rem] bg-sand px-5 py-4 text-body-snug lg:mt-auto">
+                <span className="font-display font-bold text-brand-strong">What you get: </span>
                 {b.example}
               </p>
             </li>
@@ -105,12 +109,13 @@ function Ideas() {
   return (
     <section aria-labelledby="software-ideas-title" className="pb-20 lg:pb-28">
       <div className="container-page">
-        <div className="grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-16">
+        <div>
           <SectionHeading id="software-ideas-title" eyebrow="Ideas to Start From">
-            Not sure what to build? <span className="font-bold">Start with what your team repeats.</span>
+            Not sure what to automate? <br />
+            <span className="font-bold">Start with what your team repeats.</span>
           </SectionHeading>
-          <p data-reveal="fade" className="max-w-[34rem] text-body">
-            Useful builds often start with a task someone does by hand every day. Here are some places to look.
+          <p data-reveal="fade" className="mt-4 max-w-[44rem] text-body">
+            Listen for “I do this every single day.” That’s often a good job to automate. Here are some places to look.
           </p>
         </div>
         <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-line">
@@ -144,7 +149,7 @@ function Process() {
             Built from <span className="font-bold">what you tell us.</span>
           </SectionHeading>
           <p data-reveal="fade" className="mt-4 max-w-[30rem] text-body">
-            You know the work. We turn it into something that does it, and you check it at every step.
+            You don’t need a spec or a technical team. Show us how the job gets done today, and check our work at every step.
           </p>
           <div className="relative mt-8 hidden aspect-[3/2] overflow-hidden rounded-[0.625rem] lg:block">
             <Image src={page.photo.src} alt={page.photo.alt} fill unoptimized sizes="45vw" className="object-cover" />
@@ -185,8 +190,9 @@ function FromACall() {
               A lot of it starts <span className="font-bold">with a phone call.</span>
             </h2>
             <p data-reveal="fade" className="mt-4 max-w-[36rem] text-body text-on-dark/85">
-              A new lead, a booking, a support request. Because we run your phone system, we can connect what happens on
-              a call to the rest of your business.
+              A new lead, a booking, a support request. If the details only live in someone’s head after they hang up, the
+              next step depends on them remembering it. We can connect your calls to the rest of your business, so the
+              details go where the work happens.
             </p>
           </div>
           <ul className="grid gap-3 font-display text-label font-bold">
