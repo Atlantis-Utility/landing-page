@@ -79,7 +79,6 @@ export const pages = [
   // Footer only
   { path: "/privacy-policy", title: "Privacy Policy" },
   { path: "/terms-and-conditions", title: "Terms and Conditions" },
-  { path: "/photo-credits", title: "Photo Credits" },
 ] as const satisfies readonly Page[];
 
 export type PagePath = (typeof pages)[number]["path"];

@@ -1,6 +1,6 @@
 // Openly licensed photos of the towns themselves, from Wikimedia Commons, used
-// for city page heroes and the round photos on the "Nearby" cards. Each one is
-// credited on the page. Files live in public/images/places.
+// for city page heroes and the round photos on the "Nearby" cards. Only the
+// credit-free ones (CC0, public domain) are shown; see location-photos.ts.
 import type { Photo } from "./locations";
 
 const cc = (author: string, license: string, licenseUrl: string | undefined, source: string) => ({ author, license, licenseUrl, source });

@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 // phone and guide. Unbuilt (draft) pages are noindex, so they stay out.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    ...livePages.filter((page) => page.path !== "/photo-credits").map((page) => ({
+    ...livePages.map((page) => ({
       url: page.path === "/" ? site.url : `${site.url}${page.path}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,

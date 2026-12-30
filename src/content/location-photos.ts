@@ -15,7 +15,14 @@
 import { isLive } from "../lib/pages";
 import { getIndustryPage, industryPath } from "./industry-pages";
 import { type City, type County, type Photo, cities, counties, getCity, nearbyPages, placeName } from "./locations";
-import { placePhotos } from "./place-photos";
+import { placePhotos as allPlacePhotos } from "./place-photos";
+
+// Only town photos that need no credit (public domain / CC0) are shown; the
+// rest are replaced by Unsplash photos in stock-photos.ts.
+const creditFree = (ph: Photo) => !ph.credit || ph.credit.license === "CC0" || ph.credit.license === "Public domain";
+const placePhotos: Record<string, Photo[]> = Object.fromEntries(
+  Object.entries(allPlacePhotos).map(([slug, list]) => [slug, list.filter(creditFree)]),
+);
 import { stockCta, stockHero } from "./stock-photos";
 
 export type { Photo };
