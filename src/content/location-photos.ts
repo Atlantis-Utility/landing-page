@@ -210,7 +210,7 @@ function buildPlan(): Plan {
   for (const city of cities) {
     const onPage = new Set([heroOf(city), ctaOf(city)].filter((ph): ph is Photo => !!ph).map((ph) => key(ph.src)));
     for (const slug of nearbyPages(city)) {
-      const own = [...(placePhotos[slug] ?? []), getCity(slug)?.image].filter((ph): ph is Photo => !!ph);
+      const own = [stockHero[slug], ...(placePhotos[slug] ?? []), getCity(slug)?.image].filter((ph): ph is Photo => !!ph);
       const ph = own.find((x) => !onPage.has(key(x.src))) ?? own[0] ?? null;
       if (ph) onPage.add(key(ph.src));
       nearby.set(`${city.slug}:${slug}`, ph);
